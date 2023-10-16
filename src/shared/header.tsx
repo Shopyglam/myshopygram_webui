@@ -1,3 +1,4 @@
+import style from './header.module.css'
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -10,9 +11,9 @@ import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
 
 export default function Header() {
   return (
-    <div>
-      <Box sx={{ flexGrow: 1 }}>
-        <AppBar position="static" color="secondary" className="header-color">
+    <div className='headerColor' >
+      { <Box sx={{ flexGrow: 1 }}>
+        {/* <AppBar position="static" color="secondary" className={style.headerColor}> } */}
           <Toolbar>
             <Typography
               variant="h6"
@@ -20,7 +21,7 @@ export default function Header() {
               component="div"
               sx={{ display: { xs: "block", sm: "block" } }}
             >
-              MUI
+              <img src="https://nonprod-shopy-assets.s3.ap-south-1.amazonaws.com/logo/Shopygram+final+logo+typo.png" className={style.logo} alt="logo" />
             </Typography>
 
             <Box sx={{ flexGrow: 1 }} />
@@ -30,24 +31,24 @@ export default function Header() {
               color="inherit"
             >
               <Badge badgeContent={17} color="error">
-                <NotificationsIcon />
+                <NotificationsIcon  style={{ color: "black" }}/>
               </Badge>
             </IconButton>
 
-            <Box sx={{ display: { xs: "flex", md: "flex" } }}>
+            {/* <Box sx={{ display: { xs: "flex", md: "flex" } }}> */}
               <IconButton size="large" aria-label="" color="inherit">
-                <BookmarkBorderOutlinedIcon />
+                <BookmarkBorderOutlinedIcon style={{ color: "black" }}/>
               </IconButton>
-            </Box>
+            {/* </Box> */}
 
-            <Box sx={{ display: { xs: "flex", md: "flex" } }}>
+            {/* <Box sx={{ display: { xs: "flex", md: "flex" } }}> */}
               <IconButton size="large" aria-label="" color="inherit">
-                <GridViewOutlinedIcon />
+                <GridViewOutlinedIcon style={{ color: "black" }}/>
               </IconButton>
-            </Box>
+            {/* </Box> */}
           </Toolbar>
-        </AppBar>
-      </Box>
+        {/* { </AppBar> */}
+      </Box> }
     </div>
   );
 }

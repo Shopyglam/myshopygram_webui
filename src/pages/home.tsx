@@ -11,11 +11,10 @@ import IconButtons from "../component/Icon-Button";
 import Inputs from "../component/Input";
 import RadioButtons from "../component/RadioButtonsGroup";
 import Textareas from "../component/Textarea";
-import Header from "../shared/header";
 const Home2: React.FC = () => {
   return (
     <div>
-      <Header />
+      Home Page working!!
       <Inputs placeholder="name" width="100%" label="name" />
       <Button
         size="sm"
