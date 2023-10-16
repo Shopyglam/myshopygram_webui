@@ -12,6 +12,7 @@ import Inputs from "../component/Input";
 import RadioButtons from "../component/RadioButtonsGroup";
 import Textareas from "../component/Textarea";
 import Header from "../shared/header";
+
 const Home2: React.FC = () => {
   return (
     <div>
