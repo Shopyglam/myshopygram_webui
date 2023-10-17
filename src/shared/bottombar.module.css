@@ -12,6 +12,8 @@
     .iconSize{
         font-size: 25px;
         padding: 0px !important;
-        margin: 0px;
+    }
+    .tabButton{
+        min-width: 60px !important;
     }
   }
