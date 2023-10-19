@@ -1,0 +1,22 @@
+.logoWrapper{
+        display: inline-block;width: 100%;text-align: center;
+        .logoImag {
+            width: auto;
+            height: 180px;
+            display: inline-block;
+        }
+}
+.inputNumber{
+    margin-bottom: 50px;
+    margin-top: 10px;
+}
+.loginContainer{
+    margin-top: 15%;
+    /* padding: 20px; */
+}
+.textContain{
+    text-align: center;font: size 10px;color: gray;font-family:Arial, Helvetica, sans-serif;
+    #link{
+        text-decoration: none
+    }
+}

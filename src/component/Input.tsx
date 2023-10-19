@@ -1,21 +1,26 @@
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 
-export default function Inputs(props: any) {
+export default function Inputs(props:any) {
+  const divStyle = {
+    height: props.height,
+    width: props.width,
+    borderRadius:props.radius,
+  };
   return (
     <Box
       component="form"
-      sx={{
-        "& > :not(style)": { m: 1, width: "25ch" },
-      }}
       noValidate
       autoComplete="off"
     >
-      <TextField
-        id="outlined-basic"
-        className="m-auto mt-5 width"
+      <TextField style={divStyle}
+        id={props.id}
+        className={props.className}
         label={props.label}
-        variant="outlined"
+        variant={props.variant}
+        type={props.type}
+        InputProps={props.InputProps}
+        placeholder={props.placeholder}
       />
     </Box>
   );
