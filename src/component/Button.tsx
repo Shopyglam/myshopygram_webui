@@ -8,6 +8,7 @@ export default function Buttons(props: any) {
   const divStyle = {
     height: props.height,
     width: props.width,
+
   };
   return (
     <div>

@@ -3,10 +3,11 @@ import TextField from "@mui/material/TextField";
 
 export default function Inputs(props: any) {
   return (
+    
     <Box
       component="form"
       sx={{
-        "& > :not(style)": { m: 1, width: "25ch" },
+        "& > :not(style)": { m: 1, width: "100%" },
       }}
       noValidate
       autoComplete="off"
@@ -15,6 +16,8 @@ export default function Inputs(props: any) {
         id="outlined-basic"
         className="m-auto mt-5 width"
         label={props.label}
+        placeholder={props.placeholder}
+        required
         variant="outlined"
       />
     </Box>

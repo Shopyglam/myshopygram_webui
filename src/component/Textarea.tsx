@@ -5,7 +5,7 @@ export default function Textareas(props: any) {
     <Box
       component="form"
       sx={{
-        "& .MuiTextField-root": { m: 1, width: "25ch" },
+        "& .MuiTextField-root": { m: 1, width: "100%" },
       }}
       noValidate
       autoComplete="off"
@@ -13,9 +13,9 @@ export default function Textareas(props: any) {
       <div>
         <TextField
           id="outlined-multiline-static"
-          label="Multiline"
+          label="Messege"
           multiline
-          rows={4}
+          rows={3}
         />
       </div>
     </Box>
