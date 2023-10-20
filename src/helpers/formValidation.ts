@@ -1,0 +1,41 @@
+export const validateFirstName = (firstname: string) => {
+    if (!firstname) {
+        return 'First name is required.';
+    } else if (!/^[a-zA-Z]+$/.test(firstname)) {
+        return 'Invalid first name. Only letters are allowed.';
+    }
+    return '';
+};
+export const validateLastName = (lastname: string) => {
+    if (!lastname) {
+        return 'Last name is required.';
+    } else if (!/^[a-zA-Z]+$/.test(lastname)) {
+        return 'Invalid last name. Only letters are allowed.';
+    }
+    return '';
+};
+export const validateEmail = (email: string) => {
+    if (!email) {
+        return 'Email is required.';
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+        return 'Invalid email address.';
+    }
+    return '';
+};
+
+export const validatePassword = (password: string) => {
+    if (!password) {
+        return 'Password is required.';
+    } else if (password.length < 6) {
+        return 'Password must be at least 6 characters long.';
+    }
+    return '';
+};
+
+const isEmpty = (value: any) =>
+  value === undefined ||
+  value === null ||
+  (typeof value === 'object' && Object.keys(value).length === 0) ||
+  (typeof value === 'string' && value.trim().length === 0);
+
+export default isEmpty;
