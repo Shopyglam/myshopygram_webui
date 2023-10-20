@@ -1,0 +1,5 @@
+export const HOME = '/home'
+export const ABOUTUS = '/aboutus'
+export const TRENDING = '/trending'
+export const USER = '/user'
+export const SELLER = '/seller'
