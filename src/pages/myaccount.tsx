@@ -9,7 +9,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutlined';
 import styles from './myAccount.module.css'
-import { myAccountPages } from '../data/accountPage'
+import { myAccountPages } from '../data/accountNavigations'
   
 export default function MyAccount() {
     return (
@@ -64,6 +64,7 @@ export default function MyAccount() {
                             <ListItemText primary={page.name} />
                             <ChevronRightIcon className={styles.iconSize} />
                         </ListItem>
+                        {/* {index < myAccountPages.length - 1 && <Divider light />} */}
                     </div>
                 ))}
             </List>
