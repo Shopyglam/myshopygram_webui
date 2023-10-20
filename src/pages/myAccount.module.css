@@ -1,0 +1,36 @@
+.iconSize {
+    font-size: 30px;
+    color: gray;
+}
+.dividers {
+    width: 100%;
+    padding: 0px;
+}
+.header {
+    padding: 0px 8px;
+    margin: 15px 0px;
+}
+.avatar {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    margin: 0px 8px;
+}
+.topMenu {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.userName {
+    padding-left: 8px;
+    margin: 15px 0px;
+}
+.topography {
+    margin: 0px;
+    color: gray;
+}
+.buttons {
+    padding: 0px 8px;
+    height: 50px;
+}
