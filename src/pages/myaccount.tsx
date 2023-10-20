@@ -2,7 +2,6 @@ import * as React from 'react';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
-import Divider from '@mui/material/Divider';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
@@ -10,7 +9,8 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutlined';
 import styles from './myAccount.module.css'
-
+import { myAccountPages } from '../data/accountPage'
+  
 export default function MyAccount() {
     return (
         <div>
@@ -58,35 +58,14 @@ export default function MyAccount() {
                 </Box>
             </div>
             <List className={styles.dividers} component="nav" aria-label="account folders">
-                <ListItem button divider className={styles.buttons}>
-                    <ListItemText primary="Orders" />
-                    <ChevronRightIcon className={styles.iconSize} />
-                </ListItem>
-                <ListItem button className={styles.buttons}>
-                    <ListItemText primary="Address" />
-                    <ChevronRightIcon className={styles.iconSize} />
-                </ListItem>
-                <Divider light />
-                <ListItem button className={styles.buttons}>
-                    <ListItemText primary="Payments" />
-                    <ChevronRightIcon className={styles.iconSize} />
-                </ListItem>
-                <Divider light />
-                <ListItem button className={styles.buttons}>
-                    <ListItemText primary="About Us" />
-                    <ChevronRightIcon className={styles.iconSize} />
-                </ListItem>
-                <Divider light />
-                <ListItem button className={styles.buttons}>
-                    <ListItemText primary="Contact Us" />
-                    <ChevronRightIcon className={styles.iconSize} />
-                </ListItem>
-                <Divider light />
-                <ListItem button className={styles.buttons}>
-                    <ListItemText primary="Setting" />
-                    <ChevronRightIcon className={styles.iconSize} />
-                </ListItem>
-                <Divider light />
+                {myAccountPages.map((page, index) => (
+                    <div key={index}>
+                        <ListItem button divider className={styles.buttons}>
+                            <ListItemText primary={page.name} />
+                            <ChevronRightIcon className={styles.iconSize} />
+                        </ListItem>
+                    </div>
+                ))}
             </List>
         </div>
     );
