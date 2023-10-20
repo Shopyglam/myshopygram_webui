@@ -1,3 +1,4 @@
+import style from './header.module.css'
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -7,12 +8,12 @@ import Badge from "@mui/material/Badge";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
 import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
+import IconButtons from '../component/Icon-Button';
 
 export default function Header() {
   return (
-    <div>
-      <Box sx={{ flexGrow: 1 }}>
-        <AppBar position="static" color="secondary" className="header-color">
+    <div className='headerColor' >
+      { <Box sx={{ flexGrow: 1 }}>
           <Toolbar>
             <Typography
               variant="h6"
@@ -20,34 +21,15 @@ export default function Header() {
               component="div"
               sx={{ display: { xs: "block", sm: "block" } }}
             >
-              MUI
+              <img src="https://nonprod-shopy-assets.s3.ap-south-1.amazonaws.com/logo/Shopygram+final+logo+typo.png" className={style.logo} alt="logo" />
             </Typography>
 
             <Box sx={{ flexGrow: 1 }} />
-            <IconButton
-              size="large"
-              aria-label="show 17 new notifications"
-              color="inherit"
-            >
-              <Badge badgeContent={17} color="error">
-                <NotificationsIcon />
-              </Badge>
-            </IconButton>
-
-            <Box sx={{ display: { xs: "flex", md: "flex" } }}>
-              <IconButton size="large" aria-label="" color="inherit">
-                <BookmarkBorderOutlinedIcon />
-              </IconButton>
-            </Box>
-
-            <Box sx={{ display: { xs: "flex", md: "flex" } }}>
-              <IconButton size="large" aria-label="" color="inherit">
-                <GridViewOutlinedIcon />
-              </IconButton>
-            </Box>
+            <IconButtons icons={<Badge badgeContent={17} color="error"><NotificationsIcon  style={{ color: "black" }}/></Badge>}/>
+            <IconButtons icons={<BookmarkBorderOutlinedIcon  style={{ color: "black" }}/>}/>
+            <IconButtons icons={<GridViewOutlinedIcon style={{ color: "black" }}/>}/>
           </Toolbar>
-        </AppBar>
-      </Box>
+      </Box> }
     </div>
   );
 }

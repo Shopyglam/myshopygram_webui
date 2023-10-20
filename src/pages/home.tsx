@@ -16,7 +16,7 @@ import Header from "../shared/header";
 const Home2: React.FC = () => {
   return (
     <div>
-      <Header />
+      Home Page working!!
       <Inputs placeholder="name" width="100%" label="name" />
       <Button
         size="sm"
