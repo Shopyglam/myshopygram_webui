@@ -8,6 +8,7 @@ export default function Inputs(props:any) {
     borderRadius:props.radius,
   };
   return (
+    
     <Box
       component="form"
       noValidate
