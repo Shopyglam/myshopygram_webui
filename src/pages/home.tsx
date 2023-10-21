@@ -5,17 +5,18 @@ import ButtonGroups from "../component/ButtonGroup";
 import Cards from "../component/Card";
 import CheckBoxs from "../component/Checkbox";
 import Chips from "../component/Chip";
-import { DialogAlerts ,FormDialog } from "../component/Dialogs";
+import { DialogAlerts, FormDialog } from "../component/Dialogs";
 import Dropdowns from "../component/Dropdown";
 import IconButtons from "../component/Icon-Button";
 import Inputs from "../component/Input";
 import RadioButtons from "../component/RadioButtonsGroup";
 import Textareas from "../component/Textarea";
-import Header from "../shared/header";
+import Header from "../shared/header"
+
 
 const Home2: React.FC = () => {
   return (
-    <div>
+    <div  className="top">
       Home Page working!!
       <Inputs placeholder="name" width="100%" label="name" />
       <Button
