@@ -160,7 +160,7 @@ const FormComponent = () => {
           <Button
             type="submit"
             variant="contained"
-            className={`${style.subButton} button`}
+            className={`${style.subButton} darkBgColor`}
             endIcon={<SendIcon />}
           >
             Submit

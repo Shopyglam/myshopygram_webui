@@ -4,6 +4,19 @@
 .top{
     margin-top: 250px;
 }
-.button {
+.font12{
+    font-size: 12px;
+}
+.font13{
+    font-size: 13px;
+}
+.font14{
+    font-size: 14px;
+}
+.darkBgColor {
     background-color:#385f69;
-  }
+}
+
+.darkColor {
+background-color:#385f69;
+}
