@@ -87,7 +87,7 @@ const FormComponent = () => {
         </h2>
       </nav>
       <Divider />
-      <div style={{ textAlign: "center", margin: "10px 0px" }}>
+      <div style={{ textAlign: "center", margin: "10px 0px" }} className="uppercase">
         Thank you for your interest in
         <i style={{ color: "blue" }}>Shopygram!</i>.We're always here to help
         you with any queries you may have. You can contact us in the following
@@ -160,7 +160,7 @@ const FormComponent = () => {
           <Button
             type="submit"
             variant="contained"
-            className={style.subButton}
+            className={`${style.subButton} button`}
             endIcon={<SendIcon />}
           >
             Submit
