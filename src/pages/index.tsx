@@ -13,11 +13,6 @@ import AddCircleIcon from '@mui/icons-material/AddCircle';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import Logins from './login';
-import { Playball } from '@next/font/google'
-const play = Playball({
-  subsets: ['latin'],
-  weight: '400',
-})
 const Home: React.FC = () => {
   <div></div>
   const tabData = [
@@ -54,5 +49,5 @@ const Home: React.FC = () => {
       <ButtomBar iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
     </div>
   };
-  
+
   export default Home;
