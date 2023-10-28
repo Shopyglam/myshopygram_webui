@@ -1,7 +1,7 @@
-import Button from "../component/Button";
-import Inputs from "../component/Input";
+import Button from "../../component/Button";
+import Inputs from "../../component/Input";
 import { InputAdornment } from "@mui/material"
-import styles from '../pages/login.module.css'
+import styles from '../login/login.module.css'
 
 export default function Logins(props: any) {
 const indiaFlag="/public/icons/indiaFlag.png";

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import OTPInput from 'react-otp-input';
-import styles from '../pages/otp.module.css';
+import styles from '../login/otp.module.css';
 import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Buttons from '../component/Button';
+import Buttons from '../../component/Button';
 
 export default function Otps() {
     const rootRef = React.useRef<HTMLDivElement>(null);
