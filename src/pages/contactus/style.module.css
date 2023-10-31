@@ -4,9 +4,8 @@
   .header-nav {
     display: flex;
     align-items: center;
-  }
-  .header-nav h2 {
     margin-left: 10px;
+    background-color: white;
   }
   .social-media-icon-container {
     display: inline-flex;
@@ -36,8 +35,9 @@
     width: 100%;
   }
   .subButton {
+    margin-top: 10px;
     text-align: center;
-    width: 100%;
+    width: 94%;
   
   }
   .inputField {

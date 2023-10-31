@@ -6,8 +6,10 @@ import styles from './sample.module.scss'
 import { validateEmail, validatePassword, validateFirstName, validateLastName } from '../helpers/formValidation';
 
 const Form: React.FC = () => {
-    const [formData, setFormData] = useState<{ email: string; password: string; firstname: string; lastname: string; }>({ firstname: '', lastname: '', email: '', password: '' });
-    const [formErrors, setFormErrors] = useState<{ firstname: string; lastname: string, email: string; password: string }>({ firstname: '', lastname: '', email: '', password: '' });
+    const [formData, setFormData] = useState<{
+        phone: unknown; email: string; password: string; firstname: string; lastname: string; 
+}>({ firstname: '',phone: '', lastname: '', email: '', password: '' });
+    const [formErrors, setFormErrors] = useState<{ firstname: string; lastname: string,phone:'', email: string; password: string }>({ firstname: '',phone: '', lastname: '', email: '', password: '' });
     // const [error, setError] = useState(false);
     // const [value, setValue] = useState('');
 
@@ -20,6 +22,9 @@ const Form: React.FC = () => {
         }
         if (key === 'lastname') {
             errorMessage = validateLastName(value);
+        }
+        if (key === 'phone') {
+            errorMessage = validateFirstName(value);
         }
         if (key === 'email') {
             errorMessage = validateEmail(value);
@@ -66,6 +71,20 @@ const Form: React.FC = () => {
                         helperText={formErrors.lastname}
                         variant="outlined"
                         style={{ borderColor: formErrors.lastname ? 'red' : '' }}
+                    />
+                </FormControl>
+                <br />
+                <FormControl>
+                    <TextField
+                        label="phone no"
+                        className={styles.field}
+                        required
+                        value={formData.phone}
+                        onChange={(e) => handleInputChange('phone', e.target.value)}
+                        error={!!formErrors.phone}
+                        helperText={formErrors.phone}
+                        variant="outlined"
+                        style={{ borderColor: formErrors.phone ? 'red' : '' }}
                     />
                 </FormControl>
                 <br />

@@ -22,6 +22,27 @@ export const validateEmail = (email: string) => {
     }
     return '';
 };
+export const validatePhoneNumber = (phone:number) => {
+    const phoneString = phone.toString(); // Convert to a string for validation
+    if (!phoneString) {
+        return 'Phone number is required.';
+    } else if (!/^\d{10}$/.test(phoneString)) {
+        return 'Invalid phone number. Please enter a 10-digit number without spaces or special characters.';
+    }
+    return '';
+};
+export const validateMessage = (message:any) => {
+    if (!message) {
+        return 'Message is required.';
+    } else if (message.length > 300) {
+        return 'Message is too long. Please limit it to 300 characters.';
+    } else if (/[@$#%]/.test(message)) {
+        return 'Message should not contain @, #, $, or %.';
+    }
+    return '';
+};
+
+
 
 export const validatePassword = (password: string) => {
     if (!password) {
