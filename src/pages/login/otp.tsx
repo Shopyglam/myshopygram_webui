@@ -2,9 +2,13 @@ import React, { useState } from 'react';
 import OTPInput from 'react-otp-input';
 import styles from '../login/otp.module.css';
 import Modal from '@mui/material/Modal';
-import Typography from '@mui/material/Typography';
+// import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Buttons from '../../component/Button';
+import Toolbar from '@mui/material/Toolbar';
+import IconButton from '@mui/material/IconButton';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import Typography from '@mui/material/Typography';
 
 export default function Otps(props:any) {
     const rootRef = React.useRef<HTMLDivElement>(null);
@@ -34,25 +38,40 @@ export default function Otps(props:any) {
         <Box
           sx={{
             position: 'relative',
-            width: 400,
+            width: 450,
+            height:400,
             bgcolor: 'background.paper',
-            border: '2px solid #000',
             boxShadow: (theme) => theme.shadows[5],
-            p: 4,
+            p: 2,
           }}
         >
+          <Toolbar>
+        <IconButton
+          edge="start"
+          color="inherit"
+          aria-label="back"
+          onClick={props.onClose}
+        >
+          <ArrowBackIcon />
+        </IconButton>
+        <Typography variant="h6" component="div">
+          Verify your number
+        </Typography>
+      </Toolbar>
            <button onClick={props.onClose} className={styles.closeButton}>
             X
           </button>
-         <h3>
+         <h3 className='mb-2'>
             <strong>Enter the 5-digit code</strong>
           </h3>
-          <span>Sent to +91-{'7028695046'}</span>
+          <div className='mb-2'>
+          <span >Sent to +91-{'7028695046'}</span>
           &nbsp;<a
             className={styles.customAnchor}
             href="javascript:void(0)"
             
             >Edit</a>
+            </div>
       <OTPInput
         value={otp}
         onChange={handleOtpChange}
@@ -72,7 +91,7 @@ export default function Otps(props:any) {
 
           }}
       />
-      <p  className="ion-text-left" >You Can Resend OTP in: <strong>{2}</strong> Seconds</p>
+      <p  className='mt-2' >You Can Resend OTP in: <strong>{2}</strong> Seconds</p>
     <a className={`${styles.customAnchor} ${styles.ResendOtp}`}>Resend Code</a><br />
     <Buttons
         size="larg"
@@ -80,7 +99,7 @@ export default function Otps(props:any) {
         height="44px"
         variant="contained"
         color="#385F69"
-        radius="18px" className={styles.customBtn} name="Verify number" />
+        radius="18px" className={`${styles.customBtn} w-96`} name="Verify number" />
         </Box>
       </Modal>
     {/* </Box> */}

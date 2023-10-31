@@ -39,6 +39,7 @@
   font-weight: bold;
   text-decoration: none;
   cursor: pointer;
+  margin-bottom: 20px;
 }
 .ResendOtp{
  margin-bottom: 15px; 
@@ -46,6 +47,10 @@
 
 .customBtn{
   margin-top: 15px;
+  position: absolute;
+    /* margin-bottom: 0px; */
+    bottom: 70px;
+  
 }
 .closeButton{
   float: right;

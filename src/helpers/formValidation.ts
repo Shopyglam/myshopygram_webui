@@ -32,6 +32,16 @@ export const validatePassword = (password: string) => {
     return '';
 };
 
+export const validatePhoneNumber = (phone:number) => {
+    const phoneString = phone.toString(); // Convert to a string for validation
+    if (!phoneString) {
+        return 'Phone number is required.';
+    } else if (!/^\d{10}$/.test(phoneString)) {
+        return 'Invalid phone number. Please enter a 10-digit number without spaces or special characters.';
+    }
+    return '';
+};
+
 const isEmpty = (value: any) =>
   value === undefined ||
   value === null ||

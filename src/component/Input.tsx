@@ -8,12 +8,6 @@ export default function Inputs(props:any) {
     borderRadius:props.radius,
   };
   return (
-    
-    <Box
-      component="form"
-      noValidate
-      autoComplete="off"
-    >
       <TextField style={divStyle}
         id={props.id}
         className={props.className}
@@ -23,6 +17,5 @@ export default function Inputs(props:any) {
         InputProps={props.InputProps}
         placeholder={props.placeholder}
       />
-    </Box>
   );
 }
