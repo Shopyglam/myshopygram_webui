@@ -15,6 +15,8 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
 import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
+import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
+import BookmarkOutlinedIcon from '@mui/icons-material/BookmarkOutlined';
 import Logins from './login/login';
 import SideBar from '../shared/LeftNavigation';
 import LeftNavigation from '../shared/LeftNavigation';
@@ -52,15 +54,18 @@ const Home: React.FC = () => {
   let headerData=[
     {
       value: 'Notification',
-      selectedIcon:<Badge badgeContent={17} color="error"><NotificationsIcon style={{ color: "black" }}/></Badge>
+      selectedIcon:<Badge badgeContent={17} color="error"><NotificationsIcon style={{ color: "black" }} className={styles.iconSize}/></Badge>,
+      unselectedIcon:  <Badge badgeContent={17} color="error" style={{ color: "black" }} ><NotificationsNoneOutlinedIcon className={styles.iconSize}/></Badge> 
     },
     {
       value: 'Wishlist',
-      selectedIcon:<BookmarkBorderOutlinedIcon style={{ color: "black" }}/>
+      unselectedIcon:<BookmarkBorderOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>,
+       selectedIcon:  <BookmarkOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>
     },
     {
       value: 'Categrory',
-      selectedIcon:<GridViewOutlinedIcon style={{ color: "black" }}/>
+      selectedIcon:<GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>,
+      unselectedIcon: <GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>
     }
   ]
 

@@ -20,6 +20,7 @@ export default function Buttons(props: any) {
             variant={props.variant}
             className={props.className}
             style={divStyle}
+            onClick={props.onClick}
           >
             {props.name}
           </Button>

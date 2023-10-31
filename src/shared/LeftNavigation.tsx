@@ -23,7 +23,7 @@ export default function LeftNavigation(prop: any) {
               noWrap
               component="div"
             >
-              <img src={prop.logo} style={{ width: '160px', height: '40px'}} alt="logo" />
+              <img src={prop.logo} className="m-2" style={{ width: '160px', height: '40px'}} alt="logo" />
             </Typography>
       <List>
         {prop?.tabData?.map((tab:any) => (
@@ -44,9 +44,10 @@ export default function LeftNavigation(prop: any) {
         key={tab.value}
         button
         selected={value === tab.value}
+        onClick={() => handleChange(tab.value)}
       >
         <ListItemIcon>
-          {tab.selectedIcon}
+        {value === tab.value ? tab.selectedIcon : tab.unselectedIcon}
         </ListItemIcon>
         <ListItemText primary={tab.value} />
       </ListItem>

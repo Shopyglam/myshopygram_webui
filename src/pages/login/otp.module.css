@@ -47,3 +47,6 @@
 .customBtn{
   margin-top: 15px;
 }
+.closeButton{
+  float: right;
+}

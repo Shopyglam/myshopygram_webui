@@ -11,8 +11,14 @@
     margin-top: 10px;
 }
 .loginContainer{
-    margin-top: 15%;
-    /* padding: 20px; */
+    width: 450px;
+    display: flex;
+  flex-direction: column;
+  /* align-items: center; Center horizontally */
+  justify-content: center; /* Center vertically */
+  height: 99vh; /* Make the container take up the full viewport height */
+    padding: 10px;
+    margin: 0px auto;
 }
 .textContain{
     text-align: center;font: size 10px;color: gray;font-family:Arial, Helvetica, sans-serif;

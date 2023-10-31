@@ -25,7 +25,7 @@ export default function Header(props:any) {
 
             <Box sx={{ flexGrow: 1 }} />
             {props.headerData.map((x:any)=>(
-              <IconButtons icons={x.selectedIcon}  key={x.value}/>
+              <IconButtons icons={x.unselectedIcon}  key={x.value}/>
             ))}
           </Toolbar>
       </Box> }

@@ -10,7 +10,7 @@ export default function RightNavigation(prop: any) {
     <div>
     <Drawer className={styles.mobileDrawer} variant="permanent" anchor="right">
     <Box sx={{ width: 320 }}>
-    <Typography style={{textAlign:'center'}}>
+    <Typography className='mt-2' style={{textAlign:'center'}}>
         Suggested for you
       </Typography>
       <List
@@ -19,7 +19,7 @@ export default function RightNavigation(prop: any) {
       >
         <ListItem>
           <Avatar src="/static/images/avatar/1.jpg" />
-          <ListItemText
+          <ListItemText className='m-2'
           >
             <span>Abdul</span>  <span style={{float:'right'}}>follow</span>
           <h5> abdulhashim85</h5>  
@@ -28,7 +28,7 @@ export default function RightNavigation(prop: any) {
         </ListItem>
         <ListItem>
           <Avatar src="/static/images/avatar/2.jpg" />
-          <ListItemText className='m-0'>
+          <ListItemText  className='m-2'>
           <span>kashi@123</span>  <span style={{float:'right'}}>follow</span>
           <h5>Khashinath</h5>
 

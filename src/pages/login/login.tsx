@@ -2,9 +2,18 @@ import Button from "../../component/Button";
 import Inputs from "../../component/Input";
 import { InputAdornment } from "@mui/material"
 import styles from '../login/login.module.css'
+import Otps from "./otp";
+import React,{useState} from "react";
 
 export default function Logins(props: any) {
+  const [otpValue, setModalOpen] = useState(false);
+  const closeModal = () => {
+    setModalOpen(false);
+  };
 const indiaFlag="/public/icons/indiaFlag.png";
+function sendOtp(){
+  setModalOpen(true);
+}
   return (
     <div className={styles.loginContainer}>
       <div className={styles.logoWrapper}>
@@ -37,7 +46,9 @@ const indiaFlag="/public/icons/indiaFlag.png";
         radius="18px"
         icon=""
         name="Next"
-      />
+        onClick={sendOtp}
+              />
+        <Otps open={otpValue} onClose={closeModal}/>
        <p className={styles.textContain}>
         By entering your number your're agreeing to our <br />
         <a id={styles.link} href="/">

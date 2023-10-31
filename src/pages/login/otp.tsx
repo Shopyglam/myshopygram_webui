@@ -6,24 +6,21 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Buttons from '../../component/Button';
 
-export default function Otps() {
+export default function Otps(props:any) {
     const rootRef = React.useRef<HTMLDivElement>(null);
     const [otp, setOtp] = useState('');
-    console.log(otp);
     const handleOtpChange = (otp:any) => {
         setOtp(otp);
       };
-    
       const handleSubmit = () => {
         // You can handle OTP submission here, e.g., sending it to a server for verification
         console.log('Entered OTP:', otp);
       };
   
     return (
-        
         <div >
       <Modal
-        open={true}
+        open={props.open}
         aria-labelledby="server-modal-title"
         aria-describedby="server-modal-description"
         sx={{
@@ -44,6 +41,9 @@ export default function Otps() {
             p: 4,
           }}
         >
+           <button onClick={props.onClose} className={styles.closeButton}>
+            X
+          </button>
          <h3>
             <strong>Enter the 5-digit code</strong>
           </h3>
