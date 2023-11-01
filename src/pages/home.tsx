@@ -3,7 +3,7 @@ import Cards from "../component/card";
 import CheckBoxs from "../component/checkbox";
 import { DialogAlerts, FormDialog } from "../component/dialog";
 import Dropdowns from "../component/dropdown";
-import IconButtons from "../component/icon-button";
+import {IconButtons} from "../component/icon-button";
 import Inputs from "../component/input";
 import Textareas from "../component/textarea";
 import Header from "../shared/header"
@@ -25,8 +25,8 @@ const Home2: React.FC = () => {
         size="small"
 
          />
-      {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
-      <ButtonGroups
+      {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" /> */}
+      {/* <ButtonGroups
         variant="contained"
         ariaLabel="outlined primary button group"
         size=""

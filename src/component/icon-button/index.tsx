@@ -1,8 +1,16 @@
 "use client";
 import IconButton from "@mui/material/IconButton";
-import Stack from "@mui/material/Stack";
-import DeleteIcon from "@mui/icons-material/Delete";
-export default function IconButtons(props: any) {
+
+interface DynamicIconButton {
+  onClick?: () => void;
+  size?: string
+  ariaLabel?: string
+  fontSize?: string
+  iconName?: string
+  icons?: any
+  
+}
+export const  IconButtons = (props: DynamicIconButton)=> {
     return (
       <IconButton aria-label={props.ariaLabel}>
         {props.icons}
