@@ -9,7 +9,7 @@ export default function RadioButtons() {
     };
 
     return (
-        <div>
+        <>
             <Radio
                 checked={selectedValue === 'a'}
                 onChange={handleChange}
@@ -24,6 +24,6 @@ export default function RadioButtons() {
                 name="radio-buttons"
                 inputProps={{ 'aria-label': 'B' }}
             />
-        </div>
+        </>
     );
 }

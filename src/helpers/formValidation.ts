@@ -52,6 +52,58 @@ export const validatePassword = (password: string) => {
     }
     return '';
 };
+export const validatePincode = (pincode: string) => {
+    if (!pincode) {
+        return 'Pincode is required.';
+    } else if (!/^\d{6}$/.test(pincode)) {
+        return 'Invalid pincode. Please enter a 6-digit number.';
+    }
+    return '';
+};
+// utils/validation.js
+export const validateAddress = (address:string) => {
+    if (!address) {
+        return 'Address is required.';
+    } else if (address.length > 50) {
+        return 'Address is too long. Please limit it to 50 characters.';
+    }
+    return '';
+};
+
+export const validateRoad = (road:string) => {
+    if (!road) {
+        return 'road is required.';
+    } else if (road.length > 50) {
+        return 'road is too long. Please limit it to 50 characters.';
+    }
+    return '';
+};
+
+export const validateusername = (username: string) => {
+    if (!username) {
+        return 'user name is required.';
+    } else if (!/^[a-zA-Z]+$/.test(username)) {
+        return 'Invalid user name. Only letters are allowed.';
+    }
+    else if (username.length > 20) {
+        return 'username is too long. Please limit it to 20 characters.';
+    }
+    return '';
+};
+
+export const validateshopname = (shopname: string) => {
+    if (!shopname) {
+        return 'Shop name is required.';
+    } else if (!/^[a-zA-Z]+$/.test(shopname)) {
+        return 'Invalid user name. Only letters are allowed.';
+    }
+    else if (shopname.length > 30) {
+        return 'shopname is too long. Please limit it to 30 characters.';
+    }
+    return '';
+};
+
+
 
 const isEmpty = (value: any) =>
   value === undefined ||

@@ -65,7 +65,7 @@ export function FormDialog(props: any) {
     };
 
     return (
-        <div>
+        <>
             <Button variant="contained" onClick={handleClickOpen}>
                 {props.buttonLabel}
             </Button>
@@ -99,6 +99,6 @@ export function FormDialog(props: any) {
                     <Button onClick={handleClose}>{props.saveButtonLabel}</Button>
                 </DialogActions>
             </Dialog>
-        </div>
+        </>
     );
 }

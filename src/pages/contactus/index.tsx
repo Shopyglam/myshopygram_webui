@@ -70,10 +70,10 @@ const Form: React.FC = () => {
       <Header title=" Contact-us" onBackClick={handleBackClick} />
       </nav>
 
-    <div style={{padding:"0px 5px"}}>
-      <div style={{ textAlign: "center", margin: "10px 0px" }}>
+    <div className="py-0 px-5">
+      <div  className="text-center m-2">
         Thank you for your interest in
-        <i style={{ color: "blue" }}>Shopygram!</i>.We're always here to help
+        <i className="text-blue-500">Shopygram!</i>.We're always here to help
         you with any queries you may have. You can contact us in the following
         ways:
       </div>
@@ -82,42 +82,40 @@ const Form: React.FC = () => {
         <FormControl>
           <TextField
             label="First Name"
-            className={styles.field}
+            className={`${styles.field} border ${formErrors.firstname ? 'border-red-500' : ''}`}
             required
             value={formData.firstname}
             onChange={(e) => handleInputChange("firstname", e.target.value)}
             error={!!formErrors.firstname}
             helperText={formErrors.firstname}
             variant="outlined"
-            style={{ borderColor: formErrors.firstname ? "red" : "" }}
           />
         </FormControl>
         <br />
         <FormControl>
           <TextField
             label="phone"
-            className={styles.field}
+            className={`${styles.field} border ${formErrors.phone ? 'border-red-500' : ''}`}
             required
             value={formData.phone}
             onChange={(e) => handleInputChange("phone", e.target.value)}
             error={!!formErrors.phone}
             helperText={formErrors.phone}
             variant="outlined"
-            style={{ borderColor: formErrors.phone ? "red" : "" }}
           />
         </FormControl>
         <br />
         <FormControl>
           <TextField
             label="Email"
-            className={styles.field}
+            className={`${styles.field} border ${formErrors.email ? 'border-red-500' : ''}`}
+
             required
             value={formData.email}
             onChange={(e) => handleInputChange("email", e.target.value)}
             error={!!formErrors.email}
             helperText={formErrors.email}
             variant="outlined"
-            style={{ borderColor: formErrors.email ? "red" : "" }}
           />
         </FormControl>
         <br />
@@ -125,14 +123,13 @@ const Form: React.FC = () => {
           <TextField
             label="messege"
             rows={3}
-            className={styles.field}
+            className={`${styles.field} border ${formErrors.message ? 'border-red-500' : ''}`}
             required
             value={formData.message}
             onChange={(e) => handleInputChange("message", e.target.value)}
             error={!!formErrors.message}
             helperText={formErrors.message}
             variant="outlined"
-            style={{ borderColor: formErrors.message ? "red" : "" }}
             multiline
           />
         </FormControl>
@@ -191,11 +188,11 @@ const Form: React.FC = () => {
           <HelpSharpIcon fontSize="large" />
         </a>
       </div>
-      <p style={{ textAlign: "center" }}>
-        Thank you for choosing <i style={{ color: "blue" }}>Shopygram!</i>. We
+      <p className="text-center">
+        Thank you for choosing <i className="text-blue-500">Shopygram!</i>. We
         appreciate your business and look forward to serving you.
       </p>
-      <div style={{ textAlign: "center" }} className="copyright">
+      <div className="text-center" >
         &copy; ALL RIGHTS RESERVED
       </div>
     </div>

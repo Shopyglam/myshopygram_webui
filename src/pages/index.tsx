@@ -12,7 +12,7 @@ import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOu
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import Logins from './login';
+// import Logins from './login';
 const Home: React.FC = () => {
   <div></div>
   const tabData = [
