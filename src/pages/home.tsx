@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {MSButton} from "../component/button";
 import Cards from "../component/card";
 import CheckBoxs from "../component/checkbox";
@@ -8,8 +9,12 @@ import Inputs from "../component/input";
 import Textareas from "../component/textarea";
 import Header from "../shared/header"
 
-
+const options = ['Option 1', 'Option 2', 'Option 3'];
 const Home2: React.FC = () => {
+  const [selectedOption, setSelectedOption] = useState(options[0]);
+  const handleOptionChange = (newOption: string) => {
+    setSelectedOption(newOption);
+  };
   return (
     <div  className="top">
       Home Page working!!
@@ -33,8 +38,9 @@ const Home2: React.FC = () => {
         color=""
         orientation=""
       /> */}
+     <Dropdowns options={options} selectedOption={selectedOption} onOptionChange={handleOptionChange} labelId="demo-simple-select-label" size="medium"/>
       {/* <Textareas />
-      <Dropdowns />
+      
       <AutoCompletes />
       <CheckBoxs />
       <Cards />
