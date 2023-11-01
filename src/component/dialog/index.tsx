@@ -5,11 +5,19 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import React, { useState } from 'react';
-import TextField from '@mui/material/TextField';
 
 //  Dialog Alerts Component 
+interface DynamicDialogProps {
+    onClick?: () => void;
+    buttonLabel?: string;
+    dialogTitle?: string;
+    dialogText?: string;
+    cancelButtonLabel?: string;
+    agreeButtonLabel?: string;
+    className?: any
+}
 
-export function DialogAlerts(props: any) {
+export const DialogAlerts = (props: DynamicDialogProps) => {
 
     const [open, setOpen] = useState(false);
 
@@ -22,7 +30,7 @@ export function DialogAlerts(props: any) {
     };
 
     return (
-        <div>
+        <>
             <Button variant="contained" onClick={handleClickOpen}>
                 {props.buttonLabel}
             </Button>
@@ -45,58 +53,6 @@ export function DialogAlerts(props: any) {
                     <Button onClick={handleClose} autoFocus>
                         {props.agreeButtonLabel}
                     </Button>
-                </DialogActions>
-            </Dialog>
-        </div>
-    );
-}
-
-//  Dialog Form Component 
-
-export function FormDialog(props: any) {
-    const [open, setOpen] = useState(false);
-
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
-
-    const handleClose = () => {
-        setOpen(false);
-    };
-
-    return (
-        <>
-            <Button variant="contained" onClick={handleClickOpen}>
-                {props.buttonLabel}
-            </Button>
-            <Dialog open={open} onClose={handleClose}>
-                <DialogTitle>{props.DialogTitle}</DialogTitle>
-                <DialogContent>
-                    <DialogContentText>
-                        {props.DialogContentText}
-                    </DialogContentText>
-                    <TextField
-                        autoFocus
-                        margin="dense"
-                        id="name"
-                        label={props.firstName}
-                        type="text"
-                        fullWidth
-                        variant="standard"
-                    />
-                    <TextField
-                        autoFocus
-                        margin="dense"
-                        id="name"
-                        label={props.lastName}
-                        type="text"
-                        fullWidth
-                        variant="standard"
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={handleClose}>{props.cancelButtonLabel}</Button>
-                    <Button onClick={handleClose}>{props.saveButtonLabel}</Button>
                 </DialogActions>
             </Dialog>
         </>

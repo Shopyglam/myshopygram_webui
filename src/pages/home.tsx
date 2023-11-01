@@ -1,7 +1,7 @@
 import {MSButton} from "../component/button";
 import Cards from "../component/card";
 import CheckBoxs from "../component/checkbox";
-import { DialogAlerts, FormDialog } from "../component/dialog";
+import { DialogAlerts } from "../component/dialog";
 import Dropdowns from "../component/dropdown";
 import IconButtons from "../component/icon-button";
 import Inputs from "../component/input";
@@ -48,15 +48,6 @@ const Home2: React.FC = () => {
         dialogText="Let Google help apps determine location. This means sending anonymous location data to Google, even when no apps are running."
         cancelButtonLabel="Disagree"
         agreeButtonLabel="Agree"
-      />
-      <FormDialog
-        buttonLabel="Dialog Form"
-        DialogTitle="User Form"
-        DialogContentText="Please fill bellow form"
-        cancelButtonLabel="Cancel"
-        saveButtonLabel="Save"
-        firstName="Enter First Name"
-        lastName="Enter Last Name"
       />
       <RadioButtons /> */}
     </div>
