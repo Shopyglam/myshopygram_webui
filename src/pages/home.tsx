@@ -1,6 +1,6 @@
 import AutoCompletes from "../component/AutoComplete";
 import Badges from "../component/Badge";
-import Button from "../component/Button";
+import {MSButton} from "../component/Button";
 import ButtonGroups from "../component/ButtonGroup";
 import Cards from "../component/Card";
 import CheckBoxs from "../component/Checkbox";
@@ -18,24 +18,21 @@ const Home2: React.FC = () => {
   return (
     <div  className="top">
       Home Page working!!
-      <Inputs placeholder="name" width="100%" label="name" />
-      <Button
-        size="sm"
+      {/* <Inputs placeholder="name" width="100%" label="name" /> */}
+      {/* <MSButton
+        size="small"
         variant="contained"
-        color="dark"
-        radius="10px"
-        icon=""
-        name="submit"
-      />
-      <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
+        color="primary" text={"Button"} onClick={() => { }}  /> */}
+        <MSButton text="Fareed"/>
+      {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
       <ButtonGroups
         variant="contained"
         ariaLabel="outlined primary button group"
         size=""
         color=""
         orientation=""
-      />
-      <Textareas />
+      /> */}
+      {/* <Textareas />
       <Dropdowns />
       <AutoCompletes />
       <CheckBoxs />
@@ -60,7 +57,7 @@ const Home2: React.FC = () => {
         firstName="Enter First Name"
         lastName="Enter Last Name"
       />
-      <RadioButtons />
+      <RadioButtons /> */}
     </div>
   );
 };

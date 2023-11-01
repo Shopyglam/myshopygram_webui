@@ -17,7 +17,7 @@ import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlin
 import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
 import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
 import BookmarkOutlinedIcon from '@mui/icons-material/BookmarkOutlined';
-import Logins from './login/login';
+import Logins from './login';
 import SideBar from '../shared/LeftNavigation';
 import LeftNavigation from '../shared/LeftNavigation';
 import { Badge } from '@mui/material';

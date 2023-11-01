@@ -23,6 +23,7 @@ margin: 0px auto;
 .textContain{
 text-align: center;font: size 10px;color: gray;font-family:Arial, Helvetica, sans-serif;
 #link{
-    text-decoration: none
+    text-decoration: none;
+    color:#3880ff
 }
 }

@@ -1,4 +1,4 @@
-import Button from "../../component/Button";
+import {MSButton} from "../../component/Button";
 import Inputs from "../../component/Input";
 import { InputAdornment } from "@mui/material"
 import styles from '../login/style.module.css'
@@ -22,31 +22,24 @@ function sendOtp(){
       />
     </div>
       <Inputs
-        width="100%"
-        height="30px"
-        className={`${styles.inputNumber}`}
-        label="Number"
+        // height="30px"
+        className={`${styles.inputNumber} w-full rounded-full`}
+        text="Number"
         placeholder="Please Enter Your Mobile number"
-        id="outlined-basic"
-        variant="outlined"
+        // variant="outlined"
         type="number"
-        radius="12px"
+        // size="small"
         InputProps={{
           startAdornment: <InputAdornment position="start"><img src={indiaFlag} alt="indiaFlag" height= "30px" width= '30px'/> &nbsp; +91</InputAdornment>,
         }}
         
       />
-      <Button
-        className="mt-5 w-full h-59 rounded-lg"
-        size="larg"
-        width="100%"
-        height="44px"
-        variant="contained"
-        color="#385F69"
-        radius="18px"
-        icon=""
-        name="Next"
+      <MSButton
+        size="large"
+        color="secondary"
+        text="Next"
         onClick={sendOtp}
+        className="w-full h-59 rounded-full bg-[#385F69]"
               />
         <Otps open={otpValue} onClose={closeModal}/>
        <p className={styles.textContain}>

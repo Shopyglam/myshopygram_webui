@@ -4,7 +4,7 @@ import styles from '../login/otp.module.css';
 import Modal from '@mui/material/Modal';
 // import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Buttons from '../../component/Button';
+import {MSButton} from '../../component/Button';
 import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -17,7 +17,6 @@ export default function Otps(props:any) {
         setOtp(otp);
       };
       const handleSubmit = () => {
-        // You can handle OTP submission here, e.g., sending it to a server for verification
         console.log('Entered OTP:', otp);
       };
   
@@ -47,6 +46,7 @@ export default function Otps(props:any) {
         >
           <Toolbar>
         <IconButton
+          className='p-0'
           edge="start"
           color="inherit"
           aria-label="back"
@@ -54,13 +54,10 @@ export default function Otps(props:any) {
         >
           <ArrowBackIcon />
         </IconButton>
-        <Typography variant="h6" component="div">
+        <Typography variant="h6" className='text-neutral-950 ml-2' component="div">
           Verify your number
         </Typography>
       </Toolbar>
-           <button onClick={props.onClose} className={styles.closeButton}>
-            X
-          </button>
          <h3 className='mb-2'>
             <strong>Enter the 5-digit code</strong>
           </h3>
@@ -91,15 +88,14 @@ export default function Otps(props:any) {
 
           }}
       />
-      <p  className='mt-2' >You Can Resend OTP in: <strong>{2}</strong> Seconds</p>
+    <p  className='mt-2'>You Can Resend OTP in: <strong>{2}</strong> Seconds</p>
     <a className={`${styles.customAnchor} ${styles.ResendOtp}`}>Resend Code</a><br />
-    <Buttons
-        size="larg"
-        width="100%"
-        height="44px"
+    <MSButton
+        size="large"
         variant="contained"
-        color="#385F69"
-        radius="18px" className={`${styles.customBtn} w-96`} name="Verify number" />
+        color='secondary'
+        className={`${styles.customBtn} w-96 rounded-full ml-3`}
+        text="Verify number" />
         </Box>
       </Modal>
     {/* </Box> */}
