@@ -79,7 +79,7 @@ const FormComponent = () => {
     }
   };
   return (
-    <div>
+    <span>
       <nav className="header-nav">
         <h2>
           <ChevronLeftIcon style={{ marginBottom: "-4px" }} />
@@ -218,7 +218,8 @@ const FormComponent = () => {
       <div style={{ textAlign: "center" }} className="copyright">
         &copy; ALL RIGHTS RESERVED
       </div>
-    </div>
+
+    </span>
   );
 };
 

@@ -10,7 +10,6 @@ export default function AutoCompletes(props: Object) {
     { label: "Schindler's List", year: 1993 },
   ];
   return (
-    <div>
       <Autocomplete
         disablePortal
         id="combo-box-demo"
@@ -18,6 +17,5 @@ export default function AutoCompletes(props: Object) {
         sx={{ width: 300 }}
         renderInput={(params) => <TextField {...params} label="Movie" />}
       />
-    </div>
   );
 }

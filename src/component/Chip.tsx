@@ -11,14 +11,10 @@ export default function Chips(props: any) {
     };
 
     return (
-        <div>
-            <Stack direction="row" spacing={1}>
                 <Chip
                     label={props.label}
                     onClick={handleClick}
                     onDelete={handleDelete}
                 />
-            </Stack>
-        </div>
     );
 }
