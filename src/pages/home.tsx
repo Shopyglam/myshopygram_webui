@@ -22,8 +22,6 @@ const Home2: React.FC = () => {
         <CheckBoxs
          label={"CheckBox"}
         //  color="secondary"
-        size="small"
-
          />
       {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
       <ButtonGroups
