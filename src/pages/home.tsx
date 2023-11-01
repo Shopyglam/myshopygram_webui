@@ -1,16 +1,11 @@
-import AutoCompletes from "../component/AutoComplete";
-import Badges from "../component/Badge";
-import {MSButton} from "../component/Button";
-import ButtonGroups from "../component/ButtonGroup";
-import Cards from "../component/Card";
-import CheckBoxs from "../component/Checkbox";
-import Chips from "../component/Chip";
-import { DialogAlerts, FormDialog } from "../component/Dialogs";
-import Dropdowns from "../component/Dropdown";
-import IconButtons from "../component/Icon-Button";
-import Inputs from "../component/Input";
-import RadioButtons from "../component/RadioButtonsGroup";
-import Textareas from "../component/Textarea";
+import {MSButton} from "../component/button";
+import Cards from "../component/card";
+import CheckBoxs from "../component/checkbox";
+import { DialogAlerts, FormDialog } from "../component/dialog";
+import Dropdowns from "../component/dropdown";
+import IconButtons from "../component/icon-button";
+import Inputs from "../component/input";
+import Textareas from "../component/textarea";
 import Header from "../shared/header"
 
 
@@ -24,6 +19,12 @@ const Home2: React.FC = () => {
         variant="contained"
         color="primary" text={"Button"} onClick={() => { }}  /> */}
         <MSButton text="Fareed"/>
+        <CheckBoxs
+         label={"CheckBox"}
+        //  color="secondary"
+        size="small"
+
+         />
       {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
       <ButtonGroups
         variant="contained"
