@@ -9,6 +9,7 @@ interface DynamicButtonLoderProps {
   variant?: 'text' | 'outlined' | 'contained';
   size?: 'small' | 'medium' | 'large';
   disabled?: boolean;
+  loderSize:number;
 }
 export default function LoadingButtons(props:DynamicButtonLoderProps){
     return (
@@ -19,7 +20,7 @@ export default function LoadingButtons(props:DynamicButtonLoderProps){
         onClick={props.onClick}
         disabled={props.disabled}
       >
-        {props.disabled ? <CircularProgress size={20} color={props.color} /> : '' } {props.text}
+        {props.disabled ? <CircularProgress size={props.loderSize} color={props.color} /> : '' } {props.text}
       </Button>
        </>
       );

@@ -16,7 +16,7 @@ const Home2: React.FC = () => {
   return (
     <div className="top">
       Home Page working!!
-      <LoadingButtons disabled={loading} onClick={handleClick} size="large" text="Click Me" />
+      <LoadingButtons disabled={loading} onClick={handleClick} size="large" text="Click Me" loderSize={25} />
       <MSButton text="Fareed" />
       <CheckBoxs label={"CheckBox"} size="small" />
     </div>
