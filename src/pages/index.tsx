@@ -1,7 +1,7 @@
 import 'bootstrap/dist/css/bootstrap.css'
-import Header from '../shared/header';
-import ButtomBar from '../shared/bottombar';
-import styles from '../shared/bottombar.module.css'
+import Header from '../component/header/index';
+import ButtomBar from '../component/bottombar/index';
+import styles from '../component/bottombar/style.module.css'
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import HouseOutlinedIcon from '@mui/icons-material/HouseOutlined';

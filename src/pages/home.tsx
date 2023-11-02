@@ -3,10 +3,10 @@ import Cards from "../component/card";
 import CheckBoxs from "../component/checkbox";
 import { DialogAlerts, FormDialog } from "../component/dialog";
 import Dropdowns from "../component/dropdown";
-import IconButtons from "../component/icon-button";
-import Inputs from "../component/input";
-import Textareas from "../component/textarea";
-import Header from "../shared/header"
+// import IconButtons from "../component/icon-button";
+// import Inputs from "../component/input";
+// import Textareas from "../component/textarea";
+import LoadingButtons from "../component/loading-button";
 
 
 const Home2: React.FC = () => {
@@ -18,6 +18,7 @@ const Home2: React.FC = () => {
         size="small"
         variant="contained"
         color="primary" text={"Button"} onClick={() => { }}  /> */}
+        <LoadingButtons/>
         <MSButton text="Fareed"/>
         <CheckBoxs
          label={"CheckBox"}
