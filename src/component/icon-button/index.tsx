@@ -7,7 +7,7 @@ interface DynamicIconButton {
   ariaLabel?: string
   fontSize?: string
   iconName?: string
-  icons?: any
+  icons?: string
   
 }
 export const  IconButtons = (props: DynamicIconButton)=> {

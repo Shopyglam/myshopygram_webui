@@ -25,7 +25,6 @@ const Home2: React.FC = () => {
         size="small"
 
          />
-      {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" /> */}
       {/* <ButtonGroups
         variant="contained"
         ariaLabel="outlined primary button group"
