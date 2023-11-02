@@ -1,24 +1,25 @@
 import React, { useState } from 'react';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-export default function LoadingButtons(props:any){
-  const [loading, setLoading] = useState(false);
 
-  const handleClick = () => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 2000);
-  };
+interface DynamicButtonLoderProps {
+  text?: string;
+  onClick?: () => void;
+  color?: 'inherit' | 'primary' | 'secondary';
+  variant?: 'text' | 'outlined' | 'contained';
+  size?: 'small' | 'medium' | 'large';
+  disabled?: boolean;
+}
+export default function LoadingButtons(props:DynamicButtonLoderProps){
     return (
        <>
         <Button
-        variant="contained"
-        color="primary"
-        onClick={handleClick}
-        disabled={loading}
+        variant={props.variant}
+        color={props.color}
+        onClick={props.onClick}
+        disabled={props.disabled}
       >
-        {loading ? <CircularProgress size={24} color="inherit" /> : '' } Click Me
+        {props.disabled ? <CircularProgress size={20} color={props.color} /> : '' } {props.text}
       </Button>
        </>
       );
