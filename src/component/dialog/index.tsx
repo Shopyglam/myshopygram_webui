@@ -14,7 +14,7 @@ interface DynamicDialogProps {
     dialogText?: string;
     cancelButtonLabel?: string;
     agreeButtonLabel?: string;
-    className?: any
+    className?: string
 }
 
 export const DialogAlerts = (props: DynamicDialogProps) => {
