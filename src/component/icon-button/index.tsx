@@ -1,19 +1,24 @@
-"use client";
+import React from "react";
 import IconButton from "@mui/material/IconButton";
 
 interface DynamicIconButton {
   onClick?: () => void;
-  size?: string
-  ariaLabel?: string
-  fontSize?: string
-  iconName?: string
-  icons?: string
-  
+  size?: "small" | "medium" | "large"; 
+  ariaLabel?: string;
+  iconName: React.ReactNode;    // Icon is Required
 }
-export const  IconButtons = (props: DynamicIconButton)=> {
-    return (
-      <IconButton aria-label={props.ariaLabel}>
-        {props.icons}
-      </IconButton>
+
+const IconButtons: React.FC<DynamicIconButton> = ({
+  onClick = () => {},
+  size = "medium",
+  ariaLabel = "iconName",
+  iconName,
+}) => {
+  return (
+    <IconButton aria-label={ariaLabel} onClick={onClick} size={size}>
+      {iconName}
+    </IconButton>
   );
-}
+};
+
+export default IconButtons;
