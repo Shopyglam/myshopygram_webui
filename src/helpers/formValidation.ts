@@ -46,7 +46,7 @@ export const validateCharactersAllowed = (field: string) => {
   return '';
 };
 
-export const validateCharacterLimit = (inputValue: string):string => {
+export const validateCharacterLimit = (inputValue: any):string => {
   if (inputValue.length > 10) {
     return "Exceeded 10 character limit";
   }

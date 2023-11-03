@@ -18,7 +18,7 @@ const Home2: React.FC = () => {
         size="small"
         variant="contained"
         color="primary" text={"Button"} onClick={() => { }}  /> */}
-        <MSButton text="Fareed"/>
+        <MSButton />
         <CheckBoxs
          label={"CheckBox"}
         //  color="secondary"
