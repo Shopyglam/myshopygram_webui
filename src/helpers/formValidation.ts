@@ -30,14 +30,6 @@ export const validateCharacters = (field: string) => {
   return '';
 };
 
-export const validatePhone = (value: string) => {
-  if (!value) {
-    return 'Phone number is required.';
-  } else if (!/^\d{10}$/.test(value)) {
-    return 'Invalid phone number. Please enter a 10-digit number.';
-  }
-  return '';
-};
 
 export const validateCharactersAllowed = (field: string) => {
   if (!/^[a-zA-Z]+$/.test(field)) {
