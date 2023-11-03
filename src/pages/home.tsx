@@ -33,7 +33,7 @@ const Home2: React.FC = () => {
         color=""
         orientation=""
       /> */}
-      {/* <Textareas />
+       {/* <Textareas />
       <Dropdowns />
       <AutoCompletes />
       <CheckBoxs />
@@ -41,15 +41,15 @@ const Home2: React.FC = () => {
       <Badges
         count="99" />
       <Chips
-        label="Tags" />
+        label="Tags" /> */}
       <DialogAlerts
-        buttonLabel="Open alert dialog"
-        dialogTitle="Use Google's location service?"
-        dialogText="Let Google help apps determine location. This means sending anonymous location data to Google, even when no apps are running."
-        cancelButtonLabel="Disagree"
-        agreeButtonLabel="Agree"
+        // buttonLabel="Open alert dialog"
+        // dialogTitle="Use Google's location service?"
+        // dialogText="Let Google help apps determine location. This means sending anonymous location data to Google, even when no apps are running."
+        // cancelButtonLabel="Disagree"
+        // agreeButtonLabel="Agree"
       />
-      <RadioButtons /> */}
+      {/* <RadioButtons /> */}
     </div>
   );
 };

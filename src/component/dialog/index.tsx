@@ -6,7 +6,6 @@ import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import React, { useState } from 'react';
 
-//  Dialog Alerts Component 
 interface DynamicDialogProps {
     onClick?: () => void;
     buttonLabel?: string;
@@ -17,7 +16,17 @@ interface DynamicDialogProps {
     className?: string
 }
 
-export const DialogAlerts = (props: DynamicDialogProps) => {
+export const DialogAlerts: React.FC<DynamicDialogProps> = ({
+
+    //  Dialog box Default Values
+    onClick = () => { },
+    buttonLabel = 'This is Dummy Label',
+    dialogTitle = 'This is Dummy Title',
+    dialogText = 'This is Dummy Text',
+    cancelButtonLabel = 'Cancel',
+    agreeButtonLabel = 'Save',
+    className = ''
+}) => {
 
     const [open, setOpen] = useState(false);
 
@@ -32,7 +41,7 @@ export const DialogAlerts = (props: DynamicDialogProps) => {
     return (
         <>
             <Button variant="contained" onClick={handleClickOpen}>
-                {props.buttonLabel}
+                {buttonLabel}
             </Button>
             <Dialog
                 open={open}
@@ -41,18 +50,16 @@ export const DialogAlerts = (props: DynamicDialogProps) => {
                 aria-describedby="alert-dialog-description"
             >
                 <DialogTitle id="alert-dialog-title">
-                    {props.dialogTitle}
+                    {dialogTitle}
                 </DialogTitle>
                 <DialogContent>
                     <DialogContentText id="alert-dialog-description">
-                        {props.dialogText}
+                        {dialogText}
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose}>{props.cancelButtonLabel}</Button>
-                    <Button onClick={handleClose} autoFocus>
-                        {props.agreeButtonLabel}
-                    </Button>
+                    <Button onClick={handleClose}>{cancelButtonLabel}</Button>
+                    <Button onClick={handleClose} autoFocus>{agreeButtonLabel}</Button>
                 </DialogActions>
             </Dialog>
         </>
