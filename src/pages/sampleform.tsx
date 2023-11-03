@@ -149,7 +149,7 @@
 
 import React, { useState } from 'react';
 import TextField from '@mui/material/TextField';
-import { validatePasswordOnlyFourDigits, validateLastNameRequiredField } from '../helpers/formValidation'; // Update the path accordingly
+import {   } from '../helpers/formValidation'; // Update the path accordingly
 
 const YourComponent = () => {
   const [lastName, setLastName] = useState('');
@@ -160,13 +160,12 @@ const YourComponent = () => {
   const handleLastNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setLastName(value);
-    setLastNameError(validateLastNameRequiredField(value));
+    setLastNameError((value));
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setPassword(value);
-    setPasswordError(validatePasswordOnlyFourDigits(value));
   };
 
   return (

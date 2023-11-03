@@ -1,20 +1,20 @@
-export const validateEmail = (email: string) => {
-  if (!email) {
-    return 'Email is required.';
-  } else if (!/\S+@\S+\.\S+/.test(email)) {
+// validation.ts
+export const validateRequiredField = (field: string) => {
+  if (!field) {
+      return 'Field is required.';
+  }
+  return '';
+};
+
+// validation.ts
+
+export const validateEmail = (email: string): string => {
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return 'Invalid email address.';
   }
   return '';
 };
 
-export const validateLastNameRequiredField = (field: string) => {
-  if (!field) {
-    return 'Last name is required.';
-  } else if (field.length > 10) {
-    return 'Last name should not exceed 10 characters.';
-  }
-  return '';
-};
 
 export const validateOnlyNumbers = (field: string) => {
   if (!/^\d+$/.test(field)) {
@@ -23,11 +23,18 @@ export const validateOnlyNumbers = (field: string) => {
   return '';
 };
 
-export const validatePasswordOnlyFourDigits = (field: string) => {
-  if (!field) {
-    return 'Password is required.';
-  } else if (field.length < 4 || field.length > 10 || !/^\d{2,}$/.test(field)) {
-    return 'Password must be a number with a minimum length of 4 and a maximum length of 10.';
+export const validateCharacters = (field: string) => {
+  if (!/^\d$/.test(field)) {
+    return 'Invalid. Only a 4-digit number is allowed.';
+  }
+  return '';
+};
+
+export const validatePhone = (value: string) => {
+  if (!value) {
+    return 'Phone number is required.';
+  } else if (!/^\d{10}$/.test(value)) {
+    return 'Invalid phone number. Please enter a 10-digit number.';
   }
   return '';
 };
@@ -39,15 +46,15 @@ export const validateCharactersAllowed = (field: string) => {
   return '';
 };
 
-export const validateTextarea = (field: string) => {
-  if (!field) {
-    return 'Textarea is required.';
-  } else if (field.length > 300) {
-    return 'Textarea should not exceed 300 characters.';
+export const validateCharacterLimit = (inputValue: string):string => {
+  if (inputValue.length > 10) {
+    return "Exceeded 10 character limit";
   }
-  return '';
+  return "";
 };
 
-//characterLimit(300) //allowred maximum 300 characters
+
+//characterLimit(300)
+//allowred maximum 300 characters
 //only number is allowed
 //only 4 digit number is allowed

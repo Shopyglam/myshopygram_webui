@@ -1,21 +1,21 @@
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
 
-export default function Inputs(props:any) {
+export default function Inputs(props: any) {
   const divStyle = {
     height: props.height,
     width: props.width,
-    borderRadius:props.radius,
+    borderRadius: props.radius,
   };
   return (
-      <TextField style={divStyle}
-        id={props.id}
-        className={props.className}
-        label={props.label}
-        variant={props.variant}
-        type={props.type}
-        InputProps={props.InputProps}
-        placeholder={props.placeholder}
-      />
+    <TextField style={divStyle}
+      id={props.id}
+      className={props.className}
+      label={props.label}
+      variant={props.variant}
+      type={props.type}
+      InputProps={props.InputProps}
+      placeholder={props.placeholder}
+    />
   );
 }
