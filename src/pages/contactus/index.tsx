@@ -22,8 +22,9 @@ const YourComponent = () => {
   const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setName(event.target.value);
     setNameTouched(true);
-    const nameError =
-      validateCharacterLimit(name)
+    const inputValue = event.target.value;
+    const limit = 12;
+    const nameError = validateCharacterLimit(inputValue, limit)
     setErrors((prevErrors) => ({
       ...prevErrors,
       name: nameError,
@@ -32,13 +33,22 @@ const YourComponent = () => {
 
   const handlePhoneNumberChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setPhoneNumber(event.target.value);
+    setPhoneNumberTouched(true);
+    const inputValue = event.target.value;
+    const limit = 10;
+    const phoneError = validateCharacterLimit(inputValue, limit)
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      phonenumber: phoneError,
+    }));
   };
 
   const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(event.target.value);
     setEmailTouched(true);
-    const emailError =
-    validateCharacterLimit(email) || validateEmail(email);
+    const inputValue = event.target.value;
+    const limit = 9;
+    const emailError = validateCharacterLimit(inputValue, limit) || validateEmail(email);
     setErrors((prevErrors) => ({
       ...prevErrors,
       email: emailError,
@@ -58,17 +68,18 @@ const YourComponent = () => {
         onChange={handleNameChange}
         required
         className={styles.input}
+        inputProps={{ maxLength: 13 }}
       />
       {nameTouched && errors.name && <p className='msRedColor'>{errors.name}</p>}
       <br /><br />
       <TextField
-        type="number"
+        // type="number"
         label="Phone Number"
         value={phonenumber}
         onChange={handlePhoneNumberChange}
         required
-
         className={styles.input}
+        inputProps={{ maxLength: 11 }}
       />
       {phoneNumberTouched && errors.phonenumber && <p className='msRedColor'>{errors.phonenumber}</p>}
       <br /><br />
@@ -79,6 +90,7 @@ const YourComponent = () => {
         onChange={handleEmailChange}
         required
         className={styles.input}
+        inputProps={{ maxLength: 10 }}
       />
       {emailTouched && errors.email && <p className='msRedColor'>{errors.email}</p>}
       <br /><br />

@@ -38,13 +38,13 @@ export const validateCharactersAllowed = (field: string) => {
   return '';
 };
 
-export const validateCharacterLimit = (inputValue: any):string => {
-  if (inputValue.length > 10) {
-    return "Exceeded 10 character limit";
-  }
-  return "";
-};
 
+export const validateCharacterLimit = (inputValue: any, limit: number): string => {
+  if (inputValue.length > limit) {
+    return `Max ${limit} character limit`;
+  }
+  return '';
+};
 
 //characterLimit(300)
 //allowred maximum 300 characters
