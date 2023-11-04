@@ -19,7 +19,7 @@ const ShippingAndDelivery: React.FC = () => {
 
     return (
         <>
-            <SubHeader title='Terms and Conditions' onBackClick={handleBackClick} />
+            <SubHeader title='Shipping-and-delivery' onBackClick={handleBackClick} />
             <div className='px-4 overflow-auto max-h-screen pt-20'>
                 {shippingAndDelivery.map((item, index) => (
                     <div key={index}>
