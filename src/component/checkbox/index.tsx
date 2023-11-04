@@ -97,6 +97,7 @@ interface Checkbox extends CheckboxProps {
   icon?: React.ReactElement<SvgIconProps>;
   required?: boolean;
   defaultChecked?: boolean;
+  disabled?: boolean;
 }
 
 const DynamicCheckbox: React.FC<Checkbox> = ({
@@ -106,10 +107,11 @@ const DynamicCheckbox: React.FC<Checkbox> = ({
   icon,
   required = false,
   defaultChecked = true,
-
+  disabled = true,
   ...rest
 }) => {
-  const [checked, setChecked] = useState(false);
+  // const [checked, setChecked] = useState(false);
+  const [checked, setChecked] = useState(defaultChecked);
   const [error, setError] = useState(required);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -128,6 +130,7 @@ const DynamicCheckbox: React.FC<Checkbox> = ({
           checkedIcon={icon}
           color={color}
           size={size}
+          disabled={disabled}
         />
       }
       label={label}
@@ -135,5 +138,4 @@ const DynamicCheckbox: React.FC<Checkbox> = ({
     />
   );
 };
-
 export default DynamicCheckbox;
