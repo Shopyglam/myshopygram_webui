@@ -1,22 +1,33 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-.top{
-    margin-top: 250px;
-}
-.font12{
-    font-size: 12px;
-}
-.font13{
-    font-size: 13px;
-}
-.font14{
-    font-size: 14px;
-}
-.darkBgColor {
-    background-color:#385f69;
+
+:root {
+    --ms-primary: rgb(29, 77, 3);
+    --ms-secondary: #385f69;
+    --ms-red: red;
 }
 
-.darkColor {
-background-color:#385f69;
+.msPrimaryBgColor{
+    background-color: var(--ms-primary);
+}
+
+.msSecondaryBgColor{
+    background-color: var(--ms-secondary);
+}
+.msRedColor{
+    color: var(--ms-red);
+}
+
+.fs-12 {
+    font-size: 12px;
+}
+.fs-13 {
+    font-size: 13px;
+}
+.fs-14 {
+    font-size: 14px;
+}
+.fs-15 {
+    font-size: 15px;
 }
