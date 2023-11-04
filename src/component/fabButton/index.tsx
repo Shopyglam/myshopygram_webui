@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Fab } from '@mui/material';
 
 interface DynamicFabInterface {
-    color?: "inherit" | "primary" | "secondary";
+    color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
     size?: "small" | "medium" | "large";
     iconName: React.ReactNode;    // Icon is Required
     onClick?: () => void;
@@ -12,7 +12,7 @@ export const DynamicFabButton: React.FC<DynamicFabInterface> = (
     {
         iconName,
         onClick = () => { },
-        color = "primary",
+        color = "msPrimaryBgColor",
         size = "large",
         ariaLabel = "iconName",
     }
@@ -21,7 +21,7 @@ export const DynamicFabButton: React.FC<DynamicFabInterface> = (
         <>
             <Box>
                 <Fab
-                    color={color}
+                    className={`${color} !important`}
                     size={size}
                     aria-label={ariaLabel}
                     onClick={onClick}
