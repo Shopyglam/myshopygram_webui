@@ -1,63 +1,74 @@
-import {MSButton} from "../component/button";
-import Cards from "../component/card";
-import CheckBoxs from "../component/checkbox";
-import { DialogAlerts, FormDialog } from "../component/dialog";
-import Dropdowns from "../component/dropdown";
-import IconButtons from "../component/icon-button";
-import Inputs from "../component/input";
-import Textareas from "../component/textarea";
-import Header from "../shared/header"
+import * as React from 'react';
+import MasonryImageList from '../component/MasonryImageList'
 
+const itemData = [
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Bed',
+    id:1
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Books',
+    id:2
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Sink',
+    id:3
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+        title: 'Kitchen',
+    id:4
+    },
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
+    title: 'Blinds',
+    id:5
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Chairs',
+    id:6
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
+    title: 'Laptop',
+    id:7
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Doors',
+    id:8
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
+    title: 'Coffee',
+    id:9
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Storage',
+    id:10
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Candle',
+    id:11
+},
+  {
+    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    title: 'Coffee table',
+    id:12
+},
+];
 
 const Home2: React.FC = () => {
   return (
-    <div  className="top">
-      Home Page working!!
-      {/* <Inputs placeholder="name" width="100%" label="name" /> */}
-      {/* <MSButton
-        size="small"
-        variant="contained"
-        color="primary" text={"Button"} onClick={() => { }}  /> */}
-        <MSButton />
-        <CheckBoxs
-         label={"CheckBox"}
-        //  color="secondary"
-         />
-      {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
-      <ButtonGroups
-        variant="contained"
-        ariaLabel="outlined primary button group"
-        size=""
-        color=""
-        orientation=""
-      /> */}
-      {/* <Textareas />
-      <Dropdowns />
-      <AutoCompletes />
-      <CheckBoxs />
-      <Cards />
-      <Badges
-        count="99" />
-      <Chips
-        label="Tags" />
-      <DialogAlerts
-        buttonLabel="Open alert dialog"
-        dialogTitle="Use Google's location service?"
-        dialogText="Let Google help apps determine location. This means sending anonymous location data to Google, even when no apps are running."
-        cancelButtonLabel="Disagree"
-        agreeButtonLabel="Agree"
-      />
-      <FormDialog
-        buttonLabel="Dialog Form"
-        DialogTitle="User Form"
-        DialogContentText="Please fill bellow form"
-        cancelButtonLabel="Cancel"
-        saveButtonLabel="Save"
-        firstName="Enter First Name"
-        lastName="Enter Last Name"
-      />
-      <RadioButtons /> */}
-    </div>
+    <>
+    <MasonryImageList imagesList={itemData}/>
+    </>
   );
 };
 

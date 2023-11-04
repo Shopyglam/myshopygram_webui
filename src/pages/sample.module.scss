@@ -1,5 +1,5 @@
 .field {
-    width: 350px;
+    width: 450px;
     margin: auto;
     margin-top: 14px;
 }
@@ -10,4 +10,11 @@
 }
 .button{
     margin-top: 15px;
+}
+.imgContent{
+    height: 100%;
+    width:100%;
+ object-fit:cover;
+ aspect-ratio: 1/1.5;
+ border-radius: 12px;
 }
