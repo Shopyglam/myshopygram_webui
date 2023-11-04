@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { validateRequiredField, validateEmail, validateCharacterLimit, validateOnlyNumbers } from '../../helpers/formValidation';
+import { ChangeEvent, useState } from 'react';
+import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers, validateCharactersLimit } from '../../helpers/formValidation';
 import TextField from '@mui/material/TextField';
 import styles from "./style.module.css"
 import Textarea from '../../component/textarea';
@@ -19,36 +19,32 @@ const YourComponent = () => {
     message: '',
   });
 
-  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
     setName(event.target.value);
     setNameTouched(true);
     const inputValue = event.target.value;
-    const limit = 12;
-    const nameError = validateCharacterLimit(inputValue, limit)
+    const nameError = validateCharactersLimit(inputValue, limit)||validateRequiredField(inputValue); ;
     setErrors((prevErrors) => ({
       ...prevErrors,
       name: nameError,
     }));
   };
 
-  const handlePhoneNumberChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhoneNumberChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
     setPhoneNumber(event.target.value);
     setPhoneNumberTouched(true);
     const inputValue = event.target.value;
-    const limit = 10;
-    const phoneError = validateCharacterLimit(inputValue, limit)
+    const phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber); 
     setErrors((prevErrors) => ({
       ...prevErrors,
-      phonenumber: phoneError,
+      phonenumber: phoneError 
     }));
   };
-
   const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(event.target.value);
     setEmailTouched(true);
     const inputValue = event.target.value;
-    const limit = 9;
-    const emailError = validateCharacterLimit(inputValue, limit) || validateEmail(email);
+    const emailError = validateEmail(email) || validateRequiredField(inputValue);
     setErrors((prevErrors) => ({
       ...prevErrors,
       email: emailError,
@@ -63,23 +59,22 @@ const YourComponent = () => {
   return (
     <form onSubmit={handleFormSubmit} className={styles.dashboard}>
       <TextField
+      type='text'
         label="Name"
         value={name}
-        onChange={handleNameChange}
+        onChange={(e: ChangeEvent<HTMLInputElement>) => handleNameChange(e, 10)}
         required
         className={styles.input}
-        inputProps={{ maxLength: 13 }}
       />
       {nameTouched && errors.name && <p className='msRedColor'>{errors.name}</p>}
       <br /><br />
       <TextField
-        // type="number"
+        type='number'
         label="Phone Number"
         value={phonenumber}
-        onChange={handlePhoneNumberChange}
+        onChange={(e: ChangeEvent<HTMLInputElement>) => handlePhoneNumberChange(e, 10)}
         required
         className={styles.input}
-        inputProps={{ maxLength: 11 }}
       />
       {phoneNumberTouched && errors.phonenumber && <p className='msRedColor'>{errors.phonenumber}</p>}
       <br /><br />
@@ -90,7 +85,6 @@ const YourComponent = () => {
         onChange={handleEmailChange}
         required
         className={styles.input}
-        inputProps={{ maxLength: 10 }}
       />
       {emailTouched && errors.email && <p className='msRedColor'>{errors.email}</p>}
       <br /><br />
