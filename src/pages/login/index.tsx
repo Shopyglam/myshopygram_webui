@@ -36,7 +36,7 @@ function sendOtp(){
       />
       <MSButton
         size="large"
-        color="secondary"
+        color="msSecondaryBgColor"
         text="Next"
         onClick={sendOtp}
         className="w-full h-59 rounded-full bg-[#385F69]"

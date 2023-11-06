@@ -1,35 +1,18 @@
-export const validateFirstName = (firstname: string) => {
-    if (!firstname) {
-        return 'First name is required.';
-    } else if (!/^[a-zA-Z]+$/.test(firstname)) {
-        return 'Invalid first name. Only letters are allowed.';
-    }
-    return '';
-};
-export const validateLastName = (lastname: string) => {
-    if (!lastname) {
-        return 'Last name is required.';
-    } else if (!/^[a-zA-Z]+$/.test(lastname)) {
-        return 'Invalid last name. Only letters are allowed.';
-    }
-    return '';
-};
-export const validateEmail = (email: string) => {
-    if (!email) {
-        return 'Email is required.';
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-        return 'Invalid email address.';
-    }
-    return '';
+// validation.ts
+export const validateRequiredField = (field: string) => {
+  if (!field) {
+      return 'Field is required.';
+  }
+  return '';
 };
 
-export const validatePassword = (password: string) => {
-    if (!password) {
-        return 'Password is required.';
-    } else if (password.length < 6) {
-        return 'Password must be at least 6 characters long.';
-    }
-    return '';
+// validation.ts
+
+export const validateEmail = (email: string): string => {
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return 'Invalid email address.';
+  }
+  return '';
 };
 
 export const validatePhoneNumber = (phone:number) => {
@@ -48,4 +31,37 @@ const isEmpty = (value: any) =>
   (typeof value === 'object' && Object.keys(value).length === 0) ||
   (typeof value === 'string' && value.trim().length === 0);
 
-export default isEmpty;
+export const validateOnlyNumbers = (field: string) => {
+  if (!/^\d+$/.test(field)) {
+    return 'Only numbers are allowed.';
+  }
+  return '';
+};
+
+export const validateCharacters = (field: string) => {
+  if (!/^\d$/.test(field)) {
+    return 'Invalid. Only a 4-digit number is allowed.';
+  }
+  return '';
+};
+
+
+export const validateCharactersAllowed = (field: string) => {
+  if (!/^[a-zA-Z]+$/.test(field)) {
+    return 'Invalid. Only letters are allowed.';
+  }
+  return '';
+};
+
+export const validateCharacterLimit = (inputValue: any):string => {
+  if (inputValue.length > 10) {
+    return "Exceeded 10 character limit";
+  }
+  return "";
+};
+
+
+//characterLimit(300)
+//allowred maximum 300 characters
+//only number is allowed
+//only 4 digit number is allowed

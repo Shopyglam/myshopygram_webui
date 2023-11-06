@@ -9,6 +9,7 @@
 .inputNumber{
 margin-bottom: 50px;
 margin-top: 10px;
+border-radius: 12px !important;
 }
 .loginContainer{
 width: 450px;
@@ -26,4 +27,5 @@ text-align: center;font: size 10px;color: gray;font-family:Arial, Helvetica, san
     text-decoration: none;
     color:#3880ff
 }
+margin-top: 20px;
 }

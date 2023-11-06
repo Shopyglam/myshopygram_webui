@@ -16,22 +16,11 @@ export default function Inputs <DynamicInputProps>({text='button' ,variant='medi
   
   return (
     <TextField
-        // size={size}
         className={className}
-        label={text}
-        // variant={variant}
+        // label={text}
         type={type}
         InputProps={InputProps}
         placeholder={placeholder}
       />
-      // <TextField
-      //   id={props.id}
-      //   className={props.className}
-      //   label={props.label}
-      //   variant={props.variant}
-      //   type={props.type}
-      //   InputProps={props.InputProps}
-      //   placeholder={props.placeholder}
-      // />
   );
 }
