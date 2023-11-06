@@ -5,11 +5,10 @@ import Button from '@mui/material/Button';interface DynamicButtonProps {
   color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
   variant?: 'text' | 'outlined' | 'contained';
   size?: 'small' | 'medium' | 'large';
-  className?:string;
-}export const MSButton: React.FC<DynamicButtonProps> = ({className, text = 'Button', onClick = () => { }, size = 'large', color = 'msPrimaryBgColor', variant = 'contained',
+}export const MSButton: React.FC<DynamicButtonProps> = ({ text = 'Button', onClick = () => { }, size = 'large', color = 'msPrimaryBgColor', variant = 'contained',
 }) => {
   return (
-    <Button variant={variant} size={size} onClick={onClick} className={`${color} !important ${className}`}>
+    <Button variant={variant} size={size} onClick={onClick} className={`${color} !important`}>
       {text}
     </Button>  );
 };
