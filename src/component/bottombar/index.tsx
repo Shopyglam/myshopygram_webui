@@ -9,7 +9,7 @@ export default function ButtomBar(props:any){
         setValue(newValue);
   };
   return (
-     <Box sx={{ flexGrow: 1,display: { xs: "block", sm: "none",lg:"none" } }} >
+     <Box sx={{ flexGrow: 1,display: { xs: "block", sm: "block",lg:"none" } }} >
     <BottomNavigation sx={{ flexGrow: 1}} className={props.footerMain} value={value} onChange={handleChange}>
       {props?.tabData?.map((tab:any) => (
         <BottomNavigationAction

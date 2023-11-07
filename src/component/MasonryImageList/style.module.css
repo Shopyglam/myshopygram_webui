@@ -6,3 +6,9 @@
 .feedCard{
     padding: 0px 5px;
 }
+@media (min-width: 1200px) {
+    .feedCard{
+        width: 56%;
+        margin:0px 16.5% 0px 17.5%;
+    }
+  }

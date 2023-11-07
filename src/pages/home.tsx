@@ -76,6 +76,15 @@ let storydata=[
   { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name4', count: 4 },
 ]
 const Home2: React.FC = () => {
+  const [loading, setLoading] = useState(false);
+
+  const handleClick = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+  };
+
   return (
     <>
     <PostTypeSegment />

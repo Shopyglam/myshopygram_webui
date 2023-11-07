@@ -15,6 +15,7 @@ const tabStyle = {
 
   return (
     <Tabs
+    className={styles.tabsWidth}
       value={postType}
       variant="fullWidth"
       onChange={handlePostTypeChange}

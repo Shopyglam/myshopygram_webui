@@ -1,12 +1,12 @@
 .storyList {
     padding: 10px 0px 8px 8px;
-    margin-top: 6px;
+    margin-top: 16px;
   
     .scrollhorizontal {
       display: flex;
       overflow: auto;
     }
-.scrollitem {
+  .scrollitem {
       text-align: center;
       margin-right: 16px;
     }
@@ -19,6 +19,12 @@
       display: -webkit-box;
       -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
+    }
+  }
+  @media (min-width: 1200px) {
+    .storyList{
+      width: 55%;
+      margin:0px 16.5% 0px 17.5%;
     }
   }
 .newstyle{
