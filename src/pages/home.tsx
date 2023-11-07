@@ -1,6 +1,10 @@
-import * as React from 'react';
+// import * as React from 'react';
 import MasonryImageList from '../component/MasonryImageList'
 import StoryList from '../component/story';
+import React,{useState} from 'react';
+// import MasonryImageList from '../component/MasonryImageList'
+// import StoryList from '../component/story';
+import PostTypeSegment from '../component/tabs';
 
 const itemData = [
   {
@@ -74,8 +78,11 @@ let storydata=[
 const Home2: React.FC = () => {
   return (
     <>
+    <PostTypeSegment />
     <StoryList storydata={storydata} />
     <MasonryImageList imagesList={itemData}/>
+    {/* <StoryList storydata={storydata} />
+    <MasonryImageList imagesList={itemData}/> */}
     </>
   );
 };
