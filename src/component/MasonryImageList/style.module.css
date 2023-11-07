@@ -1,0 +1,8 @@
+.profileCard{
+    padding: 5px 0px 0px 0px;
+    box-shadow: none;
+    margin: 2px !important;
+}
+.feedCard{
+    padding: 0px 5px;
+}
