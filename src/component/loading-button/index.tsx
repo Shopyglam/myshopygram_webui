@@ -5,7 +5,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 interface DynamicButtonLoderProps {
   text?: string;
   onClick?: () => void;
-  color?: 'inherit' | 'primary' | 'secondary';
+  color?: 'msPrimaryBgColor' | 'msSecondaryBgColor' | any;
   variant?: 'text' | 'outlined' | 'contained';
   size?: 'small' | 'medium' | 'large';
   disabled?: boolean;
