@@ -1,0 +1,58 @@
+/* styles.css */
+
+.container {
+  text-align: center;
+  margin: 2rem;
+  align-items: center;
+  justify-content: center;
+  width:100%;
+}
+
+.css-1s4u7ch{
+  width:"-webkit-fill-available" !important;
+  border: none !important;
+}
+.MuiBox-root{
+  width:"-webkit-fill-available" !important;
+  border: none !important;
+}
+
+/* h1 {
+  font-size: 24px;
+  margin-bottom: 1rem;
+} */
+
+.separator {
+  font-size: 24px;
+  margin: 0 0.5rem;
+}
+
+/* Customize the appearance when input is focused */
+.container input:focus {
+  border-color: #007bff;
+  width: 50px;
+}
+
+.customAnchor {
+  font-size: 13px;
+  color: #385F69;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.ResendOtp{
+ margin-bottom: 15px; 
+}
+
+.customBtn{
+  margin-top: 15px;
+  position: absolute;
+    /* margin-bottom: 0px; */
+    bottom: 70px;
+    background-color:  #385F69;
+  
+}
+.closeButton{
+  float: right;
+}

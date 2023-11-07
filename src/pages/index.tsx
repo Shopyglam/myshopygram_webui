@@ -12,40 +12,69 @@ import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOu
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-// import Logins from './login';
+import NotificationsIcon from "@mui/icons-material/Notifications";
+import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
+import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
+import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
+import BookmarkOutlinedIcon from '@mui/icons-material/BookmarkOutlined';
+import Logins from './login';
+import SideBar from '../shared/LeftNavigation';
+import LeftNavigation from '../shared/LeftNavigation';
+import { Badge } from '@mui/material';
+import RightNavigation from '../shared/RightNavigation';
 const Home: React.FC = () => {
   <div></div>
   const tabData = [
     {
-      value: 'recents',
+      value: 'Home',
       selectedIcon: <HouseIcon className={styles.iconSize} />,
       unselectedIcon: <HouseOutlinedIcon className={styles.iconSize} />,
     },
     {
-      value: 'favorites',
+      value: 'Favorites',
       selectedIcon: <SearchIcon className={styles.iconSize} />,
       unselectedIcon: <SearchOutlinedIcon className={styles.iconSize} />,
     },
     {
-      value: 'nearby',
+      value: 'Nearby',
       selectedIcon: <AddCircleIcon className={styles.iconSize} />,
       unselectedIcon: <AddCircleOutlineOutlinedIcon className={styles.iconSize} />,
     },
     {
-      value: 'bag',
+      value: 'Bag',
       selectedIcon: <ShoppingBagIcon className={styles.iconSize} />,
       unselectedIcon: <ShoppingBagOutlinedIcon className={styles.iconSize} />,
     },
     {
-      value: 'profile',
+      value: 'Profile',
       selectedIcon: <AccountCircleIcon className={styles.iconSize} />,
       unselectedIcon: <AccountCircleOutlinedIcon className={styles.iconSize} />,
     },
   ];
+  let headerData=[
+    {
+      value: 'Notification',
+      selectedIcon:<Badge badgeContent={17} color="error"><NotificationsIcon style={{ color: "black" }} className={styles.iconSize}/></Badge>,
+      unselectedIcon:  <Badge badgeContent={17} color="error" style={{ color: "black" }} ><NotificationsNoneOutlinedIcon className={styles.iconSize}/></Badge> 
+    },
+    {
+      value: 'Wishlist',
+      unselectedIcon:<BookmarkBorderOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>,
+       selectedIcon:  <BookmarkOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>
+    },
+    {
+      value: 'Categrory',
+      selectedIcon:<GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>,
+      unselectedIcon: <GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>
+    }
+  ]
+
+  let shopygramLogo="https://nonprod-shopy-assets.s3.ap-south-1.amazonaws.com/logo/Shopygram+final+logo+typo.png";
   
     return <div>
-      <Header/>
-      {/* <Logins/> */}
+      <Header headerData={headerData} logo={shopygramLogo}/>
+      <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={shopygramLogo}/>
+      <RightNavigation/>
       <ButtomBar iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
     </div>
   };
