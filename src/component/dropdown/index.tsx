@@ -1,4 +1,3 @@
-import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
@@ -8,19 +7,17 @@ interface DropdownProps {
   options?: string[];
   selectedOption?: string;
   onOptionChange: (option: string) => void;
-  labelId?: any;
-  size?: 'small' | 'medium' | 'large' |any;
+  labelId?: string;
+  size?: 'small' | 'medium' | 'large';
 }
 
 export default function Dropdowns(props: DropdownProps) {
   const handleOptionChange = (event: SelectChangeEvent<string>) => {
-    console.log(event.target.value);
-    
     props.onOptionChange(event.target.value);
   };
 
   return (
-    <FormControl size={props.size}>
+    <FormControl>
       <Select
         labelId={props.labelId}
         value={props.selectedOption}
