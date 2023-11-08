@@ -8,62 +8,88 @@ import PostTypeSegment from '../component/tabs';
 
 const itemData = [
   {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    title: 'Bed',
-    id:1
+    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
+    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp'
+  ],
+    title: 'Storage',
+    id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
+},
+{
+  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+],
+  title: 'Storage',
+  id:10
 },
   {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    title: 'Books',
-    id:2
-},
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    title: 'Sink',
-    id:3
-},
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-        title: 'Kitchen',
-    id:4
-    },
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
-    title: 'Blinds',
-    id:5
-},
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    title: 'Chairs',
-    id:6
-},
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
-    title: 'Laptop',
-    id:7
-},
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    title: 'Doors',
-    id:8
-},
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
-    title: 'Coffee',
-    id:9
-},
-  {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+  ],
     title: 'Storage',
     id:10
 },
   {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+  ],
     title: 'Candle',
     id:11
 },
   {
-    img: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
+    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+    ,
+    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
+  ],
     title: 'Coffee table',
     id:12
 },

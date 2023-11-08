@@ -23,6 +23,7 @@ import LeftNavigation from '../shared/LeftNavigation';
 import { Badge } from '@mui/material';
 import RightNavigation from '../shared/RightNavigation';
 import Home2 from './home';
+import { MSLOGO } from '../core/constant';
 const Home: React.FC = () => {
   <div></div>
   const tabData = [
@@ -69,12 +70,9 @@ const Home: React.FC = () => {
       unselectedIcon: <GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize}/>
     }
   ]
-
-  let shopygramLogo="https://nonprod-shopy-assets.s3.ap-south-1.amazonaws.com/logo/Shopygram+final+logo+typo.png";
-  
     return <div>
-      <Header headerData={headerData} logo={shopygramLogo}/>
-      <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={shopygramLogo}/>
+      <Header headerData={headerData} logo={MSLOGO}/>
+      <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO}/>
       <Home2/>
       <RightNavigation/>
       <ButtomBar iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>

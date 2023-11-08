@@ -4,6 +4,8 @@ import ImageListItem from '@mui/material/ImageListItem';
 import { Avatar, Card, CardHeader, IconButton } from '@mui/material';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import styles from '../MasonryImageList/style.module.css'
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/swiper-bundle.css';
 interface DynamicImageProps{
     imagesList:any
 }
@@ -26,7 +28,7 @@ export default function MasonryImageList({imagesList=[]}:DynamicImageProps) {
       className={styles.profileCard}
         avatar={
           <Avatar style={{width:'22px',height:'22px',margin:'0px'}}>
-            <img src={`${item.img}`} alt="profile" />
+            <img src={`${item.img[0]}`} alt="profile" />
           </Avatar>
         }
         action={
@@ -38,14 +40,19 @@ export default function MasonryImageList({imagesList=[]}:DynamicImageProps) {
       />
     </Card>
         </div>
-
-            <img
-              style={{borderRadius:'12px'}}
-              srcSet={`${item.img}?w=248&fit=crop&auto=format&dpr=2 2x`}
-              src={`${item.img}?w=248&fit=crop&auto=format`}
-              alt={item.title}
-              loading="lazy"
-            />
+        <Swiper className='z-0'>
+      {item.img.map((y:string)=>(
+              <SwiperSlide>
+              <img
+                style={{borderRadius:'12px'}}
+                srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                src={`${y}?w=248&fit=crop&auto=format`}
+                alt={item.title}
+                loading="lazy"
+              />
+        </SwiperSlide>
+      ))}
+    </Swiper>
               <p>
                 {item.title}
               </p>
