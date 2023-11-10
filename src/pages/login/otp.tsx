@@ -4,11 +4,11 @@ import styles from '../login/otp.module.css';
 import Modal from '@mui/material/Modal';
 // import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import {MSButton} from '../../component/Button';
 import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import Typography from '@mui/material/Typography';
+import { MSButton } from '../../component/button';
 
 export default function Otps(props:any) {
     const rootRef = React.useRef<HTMLDivElement>(null);
@@ -93,7 +93,7 @@ export default function Otps(props:any) {
     <MSButton
         size="large"
         variant="contained"
-        color='secondary'
+        color='msSecondaryBgColor'
         className={`${styles.customBtn} w-96 rounded-full ml-3`}
         text="Verify number" />
         </Box>
