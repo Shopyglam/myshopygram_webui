@@ -1,14 +1,22 @@
 import { MSButton } from "../../component/button";
-import styles from "./style.module.css";
+// import styles from "./style.module.css";
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import SubHeader from "../../component/subheader";
 import { goBack } from "../../helpers/utilityFunctions";
+import { useState } from "react";
 
 //className={styles.button}
 
 
 const Support = () => {
+  const [randomNumber, setRandomNumber] = useState('010918');
+
+  const generateRandomNumber = () => {
+
+    const newRandomNumber = Math.floor(100000 + Math.random() * 900000);
+    setRandomNumber(newRandomNumber.toString());
+  };
   return (
     <>
     <SubHeader title="Support" onBackClick={goBack}/>
@@ -18,8 +26,9 @@ const Support = () => {
         text="Click To Generate Token"
         color="msSecondaryBgColor"
         size="medium"
+        onClick={generateRandomNumber}
       />
-      <h1 className="mt-8 underline font-semibold">010918</h1>
+      <h1 className="mt-8 underline font-semibold">{randomNumber}</h1>
       </div>
 
       <div className="p-2 mt-16 text-gray-500 text-center">
