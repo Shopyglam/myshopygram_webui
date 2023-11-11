@@ -2,9 +2,13 @@ import Layout from '.';
 import '../styles/global.css'
 import type { AppProps } from 'next/app'
 
-function App({ Component, pageProps }: AppProps) {
+function App({ Component, pageProps, router }: AppProps) {
+
+  const isLoginPage = router.pathname === '/contactus';
+  const showSidebars = !(isLoginPage );
+
   return (
-    <Layout>
+    <Layout showSidebars={showSidebars}>
       <Component {...pageProps} />
     </Layout>
   );

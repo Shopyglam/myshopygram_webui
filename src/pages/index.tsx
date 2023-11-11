@@ -25,9 +25,10 @@ import RightNavigation from '../shared/RightNavigation';
 import { ReactNode } from 'react';
 interface LayoutProps {
   children: React.ReactNode;
+  showSidebars?: boolean;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children }) => {
+const Layout: React.FC<LayoutProps> = ({ showSidebars = true , children}) => {
   const tabData = [
     {
       value: 'Home',
@@ -75,9 +76,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <div style={{ display: 'flex' }}>
       <Header headerData={headerData} logo={MSLOGO} />
-      <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />
+      {showSidebars && <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
       <div style={{ flex: 1, padding: '20px', textAlign: 'center' }}>{children}</div>
-      <RightNavigation />
+      {showSidebars && <RightNavigation />}
     </div>
   );
 };
