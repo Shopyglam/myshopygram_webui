@@ -115,7 +115,7 @@ const Home2: React.FC = () => {
     <>
     <PostTypeSegment />
     <StoryList storydata={storydata} />
-    <MasonryImageList imagesList={itemData}/>
+    {/* <MasonryImageList imagesList={itemData}/> */}
     {/* <StoryList storydata={storydata} />
     <MasonryImageList imagesList={itemData}/> */}
     </>

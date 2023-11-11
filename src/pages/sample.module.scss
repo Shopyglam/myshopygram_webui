@@ -3,18 +3,45 @@
     margin: auto;
     margin-top: 14px;
 }
+
 .main {
     width: auto;
     margin: auto;
     text-align: center;
 }
-.button{
+
+.button {
     margin-top: 15px;
 }
-.imgContent{
+
+.imgContent {
     height: 100%;
-    width:100%;
- object-fit:cover;
- aspect-ratio: 1/1.5;
- border-radius: 12px;
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 1/1.5;
+    border-radius: 12px;
 }
+/* Layout.module.css */
+.container {
+    display: flex;
+  }
+  
+  .sidebarLeft {
+    width: 20%; /* Adjust the width as needed */
+    background-color: #eee; /* Sidebar background color */
+    padding: 20px;
+  }
+  
+  .mainContent {
+    flex: 1; /* Take up the remaining space */
+    padding: 20px;
+  }
+  
+  .sidebarRight {
+    width: 20%; /* Adjust the width as needed */
+    background-color: #eee; /* Sidebar background color */
+    padding: 20px;
+  }
+  .main{
+    text-align: center;
+  }
