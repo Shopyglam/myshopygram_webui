@@ -5,8 +5,7 @@ import type { AppProps } from 'next/app'
 function App({ Component, pageProps, router }: AppProps) {
 
   const isLoginPage = router.pathname === '/login';
-  const isSignupPage = router.pathname === '/contactus';
-  const showSidebars = !(isLoginPage || isSignupPage);
+  const showSidebars = !(isLoginPage);
 
   return (
     <Layout showSidebars={showSidebars}>
