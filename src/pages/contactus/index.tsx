@@ -179,8 +179,7 @@ const YourComponent = () => {
       <div>
         <Grid container spacing={2}>
           <Grid item xs={1}>
-            <LocationOnSharpIcon />]
-            []
+            <LocationOnSharpIcon />
           </Grid>
           <Grid item xs={11}>
             FL 1608, Floor 16, B Wing, Khan Tower, Aqsa Masjid Rd,Opp
