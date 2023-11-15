@@ -6,6 +6,7 @@ import Dropdowns from "../component/dropdown";
 import IconButtons from "../component/icon-button";
 import Inputs from "../component/input";
 import Textareas from "../component/textarea";
+import { WishlistCard } from "../component/wishlist-card";
 import Header from "../shared/header"
 
 
