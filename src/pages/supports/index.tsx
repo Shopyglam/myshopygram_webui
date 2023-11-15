@@ -1,5 +1,4 @@
 import { MSButton } from "../../component/button";
-// import styles from "./style.module.css";
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import SubHeader from "../../component/subheader";
@@ -18,17 +17,17 @@ const Support = () => {
     setRandomNumber(newRandomNumber.toString());
   };
   return (
-    <>
-    <SubHeader title="Support" onBackClick={goBack}/>
-    <div className="text-center">
-      <h4 className="text-center font-semibold my-4">Generate Your Token here:</h4>
-      <MSButton
-        text="Click To Generate Token"
-        color="msSecondaryBgColor"
-        size="medium"
-        onClick={generateRandomNumber}
-      />
-      <h1 className="mt-8 underline font-semibold">{randomNumber}</h1>
+    <div >
+      <SubHeader title="Support" onBackClick={goBack}/>
+      <div className="text-center">
+        <h4 className="text-center font-semibold my-4">Generate Your Token here:</h4>
+        <MSButton
+          text="Click To Generate Token"
+          color="msSecondaryBgColor"
+          size="medium"
+          onClick={generateRandomNumber}
+        />
+        <h1 className="mt-8 underline font-semibold">{randomNumber}</h1>
       </div>
 
       <div className="p-2 mt-16 text-gray-500 text-center">
@@ -62,8 +61,8 @@ const Support = () => {
             their account.
           </ListItem>
         </List>
-        </div>
-    </>
+      </div>
+      </div>
   );
 };
 export default Support;

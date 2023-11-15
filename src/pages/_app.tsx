@@ -1,6 +1,17 @@
+import Layout from '.';
 import '../styles/global.css'
 import type { AppProps } from 'next/app'
 
-export default function App({ Component, pageProps }: AppProps) {
-  return <Component {...pageProps} />
+function App({ Component, pageProps, router }: AppProps) {
+
+  const isLoginPage = router.pathname === '/login';
+  const showSidebars = !(isLoginPage);
+
+  return (
+    <Layout showSidebars={showSidebars}>
+      <Component {...pageProps} />
+    </Layout>
+  );
 }
+
+export default App;
