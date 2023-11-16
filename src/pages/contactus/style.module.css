@@ -45,4 +45,12 @@
     height: 10px;
     border-radius: 50px !important;
   }
-  
+  .dashboard{
+    width: 500px;
+    margin: auto;
+    margin-top: 70px;
+  }
+  .input{
+    width: 400px;
+    margin: auto;
+  }
