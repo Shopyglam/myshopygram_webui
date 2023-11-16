@@ -5,55 +5,29 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import React, { useState } from 'react';
-import TextField from '@mui/material/TextField';
 
-//  Dialog Alerts Component 
-
-export function DialogAlerts(props: any) {
-
-    const [open, setOpen] = useState(false);
-
-    const handleClickOpen = () => {
-        setOpen(true);
-    };
-
-    const handleClose = () => {
-        setOpen(false);
-    };
-
-    return (
-        <div>
-            <Button variant="contained" onClick={handleClickOpen}>
-                {props.buttonLabel}
-            </Button>
-            <Dialog
-                open={open}
-                onClose={handleClose}
-                aria-labelledby="alert-dialog-title"
-                aria-describedby="alert-dialog-description"
-            >
-                <DialogTitle id="alert-dialog-title">
-                    {props.dialogTitle}
-                </DialogTitle>
-                <DialogContent>
-                    <DialogContentText id="alert-dialog-description">
-                        {props.dialogText}
-                    </DialogContentText>
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={handleClose}>{props.cancelButtonLabel}</Button>
-                    <Button onClick={handleClose} autoFocus>
-                        {props.agreeButtonLabel}
-                    </Button>
-                </DialogActions>
-            </Dialog>
-        </div>
-    );
+interface DynamicDialogProps {
+    onClick?: () => void;
+    buttonLabel?: string;
+    dialogTitle?: string;
+    dialogText?: string;
+    cancelButtonLabel?: string;
+    agreeButtonLabel?: string;
+    className?: string
 }
 
-//  Dialog Form Component 
+export const DialogAlerts: React.FC<DynamicDialogProps> = ({
 
-export function FormDialog(props: any) {
+    //  Dialog box Default Values
+    onClick = () => { },
+    buttonLabel = 'This is Dummy Label',
+    dialogTitle = 'This is Dummy Title',
+    dialogText = 'This is Dummy Text',
+    cancelButtonLabel = 'Cancel',
+    agreeButtonLabel = 'Save',
+    className = ''
+}) => {
+
     const [open, setOpen] = useState(false);
 
     const handleClickOpen = () => {
@@ -67,36 +41,25 @@ export function FormDialog(props: any) {
     return (
         <>
             <Button variant="contained" onClick={handleClickOpen}>
-                {props.buttonLabel}
+                {buttonLabel}
             </Button>
-            <Dialog open={open} onClose={handleClose}>
-                <DialogTitle>{props.DialogTitle}</DialogTitle>
+            <Dialog
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="alert-dialog-title"
+                aria-describedby="alert-dialog-description"
+            >
+                <DialogTitle id="alert-dialog-title">
+                    {dialogTitle}
+                </DialogTitle>
                 <DialogContent>
-                    <DialogContentText>
-                        {props.DialogContentText}
+                    <DialogContentText id="alert-dialog-description">
+                        {dialogText}
                     </DialogContentText>
-                    <TextField
-                        autoFocus
-                        margin="dense"
-                        id="name"
-                        label={props.firstName}
-                        type="text"
-                        fullWidth
-                        variant="standard"
-                    />
-                    <TextField
-                        autoFocus
-                        margin="dense"
-                        id="name"
-                        label={props.lastName}
-                        type="text"
-                        fullWidth
-                        variant="standard"
-                    />
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose}>{props.cancelButtonLabel}</Button>
-                    <Button onClick={handleClose}>{props.saveButtonLabel}</Button>
+                    <Button onClick={handleClose}>{cancelButtonLabel}</Button>
+                    <Button onClick={handleClose} autoFocus>{agreeButtonLabel}</Button>
                 </DialogActions>
             </Dialog>
         </>
