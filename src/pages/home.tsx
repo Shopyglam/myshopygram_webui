@@ -56,7 +56,6 @@ const Home2: React.FC = () => {
         // agreeButtonLabel="Agree"
       />
       {/* <RadioButtons /> */}
-      <WishlistCard/>
     </div>
   );
 };
