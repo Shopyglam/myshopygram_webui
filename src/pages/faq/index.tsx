@@ -34,13 +34,13 @@ const FaqPage: React.FC<Data> = () => {
                                         expandIcon={<ExpandMoreIcon className='text-black'/>}
                                     >
                                         <Typography>
-                                            <strong className='text-sm border-radius: 0px;'>
+                                            <strong className='fs-14 border-radius: 0px;'>
                                                 {items.question}
                                             </strong>
                                         </Typography>
                                     </AccordionSummary>
                                     <AccordionDetails className='py-2 bg-[#fbfafa]'>
-                                        <Typography className='italic py-0 text-justify text-sm'>
+                                        <Typography className='italic py-0 text-justify fs-14'>
                                             {items.ans}
                                         </Typography>
                                     </AccordionDetails>
