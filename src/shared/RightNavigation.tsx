@@ -9,7 +9,7 @@ export default function RightNavigation(prop: any) {
   return (
     <div>
       <Drawer className={styles.mobileDrawer} variant="permanent" anchor="right">
-        <Box sx={{ width: 320 }}>
+        <Box>
           <Typography className='mt-2 text-center'>
             Suggested for you
           </Typography>
