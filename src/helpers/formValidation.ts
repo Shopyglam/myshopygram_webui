@@ -22,15 +22,34 @@ export const validateEmail = (email: string) => {
     }
     return '';
 };
-export const validatePhoneNumber = (phone:number) => {
-    const phoneString = phone.toString(); // Convert to a string for validation
-    if (!phoneString) {
-        return 'Phone number is required.';
-    } else if (!/^\d{10}$/.test(phoneString)) {
-        return 'Invalid phone number. Please enter a 10-digit number without spaces or special characters.';
+// export const validatePhoneNumber = (phone:number) => {
+//     const phoneString = phone.toString(); // Convert to a string for validation
+//     if (!phoneString) {
+//         return 'Phone number is required.';
+//     } else if (!/^\d{10}$/.test(phoneString)) {
+//         return 'Invalid phone number. Please enter a 10-digit number without spaces or special characters.';
+//     }
+//     return '';
+// };
+export const validatePhoneNumber = (phone: string): string => {
+    const isValidLength = phone.length >= 11;
+    const isValidFormat = /^\d{0,11}$/.test(phone);
+  
+    if (!isValidLength) {
+
+      return "";
     }
-    return '';
+  
+    if (!isValidFormat) {
+      return "Invalid phone number format";
+    }
+  
+    return "Phone number must be exactly 10 digits";
 };
+
+
+  
+
 export const validateMessage = (message:any) => {
     if (!message) {
         return 'Message is required.';
