@@ -23,7 +23,7 @@ export default function LeftNavigation(prop: any) {
               noWrap
               component="div"
             >
-              <img src={prop.logo} className="m-2" style={{ width: '160px', height: '40px'}} alt="logo" />
+              <img src={prop.logo} className="m-2" width='160px' height= '40px'  alt="logo" />
             </Typography>
       <List>
         {prop?.tabData?.map((tab:any) => (

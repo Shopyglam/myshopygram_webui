@@ -23,7 +23,7 @@
 } */
 
 .separator {
-  font-size: 24px;
+  /* font-size: 24px; */
   margin: 0 0.5rem;
 }
 
@@ -34,7 +34,7 @@
 }
 
 .customAnchor {
-  font-size: 13px;
+  /* font-size: 13px; */
   color: #385F69;
   font-weight: bold;
   text-decoration: none;
