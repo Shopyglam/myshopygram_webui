@@ -8,6 +8,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import styles from './style.module.css'
+import { goBack } from '../../helpers/utilityFunctions';
 
 type DataItem = {
     introduction: string;
@@ -19,10 +20,6 @@ interface Data {
     data: DataItem[];
 }
 
-const handleBackClick = () => {
-    console.log('Back');
-}
-
 const ReturnRefundsPolicy: React.FC<Data> = () => {
     if (!returnRefundsData || !Array.isArray(returnRefundsData)) {
         return <div>No data available</div>;
@@ -30,7 +27,7 @@ const ReturnRefundsPolicy: React.FC<Data> = () => {
 
     return (
         <>
-            <SubHeader title='Return, Refunds And Replacement Policy' onBackClick={handleBackClick} />
+            <SubHeader title='Return, Refunds And Replacement Policy' onBackClick={goBack} />
             <div className='px-4 overflow-auto max-h-screen pt-20'>
                 {returnRefundsData.map((item, index) => (
                     <div key={index} className='text-justify'>
@@ -39,7 +36,7 @@ const ReturnRefundsPolicy: React.FC<Data> = () => {
                         <p className='mb-3'>{item.introFirst}</p>
                         <p className='mb-3'>{item.introSecond}</p>
                         <p className='mb-3'>{item.introThird}
-                           <strong className='underline decoration-1'>{item.appLink}</strong>
+                            <strong className='underline decoration-1'>{item.appLink}</strong>
                         </p>
                         <p className='mb-3'>{item.introFourth}</p>
                         <span className='mb-3'>{item.introFifth}</span>
