@@ -23,8 +23,7 @@ const Home2: React.FC = () => {
          label={"CheckBox"}
         //  color="secondary"
          />
-      {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
-      <ButtonGroups
+      {/* <ButtonGroups
         variant="contained"
         ariaLabel="outlined primary button group"
         size=""
