@@ -1,27 +1,74 @@
-export const validateFirstName = (firstname: string) => {
-    if (!firstname) {
-        return 'First name is required.';
-    } else if (!/^[a-zA-Z]+$/.test(firstname)) {
-        return 'Invalid first name. Only letters are allowed.';
+export const validateRequiredField = (field: string) => {
+    if (!field) {
+        return 'Field is required.';
     }
     return '';
-};
-export const validateLastName = (lastname: string) => {
-    if (!lastname) {
-        return 'Last name is required.';
-    } else if (!/^[a-zA-Z]+$/.test(lastname)) {
-        return 'Invalid last name. Only letters are allowed.';
+  };
+
+  export const validateEmail = (email: string): string => {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return 'Invalid email address.';
     }
     return '';
-};
-export const validateEmail = (email: string) => {
-    if (!email) {
-        return 'Email is required.';
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-        return 'Invalid email address.';
+  };
+  
+  export const validateOnlyNumbers = (field: string) => {
+    if (!/^\d+$/.test(field)) {
+      return 'Only numbers are allowed.';
     }
     return '';
+  };
+
+  export const validateCharactersLimit = (field: string, limit: number) => {
+    if (!/^\d$/.test(field)) {
+      return `Invalid. Max ${limit} character are allowed.`;
+    }
+    return '';
+  };
+
+  export const validateCharactersAllowed = (field: string) => {
+    if (!/^[a-zA-Z]+$/.test(field)) {
+      return 'Invalid. Only letters are allowed.';
+    }
+    return '';
+  };
+
+  export const validateNumberLimit = (inputValue: any, limit: number): string => {
+    if (inputValue.length > limit) {
+      return `Invalid. Only a ${limit}-digit number are allowed.`;
+    }
+    return '';
+  };
+
+  export const validatePhoneNumber = (phone: string): string => {
+    const isValidLength = phone.length <= 10; 
+    const isValidFormat = /^\d{0,10}$/.test(phone); 
+    if (!isValidLength) {
+        return "Phone number must be exactly 10 digits";
+    }
+    if (!isValidFormat) {
+        return ""; 
+    }
+    return ""; 
 };
+
+
+
+
+
+
+
+
+
+
+// export const validateEmail = (email: string) => {
+//     if (!email) {
+//         return 'Email is required.';
+//     } else if (!/\S+@\S+\.\S+/.test(email)) {
+//         return 'Invalid email address.';
+//     }
+//     return '';
+// };
 // export const validatePhoneNumber = (phone:number) => {
 //     const phoneString = phone.toString(); // Convert to a string for validation
 //     if (!phoneString) {
@@ -31,21 +78,7 @@ export const validateEmail = (email: string) => {
 //     }
 //     return '';
 // };
-export const validatePhoneNumber = (phone: string): string => {
-    const isValidLength = phone.length >= 11;
-    const isValidFormat = /^\d{0,11}$/.test(phone);
-  
-    if (!isValidLength) {
 
-      return "";
-    }
-  
-    if (!isValidFormat) {
-      return "Invalid phone number format";
-    }
-  
-    return "Phone number must be exactly 10 digits";
-};
 
 
   

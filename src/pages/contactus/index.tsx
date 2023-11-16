@@ -1,4 +1,4 @@
-// "use client";
+"use client";
 import { MYACCOUNT } from "../../core/routes"
 import { useRouter } from 'next/router';
 import styles from "../sample.module.scss";
@@ -18,10 +18,11 @@ import {
   validateEmail,
   validateMessage,
   validatePhoneNumber,
-  validateFirstName,
+  validateRequiredField,
 } from "../../helpers/formValidation";
 import { useState } from "react";
 import { FormControl } from "@mui/material";
+import Inputs from "../../component/Input";
 
 const Form: React.FC = () => {
   const router = useRouter();
@@ -50,7 +51,7 @@ const Form: React.FC = () => {
     let errorMessage = "";
 
     if (key === "firstname") {
-      errorMessage = validateFirstName(value);
+      errorMessage = validateRequiredField(value);
     }
     if (key === "phone") {
       errorMessage = validatePhoneNumber(value);
@@ -100,11 +101,11 @@ const Form: React.FC = () => {
           <br />
           <FormControl>
             <TextField
-              label="phone"
+              label="Phone"
               className={`${styles.field} border ${formErrors.phone ? 'border-red-500' : ''}`}
               required
               value={formData.phone}
-              onChange={(e) => handleInputChange("phone", e.target.value)}
+              onChange={(e: { target: { value: any; }; }) => handleInputChange("phone", e.target.value)}
               error={!!formErrors.phone}
               helperText={formErrors.phone}
               variant="outlined"
@@ -115,10 +116,9 @@ const Form: React.FC = () => {
             <TextField
               label="Email"
               className={`${styles.field} border ${formErrors.email ? 'border-red-500' : ''}`}
-
               required
               value={formData.email}
-              onChange={(e) => handleInputChange("email", e.target.value)}
+              onChange={(e: { target: { value: any; }; }) => handleInputChange("email", e.target.value)}
               error={!!formErrors.email}
               helperText={formErrors.email}
               variant="outlined"
