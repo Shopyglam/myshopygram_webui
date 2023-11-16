@@ -3,6 +3,7 @@ import SubHeader from "../../component/subheader";
 import faqData from "../../data/faqData.json"
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { goBack } from '../../helpers/utilityFunctions';
 
 type DataItem = {
     points: string;
@@ -13,15 +14,13 @@ type DataItem = {
 interface Data {
     data: DataItem[];
 }
-const handleBackClick = () => {
 
-}
 const FaqPage: React.FC<Data> = () => {
     return (
         <>
-            <SubHeader title='FAQ' onBackClick={handleBackClick} />       {/* Import Header component */}
+            <SubHeader title='FAQ' onBackClick={goBack} />       
             <div className='px-4 overflow-auto max-h-screen py-20'>
-                <div className='flex justify-center'>                     {/* Dynamic App logo Import */}
+                <div className='flex justify-center'>                 
                     <img src="../../" alt="shopygram"/>
                 </div>
                 {faqData.map((item, index) => (
@@ -32,7 +31,7 @@ const FaqPage: React.FC<Data> = () => {
                                 <Accordion className='shadow-none my-0'>
                                     <AccordionSummary
                                         className='hover:bg-[#ecebeb]'
-                                        expandIcon={<ExpandMoreIcon className='text-black' />}
+                                        expandIcon={<ExpandMoreIcon className='text-black'/>}
                                     >
                                         <Typography>
                                             <strong className='text-sm border-radius: 0px;'>
