@@ -38,9 +38,7 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
     }) => {
     return (
         <>
-            <Card
-                className={style.pageWidth}
-            >
+            <Card>
                 <CardActionArea onClick={wishlistNavigate}>
                     <CardMedia
                         className={style.imageAlignment}
