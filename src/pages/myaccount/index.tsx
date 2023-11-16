@@ -11,6 +11,14 @@ import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutl
 import { myAccountPage } from '../../data/accountNavigations'
 import style from './style.module.css'
 
+const gotToFollowing = () => {
+};
+const gotToLikes = () => {
+};
+const gotToWishlist = () => {
+};
+const onEditProfile = () => {
+};
   
 export default function MyAccount() {
     return (
@@ -22,17 +30,17 @@ export default function MyAccount() {
                         <Grid xs>
                             <Avatar className={style.avatar} src="/broken-image.jpg" />
                         </Grid>
-                        <Grid xs>
+                        <Grid xs onClick={gotToFollowing} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Following</strong>
                         </Grid>
-                        <Grid xs>
+                        <Grid xs onClick={gotToLikes} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Likes</strong>
                         </Grid>
-                        <Grid xs>
+                        <Grid xs onClick={gotToWishlist} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Wishlist</strong>
@@ -52,8 +60,8 @@ export default function MyAccount() {
                                 9096949202
                             </Typography>
                         </Grid>
-                        <Grid xs={1.1} className={style.topMenu}>
-                            <ModeEditOutlineOutlinedIcon />
+                        <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
+                            <ModeEditOutlineOutlinedIcon/>
                         </Grid>
                     </Grid>
                 </Box>
