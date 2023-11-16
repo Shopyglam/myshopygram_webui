@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { validateRequiredField, validateEmail, validateCharacterLimit, validateOnlyNumbers } from '../../helpers/formValidation';
+import { ChangeEvent, useState } from 'react';
+import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers, validateCharactersLimit } from '../../helpers/formValidation';
 import TextField from '@mui/material/TextField';
 import styles from "./style.module.css"
 import Textarea from '../../component/textarea';
@@ -19,26 +19,32 @@ const YourComponent = () => {
     message: '',
   });
 
-  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
     setName(event.target.value);
     setNameTouched(true);
-    const nameError =
-      validateCharacterLimit(name)
+    const inputValue = event.target.value;
+    const nameError = validateCharactersLimit(inputValue, limit)||validateRequiredField(inputValue); ;
     setErrors((prevErrors) => ({
       ...prevErrors,
       name: nameError,
     }));
   };
 
-  const handlePhoneNumberChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhoneNumberChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
     setPhoneNumber(event.target.value);
+    setPhoneNumberTouched(true);
+    const inputValue = event.target.value;
+    const phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber); 
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      phonenumber: phoneError 
+    }));
   };
-
   const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(event.target.value);
     setEmailTouched(true);
-    const emailError =
-    validateCharacterLimit(email) || validateEmail(email);
+    const inputValue = event.target.value;
+    const emailError = validateEmail(email) || validateRequiredField(inputValue);
     setErrors((prevErrors) => ({
       ...prevErrors,
       email: emailError,
@@ -53,21 +59,21 @@ const YourComponent = () => {
   return (
     <form onSubmit={handleFormSubmit} className={styles.dashboard}>
       <TextField
+      type='text'
         label="Name"
         value={name}
-        onChange={handleNameChange}
+        onChange={(e: ChangeEvent<HTMLInputElement>) => handleNameChange(e, 10)}
         required
         className={styles.input}
       />
       {nameTouched && errors.name && <p className='msRedColor'>{errors.name}</p>}
       <br /><br />
       <TextField
-        type="number"
+        type='number'
         label="Phone Number"
         value={phonenumber}
-        onChange={handlePhoneNumberChange}
+        onChange={(e: ChangeEvent<HTMLInputElement>) => handlePhoneNumberChange(e, 10)}
         required
-
         className={styles.input}
       />
       {phoneNumberTouched && errors.phonenumber && <p className='msRedColor'>{errors.phonenumber}</p>}
