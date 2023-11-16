@@ -55,7 +55,7 @@ const TermsAndConditions: React.FC<Data> = () => {
             {
               item?.pointList?.map((subItem, subIndex) => (
                 <div key={subIndex} className='mb-3'>
-                  <strong >{`${index + 1}.${subIndex + 1}. `}{subItem?.points}</strong>
+                   {subItem?.points ? <strong >{`${index + 1}.${subIndex + 1}. `}{subItem?.points}</strong> : ' '}
                   {
                     subItem.subPointList.map((subSubItem, subSubIndex) => (
                       <div key={subSubIndex} className='pl-3'>
