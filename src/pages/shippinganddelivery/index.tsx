@@ -22,7 +22,7 @@ const ShippingAndDelivery: React.FC = () => {
             <SubHeader title='Shipping-and-delivery' onBackClick={handleBackClick} />
             <div className='px-4 overflow-auto max-h-screen pt-20'>
                 {shippingAndDelivery.map((item, index) => (
-                    <div key={index}>
+                    <div key={index} className='fs-14'>
                         <div className='mb-5'>
                             <strong>{item.description}</strong>
                         </div>
