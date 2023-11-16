@@ -74,12 +74,18 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true , children}) => {
     }
   ]
   return (
-    <div style={{ display: 'flex' }}>
+    <div className='flex'>
+    <div>
       <Header headerData={headerData} logo={MSLOGO} />
       {showSidebars && <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
-      <div style={{ flex: 1, padding: '20px', textAlign: 'center' }}>{children}</div>
+    </div>
+    <div className='center'>
+      <div>{children}</div>
+    </div>
+    <div>
       {showSidebars && <RightNavigation />}
     </div>
+  </div>
   );
 };
 

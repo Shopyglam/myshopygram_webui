@@ -13,6 +13,7 @@ export default function LeftNavigation(prop: any) {
     console.log(prop);
     const [value, setValue] = useState('recents');
     const handleChange = (newValue: any) => {
+        
         setValue(newValue);
     };
     return (
