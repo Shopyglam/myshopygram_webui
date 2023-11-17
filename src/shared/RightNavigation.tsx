@@ -5,11 +5,11 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import { Box, Drawer, Typography } from '@mui/material';
 import styles from '../shared/LeftNavigations.module.css'
-export default function RightNavigation(prop: any) {
+export default function RightNavigation() {
   return (
     <div>
       <Drawer className={styles.mobileDrawer} variant="permanent" anchor="right">
-        <Box>
+        <Box sx={{ width: 320 }}>
           <Typography className='mt-2 text-center'>
             Suggested for you
           </Typography>
