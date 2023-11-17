@@ -1,10 +1,9 @@
-import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
+import { TextFieldVariants } from "@mui/material/TextField";
 
 
 interface DynamicInputProps {
   text?: string;
-  // onClick?: () => void;
   variant?: 'text' | 'outlined' | 'contained';
   size?: 'small' | 'medium' | 'large';
   className?:string;
