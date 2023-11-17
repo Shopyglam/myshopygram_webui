@@ -6,13 +6,12 @@ import Typography from "@mui/material/Typography";
 import { Button, CardActionArea, CardActions } from "@mui/material";
 
 interface DynamicCardProps {
-  // text?: string;
-  // onClick?: () => void;
+  onClick?: () => void;
   color?: 'inherit' | 'primary' | 'secondary';
   variant?: 'h5' | 'body2';
-  // size?: 'small' | 'medium' | 'large';
-  // disabled?: boolean;
+  size?: 'small' | 'medium' | 'large';
   className?:string;
+  content?:string
 }
 
 export default function Cards(props:DynamicCardProps) {
@@ -22,13 +21,9 @@ export default function Cards(props:DynamicCardProps) {
       <Card className={props.className} color={props.color}>
         <CardActionArea >
           <CardContent>
-            {/* <Typography gutterBottom variant="h5" component="div"> */}
             <h1> Lizard </h1>
-              
-            {/* </Typography> */}
             <Typography variant={props.variant}>
-              Lizards are a widespread group of squamate reptiles, with over
-              6,000 species, ranging across all continents except Antarctica
+             {props.content}
             </Typography>
           </CardContent>
         </CardActionArea>
