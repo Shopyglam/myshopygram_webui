@@ -1,19 +1,35 @@
 import { InputAdornment } from "@mui/material"
 import styles from '../login/style.module.css'
 import Otps from "./otp";
-import React,{useState} from "react";
+import React,{ChangeEvent, useState} from "react";
 import { MSButton } from "../../component/button";
 import Inputs from "../../component/input";
 import indiaFlag from '../../public/icons/indiaFlag.png'
 import ShopygramIcon from '../../public/icons/shopygram 1.png'
+import { validateNumberLimit, validateOnlyNumbers, validateRequiredField } from "../../helpers/formValidation";
 
 export default function Logins() {
   const [otpValue, setModalOpen] = useState(false);
+  const [phonenumber, setPhoneNumber] = useState('');
+  const [phoneNumberTouched, setPhoneNumberTouched] = useState(false);
+  const [errors, setErrors] = useState({
+    phonenumber: '',
+  });
   const closeModal = () => {
     setModalOpen(false);
   };
 function sendOtp(){
   setModalOpen(true);
+}
+const inputValue=(e: ChangeEvent<HTMLInputElement>,limit:number)=> {
+  setPhoneNumber(e.target.value);
+  setPhoneNumberTouched(true);
+  const inputValue = e.target.value;
+  const phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
+  setErrors((prevErrors) => ({
+    ...prevErrors,
+    phonenumber: phoneError 
+  }));
 }
   return (
     <>
@@ -31,14 +47,15 @@ function sendOtp(){
         InputProps={{
           startAdornment: <InputAdornment position="start"><img src={indiaFlag.src} alt="indiaFlag" height= "30px" width= '30px' className="m-0 p-0"/> &nbsp; +91 &nbsp; </InputAdornment>,
         }}
-
+        onChange={(e: ChangeEvent<HTMLInputElement>) => inputValue(e,10)}
       />
+      {phoneNumberTouched && errors.phonenumber && <p className='msRedColor mb-3'>{errors.phonenumber}</p>}
       <MSButton
         size="large"
         color="msSecondaryBgColor"
         text="Next"
         onClick={sendOtp}
-        // className="w-full h-59 rounded-full bg-[#385F69]"
+        className="w-full h-59 rounded-full mt-5"
       />
       <Otps open={otpValue} onClose={closeModal} />
       <p className={styles.textContain}>

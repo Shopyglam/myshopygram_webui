@@ -28,7 +28,7 @@ interface LayoutProps {
   showSidebars?: boolean;
 }
 
-const Layout: React.FC<LayoutProps> = ({ showSidebars = true , children}) => {
+const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   const tabData = [
     {
       value: 'Home',

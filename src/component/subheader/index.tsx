@@ -10,8 +10,8 @@ interface HeaderProps {
 
 const SubHeader: React.FC<HeaderProps> = ({ title, onBackClick }: HeaderProps) => {
     return (
-        <AppBar className='w-full fixed'>
-            <Toolbar className='bg-white text-black px-4'>
+        <AppBar>
+            <Toolbar className='bg-white text-black '>
                 <IconButton edge="start" color="inherit" onClick={onBackClick}>
                     <ChevronLeftIcon />
                 </IconButton>
