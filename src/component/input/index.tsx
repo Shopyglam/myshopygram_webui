@@ -1,30 +1,33 @@
 // components/DynamicInput.tsx
+
 import React from 'react';
-import { TextField, Typography } from '@material-ui/core';
+import TextField from '@mui/material/TextField';
 
 interface DynamicInputProps {
-  name: string;
   label: string;
+  placeholder?: string;
   value: string;
-  error: string | undefined;
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange: (value: string) => void;
 }
 
-const Inputs: React.FC<DynamicInputProps> = ({ name, label, value, error, onChange }) => {
+const Input: React.FC<DynamicInputProps> = ({
+  label,
+  placeholder,
+  value,
+  onChange,
+}) => {
   return (
-    <div style={{ marginBottom: '1rem' }}>
-      <TextField
-        fullWidth
-        id={name}
-        name={name}
-        label={label}
-        value={value}
-        onChange={onChange}
-        error={Boolean(error)}
-        helperText={error}
-      />
-    </div>
+    <TextField
+      label={label}
+      placeholder={placeholder}
+      variant="outlined"
+      fullWidth
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    />
   );
 };
 
-export default Inputs;
+export default Input;
+
+

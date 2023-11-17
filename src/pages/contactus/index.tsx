@@ -17,12 +17,12 @@ import Grid from "@mui/material/Grid";
 import {
   validateEmail,
   validateMessage,
-  validatePhoneNumber,
+  validateOnlyNumbers,
   validateRequiredField,
 } from "../../helpers/formValidation";
 import { useState } from "react";
 import { FormControl } from "@mui/material";
-import Inputs from "../../component/Input";
+import Input from "../../component/Input";
 
 const Form: React.FC = () => {
   const router = useRouter();
@@ -54,7 +54,7 @@ const Form: React.FC = () => {
       errorMessage = validateRequiredField(value);
     }
     if (key === "phone") {
-      errorMessage = validatePhoneNumber(value);
+      errorMessage = validateOnlyNumbers(value);
     }
     if (key === "email") {
       errorMessage = validateEmail(value);

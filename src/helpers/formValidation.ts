@@ -40,17 +40,6 @@ export const validateRequiredField = (field: string) => {
     return '';
   };
 
-  export const validatePhoneNumber = (phone: string): string => {
-    const isValidLength = phone.length <= 10; 
-    const isValidFormat = /^\d{0,10}$/.test(phone); 
-    if (!isValidLength) {
-        return "Phone number must be exactly 10 digits";
-    }
-    if (!isValidFormat) {
-        return ""; 
-    }
-    return ""; 
-};
 
 
 
