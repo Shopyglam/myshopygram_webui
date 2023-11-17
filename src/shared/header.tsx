@@ -8,7 +8,7 @@ import Badge from "@mui/material/Badge";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
 import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
-import IconButtons from '../component/Icon-Button';
+import IconButtons from '../component/icon-button';
 
 export default function Header() {
   return (

@@ -37,12 +37,20 @@
   .subButton {
     margin-top: 10px;
     text-align: center;
-    width: 95%;
-  
+    width: 100%;
+    background-color: #007bb5;
   }
   .inputField {
     margin: 10px 0px;
     height: 10px;
     border-radius: 50px !important;
   }
-  
+  .dashboard{
+    width: 500px;
+    margin: auto;
+    margin-top: 70px;
+  }
+  .input{
+    width: 100%;
+    margin: auto;
+  }

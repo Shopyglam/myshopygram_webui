@@ -8,25 +8,29 @@ import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlin
 import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
 import IconButtons from '../icon-button/index';
 
-export default function Header(props:any) {
+export default function Header(props: any) {
   return (
     <div className='headerColor' >
-      { <Box sx={{ flexGrow: 1,display: { xs: "block", sm: "block",lg:"none" } }} >
-          <Toolbar>
-            <Typography
-              variant="h6"
-              noWrap
-              component="div"
-            >
-              <img src={props.logo} className={style.logo} alt="logo" />
-            </Typography>
+      {<Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block", lg: "none" } }} >
+        <Toolbar>
+          <Typography
+            variant="h6"
+            noWrap
+            component="div"
+          >
+            <img src={props.logo} className={style.logo} alt="logo" />
+          </Typography>
 
-            <Box sx={{ flexGrow: 1 }} />
+          {/* <Box sx={{ flexGrow: 1 }} />
             {props.headerData.map((x:any)=>(
               <IconButtons icons={x.unselectedIcon}  key={x.value}/>
-            ))}
-          </Toolbar>
-      </Box> }
+            ))} */}
+          <Box sx={{ flexGrow: 1 }} />
+          {(props.headerData ?? []).map((x: any) => (
+            <IconButtons icons={x.unselectedIcon} key={x.value} />
+          ))}
+        </Toolbar>
+      </Box>}
     </div>
   );
 }

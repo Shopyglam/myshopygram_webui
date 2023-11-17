@@ -1,29 +1,36 @@
-import AutoCompletes from "../component/AutoComplete";
-import Badges from "../component/Badge";
-import {MSButton} from "../component/Button";
-import ButtonGroups from "../component/ButtonGroup";
-import Cards from "../component/Card";
-import CheckBoxs from "../component/Checkbox";
-import Chips from "../component/Chip";
-import { DialogAlerts, FormDialog } from "../component/Dialogs";
-import Dropdowns from "../component/Dropdown";
-import IconButtons from "../component/Icon-Button";
-import Inputs from "../component/Input";
-import RadioButtons from "../component/RadioButtonsGroup";
-import Textareas from "../component/Textarea";
+import { MSButton } from "../component/button";
+import Cards from "../component/card";
+import CheckBoxs from "../component/checkbox";
+import { DialogAlerts, FormDialog } from "../component/dialog";
+import Dropdowns from "../component/dropdown";
+import IconButtons from "../component/icon-button";
+import Inputs from "../component/input";
+import StoryList from "../component/story";
+import PostTypeSegment from "../component/tabs";
+import Textareas from "../component/textarea";
 import Header from "../shared/header"
 
 
+let storydata = [
+  { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name1', count: 1 },
+  { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name2', count: 2 },
+  { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name3', count: 3 },
+  { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name4', count: 4 },
+]
 const Home2: React.FC = () => {
   return (
-    <div  className="top">
+    <div className="top">
       Home Page working!!
       {/* <Inputs placeholder="name" width="100%" label="name" /> */}
       {/* <MSButton
         size="small"
         variant="contained"
         color="primary" text={"Button"} onClick={() => { }}  /> */}
-        <MSButton text="Fareed"/>
+      {/* <MSButton />
+        <CheckBoxs
+         label={"CheckBox"}
+         color="secondary"
+         /> */}
       {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
       <ButtonGroups
         variant="contained"
@@ -58,6 +65,8 @@ const Home2: React.FC = () => {
         lastName="Enter Last Name"
       />
       <RadioButtons /> */}
+      <PostTypeSegment />
+      <StoryList storydata={storydata} />
     </div>
   );
 };
