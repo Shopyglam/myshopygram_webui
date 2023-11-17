@@ -90,10 +90,10 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox, { CheckboxProps } from '@mui/material/Checkbox';
 import { SvgIconProps } from '@mui/material/SvgIcon';
 
-interface Checkbox extends CheckboxProps {
-  label: string;
+interface Checkbox {
+  label?: string;
   size?: 'small' | 'medium';
-  color?: 'primary' | 'secondary';
+  color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
   icon?: React.ReactElement<SvgIconProps>;
   required?: boolean;
   defaultChecked?: boolean;
@@ -103,7 +103,7 @@ interface Checkbox extends CheckboxProps {
 const DynamicCheckbox: React.FC<Checkbox> = ({
   label,
   size = 'medium',
-  color = 'primary',
+  color = 'msPrimaryBgColor',
   icon,
   required = false,
   defaultChecked = true,
@@ -128,7 +128,7 @@ const DynamicCheckbox: React.FC<Checkbox> = ({
           onChange={handleChange}
           icon={icon}
           checkedIcon={icon}
-          color={color}
+          className={`${color} !important`}
           size={size}
           disabled={disabled}
         />

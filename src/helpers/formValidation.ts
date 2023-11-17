@@ -15,6 +15,16 @@ export const validateEmail = (email: string): string => {
   return '';
 };
 
+export const validatePhoneNumber = (phone:number) => {
+    const phoneString = phone.toString(); // Convert to a string for validation
+    if (!phoneString) {
+        return 'Phone number is required.';
+    } else if (!/^\d{10}$/.test(phoneString)) {
+        return 'Invalid phone number. Please enter a 10-digit number without spaces or special characters.';
+    }
+    return '';
+};
+
 
 export const validateOnlyNumbers = (field: string) => {
   if (!/^\d+$/.test(field)) {
@@ -23,9 +33,9 @@ export const validateOnlyNumbers = (field: string) => {
   return '';
 };
 
-export const validateCharacters = (field: string) => {
+export const validateCharactersLimit = (field: string, limit: number) => {
   if (!/^\d$/.test(field)) {
-    return 'Invalid. Only a 4-digit number is allowed.';
+    return `Invalid. Max ${limit} character are allowed.`;
   }
   return '';
 };
@@ -38,15 +48,10 @@ export const validateCharactersAllowed = (field: string) => {
   return '';
 };
 
-export const validateCharacterLimit = (inputValue: any):string => {
-  if (inputValue.length > 10) {
-    return "Exceeded 10 character limit";
+
+export const validateNumberLimit = (inputValue: any, limit: number): string => {
+  if (inputValue.length > limit) {
+    return `Invalid. Only a ${limit}-digit number are allowed.`;
   }
-  return "";
+  return '';
 };
-
-
-//characterLimit(300)
-//allowred maximum 300 characters
-//only number is allowed
-//only 4 digit number is allowed
