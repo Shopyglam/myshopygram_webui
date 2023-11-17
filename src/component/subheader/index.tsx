@@ -22,5 +22,4 @@ const SubHeader: React.FC<HeaderProps> = ({ title, onBackClick }: HeaderProps) =
         </AppBar>
     );
 };
-
 export default SubHeader;
