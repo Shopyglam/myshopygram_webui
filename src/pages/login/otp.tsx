@@ -11,10 +11,15 @@ import IconButton from '@mui/material/IconButton';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import Typography from '@mui/material/Typography';
 
-export default function Otps(props:any) {
+interface otpDynamicData{
+  open ?:boolean ;
+  onClose ?: () => void;
+}
+export default function Otps(props:otpDynamicData) {
+  
     const rootRef = React.useRef<HTMLDivElement>(null);
     const [otp, setOtp] = useState('');
-    const handleOtpChange = (otp:any) => {
+    const handleOtpChange = (otp:string) => {
         setOtp(otp);
       };
       const handleSubmit = () => {
@@ -24,7 +29,7 @@ export default function Otps(props:any) {
     return (
         <div >
       <Modal
-        open={props.open}
+        open={props.open ?? false}
         aria-labelledby="server-modal-title"
         aria-describedby="server-modal-description"
         sx={{

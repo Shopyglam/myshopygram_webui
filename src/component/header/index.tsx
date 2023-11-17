@@ -8,6 +8,11 @@ interface HeaderProps {
   logo: string; // Assuming logo is a string, replace with the correct type
   headerData:any;
 }
+interface HeaderData {
+  value: string;
+  selectedIcon: React.ReactNode;
+  unselectedIcon: React.ReactNode;
+}
 
 export default function Header(props:HeaderProps) {
   return (
@@ -23,7 +28,7 @@ export default function Header(props:HeaderProps) {
             </Typography>
 
             <Box sx={{ flexGrow: 1 }} />
-            {props.headerData.map((x:any)=>(
+            {props.headerData.map((x:HeaderData)=>(
               <IconButtons iconName={x.unselectedIcon}  key={x.value}/>
             ))}
           </Toolbar>

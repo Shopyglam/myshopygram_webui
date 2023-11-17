@@ -10,16 +10,23 @@ interface DynamicImageProps{
     imagesList:any
 }
 
+interface imagesListdata{
+  id?:number;
+  img?:any;
+  title?:string
+}
+
 export default function MasonryImageList({imagesList=[]}:DynamicImageProps) {
-  const [viewportWidth, setViewportWidth] = useState<any>();
+  const [viewportWidth, setViewportWidth] = useState<number>();
   useEffect(() => {
         setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
-  const columns = viewportWidth < 768 ? 2 :  3 ;
+  const columns = viewportWidth ?? window.innerWidth < 768 ? 2 : 3;
+
   return (
       <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
      
-        {imagesList.map((item:any) => (
+        {imagesList.map((item:imagesListdata) => (
           <ImageListItem key={item.id} >
 
                <div className='p-0 shadow-none'>
