@@ -10,7 +10,7 @@ interface DynamicInputProps {
   className?:string;
   placeholder?:string;
   type?:string;
-  InputProps?:string
+  InputProps?:{}
 }
 export default function Inputs <DynamicInputProps>({text='button' ,variant='medium',size='' , className='' , placeholder='name',type='text',InputProps={}}) {
   

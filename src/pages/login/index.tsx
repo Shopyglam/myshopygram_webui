@@ -31,17 +31,17 @@ function sendOtp(){
         InputProps={{
           startAdornment: <InputAdornment position="start"><img src={indiaFlag.src} alt="indiaFlag" height= "30px" width= '30px' className="m-0 p-0"/> &nbsp; +91 &nbsp; </InputAdornment>,
         }}
-        
+
       />
       <MSButton
         size="large"
         color="msSecondaryBgColor"
         text="Next"
         onClick={sendOtp}
-        className="w-full h-59 rounded-full bg-[#385F69]"
-              />
-        <Otps open={otpValue} onClose={closeModal}/>
-       <p className={styles.textContain}>
+        // className="w-full h-59 rounded-full bg-[#385F69]"
+      />
+      <Otps open={otpValue} onClose={closeModal} />
+      <p className={styles.textContain}>
         By entering your number your're agreeing to our <br />
         <a id={styles.link} href="/">
           &nbsp;Terms of Service&nbsp;

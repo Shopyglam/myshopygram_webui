@@ -5,22 +5,28 @@ import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import { Button, CardActionArea, CardActions } from "@mui/material";
 
-export default function Cards() {
+interface DynamicCardProps {
+  // text?: string;
+  // onClick?: () => void;
+  color?: 'inherit' | 'primary' | 'secondary';
+  variant?: 'h5' | 'body2';
+  // size?: 'small' | 'medium' | 'large';
+  // disabled?: boolean;
+  className?:string;
+}
+
+export default function Cards(props:DynamicCardProps) {
+  
   return (
     <>
-      <Card sx={{ maxWidth: 345 }}>
-        <CardActionArea>
-          <CardMedia
-            component="img"
-            height="140"
-            image="/static/images/cards/contemplative-reptile.jpg"
-            alt="green iguana"
-          />
+      <Card className={props.className} color={props.color}>
+        <CardActionArea >
           <CardContent>
-            <Typography gutterBottom variant="h5" component="div">
-              Lizard
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
+            {/* <Typography gutterBottom variant="h5" component="div"> */}
+            <h1> Lizard </h1>
+              
+            {/* </Typography> */}
+            <Typography variant={props.variant}>
               Lizards are a widespread group of squamate reptiles, with over
               6,000 species, ranging across all continents except Antarctica
             </Typography>
