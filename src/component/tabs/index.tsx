@@ -3,8 +3,8 @@ import { Tab, Tabs } from '@mui/material';
 import styles from '../tabs/style.module.css'
 
 const PostTypeSegment = (  ) => {
-const [postType, setPostType]:any = useState(1); 
-const handlePostTypeChange = (e:any,newValue:any) => {
+const [postType, setPostType] = useState(1); 
+const handlePostTypeChange = (e:React.SyntheticEvent<Element, Event>,newValue:number) => {
   setPostType(newValue);
 };
 const tabStyle = {

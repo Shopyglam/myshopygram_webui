@@ -1,7 +1,7 @@
 import React, { ReactNode, MouseEvent } from 'react';
 import { AppBar, Toolbar, IconButton, Typography } from '@mui/material';
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import style  from './style.module.css';
+import styles  from './style.module.css';
 
 interface HeaderProps {
     title: string;                    // title is required field
@@ -24,3 +24,5 @@ const SubHeader: React.FC<HeaderProps> = ({ title, onBackClick }: HeaderProps) =
 };
 
 export default SubHeader;
+
+
