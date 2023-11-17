@@ -10,9 +10,8 @@ import {
 import styles from '../shared/LeftNavigations.module.css'
 
 export default function LeftNavigation(prop: any) {
-  console.log(prop);
   const [value, setValue] = useState('recents');
-  const handleChange = (newValue: any) => {
+  const handleChange = (newValue:string) => {
     setValue(newValue);
   };
   return (
