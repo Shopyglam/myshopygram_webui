@@ -5,22 +5,22 @@ import CircularProgress from '@mui/material/CircularProgress';
 interface DynamicButtonLoderProps {
   text?: string;
   onClick?: () => void;
-  color?: 'msPrimaryBgColor' | 'msSecondaryBgColor' | any;
+  color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
   variant?: 'text' | 'outlined' | 'contained';
   size?: 'small' | 'medium' | 'large';
   disabled?: boolean;
-  loderSize:number;
+  loderSize?:number;
 }
 export default function LoadingButtons(props:DynamicButtonLoderProps){
     return (
        <>
         <Button
         variant={props.variant}
-        color={props.color}
+        className={`${props.color} !important`}
         onClick={props.onClick}
         disabled={props.disabled}
       >
-        {props.disabled ? <CircularProgress size={props.loderSize} color={props.color} /> : '' } {props.text}
+        {props.disabled ? <CircularProgress size={props.loderSize} className={`${props.color} !important`} /> : '' } {props.text}
       </Button>
        </>
       );
