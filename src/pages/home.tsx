@@ -1,124 +1,72 @@
-// import * as React from 'react';
-import MasonryImageList from '../component/MasonryImageList'
-import StoryList from '../component/story';
-import React,{useState} from 'react';
-// import MasonryImageList from '../component/MasonryImageList'
-// import StoryList from '../component/story';
-import PostTypeSegment from '../component/tabs';
+import { MSButton } from "../component/button";
+import Cards from "../component/card";
+import CheckBoxs from "../component/checkbox";
+import Dropdowns from "../component/dropdown";
+import IconButtons from "../component/icon-button";
+import Inputs from "../component/input";
+import StoryList from "../component/story";
+import PostTypeSegment from "../component/tabs";
+import Textareas from "../component/textarea";
+import Header from "../component/header";
 
-const itemData = [
-  {
-    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp',
-    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp'
-  ],
-    title: 'Storage',
-    id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-{
-  img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-  'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-],
-  title: 'Storage',
-  id:10
-},
-  {
-    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-  ],
-    title: 'Storage',
-    id:10
-},
-  {
-    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-  ],
-    title: 'Candle',
-    id:11
-},
-  {
-    img: ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp',
-    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-    ,
-    'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp'
-  ],
-    title: 'Coffee table',
-    id:12
-},
-];
 
-let storydata=[
-    { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name1', count: 1 },
-    { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name2', count: 2 },
-   { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name3', count: 3 },
+let storydata = [
+  { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name1', count: 1 },
+  { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name2', count: 2 },
+  { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name3', count: 3 },
   { sellerImageUrl: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp', sellerName: 'Name4', count: 4 },
 ]
 const Home2: React.FC = () => {
-  const [loading, setLoading] = useState(false);
-
-  const handleClick = () => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 2000);
-  };
-
   return (
-    <>
-    <PostTypeSegment />
-    <StoryList storydata={storydata} />
-    <MasonryImageList imagesList={itemData}/>
-    {/* <StoryList storydata={storydata} />
-    <MasonryImageList imagesList={itemData}/> */}
-    </>
+    <div className="top">
+      Home Page working!!
+      {/* <Inputs placeholder="name" width="100%" label="name" /> */}
+      {/* <MSButton
+        size="small"
+        variant="contained"
+        color="primary" text={"Button"} onClick={() => { }}  /> */}
+      {/* <MSButton />
+        <CheckBoxs
+         label={"CheckBox"}
+         color="secondary"
+         /> */}
+      {/* <IconButtons size="sm" ariaLabel="delete" fontSize="" iconName="" />
+      <ButtonGroups
+        variant="contained"
+        ariaLabel="outlined primary button group"
+        size=""
+        color=""
+        orientation=""
+      /> */}
+      {/* <Textareas />
+      <Dropdowns />
+      <AutoCompletes />
+      <CheckBoxs />
+      <Cards />
+      <Badges
+        count="99" />
+      <Chips
+        label="Tags" />
+      <DialogAlerts
+        buttonLabel="Open alert dialog"
+        dialogTitle="Use Google's location service?"
+        dialogText="Let Google help apps determine location. This means sending anonymous location data to Google, even when no apps are running."
+        cancelButtonLabel="Disagree"
+        agreeButtonLabel="Agree"
+      />
+      <FormDialog
+        buttonLabel="Dialog Form"
+        DialogTitle="User Form"
+        DialogContentText="Please fill bellow form"
+        cancelButtonLabel="Cancel"
+        saveButtonLabel="Save"
+        firstName="Enter First Name"
+        lastName="Enter Last Name"
+      />
+      <RadioButtons /> */}
+      <PostTypeSegment />
+      <StoryList storydata={storydata} />
+    </div>
   );
 };
 
