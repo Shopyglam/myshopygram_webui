@@ -46,6 +46,7 @@ export default function LeftNavigation(prop: LeftNavigationData) {
         <List>
           {prop?.tabData?.map((tab: TabData) => (
             <ListItem
+              className="pb-3"
               key={tab.value}
               button
               selected={value === tab.value}
@@ -59,6 +60,7 @@ export default function LeftNavigation(prop: LeftNavigationData) {
           ))}
           {prop?.headerData?.map((tab: HeaderData) => (
             <ListItem
+              className="pb-3"
               key={tab.value}
               button
               selected={value === tab.value}
