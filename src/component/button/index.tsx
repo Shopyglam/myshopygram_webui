@@ -1,5 +1,6 @@
 import React from 'react';
-import Button from '@mui/material/Button';interface DynamicButtonProps {
+import Button from '@mui/material/Button';
+interface DynamicButtonProps {
   text?: string;
   onClick?: () => void;
   color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
@@ -11,5 +12,5 @@ import Button from '@mui/material/Button';interface DynamicButtonProps {
   return (
     <Button variant={variant} size={size} onClick={onClick} className={`${color} ${className} !important`}>
       {text}
-    </Button>  );
+    </Button>);
 };
