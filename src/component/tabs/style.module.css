@@ -14,3 +14,9 @@
     width: 100%;
     background: #cdcdcd !important;
   }
+  @media (min-width: 1200px) {
+    .tabsWidth{
+      width: 55%;
+      margin:0px 16.5% 0px 17.5%;
+    }
+  }
