@@ -21,8 +21,7 @@ export default function MasonryImageList({imagesList=[]}:DynamicImageProps) {
   useEffect(() => {
         setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
-  const columns = viewportWidth ?? window.innerWidth < 768 ? 2 : 3;
-
+  const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 3) : 3;
   return (
       <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
      
