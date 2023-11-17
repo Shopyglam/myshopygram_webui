@@ -5,7 +5,7 @@ import styles from '../login/style.module.css'
 import Otps from "./otp";
 import React, { useState } from "react";
 
-export default function Logins(props: any) {
+export default function Logins() {
   const [otpValue, setModalOpen] = useState(false);
   const closeModal = () => {
     setModalOpen(false);
