@@ -28,7 +28,7 @@ const ReturnRefundsPolicy: React.FC<Data> = () => {
     return (
         <>
             <SubHeader title='Return, Refunds And Replacement Policy' onBackClick={goBack} />
-            <div className='px-4 overflow-auto max-h-screen pt-20'>
+            <div>
                 {returnRefundsData.map((item, index) => (
                     <div key={index} className='text-justify'>
                         <p className='mb-3 indent-8'>{item.introduction}</p>

@@ -31,22 +31,10 @@
 .fs-15 {
     font-size: 15px;
 }
-
-.layout {
-    display: flex;
-    width: 100%;
+.flex {
     justify-content: space-between;
-  }
-  
-  .left-sidebar,
-  .right-sidebar {
-    width: 200px;
-    padding: 40px;
-    border: 1px solid #ccc;
-  }
-  
-  .main {
-    flex-grow: 1;
-    padding: 16px;
-    border: 1px solid #ccc;
-  }
+}
+.center {
+    width: 72%;
+    padding-right: 40px;
+}
