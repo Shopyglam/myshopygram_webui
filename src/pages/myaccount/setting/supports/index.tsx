@@ -2,7 +2,6 @@ import { MSButton } from "../../../../component/button";
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import SubHeader from "../../../../component/subheader";
-import { goBack } from "../../../../helpers/utilityFunctions";
 import { useState } from "react";
 
 //className={styles.button}
@@ -18,7 +17,7 @@ const Support = () => {
   };
   return (
     <div >
-      <SubHeader title="Support" onBackClick={goBack}/>
+      <SubHeader title="Support"/>
       <div className="text-center">
         <h4 className="text-center font-semibold my-4">Generate Your Token here:</h4>
         <MSButton

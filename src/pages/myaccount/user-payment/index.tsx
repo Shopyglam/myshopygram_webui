@@ -1,5 +1,4 @@
 import React from 'react';
-import { goBack } from '../../../helpers/utilityFunctions';
 import SubHeader from '../../../component/subheader';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
@@ -17,7 +16,7 @@ const goToOrderDetail = () => {
 const UserPayment = () => {
     return (
         <>
-            <SubHeader title='Payments' onBackClick={goBack} />
+            <SubHeader title='Payments'/>
             <Box sx={{ flexGrow: 1 }}>
                 <Grid container className='p-3' >
                     <Grid item xs={8} >

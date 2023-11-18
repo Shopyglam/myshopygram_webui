@@ -3,7 +3,6 @@ import SubHeader from "../../../../component/subheader";
 import faqData from "../../../../data/faqData.json"
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { goBack } from '../../../../helpers/utilityFunctions';
 
 type DataItem = {
     points: string;
@@ -18,7 +17,7 @@ interface Data {
 const FaqPage: React.FC<Data> = () => {
     return (
         <>
-            <SubHeader title='FAQ' onBackClick={goBack} />       
+            <SubHeader title='FAQ'/>       
             <div className='overflow-auto max-h-screen py-20'>
                 <div className='flex justify-center'>                 
                     <img src="../../" alt="shopygram"/>
