@@ -1,6 +1,6 @@
 import React from 'react';
-import returnRefundsData from '../../data/returnRefundsPolicy.json';
-import SubHeader from '../../component/subheader';
+import returnRefundsData from '../../../../data/returnRefundsPolicy.json';
+import SubHeader from '../../../../component/subheader';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -8,7 +8,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import styles from './style.module.css'
-import { goBack } from '../../helpers/utilityFunctions';
+import { goBack } from '../../../../helpers/utilityFunctions';
 
 type DataItem = {
     introduction: string;
