@@ -60,7 +60,7 @@ export default function MyAccount() {
                 router.push("/myaccount/aboutus");
                 break;
             case 'Contact Us':
-                router.push("/myaccount/contactus");   // pending page 
+                router.push("/myaccount/contactus"); 
                 break;
             default:
         }

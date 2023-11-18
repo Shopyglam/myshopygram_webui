@@ -1,8 +1,8 @@
 import { ChangeEvent, useState } from 'react';
-import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers, validateCharactersLimit } from '../../helpers/formValidation';
+import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers, validateCharactersLimit } from '../../../helpers/formValidation';
 import TextField from '@mui/material/TextField';
 import styles from "./style.module.css"
-import Textarea from '../../component/textarea';
+import Textarea from '../../../component/textarea';
 
 const YourComponent = () => {
   const [name, setName] = useState('');
