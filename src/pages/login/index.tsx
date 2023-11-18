@@ -58,7 +58,7 @@ function sendOtp(){
         color="msSecondaryBgColor"
         text="Next"
         onClick={sendOtp}
-        className="w-full h-59 rounded-full mt-5"
+        className="w-full h-59 rounded-full mt-4"
       />
       <Otps open={otpValue} onClose={closeModal} />
       <p className={styles.textContain}>
