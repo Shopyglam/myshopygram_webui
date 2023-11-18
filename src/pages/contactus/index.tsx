@@ -300,14 +300,14 @@ const YourComponent = () => {
 
         <form onSubmit={handleFormSubmit} className={styles.dashboard}>
           <Inputs
-            type='text'
+            type="text"
             label="Name"
             onChange={(e: ChangeEvent<HTMLInputElement>) => handleNameChange(e, 10)}
             className={styles.input}
+            required
           />
-
-          {nameTouched && errors.name && <p className='msRedColor'>{errors.name}</p>}
-
+          {nameTouched && errors.name && <p className="msRedColor">{errors.name}</p>}
+          <br /><br />
           <Inputs
             label="Phone Number"
             onChange={(e: ChangeEvent<HTMLInputElement>) => handlePhoneNumberChange(e, 10)}
@@ -315,6 +315,7 @@ const YourComponent = () => {
             className={styles.input}
           />
           {phoneNumberTouched && errors.phonenumber && <p className='msRedColor'>{errors.phonenumber}</p>}
+          <br /><br />
           <Inputs
             type="email"
             label="Email"
@@ -323,12 +324,13 @@ const YourComponent = () => {
             className={styles.input}
           />
           {emailTouched && errors.email && <p className='msRedColor'>{errors.email}</p>}
-
+          <br /><br />
           <Inputs
             label="Message"
             onChange={handleMessageChange}
             className={styles.input}
           />
+          <br /><br />
           <Button
             variant="contained"
             type="submit"

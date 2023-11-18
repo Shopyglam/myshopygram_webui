@@ -31,43 +31,45 @@
 // export default Input;
 // DynamicInput.tsx
 
-import { TextField } from '@mui/material';
-import React, { ChangeEvent } from 'react';
+import TextField from '@mui/material/TextField';
+import InputLabel from '@mui/material/InputLabel';
 
 interface InputWithTextProps {
-    type?:string;
-    label?: string; 
-    value?: string; 
-    className?:string;
+    type?: string;
+    label?: string;
+    value?: string;
+    className?: string;
     required?: boolean;
     defaultValue?: string;
-    onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+    onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
     validate?: boolean;
 }
 
 const Inputs: React.FC<InputWithTextProps> = ({
     type,
-    label, 
-    value, 
+    label,
+    value,
     className,
     required = false,
     defaultValue,
-    onChange,
+    onChange = () => {},
     validate = false,
 }) => {
     return (
         <div>
-            {label && <label className="text-xs">{label}</label>}
             <div>
                 <TextField
                     className={className}
-                    id="inline-full-name"
-                    type="text"
+                    id="outlined-basic"
+                    label={label} 
+                    variant="outlined"
+                    type={type}
                     onChange={onChange}
-                    required
+                    required={required}
+                    defaultValue={defaultValue}
                 />
             </div>
-            {value && <div className="text-sm">{value}</div>} {/* Add value */}
+            {value && <div className="text-sm">{value}</div>}
         </div>
     );
 };
