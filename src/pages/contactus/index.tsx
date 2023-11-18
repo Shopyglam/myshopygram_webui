@@ -287,7 +287,7 @@ const YourComponent = () => {
   return (
     <>
       <nav className="header-nav">
-        <Header title=" Contact-us" onBackClick={handleBackClick} />
+        {/* <Header title=" Contact-us" onBackClick={handleBackClick} /> */}
       </nav>
       <div className="py-0 px-5">
         <div className="text-center m-2">
@@ -310,7 +310,6 @@ const YourComponent = () => {
           {nameTouched && errors.name && <p className='msRedColor'>{errors.name}</p>}
           <br /><br />
           <TextField
-            // type='number'
             label="Phone Number"
             value={phonenumber}
             onChange={(e: ChangeEvent<HTMLInputElement>) => handlePhoneNumberChange(e, 10)}

@@ -1,14 +1,13 @@
 import { MSButton } from "../component/button";
 import Cards from "../component/card";
 import CheckBoxs from "../component/checkbox";
-import { DialogAlerts, FormDialog } from "../component/dialog";
 import Dropdowns from "../component/dropdown";
 import IconButtons from "../component/icon-button";
 import Inputs from "../component/input";
 import StoryList from "../component/story";
 import PostTypeSegment from "../component/tabs";
 import Textareas from "../component/textarea";
-import Header from "../shared/header"
+import Header from "../component/header";
 
 
 let storydata = [
