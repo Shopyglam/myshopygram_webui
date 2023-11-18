@@ -11,10 +11,12 @@ interface DynamicInputProps {
   placeholder?: string;
   type?: string;
   InputProps?: {};
+  label?:string;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 }
 export default function Inputs({
   className = "",
+  label="name",
   placeholder = "name",
   type = "text",
   InputProps = {},
@@ -27,6 +29,7 @@ export default function Inputs({
       InputProps={{ ...InputProps,className:styles.textFieldStyles }}
       placeholder={placeholder}
       onChange={onChange}
+      label={label}
     />
   );
 }
