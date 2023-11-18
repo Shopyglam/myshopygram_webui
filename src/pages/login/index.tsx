@@ -8,6 +8,7 @@ import indiaFlag from '../../public/icons/indiaFlag.png'
 import ShopygramIcon from '../../public/icons/shopygram 1.png'
 import { validateNumberLimit, validateOnlyNumbers, validateRequiredField } from "../../helpers/formValidation";
 
+let phoneError:string;
 export default function Logins() {
   const [otpValue, setModalOpen] = useState(false);
   const [phonenumber, setPhoneNumber] = useState('');
@@ -15,21 +16,23 @@ export default function Logins() {
   const [errors, setErrors] = useState({
     phonenumber: '',
   });
-  const closeModal = () => {
-    setModalOpen(false);
+    const closeModal = () => {
+              setModalOpen(false);
   };
-function sendOtp(){
-  setModalOpen(true);
-}
 const inputValue=(e: ChangeEvent<HTMLInputElement>,limit:number)=> {
   setPhoneNumber(e.target.value);
   setPhoneNumberTouched(true);
   const inputValue = e.target.value;
-  const phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
+   phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(inputValue) || validateOnlyNumbers(inputValue);
   setErrors((prevErrors) => ({
     ...prevErrors,
     phonenumber: phoneError 
   }));
+}
+function sendOtp(){
+  if (!phoneError && phonenumber) {
+  setModalOpen(true);
+  }
 }
   return (
     <>
