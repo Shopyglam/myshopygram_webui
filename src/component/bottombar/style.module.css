@@ -1,5 +1,7 @@
 .footerMain{
     bottom: 0px;
+    position: fixed;
+    width: 100%;
 }
 .iconSize{
     font-size: 32px;
