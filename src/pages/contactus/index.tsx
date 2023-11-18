@@ -211,9 +211,7 @@
 
 import { ChangeEvent, useState } from 'react';
 import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers, validateCharactersLimit } from '../../helpers/formValidation';
-import TextField from '@mui/material/TextField';
 import styles from "./style.module.css"
-import Header from "../../component/header";
 import router from 'next/router';
 import { MYACCOUNT } from '../../core/routes';
 import Grid from "@mui/material/Grid";
@@ -226,8 +224,9 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import HelpSharpIcon from "@mui/icons-material/HelpSharp";
 import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
-import Textarea from '../../component/textarea';
-import Input from '../../component/input';
+import Inputs from '../../component/input';
+import Textareas from '../../component/textarea';
+import { TextField } from '@mui/material';
 
 const YourComponent = () => {
   const [name, setName] = useState('');
@@ -279,15 +278,17 @@ const YourComponent = () => {
     }));
   };
 
+  const handleMessageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    //Enter Message Validation Here.......
+  }
+
   const handleFormSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-
   };
 
   return (
     <>
       <nav className="header-nav">
-        {/* <Header title=" Contact-us" onBackClick={handleBackClick} /> */}
       </nav>
       <div className="py-0 px-5">
         <div className="text-center m-2">
@@ -298,44 +299,36 @@ const YourComponent = () => {
         </div>
 
         <form onSubmit={handleFormSubmit} className={styles.dashboard}>
-          <TextField
+          <Inputs
             type='text'
             label="Name"
-            value={name}
             onChange={(e: ChangeEvent<HTMLInputElement>) => handleNameChange(e, 10)}
-            required
             className={styles.input}
           />
-          
+
           {nameTouched && errors.name && <p className='msRedColor'>{errors.name}</p>}
-          <br /><br />
-          <TextField
+
+          <Inputs
             label="Phone Number"
-            value={phonenumber}
             onChange={(e: ChangeEvent<HTMLInputElement>) => handlePhoneNumberChange(e, 10)}
             required
             className={styles.input}
           />
           {phoneNumberTouched && errors.phonenumber && <p className='msRedColor'>{errors.phonenumber}</p>}
-          <br /><br />
-          <TextField
+          <Inputs
             type="email"
             label="Email"
-            value={email}
             onChange={handleEmailChange}
             required
             className={styles.input}
           />
           {emailTouched && errors.email && <p className='msRedColor'>{errors.email}</p>}
-          <br /><br />
-          <TextField
+
+          <Inputs
             label="Message"
-            value={message}
-            multiline
+            onChange={handleMessageChange}
             className={styles.input}
-            fullWidth
           />
-          <br /><br />
           <Button
             variant="contained"
             type="submit"
