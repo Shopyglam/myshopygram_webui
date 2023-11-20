@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ChangeEvent } from "react";
 import { Container } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
@@ -8,6 +8,7 @@ import Header from "../../../component/subheader/index";
 import Inputs from "../../../component/input";
 
 import {
+  validateCharactersAllowed,
   //   validateusername,
   //   validateshopname,
   //   validateFirstName,
@@ -19,6 +20,7 @@ import {
 import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
+import Textareas from "../../../component/textarea";
 
 export default function SellerRegistration() {
   const router = useRouter();
@@ -50,49 +52,35 @@ export default function SellerRegistration() {
     router.back();
   };
   const handleInputChange = (key: string, value: any) => {
-    console.log(formData);
     setUserNameTouched(true);
     setFormData((prevData) => ({ ...prevData, [key]: value }));
     let errorMessage = "";
 
-    if (key === "firstname") {
-      //     errorMessage = validateFirstName(value);
-      errorMessage = validateRequiredField(value);
-    }
     if (key === "username") {
-      //     errorMessage = validateusername(value);
-      errorMessage = validateRequiredField(value);
+      errorMessage = validateRequiredField(value) || validateCharactersAllowed(value);
     }
     if (key === "shopname") {
-      //     errorMessage = validateshopname(value);
-      errorMessage = validateRequiredField(value);
+      errorMessage = validateRequiredField(value) || validateCharactersAllowed(value);
     }
     if (key === "Address") {
-      //     errorMessage = validateAddress(value);
       errorMessage = validateRequiredField(value);
     }
     if (key === "Road") {
-      //     errorMessage = validateRoad(value);
       errorMessage = validateRequiredField(value);
     }
     if (key === "Area") {
-      //     errorMessage = validateAddress(value);
       errorMessage = validateRequiredField(value);
     }
     if (key === "Pincode") {
-      //     errorMessage = validatePincode(value);
       errorMessage = validateRequiredField(value);
     }
     if (key === "state") {
-      //     //   errorMessage = validateFirstName(value);
       errorMessage = validateRequiredField(value);
     }
     if (key === "city") {
-      //     errorMessage = validateFirstName(value);
       errorMessage = validateRequiredField(value);
     }
     if (key === "message") {
-      //     errorMessage = validateFirstName(value);
       errorMessage = validateRequiredField(value);
     }
     setFormErrors({ ...formErrors, [key]: errorMessage });
@@ -100,7 +88,7 @@ export default function SellerRegistration() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData) {
-      console.log("Form", formData);
+      // console.log("Form", formData);
     }
   };
   return (
@@ -136,13 +124,16 @@ export default function SellerRegistration() {
             <p className="msRedColor">{formErrors.shopname}</p>
           )}
           <br />
-          <Inputs
+          {/* <Inputs
             label="shop description*"
             // rows={3}
             className={styles.field}
             onChange={(e) => handleInputChange("message", e.target.value)}
             variant="outlined"
-          />
+          /> */}
+           <Textareas rows={3} label="shop description*" 
+           className={`w-full rounded-full`} 
+           onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange("message", e.target.value)}/>
           {userNameTouched && formErrors.message && (
             <p className="msRedColor">{formErrors.message}</p>
           )}
