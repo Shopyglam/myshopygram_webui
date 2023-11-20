@@ -1,60 +1,23 @@
-"use client";
-import { Button, FormControl, FormHelperText } from "@mui/material";
-import TextField from "@mui/material/TextField";
-import React, { useState } from "react";
-import styles from "./sample.module.scss";
-import {
-  validateEmail,
-  validatePassword,
-  validateFirstName,
-  validateLastName,
-} from "../helpers/formValidation";
 
-const Form: React.FC = () => {
-  const [formData, setFormData] = useState<{
-    phone: unknown;
-    email: string;
-    password: string;
-    firstname: string;
-    lastname: string;
-  }>({ firstname: "", phone: "", lastname: "", email: "", password: "" });
-  const [formErrors, setFormErrors] = useState<{
-    firstname: string;
-    lastname: string;
-    phone: "";
-    email: string;
-    password: string;
-  }>({ firstname: "", phone: "", lastname: "", email: "", password: "" });
-  // const [error, setError] = useState(false);
-  // const [value, setValue] = useState('');
+import React, { useState } from 'react';
+import TextField from '@mui/material/TextField';
+import {   } from '../helpers/formValidation'; // Update the path accordingly
 
-  const handleInputChange = (key: string, value: string) => {
-    const newFormData = { ...formData, [key]: value };
-    setFormData(newFormData);
-    let errorMessage = "";
-    if (key === "firstname") {
-      errorMessage = validateFirstName(value);
-    }
-    if (key === "lastname") {
-      errorMessage = validateLastName(value);
-    }
-    if (key === "phone") {
-      errorMessage = validateFirstName(value);
-    }
-    if (key === "email") {
-      errorMessage = validateEmail(value);
-    }
-    if (key === "password") {
-      errorMessage = validatePassword(value);
-    }
-    setFormErrors({ ...formErrors, [key]: errorMessage });
+const YourComponent = () => {
+  const [lastName, setLastName] = useState('');
+  const [password, setPassword] = useState('');
+  const [lastNameError, setLastNameError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+
+  const handleLastNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setLastName(value);
+    setLastNameError((value));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData) {
-      console.log("Form", formData);
-    }
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setPassword(value);
   };
 
   return (
@@ -143,4 +106,5 @@ const Form: React.FC = () => {
     </>
   );
 };
-export default Form;
+
+export default YourComponent;
