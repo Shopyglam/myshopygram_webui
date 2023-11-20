@@ -5,7 +5,7 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import { Box, Drawer, Typography } from '@mui/material';
 import styles from '../shared/LeftNavigations.module.css'
-export default function RightNavigation(prop: any) {
+export default function RightNavigation() {
   return (
     <div>
       <Drawer className={styles.mobileDrawer} variant="permanent" anchor="right">
@@ -19,11 +19,9 @@ export default function RightNavigation(prop: any) {
           >
             <ListItem>
               <Avatar src="/static/images/avatar/1.jpg" />
-              <ListItemText className='m-2'
-              >
+              <ListItemText className='m-2'>
                 <span>Abdul</span>  <span className='float-lg-end'>follow</span>
                 <h5> abdulhashim85</h5>
-
               </ListItemText>
             </ListItem>
             <ListItem>

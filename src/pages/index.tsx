@@ -28,7 +28,7 @@ interface LayoutProps {
   showSidebars?: boolean;
 }
 
-const Layout: React.FC<LayoutProps> = ({ showSidebars = true , children}) => {
+const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   const tabData = [
     {
       value: 'Home',
@@ -74,18 +74,21 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true , children}) => {
     }
   ]
   return (
+    <>
+    <Header headerData={headerData} logo={MSLOGO} />
     <div className='flex'>
-    <div>
-      <Header headerData={headerData} logo={MSLOGO} />
-      {showSidebars && <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
+      <div>
+        {showSidebars && <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
+      </div>
+      <div className='center'>
+        <div>{children}</div>
+      </div>
+      <div>
+        {showSidebars && <RightNavigation />}
+      </div>
     </div>
-    <div className='center'>
-      <div>{children}</div>
-    </div>
-    <div>
-      {showSidebars && <RightNavigation />}
-    </div>
-  </div>
+    <ButtomBar iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
+    </>
   );
 };
 

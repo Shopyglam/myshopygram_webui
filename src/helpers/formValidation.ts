@@ -15,6 +15,16 @@ export const validateEmail = (email: string): string => {
   return '';
 };
 
+export const validatePhoneNumber = (phone:number) => {
+    const phoneString = phone.toString(); // Convert to a string for validation
+    if (!phoneString) {
+        return 'Phone number is required.';
+    } else if (!/^\d{10}$/.test(phoneString)) {
+        return 'Invalid phone number. Please enter a 10-digit number without spaces or special characters.';
+    }
+    return '';
+};
+
 
 export const validateOnlyNumbers = (field: string) => {
   if (!/^\d+$/.test(field)) {
@@ -41,6 +51,9 @@ export const validateCharactersAllowed = (field: string) => {
 
 export const validateNumberLimit = (inputValue: any, limit: number): string => {
   if (inputValue.length > limit) {
+    return `Invalid. Only a ${limit}-digit number are allowed.`;
+  }
+  if (inputValue.length >= 1 && inputValue.length  < limit) {
     return `Invalid. Only a ${limit}-digit number are allowed.`;
   }
   return '';
