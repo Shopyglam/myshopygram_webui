@@ -60,9 +60,6 @@ export const validateNumberLimit = (inputValue: any, limit: number): string => {
 };
 
 export const validateBirthDate = (birthdate: string): string => {
-  if (!birthdate) {
-    return 'Birth date is required.';
-  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(birthdate)) {
     return 'Invalid birth date format. Please use the YYYY-MM-DD format.';
   }

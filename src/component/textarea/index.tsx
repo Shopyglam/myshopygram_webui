@@ -17,7 +17,6 @@ export default function Textareas({
   className = '',
   onChange,
 }: TextareasData) {
-  console.log(rows);
   
   return (
     <>

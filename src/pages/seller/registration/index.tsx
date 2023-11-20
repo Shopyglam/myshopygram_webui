@@ -9,12 +9,6 @@ import Inputs from "../../../component/input";
 
 import {
   validateCharactersAllowed,
-  //   validateusername,
-  //   validateshopname,
-  //   validateFirstName,
-  //   validateAddress,
-  //   validateRoad,
-  //   validatePincode,
   validateRequiredField,
 } from "../../../helpers/formValidation";
 import { useState } from "react";
@@ -88,7 +82,6 @@ export default function SellerRegistration() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData) {
-      // console.log("Form", formData);
     }
   };
   return (
@@ -103,11 +96,7 @@ export default function SellerRegistration() {
             label="User Name*"
             className={`${styles.field} w-full`}
             onChange={(e) => handleInputChange("username", e.target.value)}
-            // value={formData.shopname}
-            // error={!!formErrors.username}
-            // helperText={formErrors.username}
             variant="outlined"
-            // style={{ borderColor: formErrors.username ? "red" : "" }}
           />
 
           {userNameTouched && formErrors.username && (
@@ -124,13 +113,6 @@ export default function SellerRegistration() {
             <p className="msRedColor">{formErrors.shopname}</p>
           )}
           <br />
-          {/* <Inputs
-            label="shop description*"
-            // rows={3}
-            className={styles.field}
-            onChange={(e) => handleInputChange("message", e.target.value)}
-            variant="outlined"
-          /> */}
            <Textareas rows={3} label="shop description*" 
            className={`w-full rounded-full`} 
            onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange("message", e.target.value)}/>
@@ -141,7 +123,6 @@ export default function SellerRegistration() {
           <Inputs
             label="Address*"
             onChange={(e) => handleInputChange("Address", e.target.value)}
-            // className={`${styles.field} border ${formErrors.Address ? 'border-red-500' : ''}`}
           />
           {userNameTouched && formErrors.Address && (
             <p className="msRedColor">{formErrors.Address}</p>
