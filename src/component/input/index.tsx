@@ -1,32 +1,41 @@
-import TextField from "@mui/material/TextField";
-import { TextFieldVariants } from "@mui/material/TextField";
-import { ChangeEvent } from "react";
-import styles from'../../pages/sample.module.scss'
+import TextField from '@mui/material/TextField';
+interface InputWithTextProps {
+    type?: string;
+    label?: string;
+    value?: string;
+    className?: string;
+    required?: boolean;
+    defaultValue?: string;
+    onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    validate?: boolean;
+}
 
-interface DynamicInputProps {
-  text?: string;
-  variant?: "text" | "outlined" | "contained";
-  size?: "small" | "medium" | "large";
-  className?: string;
-  placeholder?: string;
-  type?: string;
-  InputProps?: {};
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
-}
-export default function Inputs({
-  className = "",
-  placeholder = "name",
-  type = "text",
-  InputProps = {},
-  onChange = () => {},
-}: DynamicInputProps) {
-  return (
-    <TextField
-      className={className}
-      type={type}
-      InputProps={{ ...InputProps,className:styles.textFieldStyles }}
-      placeholder={placeholder}
-      onChange={onChange}
-    />
-  );
-}
+const Inputs: React.FC<InputWithTextProps> = ({
+    type,
+    label,
+    value,
+    className,
+    required = false,
+    defaultValue,
+    onChange = () => {},
+    validate = false,
+}) => {
+    return (
+        <div>
+            <div>
+                <TextField
+                    className={className}
+                    id="outlined-basic"
+                    label={label} 
+                    variant="outlined"
+                    type={type}
+                    onChange={onChange}
+                    required={required}
+                    defaultValue={defaultValue}
+                />
+            </div>
+        </div>
+    );
+};
+
+export default Inputs;
