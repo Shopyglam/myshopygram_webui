@@ -1,21 +1,32 @@
-import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
+import { TextFieldVariants } from "@mui/material/TextField";
+import { ChangeEvent } from "react";
+import styles from'../../pages/sample.module.scss'
 
-export default function Inputs(props: any) {
-  const divStyle = {
-    height: props.height,
-    width: props.width,
-    borderRadius: props.radius,
-  };
+interface DynamicInputProps {
+  text?: string;
+  variant?: "text" | "outlined" | "contained";
+  size?: "small" | "medium" | "large";
+  className?: string;
+  placeholder?: string;
+  type?: string;
+  InputProps?: {};
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+}
+export default function Inputs({
+  className = "",
+  placeholder = "name",
+  type = "text",
+  InputProps = {},
+  onChange = () => {},
+}: DynamicInputProps) {
   return (
-    <TextField style={divStyle}
-      id={props.id}
-      className={props.className}
-      label={props.label}
-      variant={props.variant}
-      type={props.type}
-      InputProps={props.InputProps}
-      placeholder={props.placeholder}
+    <TextField
+      className={className}
+      type={type}
+      InputProps={{ ...InputProps,className:styles.textFieldStyles }}
+      placeholder={placeholder}
+      onChange={onChange}
     />
   );
 }

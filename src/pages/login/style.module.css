@@ -1,31 +1,43 @@
-.logoWrapper{
-    display: inline-block;width: 100%;text-align: center;
+.logoWrapper {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+
     .logoImag {
         width: auto;
         height: 180px;
         display: inline-block;
     }
 }
-.inputNumber{
-margin-bottom: 50px;
-margin-top: 10px;
-border-radius: 12px !important;
+
+.inputNumber {
+    margin-top: 10px;
 }
-.loginContainer{
-width: 450px;
-display: flex;
-flex-direction: column;
-/* align-items: center; Center horizontally */
-justify-content: center; /* Center vertically */
-height: 99vh; /* Make the container take up the full viewport height */
-padding: 10px;
-margin: 0px auto;
+
+.loginContainer {
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; Center horizontally */
+    justify-content: center;
+    /* Center vertically */
+    height: 99vh;
+    /* Make the container take up the full viewport height */
+    padding: 10px;
+    margin: 0px auto;
 }
-.textContain{
-text-align: center;font: size 10px;color: gray;font-family:Arial, Helvetica, sans-serif;
-#link{
-    text-decoration: none;
-    color:#3880ff
-}
-margin-top: 20px;
+
+.textContain {
+    text-align: center;
+    font: size 10px;
+    color: gray;
+    font-family: Arial, Helvetica, sans-serif;
+
+    #link {
+        text-decoration: none;
+        color: #3880ff
+    }
+
+    margin-top: 20px;
 }
