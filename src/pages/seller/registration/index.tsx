@@ -194,7 +194,7 @@ export default function SellerRegistration() {
           color="msSecondaryBgColor"
           disabled={Object.values(formData).some(
             (value) => value.trim() === ""
-          )}
+          ) || !!Object.values(formErrors).find((error) => error)}
           type="submit"
         />
       </form>

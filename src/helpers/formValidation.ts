@@ -58,3 +58,19 @@ export const validateNumberLimit = (inputValue: any, limit: number): string => {
   }
   return '';
 };
+
+export const validateBirthDate = (birthdate: string): string => {
+  if (!birthdate) {
+    return 'Birth date is required.';
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthdate)) {
+    return 'Invalid birth date format. Please use the YYYY-MM-DD format.';
+  }
+  const currentDate = new Date();
+  const inputDate = new Date(birthdate);
+
+  if (inputDate > currentDate) {
+    return 'Invalid birth date. Please enter a date in the past.';
+  }
+  return '';
+};
