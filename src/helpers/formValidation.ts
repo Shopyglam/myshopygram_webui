@@ -47,38 +47,6 @@ export const validateRequiredField = (field: string) => {
     return '';
   };
 
-
-
-
-
-
-
-
-
-
-
-// export const validateEmail = (email: string) => {
-//     if (!email) {
-//         return 'Email is required.';
-//     } else if (!/\S+@\S+\.\S+/.test(email)) {
-//         return 'Invalid email address.';
-//     }
-//     return '';
-// };
-// export const validatePhoneNumber = (phone:number) => {
-//     const phoneString = phone.toString(); // Convert to a string for validation
-//     if (!phoneString) {
-//         return 'Phone number is required.';
-//     } else if (!/^\d{10}$/.test(phoneString)) {
-//         return 'Invalid phone number. Please enter a 10-digit number without spaces or special characters.';
-//     }
-//     return '';
-// };
-
-
-
-  
-
 export const validateMessage = (message:any) => {
     if (!message) {
         return 'Message is required.';
