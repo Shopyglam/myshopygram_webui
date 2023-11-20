@@ -1,6 +1,6 @@
 import React from 'react';
-import { goBack } from '../../helpers/utilityFunctions';
-import SubHeader from '../../component/subheader';
+import { goBack } from '../../../helpers/utilityFunctions';
+import SubHeader from '../../../component/subheader';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Table from '@mui/material/Table';

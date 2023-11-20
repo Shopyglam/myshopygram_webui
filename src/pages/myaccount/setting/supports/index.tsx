@@ -1,8 +1,8 @@
-import { MSButton } from "../../component/button";
+import { MSButton } from "../../../../component/button";
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
-import SubHeader from "../../component/subheader";
-import { goBack } from "../../helpers/utilityFunctions";
+import SubHeader from "../../../../component/subheader";
+import { goBack } from "../../../../helpers/utilityFunctions";
 import { useState } from "react";
 
 //className={styles.button}
