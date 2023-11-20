@@ -1,7 +1,15 @@
-import TextField from "@mui/material/TextField";
-import { TextFieldVariants } from "@mui/material/TextField";
-import { ChangeEvent } from "react";
-import styles from'../../pages/sample.module.scss'
+import TextField from '@mui/material/TextField';
+import styles from '../../component/input/style.module.css'
+interface InputWithTextProps {
+    type?: string;
+    label?: string;
+    value?: string;
+    className?: string;
+    required?: boolean;
+    defaultValue?: string;
+    onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    validate?: boolean;
+}
 
 interface DynamicInputProps {
   text?: string;
@@ -12,7 +20,7 @@ interface DynamicInputProps {
   type?: string;
   InputProps?: {};
   label?:string;
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export default function Inputs({
   className = "",
