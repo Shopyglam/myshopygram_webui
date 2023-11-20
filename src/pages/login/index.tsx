@@ -39,7 +39,7 @@ export default function Logins(props: any) {
         color="msSecondaryBgColor"
         text="Next"
         onClick={sendOtp}
-        // className="w-full h-59 rounded-full bg-[#385F69]"
+      // className="w-full h-59 rounded-full bg-[#385F69]"
       />
       <Otps open={otpValue} onClose={closeModal} />
       <p className={styles.textContain}>
