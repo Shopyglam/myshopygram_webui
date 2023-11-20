@@ -210,7 +210,7 @@
 
 
 import { ChangeEvent, useState } from 'react';
-import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers, validateCharactersLimit } from '../../helpers/formValidation';
+import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers,validateOnlyCharacters, validateCharactersLimit } from '../../helpers/formValidation';
 import styles from "./style.module.css"
 import router from 'next/router';
 import { MYACCOUNT } from '../../core/routes';
@@ -247,7 +247,7 @@ const YourComponent = () => {
     setName(event.target.value);
     setNameTouched(true);
     const inputValue = event.target.value;
-    const nameError = validateRequiredField(inputValue);
+    const nameError = validateRequiredField(inputValue)||validateOnlyCharacters(inputValue);
     setErrors((prevErrors) => ({
       ...prevErrors,
       name: nameError,

@@ -26,6 +26,13 @@ export const validateRequiredField = (field: string) => {
     return '';
   };
 
+  export const validateOnlyCharacters = (field: string) => {
+    if (!/^[a-zA-Z]+$/.test(field)) {
+      return 'Only characters are allowed.';
+    }
+    return '';
+  };
+
   export const validateCharactersAllowed = (field: string) => {
     if (!/^[a-zA-Z]+$/.test(field)) {
       return 'Invalid. Only letters are allowed.';

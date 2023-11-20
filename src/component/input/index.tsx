@@ -1,39 +1,4 @@
-// // components/DynamicInput.tsx
-
-// import React from 'react';
-// import TextField from '@mui/material/TextField';
-
-// interface DynamicInputProps {
-//   label: string;
-//   placeholder?: string;
-//   value: string;
-//   onChange: (value: string) => void;
-// }
-
-// const Input: React.FC<DynamicInputProps> = ({
-//   label,
-//   placeholder,
-//   value,
-//   onChange,
-// }) => {
-//   return (
-//     <TextField
-//       label={label}
-//       placeholder={placeholder}
-//       variant="outlined"
-//       fullWidth
-//       value={value}
-//       onChange={(e) => onChange(e.target.value)}
-//     />
-//   );
-// };
-
-// export default Input;
-// DynamicInput.tsx
-
 import TextField from '@mui/material/TextField';
-import InputLabel from '@mui/material/InputLabel';
-
 interface InputWithTextProps {
     type?: string;
     label?: string;
@@ -69,7 +34,6 @@ const Inputs: React.FC<InputWithTextProps> = ({
                     defaultValue={defaultValue}
                 />
             </div>
-            {value && <div className="text-sm">{value}</div>}
         </div>
     );
 };
