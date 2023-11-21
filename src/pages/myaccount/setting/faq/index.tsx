@@ -18,7 +18,7 @@ const FaqPage: React.FC<Data> = () => {
     return (
         <>
             <SubHeader title='FAQ'/>       
-            <div className='overflow-auto max-h-screen py-20'>
+            <div className='p-3 fs-14'>
                 <div className='flex justify-center'>                 
                     <img src="../../" alt="shopygram"/>
                 </div>

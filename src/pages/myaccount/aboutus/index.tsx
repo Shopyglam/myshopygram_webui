@@ -21,7 +21,7 @@ const TermsAndConditions: React.FC<Data> = () => {
   return (
     <>
       <SubHeader title='About-us'/>
-      <div className='px-4 overflow-auto max-h-screen pt-20 text-justify fs-14'>
+      <div className='p-3 fs-14'>
         {aboutUsData.map((item, index) => (
           <div key={index}>
             <p className='mb-4 italic'>{item.title}</p>

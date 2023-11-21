@@ -48,10 +48,10 @@ export default function MyAccount() {
     const goToAccountPages = (page: Page) => {
         switch (page.name) {
             case 'Orders':
-                router.push("/myaccount/orders");     // pending page 
+                router.push("/myaccount/user-orders");
                 break;
             case 'Address':
-                router.push("/myaccount/address");    // pending page 
+                router.push("/myaccount/address/list");
                 break;
             case 'Payments':
                 router.push("/myaccount/user-payment");
@@ -60,7 +60,7 @@ export default function MyAccount() {
                 router.push("/myaccount/aboutus");
                 break;
             case 'Contact Us':
-                router.push("/myaccount/contactus"); 
+                router.push("/myaccount/contactus");
                 break;
             default:
         }
@@ -100,17 +100,17 @@ export default function MyAccount() {
                         <Grid xs>
                             <Avatar className={style.avatar} src="/broken-image.jpg" />
                         </Grid>
-                        <Grid xs onClick={()=>navigate("/myaccount/following")} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate("/myaccount/following")} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Following</strong>
                         </Grid>
-                        <Grid xs onClick={()=>navigate("/myaccount/likes")} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate("/myaccount/likes")} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Likes</strong>
                         </Grid>
-                        <Grid xs onClick={()=>navigate("/myaccount/wishlist")} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate("/myaccount/wishlist")} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Wishlist</strong>

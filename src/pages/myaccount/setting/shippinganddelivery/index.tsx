@@ -17,7 +17,7 @@ const ShippingAndDelivery: React.FC = () => {
     return (
         <>
             <SubHeader title='Shipping-and-delivery'/>
-            <div className='px-4 overflow-auto max-h-screen pt-20'>
+            <div className='p-3 fs-14'>
                 {shippingAndDelivery.map((item, index) => (
                     <div key={index} className='fs-14'>
                         <div className='mb-5'>
