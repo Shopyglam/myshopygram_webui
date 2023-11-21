@@ -1,4 +1,5 @@
 import TextField from '@mui/material/TextField';
+import styles from '../../component/input/style.module.css'
 interface InputWithTextProps {
     type?: string;
     label?: string;
@@ -10,32 +11,33 @@ interface InputWithTextProps {
     validate?: boolean;
 }
 
-const Inputs: React.FC<InputWithTextProps> = ({
-    type,
-    label,
-    value,
-    className,
-    required = false,
-    defaultValue,
-    onChange = () => {},
-    validate = false,
-}) => {
-    return (
-        <div>
-            <div>
-                <TextField
-                    className={className}
-                    id="outlined-basic"
-                    label={label} 
-                    variant="outlined"
-                    type={type}
-                    onChange={onChange}
-                    required={required}
-                    defaultValue={defaultValue}
-                />
-            </div>
-        </div>
-    );
-};
-
-export default Inputs;
+interface DynamicInputProps {
+  text?: string;
+  variant?: "text" | "outlined" | "contained";
+  size?: "small" | "medium" | "large";
+  className?: string;
+  placeholder?: string;
+  type?: string;
+  InputProps?: {};
+  label?:string;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+}
+export default function Inputs({
+  className = "",
+  label="name",
+  placeholder = "name",
+  type = "text",
+  InputProps = {},
+  onChange = () => {},
+}: DynamicInputProps) {
+  return (
+    <TextField
+      className={className}
+      type={type}
+      InputProps={{ ...InputProps,className:styles.textFieldStyles }}
+      placeholder={placeholder}
+      onChange={onChange}
+      label={label}
+    />
+  );
+}

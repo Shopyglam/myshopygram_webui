@@ -40,13 +40,6 @@ export const validateRequiredField = (field: string) => {
     return '';
   };
 
-  export const validateNumberLimit = (inputValue: any, limit: number): string => {
-    if (inputValue.length > limit) {
-      return `Invalid. Only a ${limit}-digit number are allowed.`;
-    }
-    return '';
-  };
-
 export const validateMessage = (message:any) => {
     if (!message) {
         return 'Message is required.';
@@ -56,4 +49,27 @@ export const validateMessage = (message:any) => {
         return 'Message should not contain @, #, $, or %.';
     }
     return '';
+};
+
+export const validateNumberLimit = (inputValue: any, limit: number): string => {
+  if (inputValue.length > limit) {
+    return `Invalid. Only a ${limit}-digit number are allowed.`;
+  }
+  if (inputValue.length >= 1 && inputValue.length  < limit) {
+    return `Invalid. Only a ${limit}-digit number are allowed.`;
+  }
+  return '';
+};
+
+export const validateBirthDate = (birthdate: string): string => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthdate)) {
+    return 'Invalid birth date format. Please use the YYYY-MM-DD format.';
+  }
+  const currentDate = new Date();
+  const inputDate = new Date(birthdate);
+
+  if (inputDate > currentDate) {
+    return 'Invalid birth date. Please enter a date in the past.';
+  }
+  return '';
 };

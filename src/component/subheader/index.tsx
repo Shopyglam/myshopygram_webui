@@ -4,8 +4,8 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import styles  from './style.module.css';
 
 interface HeaderProps {
-    title: string;                    // title is required field
-    onBackClick: (event: MouseEvent<HTMLButtonElement>) => void;
+    title?: string;                    // title is required field
+    onBackClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
 const SubHeader: React.FC<HeaderProps> = ({ title, onBackClick }: HeaderProps) => {
