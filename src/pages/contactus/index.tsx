@@ -17,21 +17,25 @@ import Inputs from '../../component/input';
 
 
 const YourComponent = () => {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [nameTouched, setNameTouched] = useState(false);
-  const [phonenumber, setPhoneNumber] = useState('');
+  const [phonenumber, setPhoneNumber] = useState("");
   const [phoneNumberTouched, setPhoneNumberTouched] = useState(false);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [emailTouched, setEmailTouched] = useState(false);
-  const [message] = useState('');
+  const [message ,setMessage] = useState("");
+  const [messageTouched, setmessageTouched] = useState(false);
   const [errors, setErrors] = useState({
-    name: '',
-    email: '',
-    phonenumber: '',
-    message: '',
+    name: "",
+    email: "",
+    phonenumber: "",
+    message: "",
   });
 
-  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
+  const handleNameChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    limit: number
+  ) => {
     setName(event.target.value);
     setNameTouched(true);
     const inputValue = event.target.value;
@@ -42,7 +46,23 @@ const YourComponent = () => {
     }));
   };
 
-  const handlePhoneNumberChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
+  const handleMessageChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setMessage(event.target.value);
+    setmessageTouched(true);
+    const inputValue = event.target.value;
+    const messageError =
+      validateRequiredField(inputValue) ||
+      validateCharactersLimit(inputValue, 100); // Replace CHARACTER_LIMIT with your desired character limit
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      message: messageError,
+    }));
+  };
+  
+  const handlePhoneNumberChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    limit: number
+  ) => {
     setPhoneNumber(event.target.value);
     setPhoneNumberTouched(true);
     const inputValue = event.target.value;
@@ -59,7 +79,8 @@ const YourComponent = () => {
     setEmail(event.target.value);
     setEmailTouched(true);
     const inputValue = event.target.value;
-    const emailError = validateEmail(email) || validateRequiredField(inputValue);
+    const emailError =
+      validateEmail(email) || validateRequiredField(inputValue);
     setErrors((prevErrors) => ({
       ...prevErrors,
       email: emailError,
