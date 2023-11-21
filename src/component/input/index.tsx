@@ -20,6 +20,7 @@ interface DynamicInputProps {
   type?: string;
   InputProps?: {};
   label?:string;
+  required?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export default function Inputs({

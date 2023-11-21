@@ -1,8 +1,8 @@
 import { ChangeEvent, useState } from 'react';
-import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers,validateOnlyCharacters, validateCharactersLimit } from '../../helpers/formValidation';
+import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers,validateOnlyCharacters, validateCharactersLimit } from '../../../helpers/formValidation';
 import styles from "./style.module.css"
 import router from 'next/router';
-import { MYACCOUNT } from '../../core/routes';
+import { MYACCOUNT } from '../../../core/routes';
 import Grid from "@mui/material/Grid";
 import LocationOnSharpIcon from "@mui/icons-material/LocationOnSharp";
 import PhoneIcon from "@mui/icons-material/Phone";
@@ -13,7 +13,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import HelpSharpIcon from "@mui/icons-material/HelpSharp";
 import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
-import Inputs from '../../component/input';
+import Inputs from '../../../component/input';
 
 
 const YourComponent = () => {
