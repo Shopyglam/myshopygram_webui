@@ -1,6 +1,6 @@
 import React from 'react';
-import shippingAndDelivery from '../../data/shippingAndDelivery.json';
-import SubHeader from '../../component/subheader';
+import shippingAndDelivery from '../../../../data/shippingAndDelivery.json';
+import SubHeader from '../../../../component/subheader';
 
 type DataItem = {
     description: string;

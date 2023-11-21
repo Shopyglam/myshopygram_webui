@@ -1,5 +1,5 @@
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
-import SubHeader from '../../component/subheader';
+import SubHeader from '../../../component/subheader';
 import styles from '../user/following.module.css';
 
 const handleBackClick = () => {

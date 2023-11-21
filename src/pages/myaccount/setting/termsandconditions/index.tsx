@@ -1,6 +1,6 @@
 import React from 'react';
-import termsConditionData from '../../data/termsAndCondition.json';
-import SubHeader from '../../component/subheader';
+import termsConditionData from '../../../../data/termsAndCondition.json';
+import SubHeader from '../../../../component/subheader';
 
 type SuperPoint = {
   superPoint: string;
