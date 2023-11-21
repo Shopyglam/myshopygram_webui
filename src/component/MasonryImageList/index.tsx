@@ -1,4 +1,4 @@
-import React ,{useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
 import { Avatar, Card, CardHeader, IconButton } from '@mui/material';
@@ -6,65 +6,65 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import styles from '../MasonryImageList/style.module.css'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
-interface DynamicImageProps{
-    imagesList:any
+interface DynamicImageProps {
+  imagesList: any
 }
 
-interface imagesListdata{
-  id?:number;
-  img?:any;
-  title?:string
+interface imagesListdata {
+  id?: number;
+  img?: any;
+  title?: string
 }
 
-export default function MasonryImageList({imagesList=[]}:DynamicImageProps) {
+export default function MasonryImageList({ imagesList = [] }: DynamicImageProps) {
   const [viewportWidth, setViewportWidth] = useState<number>();
   useEffect(() => {
-        setViewportWidth(window.innerWidth);
+    setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
   const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 3) : 3;
   return (
-      <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
-     
-        {imagesList.map((item:imagesListdata) => (
-          <ImageListItem key={item.id} >
+    <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
 
-               <div className='p-0 shadow-none'>
-        <Card className={styles.profileCard} >
-      <CardHeader
-      className={styles.profileCard}
-        avatar={
-          <Avatar style={{width:'22px',height:'22px',margin:'0px'}}>
-            <img src={`${item.img[0]}`} alt="profile" />
-          </Avatar>
-        }
-        action={
-          <IconButton aria-label="settings">
-            <MoreHorizIcon />
-          </IconButton>
-        }
-        title="Shrimp"
-      />
-    </Card>
-        </div>
-        <Swiper className='z-0'>
-      {item.img.map((y:string)=>(
-              <SwiperSlide>
-              <img
-                style={{borderRadius:'12px'}}
-                srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
-                src={`${y}?w=248&fit=crop&auto=format`}
-                alt={item.title}
-                loading="lazy"
+      {imagesList.map((item: imagesListdata) => (
+        <ImageListItem key={item.id} >
+
+          <div className='p-0 shadow-none'>
+            <Card className={styles.profileCard} >
+              <CardHeader
+                className={styles.profileCard}
+                avatar={
+                  <Avatar style={{ width: '22px', height: '22px', margin: '0px' }}>
+                    <img src={`${item.img[0]}`} alt="profile" />
+                  </Avatar>
+                }
+                action={
+                  <IconButton aria-label="settings">
+                    <MoreHorizIcon />
+                  </IconButton>
+                }
+                title="Shrimp"
               />
-        </SwiperSlide>
+            </Card>
+          </div>
+          <Swiper className='z-0'>
+            {item.img.map((y: string) => (
+              <SwiperSlide>
+                <img
+                  style={{ borderRadius: '12px' }}
+                  srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                  src={`${y}?w=248&fit=crop&auto=format`}
+                  alt={item.title}
+                  loading="lazy"
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+          <p>
+            {item.title}
+          </p>
+        </ImageListItem>
       ))}
-    </Swiper>
-              <p>
-                {item.title}
-              </p>
-          </ImageListItem>
-        ))}
-      </ImageList>
+    </ImageList>
   );
 }
 
