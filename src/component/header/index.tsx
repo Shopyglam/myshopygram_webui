@@ -17,20 +17,20 @@ interface HeaderData {
 export default function Header(props:HeaderProps) {
   return (
     <div className='headerColor' >
-      { <Box sx={{ flexGrow: 1,display: { xs: "block", sm: "block",lg:"none" } }} >
-          <Toolbar>
-            <Typography
-              variant="h6"
-              noWrap
-              component="div"
-            >
-              <img src={props.logo} className={style.logo} alt="logo" />
-            </Typography>
-
-            <Box sx={{ flexGrow: 1 }} />
-            {props.headerData.map((x:HeaderData)=>(
-              <IconButtons iconName={x.unselectedIcon}  key={x.value}/>
+      {<Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block", lg: "none" } }} >
+        <Toolbar>
+          <Typography
+            variant="h6"
+            noWrap
+            component="div"
+          >
+            <img src={props.logo} className={style.logo} alt="logo" />
+          </Typography>
+             <Box sx={{ flexGrow: 1 }}>
+            {props.headerData && props.headerData.map((x: HeaderData) => (
+              <IconButtons iconName={x.unselectedIcon} key={x.value} />
             ))}
+          </Box>
           </Toolbar>
       </Box> }
     </div>

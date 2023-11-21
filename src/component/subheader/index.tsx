@@ -5,7 +5,7 @@ import styles  from './style.module.css';
 import { goBack } from '../../helpers/utilityFunctions';
 
 interface HeaderProps {
-    title: string;                    // title is required field
+    title?: string;                    // title is required field
     onBackClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
