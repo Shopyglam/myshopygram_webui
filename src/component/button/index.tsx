@@ -7,10 +7,12 @@ interface DynamicButtonProps {
   variant?: 'text' | 'outlined' | 'contained';
   size?: 'small' | 'medium' | 'large';
   className?:string;
-}export const MSButton: React.FC<DynamicButtonProps> = ({ text = 'Button', onClick = () => { }, size = 'large', color = 'msPrimaryBgColor', variant = 'contained',className=''
+  disabled?:boolean;
+  type?: "submit" | "button" | "reset";
+}export const MSButton: React.FC<DynamicButtonProps> = ({ text = 'Button', onClick = () => { }, size = 'large', color = 'msPrimaryBgColor', variant = 'contained',disabled,type,className=''
 }) => {
   return (
-    <Button variant={variant} size={size} onClick={onClick} className={`${color} ${className} !important`}>
+    <Button variant={variant} size={size} onClick={onClick} className={`${color} ${className} !important`} disabled={disabled} type={type}>
       {text}
     </Button>);
 };

@@ -18,10 +18,10 @@ import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
 import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
 import BookmarkOutlinedIcon from '@mui/icons-material/BookmarkOutlined';
 import { Badge } from '@mui/material';
-import Home2 from './home';
 import { MSLOGO } from '../core/constant';
 import LeftNavigation from '../shared/LeftNavigation';
 import RightNavigation from '../shared/RightNavigation';
+import { useRouter } from 'next/router';
 import { ReactNode } from 'react';
 interface LayoutProps {
   children: React.ReactNode;
@@ -29,6 +29,8 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
+  const router = useRouter();
+  const currentPath = router.pathname;
   const tabData = [
     {
       value: 'Home',
@@ -75,7 +77,9 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   ]
   return (
     <>
-    <Header headerData={headerData} logo={MSLOGO} />
+    {
+      currentPath=='/home'? <Header headerData={headerData} logo={MSLOGO} /> :''
+    }
     <div className='flex'>
       <div>
         {showSidebars && <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}

@@ -1,34 +1,32 @@
 import TextField from "@mui/material/TextField";
+import { ChangeEvent } from "react";
 
-interface DynamicTextFieldProps  {
-  text?: string;
-  onClick?: () => void;
-  variant?: 'text' | 'outlined' | 'contained' | any;
-  size?: 'small' | 'medium' | 'large' | any;
-  className?:string;
-  placeholder?:string;
-  type?:string;
-  InputProps?:any;
-  onChange: () => void;
-  id?:string;
-  rows:string
+interface TextareasData {
+  label?: string;
+  rows?: number;
+  multiline?: boolean;
+  className?: string;
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 }
-export default function TextArea(props: DynamicTextFieldProps) {
+
+export default function Textareas({
+  label = "text",
+  multiline = true,
+  rows = 1,
+  className = '',
+  onChange,
+}: TextareasData) {
+  
   return (
-      <>
-        <TextField
-          id={props.id}
-          multiline
-          rows={props.rows}
-          size={props.size}
-          className={props.className}
-          label={props.text}
-          variant={props.variant}
-          type={props.type}
-          InputProps={props.InputProps}
-          placeholder={props.placeholder}
-          onChange={props.onChange}
-        />
-      </>
+    <>
+      <TextField
+        id="outlined-multiline-static"
+        label={label}
+        multiline={multiline}
+        rows={rows}
+        className={className}
+        onChange={onChange}
+      />
+    </>
   );
 }

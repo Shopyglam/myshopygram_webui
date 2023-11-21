@@ -1,3 +1,11 @@
+// "use client";
+// import { Button, FormControl, FormHelperText } from '@mui/material';
+// import TextField from '@mui/material/TextField';
+// import React, { useState } from "react";
+//
+//
+
+// "use client";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
@@ -5,8 +13,17 @@ import styles from "../sample.module.scss";
 import Header from "../../component/subsHeader";
 import style from "./style.module.css";
 import TextField from "@mui/material/TextField";
+import SendIcon from "@mui/icons-material/Send";
 import Button from "@mui/material/Button";
+import PhoneIcon from "@mui/icons-material/Phone";
+import EmailIcon from "@mui/icons-material/Email";
+import TwitterIcon from "@mui/icons-material/Twitter";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import LocationOnSharpIcon from "@mui/icons-material/LocationOnSharp";
+import HelpSharpIcon from "@mui/icons-material/HelpSharp";
+import Grid from "@mui/material/Grid";
 import {
+  validateEmail,
   validateusername,
   validateshopname,
   validateFirstName,
@@ -22,44 +39,40 @@ const registerSeller: React.FC = () => {
   const [formData, setFormData] = useState<{
     username: string;
     shopname: String;
-    Pincode: string;
+    pincode: string;
     message: string;
     Road: string;
-    Area: string;
+    firstname: string;
     phone: string;
     city: string;
-    Address:string;
   }>({
     username: "",
     shopname: "",
-    Area: "",
+    firstname: "",
     phone: "",
-    Pincode: "",
+    pincode: "",
     message: "",
     Road: "",
     city: "",
-    Address:"",
   });
   const [formErrors, setFormErrors] = useState<{
     shopname: string;
     username: string;
-    Area: string;
+    firstname: string;
     phone: string;
-    Pincode: string;
+    pincode: string;
     message: string;
-    Address:string;
     Road: string;
     city: string;
   }>({
-    Area: "",
+    firstname: "",
     phone: "",
-    Pincode: "",
+    pincode: "",
     message: "",
     username: "",
     shopname: "",
     Road: "",
     city: "",
-    Address:"",
   });
 
   const handleBackClick = () => {
@@ -159,78 +172,84 @@ const registerSeller: React.FC = () => {
         <FormControl>
           <TextField
             label="Address"
-            required
-            value={formData.Address}
-            onChange={(e) => handleInputChange("Address", e.target.value)}
-            error={!!formErrors.Address}
-            helperText={formErrors.Address}
-            variant="outlined"
-            className={`${styles.field} border ${formErrors.Address ? 'border-red-500' : ''}`}
-          />
-        </FormControl>
-        <br />
-        <FormControl>
-          <TextField
-            label="Road"
-            required
-            value={formData.Road}
-            onChange={(e) => handleInputChange("Road", e.target.value)}
-            error={!!formErrors.Road}
-            helperText={formErrors.Road}
-            variant="outlined"
-            className={`${styles.field} border ${formErrors.Road ? 'border-red-500' : ''}`}
-          />
-        </FormControl>
-        <br />
-        <FormControl>
-          <TextField
-            label="Area"
-            required
-            value={formData.Area}
-            onChange={(e) => handleInputChange("Area", e.target.value)}
-            error={!!formErrors.Area}
-            helperText={formErrors.Area}
-            variant="outlined"
-            className={`${styles.field} border ${formErrors.Area ? 'border-red-500' : ''}`}
-          />
-        </FormControl>
-        <br />
-        <FormControl>
-          <TextField
-            label="Pincode"
-            required
-            value={formData.Pincode}
-            onChange={(e) => handleInputChange("Pincode", e.target.value)}
-            error={!!formErrors.Pincode}
-            helperText={formErrors.Pincode}
-            variant="outlined"
-            className={`${styles.field} border ${formErrors.Pincode ? 'border-red-500' : ''}`}
-          />
-        </FormControl>
-        <br />
-        <FormControl>
-          <TextField
-            label="State"
+            className={styles.field}
             required
             value={formData.phone}
             onChange={(e) => handleInputChange("phone", e.target.value)}
             error={!!formErrors.phone}
             helperText={formErrors.phone}
             variant="outlined"
-            className={`${styles.field} border ${formErrors.phone ? 'border-red-500' : ''}`}
+            style={{ borderColor: formErrors.phone ? "red" : "" }}
+          />
+        </FormControl>
+        <br />
+        <FormControl>
+          <TextField
+            label="Road"
+            className={styles.field}
+            required
+            value={formData.Road}
+            onChange={(e) => handleInputChange("Road", e.target.value)}
+            error={!!formErrors.Road}
+            helperText={formErrors.Road}
+            variant="outlined"
+            style={{ borderColor: formErrors.Road ? "red" : "" }}
+          />
+        </FormControl>
+        <br />
+        <FormControl>
+          <TextField
+            label="Area"
+            className={styles.field}
+            required
+            value={formData.phone}
+            onChange={(e) => handleInputChange("phone", e.target.value)}
+            error={!!formErrors.phone}
+            helperText={formErrors.phone}
+            variant="outlined"
+            style={{ borderColor: formErrors.phone ? "red" : "" }}
+          />
+        </FormControl>
+        <br />
+        <FormControl>
+          <TextField
+            label="Pincode"
+            className={styles.field}
+            required
+            value={formData.phone}
+            onChange={(e) => handleInputChange("phone", e.target.value)}
+            error={!!formErrors.phone}
+            helperText={formErrors.phone}
+            variant="outlined"
+            style={{ borderColor: formErrors.phone ? "red" : "" }}
+          />
+        </FormControl>
+        <br />
+        <FormControl>
+          <TextField
+            label="State"
+            className={styles.field}
+            required
+            value={formData.phone}
+            onChange={(e) => handleInputChange("phone", e.target.value)}
+            error={!!formErrors.phone}
+            helperText={formErrors.phone}
+            variant="outlined"
+            style={{ borderColor: formErrors.phone ? "red" : "" }}
           />
         </FormControl>
         <br />
         <FormControl>
           <TextField
             label="city"
+            className={styles.field}
             required
             value={formData.city}
             onChange={(e) => handleInputChange("city", e.target.value)}
             error={!!formErrors.city}
             helperText={formErrors.city}
             variant="outlined"
-            className={`${styles.field} border ${formErrors.city ? 'border-red-500' : ''}`}
+            style={{ borderColor: formErrors.city ? "red" : "" }}
           />
         </FormControl>
         <br />
