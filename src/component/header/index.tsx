@@ -26,11 +26,13 @@ export default function Header(props:HeaderProps) {
           >
             <img src={props.logo} className={style.logo} alt="logo" />
           </Typography>
+          <div className={style.headerIcons}>
              <Box sx={{ flexGrow: 1 }}>
             {props.headerData && props.headerData.map((x: HeaderData) => (
               <IconButtons iconName={x.unselectedIcon} key={x.value} />
             ))}
           </Box>
+          </div>
           </Toolbar>
       </Box> }
     </div>

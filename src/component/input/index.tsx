@@ -22,6 +22,7 @@ interface DynamicInputProps {
   label?:string;
   required?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  readonly?:boolean
 }
 export default function Inputs({
   className = "",
@@ -30,12 +31,13 @@ export default function Inputs({
   type = "text",
   InputProps = {},
   onChange = () => {},
+  readonly,
 }: DynamicInputProps) {
   return (
     <TextField
       className={className}
       type={type}
-      InputProps={{ ...InputProps,className:styles.textFieldStyles }}
+      InputProps={{ ...InputProps,className:styles.textFieldStyles,readOnly:readonly }}
       placeholder={placeholder}
       onChange={onChange}
       label={label}
