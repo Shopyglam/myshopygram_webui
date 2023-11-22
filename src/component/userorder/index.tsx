@@ -9,7 +9,7 @@ interface DynamicUserOrderProps {
     name?: string;
     description?: string;
     size?: string;
-    quantity: string;
+    quantity?: string;
     orderStatus?: string;
     onClick?: () => void;
 }
@@ -32,7 +32,7 @@ export const UserOrder: React.FC<DynamicUserOrderProps> = (
         <>
             <div>
                 <Card
-                    className="p-3"
+                    className="p-3 hover:bg-gray-50 cursor-pointer"
                 >
                     <Box sx={{ flexGrow: 1 }}>
                         <Grid container spacing={2.5}>
