@@ -71,7 +71,7 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
                 <div className="pt-0 m-1">
                     <Box sx={{ flexGrow: 1 }}>
                         <Grid container >
-                            <Grid item xs={2} className="rounded border border-gray-300 h-9 text-center">
+                            <Grid item xs={2} className="rounded border border-gray-300 h-9 text-center hover:bg-[#0d6efd]">
                                 <button
                                     className="mt-0.5"
                                     onClick={removeToWishlist}
@@ -79,11 +79,12 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
                                     {<DeleteIcon />}
                                 </button>
                             </Grid>
-                            <Grid item xs={9.9} className="ml-1">
+                            <Grid item xs={9.5} className="ml-1">
                                 <MSButton
                                     onClick={moveToBag}
                                     size="medium"
-                                    className="w-full"
+                                    className="w-full min-w-max p-0 h-9"
+                                    color="msSecondaryBgColor"
                                     text={buttonName}
                                 />
                             </Grid>
