@@ -10,7 +10,8 @@ interface DynamicInputProps {
   placeholder?: string;
   type?: string;
   InputProps?: {};
-  label?: string;
+  label?:string;
+  required?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void; // Update the type
   value?:string

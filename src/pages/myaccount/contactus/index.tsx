@@ -1,8 +1,8 @@
 import { ChangeEvent, useState } from 'react';
-import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers,validateOnlyCharacters, validateCharactersLimit } from '../../helpers/formValidation';
+import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers,validateOnlyCharacters, validateCharactersLimit } from '../../../helpers/formValidation';
 import styles from "./style.module.css"
 import router from 'next/router';
-import { MYACCOUNT } from '../../core/routes';
+import { MYACCOUNT } from '../../../core/routes';
 import Grid from "@mui/material/Grid";
 import LocationOnSharpIcon from "@mui/icons-material/LocationOnSharp";
 import PhoneIcon from "@mui/icons-material/Phone";
@@ -13,25 +13,29 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import HelpSharpIcon from "@mui/icons-material/HelpSharp";
 import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
-import Inputs from '../../component/input';
+import Inputs from '../../../component/input';
 
 
 const YourComponent = () => {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [nameTouched, setNameTouched] = useState(false);
-  const [phonenumber, setPhoneNumber] = useState('');
+  const [phonenumber, setPhoneNumber] = useState("");
   const [phoneNumberTouched, setPhoneNumberTouched] = useState(false);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [emailTouched, setEmailTouched] = useState(false);
-  const [message] = useState('');
+  const [message ,setMessage] = useState("");
+  const [messageTouched, setmessageTouched] = useState(false);
   const [errors, setErrors] = useState({
-    name: '',
-    email: '',
-    phonenumber: '',
-    message: '',
+    name: "",
+    email: "",
+    phonenumber: "",
+    message: "",
   });
 
-  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
+  const handleNameChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    limit: number
+  ) => {
     setName(event.target.value);
     setNameTouched(true);
     const inputValue = event.target.value;
@@ -42,7 +46,23 @@ const YourComponent = () => {
     }));
   };
 
-  const handlePhoneNumberChange = (event: React.ChangeEvent<HTMLInputElement>, limit: number) => {
+  const handleMessageChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setMessage(event.target.value);
+    setmessageTouched(true);
+    const inputValue = event.target.value;
+    const messageError =
+      validateRequiredField(inputValue) ||
+      validateCharactersLimit(inputValue, 100); // Replace CHARACTER_LIMIT with your desired character limit
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      message: messageError,
+    }));
+  };
+  
+  const handlePhoneNumberChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    limit: number
+  ) => {
     setPhoneNumber(event.target.value);
     setPhoneNumberTouched(true);
     const inputValue = event.target.value;
@@ -59,7 +79,8 @@ const YourComponent = () => {
     setEmail(event.target.value);
     setEmailTouched(true);
     const inputValue = event.target.value;
-    const emailError = validateEmail(email) || validateRequiredField(inputValue);
+    const emailError =
+      validateEmail(email) || validateRequiredField(inputValue);
     setErrors((prevErrors) => ({
       ...prevErrors,
       email: emailError,

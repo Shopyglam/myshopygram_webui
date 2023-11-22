@@ -15,6 +15,7 @@ import style from './style.module.css';
 import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
+import { useRouter } from 'next/navigation';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -36,14 +37,9 @@ type Tabs = {
 };
 
 export default function MyAccount() {
-    const [isSettingDialogOpen, setSettingDialogOpen] = React.useState(false);
-    const gotToFollowing = () => {
-    };
-
-    const gotToLikes = () => {
-    };
-
-    const gotToWishlist = () => {
+    const router = useRouter();
+    const navigate = (path: string) => {
+        router.push(path);
     };
 
     const onEditProfile = () => {
@@ -52,19 +48,19 @@ export default function MyAccount() {
     const goToAccountPages = (page: Page) => {
         switch (page.name) {
             case 'Orders':
-                // history.push('myaccount/orders'); 
+                router.push("/myaccount/user-orders");
                 break;
             case 'Address':
-                // history.push('myaccount/address'); 
+                router.push("/myaccount/address/list");
                 break;
             case 'Payments':
-                // history.push('myaccount/user-payment'); 
+                router.push("/myaccount/user-payment");
                 break;
             case 'About Us':
-                // history.push('myaccount/about-us'); 
+                router.push("/myaccount/aboutus");
                 break;
             case 'Contact Us':
-                // history.push('myaccount/contact-us'); 
+                router.push("/myaccount/contactus");
                 break;
             default:
         }
@@ -72,22 +68,22 @@ export default function MyAccount() {
     const goToSettingPage = (tabs: Tabs) => {
         switch (tabs.name) {
             case 'Terms and Conditions':
-                // history.push('myaccount/setting/termsandconditions'); 
+                router.push("/myaccount/setting/termsandconditions");
                 break;
             case 'Privacy Policy':
-                // history.push('myaccount/setting/privacypolicy');  /////
+                router.push("/myaccount/setting/privacypolicy");
                 break;
             case 'Support':
-                // history.push('myaccount/setting/supports'); 
+                router.push("/myaccount/setting/supports");
                 break;
             case 'FAQs':
-                // history.push('myaccount/setting/faq'); 
+                router.push("/myaccount/setting/faq");
                 break;
             case 'Returns & Refunds Policy':
-                // history.push('myaccount/setting/returnrefundspolicy'); 
+                router.push("/myaccount/setting/returnrefundspolicy");
                 break;
             case 'Shipping-and-delivery':
-                // history.push('myaccount/setting/shippinganddelivery'); 
+                router.push("/myaccount/setting/shippinganddelivery");
                 break;
             case 'Log-out':
                 // history.push('myaccount/setting/log-out'); 
@@ -104,17 +100,17 @@ export default function MyAccount() {
                         <Grid xs>
                             <Avatar className={style.avatar} src="/broken-image.jpg" />
                         </Grid>
-                        <Grid xs onClick={gotToFollowing} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate("/myaccount/following")} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Following</strong>
                         </Grid>
-                        <Grid xs onClick={gotToLikes} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate("/myaccount/likes")} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Likes</strong>
                         </Grid>
-                        <Grid xs onClick={gotToWishlist} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate("/myaccount/wishlist")} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Wishlist</strong>

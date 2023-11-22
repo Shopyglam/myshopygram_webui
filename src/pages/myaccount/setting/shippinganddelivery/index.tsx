@@ -9,9 +9,6 @@ type DataItem = {
     appLink: string;
 };
 
-const handleBackClick = () => {
-}
-
 const ShippingAndDelivery: React.FC = () => {
     if (!shippingAndDelivery || shippingAndDelivery.length === 0) {
         return <div>No data available</div>;
@@ -19,8 +16,8 @@ const ShippingAndDelivery: React.FC = () => {
 
     return (
         <>
-            <SubHeader title='Shipping-and-delivery' onBackClick={handleBackClick} />
-            <div className='px-4 overflow-auto max-h-screen pt-20'>
+            <SubHeader title='Shipping-and-delivery'/>
+            <div className='p-3 fs-14'>
                 {shippingAndDelivery.map((item, index) => (
                     <div key={index} className='fs-14'>
                         <div className='mb-5'>

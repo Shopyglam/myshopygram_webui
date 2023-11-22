@@ -38,8 +38,8 @@ const privacyPolicy: React.FC<Data> = () => {
 
     return (
         <>
-            <SubHeader title='Privacy Policy' onBackClick={handleBackClick} />
-            <div className='px-4 overflow-auto max-h-screen pt-20 fs-14'>
+            <SubHeader title='Privacy Policy'/>
+            <div className='p-3 fs-14'>
 
                 {privacyPolicyData.map((item, index) => (
                     <div key={index} className='text-justify'>

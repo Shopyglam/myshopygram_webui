@@ -1,5 +1,5 @@
 import React from 'react'
-import YourComponent from './contactus';
+import YourComponent from './myaccount/contactus';
 import Layout from '.';
 
 const demo = () => {
