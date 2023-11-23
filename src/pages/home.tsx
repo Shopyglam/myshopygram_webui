@@ -1,7 +1,6 @@
 import MasonryImageList from "../component/imageslider";
 import StoryList from "../component/story";
 import React, { useState } from "react";
-import PostTypeSegment from "../component/tabs";
 import { MSButton } from "../component/button";
 import { Grid } from "@mui/material";
 import styles from "../component/tabs/style.module.css";
@@ -133,6 +132,7 @@ let storydata = [
   },
 ];
 const Home2: React.FC = () => {
+  const postTypesList = ["Following", "Trending", "For You"];
   const [postType, setPostType] = useState("Trending");
   const [loading, setLoading] = useState(false);
   function handlePostTypeChange(newValue: string) {
@@ -147,42 +147,18 @@ const Home2: React.FC = () => {
   };
   return (
     <>
-      <Grid container spacing={2} className="mt-2">
-        <Grid item xs={4}>
-          <MSButton
-            className={
-              postType === "Following"
-                ? `${styles.active}`
-                : `${styles.inactive}`
-            }
-            color="msSecondaryBgColor"
-            text="Following"
-            onClick={() => handlePostTypeChange("Following")}
-          />
-        </Grid>
-        <Grid item xs={4}>
-          <MSButton
-            className={
-              postType === "Trending"
-                ? `${styles.active}`
-                : `${styles.inactive}`
-            }
-            color="msSecondaryBgColor"
-            text="Trending"
-            onClick={() => handlePostTypeChange("Trending")}
-          />
-        </Grid>
-        <Grid item xs={4}>
-          <MSButton
-            className={
-              postType === "For You" ? `${styles.active}` : `${styles.inactive}`
-            }
-            color="msSecondaryBgColor"
-            text="For You"
-            onClick={() => handlePostTypeChange("For You")}
-          />
-        </Grid>
+    <Grid container spacing={2} >
+    {postTypesList.map((type) => (
+      <Grid item xs={4} key={type}>
+        <MSButton
+          className={postType === type ? styles.active : styles.inactive}
+          color="msSecondaryBgColor"
+          text={type}
+          onClick={() => handlePostTypeChange(type)}
+        />
       </Grid>
+    ))}
+  </Grid>
       <StoryList storydata={storydata} />
       <MasonryImageList imagesList={itemData} />
     </>
