@@ -1,38 +1,34 @@
-import * as React from 'react';
+import React, { useState, SyntheticEvent, ReactNode } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import styles from './style.module.css';
-
 interface TabPanelProps {
-    children?: React.ReactNode;
+    children?: ReactNode;
     index: number;
     value: number;
 }
-
+interface TabData {
+    label: string;
+    index: number;
+    className: string;
+    data: ReactNode;
+}
 interface TabsProperties {
     labelFirst?: string;
     labelSecond?: string;
     labelThird?: string;
-    firstData?: string;
-    secondData?: string;
-    thirdData?: string;
+    firstData?: ReactNode;
+    secondData?: ReactNode;
+    thirdData?: ReactNode;
 }
 
-const CustomTabPanel: React.FC<TabPanelProps> = ({ children, value, index, ...other }) => (
-    <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`simple-tabpanel-${index}`}
-        aria-labelledby={`simple-tab-${index}`}
-        {...other}
-    >
+const CustomTabPanel: React.FC<TabPanelProps> = ({ children, value, index }) => (
+    <div role="tabpanel" hidden={value !== index} id={`simple-tabpanel-${index}`} aria-labelledby={`simple-tab-${index}`}>
         {value === index && (
             <Box sx={{ p: 3 }}>
-                <Typography>
-                    {children}
-                </Typography>
+                <Typography>{children}</Typography>
             </Box>
         )}
     </div>
@@ -43,58 +39,52 @@ const tabProps = (index: number) => ({
     'aria-controls': `simple-tabpanel-${index}`,
 });
 
-const BasicTabs: React.FC<TabsProperties> = (
-    {
-        labelFirst = "Active",
-        labelSecond = "Inactive",
-        labelThird = "Promoted",
-        firstData = "This Active Page ",
-        secondData = "This is Inactive Page",
-        thirdData = "This is Promoted page"
-    }
-) => {
-    const [value, setValue] = React.useState(0);
+const BasicTabs: React.FC<TabsProperties> = ({
+    labelFirst = "Active",
+    labelSecond = "Inactive",
+    labelThird = "Promoted",
+    firstData = null,
+    secondData = null,
+    thirdData = null
+}) => {
+    const [value, setValue] = useState(0);
 
-    const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    const handleChange = (event: SyntheticEvent, newValue: number) => {
         setValue(newValue);
     };
 
+    const tabData: TabData[] = [
+        { label: labelFirst, index: 0, className: styles.tabsLayout, data: firstData },
+        { label: labelSecond, index: 1, className: styles.tabsLayout, data: secondData },
+        { label: labelThird, index: 2, className: 'normal-case font-bold hover:bg-[#F8FAFA]', data: thirdData },
+    ];
+
     return (
-        <Box sx={{ width: '100%' }}>
-            <Box sx={{ borderBottom: '1px solid divider' }}>
-                <Tabs
-                    variant="fullWidth"
-                    value={value}
-                    onChange={handleChange}
-                    aria-label="full width tabs example"
-                >
-                    <Tab
-                        label={labelFirst}
-                        className={styles.tabsLayout}
-                        {...tabProps(0)}
-                    />
-                    <Tab
-                        label={labelSecond}
-                        className={styles.tabsLayout}
-                        {...tabProps(1)}
-                    />
-                    <Tab
-                        label={labelThird}
-                        className='normal-case font-bold hover:bg-[#F8FAFA]'
-                        {...tabProps(2)}
-                    />
-                </Tabs>
+        <>
+            <Box sx={{ width: '100%' }}>
+                <Box sx={{ borderBottom: '1px solid divider' }}>
+                    <Tabs
+                        variant="fullWidth"
+                        value={value}
+                        onChange={handleChange}
+                        aria-label="full width tabs example"
+                    >
+                        {tabData.map((tab) => (
+                            <Tab key={tab.index} {...tab} {...tabProps(tab.index)} />
+                        ))}
+                    </Tabs>
+                </Box>
+                {tabData.map((tab) => (
+                    <CustomTabPanel
+                        key={tab.index}
+                        value={value}
+                        index={tab.index}
+                    >
+                        {tab.data}
+                    </CustomTabPanel>
+                ))}
             </Box>
-            <CustomTabPanel value={value} index={0}>
-                {firstData}
-            </CustomTabPanel>
-            <CustomTabPanel value={value} index={1}>
-                {secondData}
-            </CustomTabPanel>
-            <CustomTabPanel value={value} index={2}>
-                {thirdData}
-            </CustomTabPanel>
-        </Box>
+        </>
     );
 };
 
