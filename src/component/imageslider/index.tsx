@@ -3,7 +3,7 @@ import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
 import { Avatar, Card, CardHeader, IconButton } from '@mui/material';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import styles from '../MasonryImageList/style.module.css'
+import styles from '../imageslider/style.module.css'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
 import { useRouter } from 'next/router';
@@ -26,6 +26,7 @@ export default function MasonryImageList({ imagesList = [] }: DynamicImageProps)
   }, []); // Empty dependency array means this effect runs once after initial render
   const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 3) : 3;
   return (
+    <>
     <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
 
       {imagesList.map((item: imagesListdata) => (
@@ -71,6 +72,6 @@ export default function MasonryImageList({ imagesList = [] }: DynamicImageProps)
         </ImageListItem>
       ))}
     </ImageList>
+    </>
   );
 }
-

@@ -12,5 +12,6 @@
     margin: 5px;
     height: 40px;
     width: 100%;
+    color: black !important;
     background: #cdcdcd !important;
   }
