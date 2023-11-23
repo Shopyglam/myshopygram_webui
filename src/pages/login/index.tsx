@@ -45,6 +45,7 @@ function sendOtp(){
       <Inputs
         className={`${styles.inputNumber} w-full rounded-full`}
         text="Number"
+        label="number"
         placeholder="Please Enter Your Mobile number"
         type="number"
         InputProps={{
