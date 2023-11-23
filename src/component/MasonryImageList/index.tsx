@@ -6,8 +6,9 @@ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import styles from '../MasonryImageList/style.module.css'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
+import { useRouter } from 'next/router';
 interface DynamicImageProps {
-  imagesList: any
+  imagesList?: any
 }
 
 interface imagesListdata {
@@ -17,6 +18,8 @@ interface imagesListdata {
 }
 
 export default function MasonryImageList({ imagesList = [] }: DynamicImageProps) {
+  const router = useRouter();
+  const currentPath = router.pathname;
   const [viewportWidth, setViewportWidth] = useState<number>();
   useEffect(() => {
     setViewportWidth(window.innerWidth);
@@ -29,6 +32,7 @@ export default function MasonryImageList({ imagesList = [] }: DynamicImageProps)
         <ImageListItem key={item.id} >
 
           <div className='p-0 shadow-none'>
+          {currentPath!='/search-explore'?  
             <Card className={styles.profileCard} >
               <CardHeader
                 className={styles.profileCard}
@@ -45,6 +49,7 @@ export default function MasonryImageList({ imagesList = [] }: DynamicImageProps)
                 title="Shrimp"
               />
             </Card>
+            :''} 
           </div>
           <Swiper className='z-0'>
             {item.img.map((y: string) => (
@@ -59,9 +64,10 @@ export default function MasonryImageList({ imagesList = [] }: DynamicImageProps)
               </SwiperSlide>
             ))}
           </Swiper>
+          {currentPath!='/search-explore'?
           <p>
             {item.title}
-          </p>
+          </p>:''}
         </ImageListItem>
       ))}
     </ImageList>

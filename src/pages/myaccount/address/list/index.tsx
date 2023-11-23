@@ -1,9 +1,13 @@
-import React from "react";
+// import React from "react";
 import Cards from "../../../../component/card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import AddIcon from '@mui/icons-material/Add';
+import Router from "next/router";
 export default function AddressList(){
+  function handleRediret (){
+    Router.push('/myaccount/address');
+  }
     let listOfAddress=[
  {
         "address": {
@@ -56,11 +60,14 @@ export default function AddressList(){
         }
       },
     ]
+    const handleBackClick = () => {
+      Router.back();
+    };
     return(
         <>
-        <SubHeader title="Address List"/>
+        <SubHeader title="Address List" onBackClick={handleBackClick}/>
         <Cards  content={listOfAddress} action="Edit" FlatNo="FlatNo" Contact="Contact"  />
-        <DynamicFabButton iconName={<AddIcon/>} color="msSecondaryBgColor" className="fabStyle" />
+        <DynamicFabButton iconName={<AddIcon/>} color="msSecondaryBgColor" className="fabStyle" onClick={handleRediret}/>
         </>
     )
 }
