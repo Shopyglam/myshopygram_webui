@@ -10,24 +10,23 @@ interface DynamicCardProps {
   color?: "inherit" | "primary" | "secondary";
   size?: "small" | "medium" | "large";
   className?: string;
-  position?: "start";
+  position?: "start" | 'end';
 }
-
-export default function Searchs(props: any) {
+export default function Searchs ({ text = '', onChange = () => {}, position='start', className = '', size='small' }: DynamicCardProps) {
   return (
     <>
       <TextField
-        placeholder={props.text}
-        onChange={props.onChange}
+        placeholder={text}
+        onChange={onChange}
         InputProps={{
           startAdornment: (
-            <InputAdornment position={props.position}>
+            <InputAdornment position={position}>
               <SearchIcon />
             </InputAdornment>
-          ),className:styles.textFieldStyles
+          ),
+          className: styles.textFieldStyles
         }}
-        className={props.className}
-        size={props.size}
+        className={className}
       />
     </>
   );
