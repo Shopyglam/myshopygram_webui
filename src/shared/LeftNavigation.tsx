@@ -8,6 +8,7 @@ import {
   Typography,
 } from "@mui/material";
 import styles from '../shared/LeftNavigations.module.css'
+import { useRouter } from "next/navigation";
 
 interface LeftNavigationData{
   iconSize ?:string;
@@ -29,9 +30,28 @@ interface TabData {
 }
 
 export default function LeftNavigation(prop: LeftNavigationData) {
+  const router = useRouter();
   const [value, setValue] = useState('recents');
   const handleChange = (newValue:string) => {
     setValue(newValue);
+    if (newValue=='Home') {
+      router.push('/home')
+      }
+      else if (newValue=='Explore') {
+        router.push('/search-explore')
+      }
+      else if (newValue=='Seller') {
+        router.push('/seller')
+      }
+      else if (newValue=='Bag') {
+        router.push('/bag')
+      }
+      else if (newValue=='Profile') {
+        router.push('/myaccount')
+      }
+      else if (newValue=='Wishlist') {
+        router.push('/myaccount/wishlist')
+      }
   };
   return (
     <div>

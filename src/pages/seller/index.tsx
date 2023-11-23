@@ -8,9 +8,9 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import ModeEditOutlineOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutlined";
-import { sellerDashboardPage } from "../../../data/sellerdashboardNavigators";
+import { sellerDashboardPage } from "../../data/sellerdashboardNavigators";
 import style from "./style.module.css";
-import { MSButton } from "../../../component/button";
+import { MSButton } from "../../component/button";
 
 const gotToProductList = () => {};
 const gotToPostList = () => {};
