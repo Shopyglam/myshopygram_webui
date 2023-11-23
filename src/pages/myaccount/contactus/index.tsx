@@ -87,9 +87,7 @@ const YourComponent = () => {
     }));
   };
 
-  const handleMessageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    //Enter Message Validation Here.......
-  }
+
 
   const handleFormSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -136,7 +134,6 @@ const YourComponent = () => {
           <br /><br />
           <Inputs
             label="Message"
-            onChange={handleMessageChange}
             className={styles.input}
           />
           <br /><br />
