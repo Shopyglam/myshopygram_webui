@@ -1,8 +1,8 @@
-import { MSButton } from "../../component/button";
-import SubHeader from "../../component/subheader";
-import { goBack } from "../../helpers/utilityFunctions";
+import { MSButton } from "../../../../component/button";
+import SubHeader from "../../../../component/subheader";
+import { goBack } from "../../../../helpers/utilityFunctions";
 import { useState } from "react";
-import supportData from "../../data/support.json"
+import supportData from "../../../../data/support.json"
 
 type DataItem = {
   title: string;

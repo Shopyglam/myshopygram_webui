@@ -74,7 +74,7 @@ export default function MyAccount() {
                 router.push("/myaccount/setting/privacypolicy");
                 break;
             case 'Support':
-                router.push("/myaccount/setting/supports");
+                router.push("/myaccount/setting/support");
                 break;
             case 'FAQs':
                 router.push("/myaccount/setting/faq");
