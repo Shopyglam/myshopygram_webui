@@ -155,17 +155,15 @@ export default function MyAccount() {
                         <Typography>Setting</Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <Typography>
-                            {settingPage.map((tabs, index) => (
-                                <div key={index}>
-                                    <ListItem button divider className={style.buttons}>
-                                        <ListItemText primary={tabs.name} onClick={() => goToSettingPage(tabs)} />
-                                        <ChevronRightIcon className={style.iconSize} />
-                                    </ListItem>
-                                </div>
-                            ))
-                            }
-                        </Typography>
+                        {settingPage.map((tabs, index) => (
+                            <div key={index}>
+                                <ListItem button divider className={style.buttons}>
+                                    <ListItemText primary={tabs.name} onClick={() => goToSettingPage(tabs)} />
+                                    <ChevronRightIcon className={style.iconSize} />
+                                </ListItem>
+                            </div>
+                        ))
+                        }
                     </AccordionDetails>
                 </Accordion>
                 <hr />
