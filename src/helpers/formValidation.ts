@@ -56,7 +56,7 @@ export const validateNumberLimit = (inputValue: any, limit: number): string => {
     return `Invalid. Only a ${limit}-digit number are allowed.`;
   }
   if (inputValue.length >= 1 && inputValue.length  < limit) {
-    return `Phone number should be of ${limit} digits.`;
+    return `Invalid. Only a ${limit}-digit number are allowed.`;
   }
   return '';
 };
