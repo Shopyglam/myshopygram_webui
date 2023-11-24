@@ -4,24 +4,23 @@ import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import styles from './style.module.css';
+
 interface TabPanelProps {
     children?: ReactNode;
     index: number;
     value: number;
 }
+
 interface TabData {
     label: string;
     index: number;
     className: string;
     data: ReactNode;
 }
+
 interface TabsProperties {
-    labelFirst?: string;
-    labelSecond?: string;
-    labelThird?: string;
-    firstData?: ReactNode;
-    secondData?: ReactNode;
-    thirdData?: ReactNode;
+    labels?: string[];
+    data: ReactNode[];
 }
 
 const CustomTabPanel: React.FC<TabPanelProps> = ({ children, value, index }) => (
@@ -39,25 +38,24 @@ const tabProps = (index: number) => ({
     'aria-controls': `simple-tabpanel-${index}`,
 });
 
-const BasicTabs: React.FC<TabsProperties> = ({
-    labelFirst = "Active",
-    labelSecond = "Inactive",
-    labelThird = "Promoted",
-    firstData = null,
-    secondData = null,
-    thirdData = null
-}) => {
+const TabsButton: React.FC<TabsProperties> = (
+    {
+        labels = ['Active', 'Inactive', 'Promoted'],
+        data = []
+    }
+) => {
     const [value, setValue] = useState(0);
 
     const handleChange = (event: SyntheticEvent, newValue: number) => {
         setValue(newValue);
     };
 
-    const tabData: TabData[] = [
-        { label: labelFirst, index: 0, className: styles.tabsLayout, data: firstData },
-        { label: labelSecond, index: 1, className: styles.tabsLayout, data: secondData },
-        { label: labelThird, index: 2, className: 'normal-case font-bold hover:bg-[#F8FAFA]', data: thirdData },
-    ];
+    const tabData: TabData[] = labels.map((label, index) => ({
+        label,
+        index,
+        className: styles.tabsLayout,
+        data: data[index],
+    }));
 
     return (
         <>
@@ -88,4 +86,4 @@ const BasicTabs: React.FC<TabsProperties> = ({
     );
 };
 
-export default BasicTabs;
+export default TabsButton;
