@@ -15,6 +15,7 @@ interface DynamicInputProps {
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void; // Update the type
   value?:string
+  readonly?:boolean
 }
 
 export default function Inputs({
@@ -26,15 +27,13 @@ export default function Inputs({
   onChange = () => {},
   onKeyDown = () => {}, // Use the correct type here
   value = "", 
+  readonly,
 }: DynamicInputProps) {
   return (
     <TextField
       className={className}
       type={type}
-      InputProps={{
-        ...InputProps,
-        className: styles.textFieldStyles,
-      }}
+      InputProps={{ ...InputProps,className:styles.textFieldStyles,readOnly:readonly }}
       placeholder={placeholder}
       onChange={onChange}
       onKeyDown={onKeyDown} // Pass the onKeyDown prop

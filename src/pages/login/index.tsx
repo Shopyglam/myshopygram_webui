@@ -59,6 +59,7 @@ function sendOtp(){
         text="Next"
         onClick={sendOtp}
         className="w-full h-59 rounded-full mt-4"
+        disabled={phonenumber === "" || !!Object.values(errors).find((error) => error)}
       />
       <Otps open={otpValue} onClose={closeModal} />
       <p className={styles.textContain}>
