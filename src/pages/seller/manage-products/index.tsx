@@ -9,7 +9,7 @@ export const ManageProducts = () => {
   return (
     <div>
       <SubHeader title="Manage Products" />
-      <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[<ManageProductCard />]} />
+      <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[<ManageProductCard editOrUpdate='Edit' />]} />
     </div>
   );
 }
