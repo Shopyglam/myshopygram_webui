@@ -10,6 +10,7 @@ import { useRouter } from 'next/router';
 interface DynamicImageProps {
   imagesList?: any
 }
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 
 interface imagesListdata {
   id?: number;
@@ -62,6 +63,7 @@ export default function MasonryImageList({ imagesList = [] }: DynamicImageProps)
                   alt={item.title}
                   loading="lazy"
                 />
+                <FavoriteBorderOutlinedIcon className='position-absolute bottom-4 right-4 text-white text-3xl'/>
               </SwiperSlide>
             ))}
           </Swiper>
