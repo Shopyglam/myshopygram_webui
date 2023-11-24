@@ -1,7 +1,8 @@
 import dynamic from 'next/dynamic';
+import styles from './style.module.css'
 
 const ManageProductCard = dynamic(() => import("../../../component/manageProductCard"), { ssr: false });
-const TabsButton = dynamic(() => import("../../../component/sub-tabs"), { ssr: false });
+const TabsButton = dynamic(() => import("../../../component/tabs"), { ssr: false });
 const SubHeader = dynamic(() => import("../../../component/subheader"), { ssr: false });
 
 export const ManageProducts = () => {

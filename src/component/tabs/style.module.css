@@ -1,17 +1,9 @@
-.active {
-    border-radius: 30px;
-    margin: 5px;
-    height: 40px;
-    width: 100%;
-    background: #d0e7ec !important;
-    color: black !important;
-  }
+.tabsLayout {
+    text-transform: none;
+    font-weight: bold;
+    border-right: 1px solid gray;
+}
 
-  .inactive {
-    border-radius: 30px;
-    margin: 5px;
-    height: 40px;
-    width: 100%;
-    color: black !important;
-    background: #cdcdcd !important;
-  }
+.tabsLayout:hover {
+    background-color: rgb(248, 250, 250);
+}
