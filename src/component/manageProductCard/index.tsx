@@ -19,6 +19,7 @@ interface DynamicUserOrderProps {
     sizes?: string;
     colors?: string;
     promotedStatus?: string;
+    editOrUpdate? :string
     ProductStatus?: string
     totalView?: string
     totalSold?: string
@@ -45,6 +46,7 @@ const ManageProductCard: React.FC<DynamicUserOrderProps> = ({
     sizes = "0",
     colors = "0",
     promotedStatus = "Promoted Status",
+    editOrUpdate = "Edit Or Update",
     ProductStatus = "Active OR Inactive",
     totalView = "0",
     totalSold = "0",
@@ -110,7 +112,7 @@ const ManageProductCard: React.FC<DynamicUserOrderProps> = ({
                             </Grid>
                             <Grid item xs={2.5} className="p-0 border-r-2" onClick={onEditProduct}>
                                 <p className={styles.subEventsLayout}>
-                                    Edit
+                                    {editOrUpdate}
                                 </p>
                             </Grid>
                             <Grid item xs={2.5} className="p-0 border-r-2" onClick={onPostProduct}>
