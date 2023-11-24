@@ -4,7 +4,7 @@ import Header from "../../../component/subsHeader";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../component/input";
 import { MSButton } from "../../../component/button";
-import styles from "../../../pages/sample.module.scss";
+import styles from "../../../pages/seller/registration/style.module.css";
 import {
   validateCharactersAllowed,
   validateNumberLimit,

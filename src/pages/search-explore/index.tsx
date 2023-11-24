@@ -1,5 +1,5 @@
 import React from "react";
-import MasonryImageList from "../../component/MasonryImageList";
+import MasonryImageList from "../../component/imageslider";
 import Searchs from "../../component/search";
 import  Card  from "@mui/material/Card";
 import SubTabs from '../../component/sub-tabs'

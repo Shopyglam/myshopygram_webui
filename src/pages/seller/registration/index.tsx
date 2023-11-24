@@ -3,7 +3,7 @@ import { Container } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
-import styles from "../../../pages/sample.module.scss";
+import styles from "../../../pages/seller/registration/style.module.css";
 import Header from "../../../component/subheader/index";
 import Inputs from "../../../component/input";
 

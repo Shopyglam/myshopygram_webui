@@ -38,12 +38,12 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       unselectedIcon: <HouseOutlinedIcon className={styles.iconSize} />,
     },
     {
-      value: 'Favorites',
+      value: 'Explore',
       selectedIcon: <SearchIcon className={styles.iconSize} />,
       unselectedIcon: <SearchOutlinedIcon className={styles.iconSize} />,
     },
     {
-      value: 'Nearby',
+      value: 'Seller',
       selectedIcon: <AddCircleIcon className={styles.iconSize} />,
       unselectedIcon: <AddCircleOutlineOutlinedIcon className={styles.iconSize} />,
     },
