@@ -26,7 +26,7 @@ export default function Inputs({
   InputProps = {},
   onChange = () => {},
   onKeyDown = () => {}, // Use the correct type here
-  value = "", 
+  value, 
   readonly,
 }: DynamicInputProps) {
   return (

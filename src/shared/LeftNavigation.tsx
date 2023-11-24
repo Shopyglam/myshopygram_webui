@@ -52,6 +52,9 @@ export default function LeftNavigation(prop: LeftNavigationData) {
       else if (newValue=='Wishlist') {
         router.push('/myaccount/wishlist')
       }
+      else if (newValue=='Notification') {
+        router.push('/notification')
+      }
   };
   return (
     <div>

@@ -13,7 +13,7 @@ const SubHeader: React.FC<HeaderProps> = ({ title, onBackClick }: HeaderProps) =
     return (
         <AppBar>
             <Toolbar className='bg-white text-black '>
-                <IconButton edge="start" color="inherit" onClick={goBack}>
+                <IconButton edge="start" color="inherit" onClick={onBackClick}>
                     <ChevronLeftIcon />
                 </IconButton>
                 <Typography variant="h6" className='font-bold'>

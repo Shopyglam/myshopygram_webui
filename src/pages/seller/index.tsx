@@ -11,15 +11,18 @@ import ModeEditOutlineOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutl
 import { sellerDashboardPage } from "../../data/sellerdashboardNavigators";
 import style from "./style.module.css";
 import { MSButton } from "../../component/button";
-
+import { useRouter } from "next/navigation";
 const gotToProductList = () => {};
 const gotToPostList = () => {};
 const gotToFollowers = () => {};
-const onEditProfile = () => {};
 const gotoAddPost = () => {};
 const gotoAddProduct = () => {};
 
 export default function Dashboardseller() {
+  const router = useRouter();
+function  onEditProfile  ()  {
+ router.push('/seller/registration')
+};
   return (
     <div>
       <h2 className={style.header}>Dashboard of Usman Ustaad</h2>
