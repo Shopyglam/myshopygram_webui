@@ -36,6 +36,8 @@ export default function Cards(props: DynamicCardProps) {
         >
           <CardActionArea>
             <CardContent>
+             {!props.action? <strong className="mt-2">Aproved</strong>:''}
+             {!props.action? <strong className="mt-2 float-right text-blue-500">Edit</strong>:''}
               <Typography variant={props.variant}>
                 {props.FlatNo} :{data?.address?.street}
               </Typography>
@@ -47,7 +49,7 @@ export default function Cards(props: DynamicCardProps) {
                 <span className="font-bold"> {props.Contact}</span>:
                 {data?.address?.Contact}
               </Typography>
-              <hr />
+             {props.action? <hr />:''}
               <Typography className="text-center align-middle mt-2">
                 {props.action}
               </Typography>
