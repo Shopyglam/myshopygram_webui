@@ -12,7 +12,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 1,
   },
   {
     img: [
@@ -20,7 +20,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 2,
   },
   {
     img: [
@@ -28,7 +28,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 3,
   },
   {
     img: [
@@ -36,7 +36,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 4,
   },
   {
     img: [
@@ -44,7 +44,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 5,
   },
   {
     img: [
@@ -52,7 +52,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 6,
   },
   {
     img: [
@@ -60,7 +60,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 7,
   },
   {
     img: [
@@ -68,7 +68,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 8,
   },
   {
     img: [
@@ -76,7 +76,7 @@ const itemData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     ],
     title: "Storage",
-    id: 10,
+    id: 9,
   },
   {
     img: [
