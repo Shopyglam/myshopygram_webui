@@ -1,4 +1,4 @@
-import { useRouter } from 'next/router';
+import { NextRouter } from 'next/router';
 
 export const filterParams = (filter: any): Object => {
   Object.keys(filter).forEach(element => {
@@ -8,8 +8,6 @@ export const filterParams = (filter: any): Object => {
   });
   return { ...filter };
 }
-export const goBack = () => {
-  const router = useRouter();
-  router.back();
+export const goBackPage = (router: NextRouter) => {
+    router.back();
 };
-   

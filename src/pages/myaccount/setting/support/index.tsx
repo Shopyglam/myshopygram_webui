@@ -1,6 +1,5 @@
 import { MSButton } from "../../../../component/button";
 import SubHeader from "../../../../component/subheader";
-import { goBack } from "../../../../helpers/utilityFunctions";
 import { useState } from "react";
 import supportData from "../../../../data/support.json"
 
@@ -26,7 +25,7 @@ const Support = () => {
   }
   return (
     <>
-      <SubHeader title="Support" onBackClick={goBack} />
+      <SubHeader title="Support"/>
       <div className="text-center">
         <h4 className="text-center font-semibold my-4">Generate Your Token here:</h4>
         <MSButton
