@@ -26,4 +26,5 @@ export const settingPage: SettingTabs[] = [
   { id: '5', name: 'Returns & Refunds Policy' },
   { id: '6', name: 'Shipping-and-delivery' },
   { id: '7', name: 'Log-out' },
+  { id: '8', name: 'Cancel' },
 ];
