@@ -42,6 +42,7 @@ export default function MyAccount() {
     };
 
     const onEditProfile = () => {
+        router.push('/myaccount/profile')
     };
 
     const goToAccountPages = (page: Page) => {

@@ -1,8 +1,9 @@
+import dynamic from "next/dynamic";
 import React from "react";
-import MasonryImageList from "../../component/imageslider";
+import MasonryImageList from "../../component/post-cards";
 import Searchs from "../../component/search";
 import  Card  from "@mui/material/Card";
-import SubTabs from '../../component/tabs'
+const TabsButton = dynamic(() => import("../../component/tabs"), { ssr: false });
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 
@@ -112,6 +113,11 @@ export default function Explore() {
     "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
     "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
   ];
+  let exploreTabs=[
+    'Product',
+    'Shop',
+    'Post',
+  ]
   return (
     <>
       <Searchs
@@ -121,8 +127,7 @@ export default function Explore() {
       />
       <br />
       <br />
-      <SubTabs labelFirst="Products" labelSecond="Post" labelThird="Shop"/>
-      <MasonryImageList imagesList={itemData} />
+      <TabsButton labels={exploreTabs} data={[<MasonryImageList imagesList={itemData} />]}/>
       <Card>
         <CardContent>
           <Grid container spacing={1} className="text-center">

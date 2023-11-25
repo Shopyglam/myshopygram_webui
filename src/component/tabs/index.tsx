@@ -20,7 +20,7 @@ interface TabData {
 
 interface TabsProperties {
     labels?: string[];
-    data: ReactNode[];
+    data?: ReactNode[];
 }
 
 const CustomTabPanel: React.FC<TabPanelProps> = ({ children, value, index }) => (

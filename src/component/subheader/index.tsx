@@ -14,7 +14,7 @@ const SubHeader: React.FC<HeaderProps> = ({ title = "Page Title", onBackClick }:
         <>
             <div className={styles.shadowBottom}>
                 <Toolbar className='bg-white text-black '>
-                    <IconButton edge="start" color="inherit" onClick={goBack}>
+                    <IconButton edge="start" color="inherit" onClick={onBackClick}>
                         <ChevronLeftIcon className='text-3xl' />
                     </IconButton>
                     <Typography variant="h6" className='font-bold'>

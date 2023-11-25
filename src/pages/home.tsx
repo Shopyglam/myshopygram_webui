@@ -1,9 +1,9 @@
-import MasonryImageList from "../component/imageslider";
+import MasonryImageList from "../component/post-cards";
 import StoryList from "../component/story";
 import React, { useState } from "react";
 import { MSButton } from "../component/button";
 import { Grid } from "@mui/material";
-import styles from "../component/tabs/style.module.css";
+import styles from '../pages/home.module.css';
 
 const itemData = [
   {
