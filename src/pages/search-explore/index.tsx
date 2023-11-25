@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import React from "react";
-import MasonryImageList from "../../component/imageslider";
+import MasonryImageList from "../../component/post-cards";
 import Searchs from "../../component/search";
 import  Card  from "@mui/material/Card";
 const TabsButton = dynamic(() => import("../../component/tabs"), { ssr: false });

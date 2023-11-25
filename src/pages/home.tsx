@@ -1,4 +1,4 @@
-import MasonryImageList from "../component/imageslider";
+import MasonryImageList from "../component/post-cards";
 import StoryList from "../component/story";
 import React, { useState } from "react";
 import { MSButton } from "../component/button";

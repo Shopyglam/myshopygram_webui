@@ -1,5 +1,5 @@
 import React from "react";
-import MasonryImageList from "../../../component/imageslider";
+import MasonryImageList from "../../../component/post-cards";
 import SubHeader from "../../../component/subheader";
 export default function LikesPage(){
     const itemData = [

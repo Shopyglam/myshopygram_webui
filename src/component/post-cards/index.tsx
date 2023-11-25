@@ -3,7 +3,7 @@ import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
 import { Avatar, Card, CardHeader, IconButton } from '@mui/material';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import styles from '../imageslider/style.module.css'
+import styles from '../post-cards/style.module.css'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
 import { useRouter } from 'next/router';
@@ -18,7 +18,7 @@ interface imagesListdata {
   title?: string
 }
 
-export default function MasonryImageList({ imagesList = [] }: DynamicImageProps) {
+export default function PostCard({ imagesList = [] }: DynamicImageProps) {
   const router = useRouter();
   const currentPath = router.pathname;
   const [viewportWidth, setViewportWidth] = useState<number>();
