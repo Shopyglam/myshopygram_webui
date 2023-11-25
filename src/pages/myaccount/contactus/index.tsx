@@ -14,6 +14,7 @@ import HelpSharpIcon from "@mui/icons-material/HelpSharp";
 import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
 import Inputs from '../../../component/input';
+import SubHeader from '../../../component/subheader';
 
 
 const YourComponent = () => {
@@ -95,6 +96,7 @@ const YourComponent = () => {
 
   return (
     <>
+    <SubHeader title='Contact -us'/>
       <nav className="header-nav">
       </nav>
       <div className="py-0 px-5">

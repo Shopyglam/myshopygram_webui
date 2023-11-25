@@ -60,12 +60,9 @@ export default function AddressList(){
         }
       },
     ]
-    const handleBackClick = () => {
-      Router.back();
-    };
     return(
         <>
-        <SubHeader title="Address List" onBackClick={handleBackClick}/>
+        <SubHeader title="Address List"/>
         <Cards  content={listOfAddress} action="Edit" FlatNo="FlatNo" Contact="Contact"  />
         <DynamicFabButton iconName={<AddIcon/>} color="msSecondaryBgColor" className="fabStyle" onClick={handleRediret}/>
         </>

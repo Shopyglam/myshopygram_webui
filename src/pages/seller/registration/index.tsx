@@ -1,5 +1,4 @@
 import React, { ChangeEvent } from "react";
-import { Container } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
@@ -17,7 +16,6 @@ import { MSButton } from "../../../component/button";
 import Textareas from "../../../component/textarea";
 
 export default function SellerRegistration() {
-  const router = useRouter();
   const [userNameTouched, setUserNameTouched] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
@@ -42,9 +40,6 @@ export default function SellerRegistration() {
     city: "",
     state: "",
   });
-  const handleBackClick = () => {
-    router.back();
-  };
   const handleInputChange = (key: string, value: any) => {
     setUserNameTouched(true);
     setFormData((prevData) => ({ ...prevData, [key]: value }));
@@ -86,7 +81,7 @@ export default function SellerRegistration() {
   };
   return (
     <>
-      <Header title=" Register as a Seller" onBackClick={handleBackClick} />
+      <Header title=" Register as a Seller"/>
       <Avatar className={`${styles.avatar}`} src="/broken-image.jpg" >
         <CameraAltIcon/>
       </Avatar>

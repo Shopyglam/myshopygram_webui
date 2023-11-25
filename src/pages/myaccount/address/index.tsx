@@ -1,6 +1,4 @@
-import router from "next/router";
 import React, { useState } from "react";
-import Header from "../../../component/subsHeader";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../component/input";
 import { MSButton } from "../../../component/button";
@@ -12,6 +10,7 @@ import {
   validateOnlyNumbers,
   validateRequiredField,
 } from "../../../helpers/formValidation";
+import SubHeader from "../../../component/subheader";
 
 export default function Address() {
   const [myData, setMyData] = useState(false);
@@ -42,10 +41,6 @@ export default function Address() {
     number: "",
     otheraddress: "",
   });
-
-  const handleBackClick = () => {
-    router.back();
-  };
   const handleInputChange = (key: string, value: string, limit?: number) => {
     setUserNameTouched(true);
     setFormData((prevData) => ({ ...prevData, [key]: value }));
@@ -88,7 +83,7 @@ export default function Address() {
   function handleSubmit() {}
   return (
     <>
-      <Header title="My Address" onBackClick={handleBackClick} />
+      <SubHeader title="My Address"/>
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs
