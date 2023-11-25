@@ -1,7 +1,6 @@
 import React, { ChangeEvent } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
-import { useRouter } from "next/router";
 import styles from "../../../pages/seller/registration/style.module.css";
 import Header from "../../../component/subheader/index";
 import Inputs from "../../../component/input";
@@ -14,6 +13,7 @@ import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
 import Textareas from "../../../component/textarea";
+import { useRouter } from "next/navigation";
 
 export default function SellerRegistration() {
   const [userNameTouched, setUserNameTouched] = useState(false);

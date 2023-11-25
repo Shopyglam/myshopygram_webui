@@ -6,7 +6,6 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import AccordionDetails from '@mui/material/AccordionDetails';
 import Typography from '@mui/material/Typography';
 import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutlined';
 import { myAccountPage } from '../../data/accountNavigation';
@@ -14,8 +13,8 @@ import { settingPage } from '../../data/accountNavigation';
 import style from './style.module.css';
 import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
-import AccordionSummary from '@mui/material/AccordionSummary';
 import { useRouter } from 'next/navigation';
+import { BottomDrawer } from '../../component/drawar';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -43,6 +42,7 @@ export default function MyAccount() {
     };
 
     const onEditProfile = () => {
+        router.push('/myaccount/profile')
     };
 
     const goToAccountPages = (page: Page) => {
@@ -61,32 +61,6 @@ export default function MyAccount() {
                 break;
             case 'Contact Us':
                 router.push("/myaccount/contactus");
-                break;
-            default:
-        }
-    };
-    const goToSettingPage = (tabs: Tabs) => {
-        switch (tabs.name) {
-            case 'Terms and Conditions':
-                router.push("/myaccount/setting/termsandconditions");
-                break;
-            case 'Privacy Policy':
-                router.push("/myaccount/setting/privacypolicy");
-                break;
-            case 'Support':
-                router.push("/myaccount/setting/support");
-                break;
-            case 'FAQs':
-                router.push("/myaccount/setting/faq");
-                break;
-            case 'Returns & Refunds Policy':
-                router.push("/myaccount/setting/returnrefundspolicy");
-                break;
-            case 'Shipping-and-delivery':
-                router.push("/myaccount/setting/shippinganddelivery");
-                break;
-            case 'Log-out':
-                // history.push('myaccount/setting/log-out'); 
                 break;
             default:
         }
@@ -146,27 +120,12 @@ export default function MyAccount() {
 
                     </div>
                 ))}
-
-                <Accordion className='shadow-none'>
-                    <AccordionSummary
-                        expandIcon={<ChevronRightIcon className={style.iconSize} />
-                        }
-                    >
-                        <Typography>Setting</Typography>
-                    </AccordionSummary>
-                    <AccordionDetails>
-                        {settingPage.map((tabs, index) => (
-                            <div key={index}>
-                                <ListItem button divider className={style.buttons}>
-                                    <ListItemText primary={tabs.name} onClick={() => goToSettingPage(tabs)} />
-                                    <ChevronRightIcon className={style.iconSize} />
-                                </ListItem>
-                            </div>
-                        ))
-                        }
-                    </AccordionDetails>
-                </Accordion>
-                <hr />
+            </List>
+            <List className={style.dividers} component="nav" aria-label="account folders">
+                <ListItem button divider className={style.buttons}>
+                    <ListItemText primary={<BottomDrawer buttonName='Setting' data={settingPage} />}/>
+                    <ChevronRightIcon className={style.iconSize} />
+                </ListItem>
             </List>
         </div>
     );

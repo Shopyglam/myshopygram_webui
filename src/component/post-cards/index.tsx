@@ -3,13 +3,14 @@ import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
 import { Avatar, Card, CardHeader, IconButton } from '@mui/material';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import styles from '../imageslider/style.module.css'
+import styles from '../post-cards/style.module.css'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
 import { useRouter } from 'next/router';
 interface DynamicImageProps {
   imagesList?: any
 }
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 
 interface imagesListdata {
   id?: number;
@@ -17,7 +18,7 @@ interface imagesListdata {
   title?: string
 }
 
-export default function MasonryImageList({ imagesList = [] }: DynamicImageProps) {
+export default function PostCard({ imagesList = [] }: DynamicImageProps) {
   const router = useRouter();
   const currentPath = router.pathname;
   const [viewportWidth, setViewportWidth] = useState<number>();
@@ -62,6 +63,7 @@ export default function MasonryImageList({ imagesList = [] }: DynamicImageProps)
                   alt={item.title}
                   loading="lazy"
                 />
+                <FavoriteBorderOutlinedIcon className='position-absolute bottom-4 right-4 text-white text-3xl'/>
               </SwiperSlide>
             ))}
           </Swiper>
