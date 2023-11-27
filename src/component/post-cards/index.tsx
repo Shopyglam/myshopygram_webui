@@ -7,10 +7,12 @@ import styles from '../post-cards/style.module.css'
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
 import { useRouter } from 'next/router';
+import MoreVertOutlinedIcon from '@mui/icons-material/MoreVertOutlined';
 interface DynamicImageProps {
   imagesList?: any
 }
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
+import { BottomDrawer } from '../drawar';
 
 interface imagesListdata {
   id?: number;
@@ -26,6 +28,22 @@ export default function PostCard({ imagesList = [] }: DynamicImageProps) {
     setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
   const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 3) : 3;
+  let datad=[
+   { 
+    name:'Hide Post',
+   id:'1'
+  },
+  {name:'Turn of notification for newShirt',
+  id:'2'
+},
+    {name:'Report Post',
+    id:'3'
+  },
+  
+   { name:'Cancle',
+   id:'4'
+  }
+  ]
   return (
     <>
     <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
@@ -44,11 +62,11 @@ export default function PostCard({ imagesList = [] }: DynamicImageProps) {
                   </Avatar>
                 }
                 action={
-                  <IconButton aria-label="settings">
-                    <MoreHorizIcon />
+                  <IconButton aria-label="settings" className='mr-1'>
+                    <BottomDrawer buttonName={<MoreVertOutlinedIcon />} data={datad}/>
                   </IconButton>
                 }
-                title="Shrimp"
+                // title="Shrimp"
               />
             </Card>
             :''} 
