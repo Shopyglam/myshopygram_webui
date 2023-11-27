@@ -36,3 +36,4 @@ export const RESELLER_PRODUCT = '/seller/reseller-products';
 export const RESELLER_COMMISSION = '/seller/reseller-commission';
 export const PICKUP_ADDRESS = '/seller/werehouse';
 export const WATCH_AND_LEARN = '/seller/featureLive';
+export const AFFILIATED_PRODUCT = '/seller/affiliated-product'

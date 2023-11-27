@@ -14,7 +14,7 @@ const SubHeader: React.FC<HeaderProps> = ({ title = "Page Title" }: HeaderProps)
 
     return (
         <>
-            <Toolbar className='bg-white text-black '>
+            <Toolbar className='bg-white text-black pr-2'>
                 <IconButton edge="start" color="inherit" onClick={() => goBackPage(router)}>
                     <ChevronLeftIcon className='text-3xl' />
                 </IconButton>
