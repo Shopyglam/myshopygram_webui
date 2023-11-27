@@ -73,3 +73,24 @@ export const validateBirthDate = (birthdate: string): string => {
   }
   return '';
 };
+
+export const validatePanCard=(panNumber:string)=> {
+  const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+
+  if (!panRegex.test(panNumber)) {
+    return "Should be of 10 characters. Should be a combination of A-Z and 0-9.";
+  }
+
+  return "";
+}
+
+export const validateGSTNumber=(gstNumber:string)=> {
+  const gstRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}[Z]{1}[0-9A-Z]{1}$/;
+
+  if (!gstRegex.test(gstNumber)) {
+    return "Invalid GST number. Please enter a valid 15-digit GST number.";
+  }
+
+  return "";
+}
+
