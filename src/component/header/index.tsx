@@ -1,12 +1,14 @@
-import style from '../header/style.module.css'
+import React, { useState } from 'react';
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import IconButtons from '../icon-button/index';
+import style from '../header/style.module.css'
+import { useRouter } from 'next/navigation';
 
 interface HeaderProps {
-  logo: string; // Assuming logo is a string, replace with the correct type
-  headerData:any;
+  logo: string;
+  headerData: HeaderData[];
 }
 interface HeaderData {
   value: string;
@@ -14,27 +16,37 @@ interface HeaderData {
   unselectedIcon: React.ReactNode;
 }
 
-export default function Header(props:HeaderProps) {
+export default function Header(props: HeaderProps) {
+  const [selectedIcon, setSelectedIcon] = useState<React.ReactNode>('');
+      const router =useRouter();
+  const handleIconChange = (newIcon: React.ReactNode) => {
+    if (newIcon=='Notification') {
+      router.push('/notification')
+      }
+      else if (newIcon=='Wishlist') {
+        router.push('/myaccount/wishlist')
+      }
+  };
   return (
-    <div className='headerColor' >
-      {<Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block", lg: "none" } }} >
+    <div className='headerColor'>
+      <Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block", lg: "none" } }}>
         <Toolbar>
-          <Typography
-            variant="h6"
-            noWrap
-            component="div"
-          >
-            <img src={props.logo} className={style.logo} alt="logo" />
+          <Typography>
+            <img src={props.logo} alt="logo" className={style.logo} />
           </Typography>
-          <div className={style.headerIcons}>
-             <Box sx={{ flexGrow: 1 }}>
-            {props.headerData && props.headerData.map((x: HeaderData) => (
-              <IconButtons iconName={x.unselectedIcon} key={x.value} />
-            ))}
-          </Box>
+          <div className='absolute right-2'>
+            <Box sx={{ flexGrow: 1 }}>
+              {props.headerData.map((x: HeaderData) => (
+                <IconButtons
+                  key={x.value}
+                  iconName={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon}
+                  onClick={() => handleIconChange(x.value)}
+                />
+              ))}
+            </Box>
           </div>
-          </Toolbar>
-      </Box> }
+        </Toolbar>
+      </Box>
     </div>
   );
 }
