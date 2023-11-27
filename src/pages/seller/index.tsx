@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import {
   SELLER_REGISTRATION,  MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST, ORDERS, SELLER_REPORT,
   SELLER_PAYMENT, RESELLER_PRODUCT, RESELLER_COMMISSION, PICKUP_ADDRESS,WATCH_AND_LEARN, FAQS, 
-  TERMS_AND_CONDITION, FOLLOWERS
+  TERMS_AND_CONDITION, FOLLOWERS, DISPUTE
 } from '../../core/routes'
 import style from "./style.module.css";
 
@@ -60,6 +60,9 @@ export default function Dashboardseller() {
       case 'Payment':
         router.push(SELLER_PAYMENT);
         break;
+        case 'Dispute':
+          router.push(DISPUTE);
+          break;
       case 'Reseller Products':
         router.push(RESELLER_PRODUCT);
         break;

@@ -31,6 +31,7 @@ export const MANAGE_POST = '/post/list';
 export const ORDERS = '/seller/orders';
 export const SELLER_REPORT = '/seller/seller-report';
 export const SELLER_PAYMENT = '/seller/payment';
+export const DISPUTE = '/seller/dispute';
 export const RESELLER_PRODUCT = '/seller/reseller-products';
 export const RESELLER_COMMISSION = '/seller/reseller-commission';
 export const PICKUP_ADDRESS = '/seller/werehouse';
