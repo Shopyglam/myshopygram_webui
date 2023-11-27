@@ -1,4 +1,4 @@
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent, useRef } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import styles from "../../../pages/seller/registration/style.module.css";
@@ -40,16 +40,20 @@ export default function SellerRegistration() {
     city: "",
     state: "",
   });
+  const fileInputRef1 = useRef<HTMLInputElement | null>(null);
+  const [sellerImage, setSellerImage] = useState<File | null>(null);
   const handleInputChange = (key: string, value: any) => {
     setUserNameTouched(true);
     setFormData((prevData) => ({ ...prevData, [key]: value }));
     let errorMessage = "";
 
     if (key === "username") {
-      errorMessage = validateRequiredField(value) || validateCharactersAllowed(value);
+      errorMessage =
+        validateRequiredField(value) || validateCharactersAllowed(value);
     }
     if (key === "shopname") {
-      errorMessage = validateRequiredField(value) || validateCharactersAllowed(value);
+      errorMessage =
+        validateRequiredField(value) || validateCharactersAllowed(value);
     }
     if (key === "Address") {
       errorMessage = validateRequiredField(value);
@@ -79,11 +83,39 @@ export default function SellerRegistration() {
     if (formData) {
     }
   };
+  const handleImageChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    type: string
+  ) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      setSellerImage(file);
+    }
+  };
+  const handleAttachButtonClick = (type: string) => {
+    const fileInputRef = fileInputRef1;
+    if (fileInputRef?.current) {
+      fileInputRef.current.click();
+    }
+  };
   return (
     <>
-      <Header title=" Register as a Seller"/>
-      <Avatar className={`${styles.avatar}`} src="/broken-image.jpg" >
-        <CameraAltIcon/>
+      <Header title=" Register as a Seller" />
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(e) => handleImageChange(e, "sellerImage")}
+        ref={fileInputRef1}
+        style={{ display: "none" }}
+      />
+      <Avatar
+        className={`${styles.avatar}`}
+        src={
+          sellerImage ? URL.createObjectURL(sellerImage) : "/broken-image.jpg"
+        }
+        onClick={() => handleAttachButtonClick("sellerImage")}
+      >
+        <CameraAltIcon />
       </Avatar>
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
@@ -108,9 +140,14 @@ export default function SellerRegistration() {
             <p className="msRedColor">{formErrors.shopname}</p>
           )}
           <br />
-           <Textareas rows={3} label="shop description*" 
-           className={`w-full rounded-full`} 
-           onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange("message", e.target.value)}/>
+          <Textareas
+            rows={3}
+            label="shop description*"
+            className={`w-full rounded-full`}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              handleInputChange("message", e.target.value)
+            }
+          />
           {userNameTouched && formErrors.message && (
             <p className="msRedColor">{formErrors.message}</p>
           )}
@@ -168,9 +205,10 @@ export default function SellerRegistration() {
           className={`${styles.subButton} w-full mt-5 rounded-full`}
           text="Next"
           color="msSecondaryBgColor"
-          disabled={Object.values(formData).some(
-            (value) => value.trim() === ""
-          ) || !!Object.values(formErrors).find((error) => error)}
+          disabled={
+            Object.values(formData).some((value) => value.trim() === "") ||
+            !!Object.values(formErrors).find((error) => error)
+          }
           type="submit"
         />
       </form>

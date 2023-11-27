@@ -1,4 +1,4 @@
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent, useRef } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
@@ -37,6 +37,8 @@ export default function UserProfile() {
     number: "",
     DateOfBirth: "",
   });
+  const fileInputRef1 = useRef<HTMLInputElement | null>(null);
+  const [userImage, setUserImage] = useState<File | null>(null);
   const handleBackClick = () => {
     router.back();
   };
@@ -66,9 +68,7 @@ export default function UserProfile() {
         validateOnlyNumbers(value);
     }
     if (key === "DateOfBirth") {
-      errorMessage =
-        validateRequiredField(value) ||
-        validateBirthDate(value);
+      errorMessage = validateRequiredField(value) || validateBirthDate(value);
     }
     setFormErrors({ ...formErrors, [key]: errorMessage });
   };
@@ -78,10 +78,36 @@ export default function UserProfile() {
       // console.log("Form", formData);
     }
   };
+  const handleImageChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    type: string
+  ) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      setUserImage(file);
+    }
+  };
+  const handleAttachButtonClick = (type: string) => {
+    const fileInputRef = fileInputRef1;
+    if (fileInputRef?.current) {
+      fileInputRef.current.click();
+    }
+  };
   return (
     <>
-      <Header title="My Profile" onBackClick={handleBackClick} />
-      <Avatar className={`${styles.avatar}`} src="/broken-image.jpg">
+      <Header title="My Profile" />
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(e) => handleImageChange(e, "sellerImage")}
+        ref={fileInputRef1}
+        style={{ display: "none" }}
+      />
+      <Avatar
+        className={`${styles.avatar}`}
+        src={userImage ? URL.createObjectURL(userImage) : "/broken-image.jpg"}
+        onClick={() => handleAttachButtonClick("userImage")}
+      >
         <CameraAltIcon />
       </Avatar>
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
@@ -146,9 +172,10 @@ export default function UserProfile() {
           className={`${styles.subButton} w-full mt-5 rounded-full`}
           text="Save"
           color="msSecondaryBgColor"
-          disabled={Object.values(formData).some(
-            (value) => value.trim() === ""
-          ) || !!Object.values(formErrors).find((error) => error)}
+          disabled={
+            Object.values(formData).some((value) => value.trim() === "") ||
+            !!Object.values(formErrors).find((error) => error)
+          }
           type="submit"
         />
       </form>
