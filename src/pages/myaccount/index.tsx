@@ -15,6 +15,8 @@ import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import { useRouter } from 'next/navigation';
 import { BottomDrawer } from '../../component/drawar';
+import { USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US,
+         FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../core/routes';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -31,9 +33,6 @@ const Accordion = styled((props: AccordionProps) => (
 type Page = {
     name: string;
 };
-type Tabs = {
-    name: string;
-};
 
 export default function MyAccount() {
     const router = useRouter();
@@ -42,25 +41,25 @@ export default function MyAccount() {
     };
 
     const onEditProfile = () => {
-        router.push('/myaccount/profile')
+        router.push(USER_PROFILE)
     };
 
     const goToAccountPages = (page: Page) => {
         switch (page.name) {
             case 'Orders':
-                router.push("/myaccount/user-orders");
+                router.push(USER_ORDER);
                 break;
             case 'Address':
-                router.push("/myaccount/address/list");
+                router.push(USER_ADDRESS);
                 break;
             case 'Payments':
-                router.push("/myaccount/user-payment");
+                router.push(USER_PAYMENT);
                 break;
             case 'About Us':
-                router.push("/myaccount/aboutus");
+                router.push(ABOUT_US);
                 break;
             case 'Contact Us':
-                router.push("/myaccount/contactus");
+                router.push(CONTACT_US);
                 break;
             default:
         }
@@ -74,17 +73,17 @@ export default function MyAccount() {
                         <Grid xs>
                             <Avatar className={style.avatar} src="/broken-image.jpg" />
                         </Grid>
-                        <Grid xs onClick={() => navigate("/myaccount/following")} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate(FOLLOWING)} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Following</strong>
                         </Grid>
-                        <Grid xs onClick={() => navigate("/myaccount/likes")} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate(LIKES)} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Likes</strong>
                         </Grid>
-                        <Grid xs onClick={() => navigate("/myaccount/wishlist")} className='cursor-pointer'>
+                        <Grid xs onClick={() => navigate(WISHLIST)} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
                             <strong>Wishlist</strong>
@@ -105,7 +104,7 @@ export default function MyAccount() {
                             </Typography>
                         </Grid>
                         <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
-                            <ModeEditOutlineOutlinedIcon />
+                            <ModeEditOutlineOutlinedIcon className="cursor-pointer"/>
                         </Grid>
                     </Grid>
                 </Box>

@@ -6,23 +6,81 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
 import ModeEditOutlineOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutlined";
 import { sellerDashboardPage } from "../../data/sellerdashboardNavigators";
-import style from "./style.module.css";
 import { MSButton } from "../../component/button";
 import { useRouter } from "next/navigation";
-const gotToProductList = () => {};
-const gotToPostList = () => {};
-const gotToFollowers = () => {};
-const gotoAddPost = () => {};
-const gotoAddProduct = () => {};
+import {
+  SELLER_REGISTRATION,  MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST, ORDERS, SELLER_REPORT,
+  SELLER_PAYMENT, RESELLER_PRODUCT, RESELLER_COMMISSION, PICKUP_ADDRESS,WATCH_AND_LEARN, FAQS, 
+  TERMS_AND_CONDITION, FOLLOWERS
+} from '../../core/routes'
+import style from "./style.module.css";
+
+const gotToProductList = () => { };
+const gotToPostList = () => { };
+const gotoAddPost = () => { };
+const gotoAddProduct = () => { };
+
+type Page = {
+  name: string;
+};
 
 export default function Dashboardseller() {
   const router = useRouter();
-function  onEditProfile  ()  {
- router.push('/seller/registration')
-};
+
+  function onEditProfile() {
+    router.push(SELLER_REGISTRATION)
+  };
+
+  const gotToFollowers = () => {
+    router.push(FOLLOWERS);
+  };
+
+  const goToSellerPages = (page: Page) => {
+    switch (page.name) {
+      case 'My Shop':
+        router.push(MY_SHOP);
+        break;
+      case 'Products':
+        router.push(MANAGE_PRODUCTS);
+        break;
+      case 'Inventory':
+        router.push(MANAGE_INVENTORY);
+        break;
+      case 'Manage Post':
+        router.push(MANAGE_POST);
+        break;
+      case 'Orders':
+        router.push(ORDERS);
+        break;
+      case 'Sales Report':
+        router.push(SELLER_REPORT);
+        break;
+      case 'Payment':
+        router.push(SELLER_PAYMENT);
+        break;
+      case 'Reseller Products':
+        router.push(RESELLER_PRODUCT);
+        break;
+      case 'Reseller Commission':
+        router.push(RESELLER_COMMISSION);
+        break;
+      case 'Pickup Address':
+        router.push(PICKUP_ADDRESS);
+        break;
+      case 'Watch and learn':
+        router.push(WATCH_AND_LEARN);
+        break;
+      case 'FAQs':
+        router.push(FAQS);
+        break;
+      case 'Terms & Conditions':
+        router.push(TERMS_AND_CONDITION);
+        break;
+      default:
+    }
+  };
   return (
     <div>
       <h2 className={style.header}>Dashboard of Usman Ustaad</h2>
@@ -64,7 +122,7 @@ function  onEditProfile  ()  {
             </Grid>
 
             <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
-              <ModeEditOutlineOutlinedIcon />
+              <ModeEditOutlineOutlinedIcon className="cursor-pointer"/>
             </Grid>
           </Grid>
         </Box>
@@ -79,7 +137,7 @@ function  onEditProfile  ()  {
                 className="w-full"
                 text="+Add Product"
                 variant="text"
-                
+
               />
             </Grid>
             <Grid item xs={6}>
@@ -122,10 +180,9 @@ function  onEditProfile  ()  {
         {sellerDashboardPage.map((page, index) => (
           <div key={index}>
             <ListItem button divider className={style.buttons}>
-              <ListItemText primary={page.name} />
+              <ListItemText primary={page.name} onClick={() => goToSellerPages(page)} />
               <ChevronRightIcon className={style.iconSize} />
             </ListItem>
-            {/* {index < myAccountPages.length - 1 && <Divider light />} */}
           </div>
         ))}
       </List>
