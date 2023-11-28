@@ -18,7 +18,7 @@ type SettingTabs = {
 };
 
 interface DynamicData {
-    buttonName?: string;
+    buttonName?:  React.ReactNode|string;
     data?: SettingTabs[];
 }
 
