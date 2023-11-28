@@ -4,6 +4,7 @@ import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import styles from "../../../pages/seller/registration/style.module.css";
 import Header from "../../../component/subheader/index";
 import Inputs from "../../../component/input";
+import {KYC} from '../../../core/routes'
 
 import {
   validateCharactersAllowed,
@@ -98,6 +99,10 @@ export default function SellerRegistration() {
       fileInputRef.current.click();
     }
   };
+  let router=useRouter();
+  function submitForm(){
+    router.push(KYC)
+  }
   return (
     <>
       <Header title=" Register as a Seller" />
@@ -209,6 +214,7 @@ export default function SellerRegistration() {
             Object.values(formData).some((value) => value.trim() === "") ||
             !!Object.values(formErrors).find((error) => error)
           }
+          onClick={submitForm}
           type="submit"
         />
       </form>

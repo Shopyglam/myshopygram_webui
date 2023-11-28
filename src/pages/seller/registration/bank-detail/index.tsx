@@ -2,6 +2,7 @@ import React, { ChangeEvent } from "react";
 import styles from "../../../../pages/seller/registration/style.module.css";
 import Header from "../../../../component/subheader/index";
 import Inputs from "../../../../component/input";
+import {SHOPCREATED} from '../../../../core/routes'
 
 import {
     validateBankAccountNumber,
@@ -11,6 +12,7 @@ import {
 import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../../component/button";
+import { useRouter } from "next/navigation";
 
 export default function BackDetails() {
   const [userNameTouched, setUserNameTouched] = useState(false);
@@ -57,6 +59,10 @@ export default function BackDetails() {
     if (formData) {
     }
   };
+  let router=useRouter();
+  function submitForm(){
+    router.push(SHOPCREATED)
+  }
   return (
     <>
     <Header title="Bank Detail"/>
@@ -121,12 +127,14 @@ export default function BackDetails() {
             !!Object.values(formErrors).find((error) => error)
           }
           type="submit"
+          onClick={submitForm}
         />
         <MSButton
           className={`${styles.subButton} w-full mt-2 rounded-full bg-black`}
           text="Skip Now"
           color="msSecondaryBgColor"
           type="button"
+          onClick={submitForm}
         />
       </form>
     </>

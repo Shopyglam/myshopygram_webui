@@ -5,8 +5,14 @@ import ShopCreatedIcon from "../../../../public/icons/output-onlinegiftools.gif"
 import { MSButton } from "../../../../component/button";
 import styles from "../../../../pages/seller/registration/style.module.css";
 import Header from "../../../../component/subheader/index";
+import { useRouter } from "next/navigation";
+import {SELLER} from '../../../../core/routes'
 
 export default function ShopCreated() {
+  let router=useRouter();
+  function goToDashbord(){
+    router.push(SELLER)
+  }
   return (
     <>
       <Header title="Shop Created" />
@@ -37,6 +43,7 @@ export default function ShopCreated() {
           text="Go To My Dashboard"
           color="msSecondaryBgColor"
           type="button"
+          onClick={goToDashbord}
         />
       </Card>
     </>
