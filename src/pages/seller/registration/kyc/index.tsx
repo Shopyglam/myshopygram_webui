@@ -6,7 +6,7 @@ import { MSButton } from "../../../../component/button";
 import {
   validateGSTNumber,
   validateNumberLimit,
-  validatePanCard,
+  validateStringNumber,
   validateRequiredField,
 } from "../../../../helpers/formValidation";
 import Textareas from "../../../../component/textarea";
@@ -87,7 +87,7 @@ export default function KYC() {
       errorMessage =
         validateRequiredField(value) || validateNumberLimit(value, limit);
     } else if (name === "pan") {
-      errorMessage = validateRequiredField(value) || validatePanCard(value);
+      errorMessage = validateRequiredField(value) || validateStringNumber(value);
     } else if (name === "gstNumber") {
       errorMessage = validateGSTNumber(value);
     }
