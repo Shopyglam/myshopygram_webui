@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import styles from '../shared/LeftNavigations.module.css'
 import { useRouter } from "next/navigation";
+import {HOME,SELLER,MYACCOUNT, WISHLIST,EXPRLORE,BAG,NOTIFICATION} from '../core/routes'
 
 interface LeftNavigationData{
   iconSize ?:string;
@@ -35,25 +36,25 @@ export default function LeftNavigation(prop: LeftNavigationData) {
   const handleChange = (newValue:string) => {
     setValue(newValue);
     if (newValue=='Home') {
-      router.push('/home')
+      router.push(HOME)
       }
       else if (newValue=='Explore') {
-        router.push('/search-explore')
+        router.push(EXPRLORE)
       }
       else if (newValue=='Seller') {
-        router.push('/seller')
+        router.push(SELLER)
       }
       else if (newValue=='Bag') {
-        router.push('/bag')
+        router.push(BAG)
       }
       else if (newValue=='Profile') {
-        router.push('/myaccount')
+        router.push(MYACCOUNT)
       }
       else if (newValue=='Wishlist') {
-        router.push('/myaccount/wishlist')
+        router.push(WISHLIST)
       }
       else if (newValue=='Notification') {
-        router.push('/notification')
+        router.push(NOTIFICATION)
       }
   };
   return (
