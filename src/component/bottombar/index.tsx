@@ -3,6 +3,7 @@ import BottomNavigation from '@mui/material/BottomNavigation';
 import BottomNavigationAction from '@mui/material/BottomNavigationAction';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
+import {HOME,SELLER,MYACCOUNT, WISHLIST,EXPRLORE,BAG} from '../../core/routes'
 
 interface ButtombarData{
   tabButton:string;
@@ -21,22 +22,22 @@ export default function ButtomBar(props: ButtombarData) {
   const handleChange = (event: React.SyntheticEvent<Element, Event>, newValue: string) => {
     setValue(newValue);
     if (newValue=='Home') {
-    router.push('/home')
+    router.push(HOME)
     }
     else if (newValue=='Explore') {
-      router.push('/search-explore')
+      router.push(EXPRLORE)
     }
     else if (newValue=='Seller') {
-      router.push('/seller')
+      router.push(SELLER)
     }
     else if (newValue=='Bag') {
-      router.push('/bag')
+      router.push(BAG)
     }
     else if (newValue=='Profile') {
-      router.push('/myaccount')
+      router.push(MYACCOUNT)
     }
     else if (newValue=='Wishlist') {
-      router.push('/myaccount/wishlist')
+      router.push(WISHLIST)
     }
   };
   return (
