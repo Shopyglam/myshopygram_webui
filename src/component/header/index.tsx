@@ -5,6 +5,7 @@ import Typography from "@mui/material/Typography";
 import IconButtons from '../icon-button/index';
 import style from '../header/style.module.css'
 import { useRouter } from 'next/navigation';
+import {WISHLIST,NOTIFICATION} from '../../core/routes'
 
 interface HeaderProps {
   logo: string;
@@ -21,10 +22,10 @@ export default function Header(props: HeaderProps) {
       const router =useRouter();
   const handleIconChange = (newIcon: React.ReactNode) => {
     if (newIcon=='Notification') {
-      router.push('/notification')
+      router.push(NOTIFICATION)
       }
       else if (newIcon=='Wishlist') {
-        router.push('/myaccount/wishlist')
+        router.push(WISHLIST)
       }
   };
   return (
