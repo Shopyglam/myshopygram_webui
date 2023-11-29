@@ -19,7 +19,7 @@ interface DynamicWishlistProps {
     finalDiscount?: string;
     discountStatus?: string;
     isProductHandle?: string;
-    isPostButton?: string;
+    postButton?: string;
     totalView?: string;
     totalSold?: string;
     totalReturn?: string;
@@ -40,7 +40,7 @@ export const ResellerCard: React.FC<DynamicWishlistProps> = (
         finalDiscount = '50',
         discountStatus = 'off',
         isProductHandle = 'Button',
-        isPostButton = 'Button',
+        postButton = 'Button',
         totalView = '00',
         totalSold = '00',
         totalReturn = '00',
@@ -99,7 +99,7 @@ export const ResellerCard: React.FC<DynamicWishlistProps> = (
                                         size="small"
                                         className="w-full min-w-max rounded-lg"
                                         color="msSecondaryBgColor"
-                                        text={isPostButton}
+                                        text={postButton}
                                     />
                                 </Grid>
                             </Grid>
