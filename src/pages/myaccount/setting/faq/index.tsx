@@ -3,6 +3,8 @@ import SubHeader from "../../../../component/subheader";
 import faqData from "../../../../data/faqData.json"
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { MSLOGO } from '../../../../core/constant';
+import styles from './style.module.css'
 
 type DataItem = {
     points: string;
@@ -19,8 +21,8 @@ const FaqPage: React.FC<Data> = () => {
         <>
             <SubHeader title='FAQ'/>       
             <div className='p-3 fs-14'>
-                <div className='flex justify-center'>                 
-                    <img src="../../" alt="shopygram"/>
+                <div className={styles.logo}>                 
+                    <img src={MSLOGO}/>
                 </div>
                 {faqData.map((item, index) => (
                     <div key={index}>

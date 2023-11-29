@@ -43,7 +43,7 @@ const TermsAndConditions: React.FC<Data> = () => {
   return (
     <>
       <SubHeader title='Terms and Conditions'/>
-      <div className='p-3 fs-14'>
+      <div className='p-3 fs-14 text-justify'>
         {termsConditionData.map((item, index) => (
           <div key={index}>
             <p className='indent-8'>{item.introduction}</p>
