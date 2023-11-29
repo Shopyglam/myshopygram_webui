@@ -7,7 +7,7 @@ import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import ModeEditOutlineOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutlined";
-import { sellerDashboardPage } from "../../data/sellerdashboardNavigators";
+import { sellerDashboardPage } from "../../data/navigations";
 import { MSButton } from "../../component/button";
 import { useRouter } from "next/navigation";
 import {
