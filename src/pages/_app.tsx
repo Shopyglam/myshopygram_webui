@@ -2,6 +2,7 @@ import Layout from '.';
 import '../styles/global.css';
 import type { AppProps } from 'next/app';
 import { useEffect } from 'react';
+import { HOME } from '../core/routes'
 
 function App({ Component, pageProps, router }: AppProps) {
   const isLoginPage = router.pathname === '/login';
@@ -10,7 +11,7 @@ function App({ Component, pageProps, router }: AppProps) {
   // Redirect to /home when the app starts
   useEffect(() => {
     if (router.pathname === '/') {
-      router.replace('/home');
+      router.replace(HOME);
     }
   }, [router.pathname]);
 

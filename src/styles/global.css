@@ -48,11 +48,11 @@
         right: 40px !important;
       }
   } 
-  .fabStyle{
+.fabStyle{
     position: fixed !important;
     bottom: 80px !important;
     right: 280px;
-  }
+}
 .css-11b3ww9-MuiPaper-root-MuiAppBar-root {
     position: relative !important;
 }
