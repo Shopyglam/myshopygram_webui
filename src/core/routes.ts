@@ -37,7 +37,6 @@ export const RESELLER_COMMISSION = '/seller/reseller-commission';
 export const PICKUP_ADDRESS = '/seller/werehouse';
 export const WATCH_AND_LEARN = '/seller/featureLive';
 export const AFFILIATED_PRODUCT = '/seller/affiliated-product'
-export const ABOUTUS = '/aboutus'
 export const USER = '/user'
 export const MYACCOUNT='/myaccount'
 export const EXPRLORE='/search-explore'
