@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { HOME } from '../core/routes'
 import theme from '../styles/theme';
 import { ThemeProvider } from '@mui/material/styles';
+import favicon from '../public/icons/favicon.png'
+import { APP_TITLE, APP_FONT } from '../core/constant';
 import Head from 'next/head';
 
 function App({ Component, pageProps, router }: AppProps) {
@@ -21,10 +23,12 @@ function App({ Component, pageProps, router }: AppProps) {
   return (
     <>
       <Head>
+        <title>{APP_TITLE}</title>
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+          href={APP_FONT}
         />
+        <link rel="icon" href={favicon.src} />
       </Head>
       <ThemeProvider theme={theme}>
         <Layout showSidebars={showSidebars}>
