@@ -14,7 +14,7 @@ import style from './style.module.css';
 import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import { useRouter } from 'next/navigation';
-import { BottomDrawer } from '../../component/drawar';
+import { BottomDrawer } from '../../component/drawer';
 import { USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US,
          FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../core/routes';
 
