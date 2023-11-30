@@ -2,8 +2,8 @@
 import Cards from "../../../../component/card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
-import AddIcon from '@mui/icons-material/Add';
 import Router from "next/router";
+import PlusIcon from "../../../../public/icons/uiMaterialIcons";
 export default function PickAddressList(){
   function handleRediret (){
     Router.push('/seller/werehouse');
@@ -65,9 +65,9 @@ export default function PickAddressList(){
     };
     return(
         <>
-        <SubHeader title="Pickup Address List" onBackClick={handleBackClick}/>
+        <SubHeader title="Pickup Address List"/>
         <Cards  content={listOfAddress} FlatNo="FlatNo" Contact="Contact"  />
-        <DynamicFabButton iconName={<AddIcon/>} color="msSecondaryBgColor" className="fabStyle" onClick={handleRediret}/>
+        <DynamicFabButton iconName={<PlusIcon/>} color="msSecondaryBgColor" className="fabStyle" onClick={handleRediret}/>
         </>
     )
 }

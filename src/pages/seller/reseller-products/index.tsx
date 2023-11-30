@@ -3,10 +3,10 @@ import SubHeader from '../../../component/subheader';
 import { ResellerCard } from '../../../component/reseller-card';
 import cardStyle from '../../myaccount/wishlist/style.module.css'
 import { DynamicFabButton } from '../../../component/fabButton';
-import AddIcon from '@mui/icons-material/Add';
 import SearchIcon from "@mui/icons-material/Search";
 import { AFFILIATED_PRODUCT } from '../../../core/routes'
 import { useRouter } from 'next/navigation';
+import PlusIcon from '../../../public/icons/uiMaterialIcons';
 
 const ResellerProduct = () => {
     const router = useRouter();
@@ -31,7 +31,7 @@ const ResellerProduct = () => {
             </div>
             <div>
                 <DynamicFabButton
-                    iconName={<AddIcon />}
+                    iconName={<PlusIcon/>}
                     color="msSecondaryBgColor"
                     className="fabStyle"
                     onClick={goToAffiliatedProduct} />
