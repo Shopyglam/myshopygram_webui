@@ -73,3 +73,41 @@ export const validateBirthDate = (birthdate: string): string => {
   }
   return '';
 };
+
+export const validateStringNumber =(value:string)=> {
+  const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+
+  if (!panRegex.test(value)) {
+    return "Should be of 10 characters. Should be a combination of A-Z and 0-9.";
+  }
+
+  return "";
+}
+
+export const validateGSTNumber=(value:string)=> {
+  const gstRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}[Z]{1}[0-9A-Z]{1}$/;
+
+  if (!gstRegex.test(value)) {
+    return "Invalid GST number. Please enter valid number.";
+  }
+
+  return "";
+}
+export const validateBankAccountNumber=(accountNumber:string)=>{
+  const accountNumberRegex = /^[0-9]{9,18}$/;
+  if (!accountNumberRegex.test(accountNumber)) {
+    return "Invalid bank account number. Please enter a valid account number between 9 and 18 digits.";
+  }
+
+  return "";
+}
+
+export const validateIFSCCode=(ifscCode:string)=> {
+  const ifscRegex = /^[A-Za-z]{4}[0][A-Z0-9]{6}$/;
+  if (!ifscRegex.test(ifscCode)) {
+    return "Invalid IFSC code. Please enter a valid 11-character IFSC code.";
+  }
+
+  return "";
+}
+

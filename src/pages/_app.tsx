@@ -2,6 +2,12 @@ import Layout from '.';
 import '../styles/global.css';
 import type { AppProps } from 'next/app';
 import { useEffect } from 'react';
+import { HOME } from '../core/routes'
+import theme from '../styles/theme';
+import { ThemeProvider } from '@mui/material/styles';
+import favicon from '../public/icons/favicon.png'
+import { APP_TITLE, APP_FONT } from '../core/constant';
+import Head from 'next/head';
 
 function App({ Component, pageProps, router }: AppProps) {
   const isLoginPage = router.pathname === '/login';
@@ -10,14 +16,26 @@ function App({ Component, pageProps, router }: AppProps) {
   // Redirect to /home when the app starts
   useEffect(() => {
     if (router.pathname === '/') {
-      router.replace('/home');
+      router.replace(HOME);
     }
   }, [router.pathname]);
 
   return (
-    <Layout showSidebars={showSidebars}>
-      <Component {...pageProps} />
-    </Layout>
+    <>
+      <Head>
+        <title>{APP_TITLE}</title>
+        <link
+          rel="stylesheet"
+          href={APP_FONT}
+        />
+        <link rel="icon" href={favicon.src} />
+      </Head>
+      <ThemeProvider theme={theme}>
+        <Layout showSidebars={showSidebars}>
+          <Component {...pageProps} />
+        </Layout>
+      </ThemeProvider>
+    </>
   );
 }
 

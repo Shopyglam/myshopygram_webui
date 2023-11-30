@@ -5,14 +5,14 @@ const ManageProductCard = dynamic(() => import("../../../component/manageProduct
 const TabsButton = dynamic(() => import("../../../component/tabs"), { ssr: false });
 const SubHeader = dynamic(() => import("../../../component/subheader"), { ssr: false });
 
-export const ManagePost = () => {
-  let tabsName = ['ACTIVE', 'INACTIVE', 'ARCHIVE']
+export const ManageProducts = () => {
+    let disputeTabs = ['In-Process', 'Resolved', 'Rejected']
   return (
     <div>
-      <SubHeader title="Your Posts" />
-      <TabsButton labels={tabsName} data={[<ManageProductCard editOrUpdate='Update' />]} />
+      <SubHeader title="Dispute" />
+      <TabsButton labels={disputeTabs} data={[<ManageProductCard editOrUpdate='Update' />]} />
     </div>
   );
 }
 
-export default ManagePost;
+export default ManageProducts;

@@ -5,8 +5,11 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import { useTheme } from '@mui/material/styles';
-import style from "./style.module.css";
 import { useRouter } from 'next/router';
+import { TERMS_AND_CONDITION , PRIVACY_POLICY, SUPPORT, 
+        FAQS, RETURN_REFUND_POLICY, SHIPPING_AND_DELIVERY } from '../../core/routes'
+import style from "./style.module.css";
+
 
 type Anchor = 'bottom';
 type SettingTabs = { 
@@ -15,7 +18,7 @@ type SettingTabs = {
 };
 
 interface DynamicData {
-    buttonName?: string;
+    buttonName?:  React.ReactNode|string;
     data?: SettingTabs[];
 }
 
@@ -47,22 +50,22 @@ export const BottomDrawer: React.FC<DynamicData> = (
     const handleItemClick = (item: SettingTabs) => {
         switch (item.name) {
             case 'Terms and Conditions':
-                router.push("/myaccount/setting/termsandconditions");
+                router.push(TERMS_AND_CONDITION);
                 break;
             case 'Privacy Policy':
-                router.push("/myaccount/setting/privacypolicy");
+                router.push(PRIVACY_POLICY);
                 break;
             case 'Support':
-                router.push("/myaccount/setting/support");
+                router.push(SUPPORT);
                 break;
             case 'FAQs':
-                router.push("/myaccount/setting/faq");
+                router.push(FAQS);
                 break;
             case 'Returns & Refunds Policy':
-                router.push("/myaccount/setting/returnrefundspolicy");
+                router.push(RETURN_REFUND_POLICY);
                 break;
             case 'Shipping-and-delivery':
-                router.push("/myaccount/setting/shippinganddelivery");
+                router.push(SHIPPING_AND_DELIVERY);
                 break;
             case 'Log-out':
                 // history.push('myaccount/setting/log-out'); 
