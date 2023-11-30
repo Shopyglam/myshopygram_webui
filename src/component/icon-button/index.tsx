@@ -5,7 +5,7 @@ interface DynamicIconButton {
   onClick?: () => void;
   size?: "small" | "medium" | "large"; 
   ariaLabel?: string;
-  iconName: React.ReactNode;    // Icon is Required
+  iconName?: React.ReactNode;    // Icon is Required
 }
 
 const IconButtons: React.FC<DynamicIconButton> = ({
