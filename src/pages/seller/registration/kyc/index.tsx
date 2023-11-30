@@ -6,10 +6,12 @@ import { MSButton } from "../../../../component/button";
 import {
   validateGSTNumber,
   validateNumberLimit,
-  validatePanCard,
+  validateStringNumber,
   validateRequiredField,
 } from "../../../../helpers/formValidation";
 import Textareas from "../../../../component/textarea";
+import { useRouter } from "next/navigation";
+import {BANKDETAIL} from '../../../../core/routes'
 
 export default function KYC() {
   const [panCardImage1, setPanCardImage1] = useState<File | null>(null);
@@ -85,13 +87,17 @@ export default function KYC() {
       errorMessage =
         validateRequiredField(value) || validateNumberLimit(value, limit);
     } else if (name === "pan") {
-      errorMessage = validateRequiredField(value) || validatePanCard(value);
+      errorMessage = validateRequiredField(value) || validateStringNumber(value);
     } else if (name === "gstNumber") {
       errorMessage = validateGSTNumber(value);
     }
     setFormErrors({ ...formErrors, [name]: errorMessage });
   };
 
+  let router=useRouter();
+  function submitForm(){
+    router.push(BANKDETAIL)
+  }
   return (
     <>
       <SubHeader title="Kyc" />
@@ -215,6 +221,7 @@ export default function KYC() {
           Object.values(kycForm).some((value) => value.trim() === "") ||
           !!Object.values(formErrors).find((error) => error)
         }
+        onClick={submitForm}
         type="button"
       />
       <MSButton
@@ -222,6 +229,7 @@ export default function KYC() {
         text="Skip Now"
         color="msSecondaryBgColor"
         type="button"
+        onClick={submitForm}
       />
     </>
   );
