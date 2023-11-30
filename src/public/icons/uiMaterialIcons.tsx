@@ -1,7 +1,10 @@
 import AddIcon from '@mui/icons-material/Add';
+import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutlined';
 
-const PlusIcon = () => {
+export const PlusIcon = () => {
     return <AddIcon />;
 };
 
-export default PlusIcon;
+export const EidIcon = () => {
+    return <ModeEditOutlineOutlinedIcon />;
+};
