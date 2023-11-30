@@ -4,7 +4,7 @@ import { Box, Fab } from '@mui/material';
 interface DynamicFabInterface {
     color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
     size?: "small" | "medium" | "large";
-    iconName?: React.ReactNode;    // Icon is Required
+    iconName?: React.ReactNode;   
     onClick?: () => void;
     ariaLabel?: string;
     className?:string;

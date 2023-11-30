@@ -1,11 +1,43 @@
 import React from 'react';
 import SubHeader from '../../../component/subheader';
-const SellerPayment = () => {
+import { ResellerCard } from '../../../component/reseller-card';
+import cardStyle from '../../myaccount/wishlist/style.module.css'
+import { DynamicFabButton } from '../../../component/fabButton';
+import AddIcon from '@mui/icons-material/Add';
+import SearchIcon from "@mui/icons-material/Search";
+import { AFFILIATED_PRODUCT } from '../../../core/routes'
+import { useRouter } from 'next/navigation';
+
+const ResellerProduct = () => {
+    const router = useRouter();
+
+    const goToAffiliatedProduct = () => {
+        router.push(AFFILIATED_PRODUCT)
+    }
+
     return (
-        <>
-            <SubHeader title='My Reseller Products' />
-        </>
+        <div >
+            <div className='flex items-center'>
+                <SubHeader title='My Reseller Products'/>
+                <span onClick={goToAffiliatedProduct}>
+                    <SearchIcon className='cursor-pointer'/>
+                </span>
+            </div>
+            <div className={cardStyle.cardContainer}>
+                <ResellerCard 
+                  isProductHandle='Remove from my Shop'
+                  postButton='Post'
+                />
+            </div>
+            <div>
+                <DynamicFabButton
+                    iconName={<AddIcon />}
+                    color="msSecondaryBgColor"
+                    className="fabStyle"
+                    onClick={goToAffiliatedProduct} />
+            </div>
+        </div>
     );
 };
 
-export default SellerPayment;
+export default ResellerProduct;
