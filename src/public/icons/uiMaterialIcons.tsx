@@ -5,6 +5,6 @@ export const PlusIcon = () => {
     return <AddIcon />;
 };
 
-export const EidIcon = () => {
+export const EditIcon = () => {
     return <ModeEditOutlineOutlinedIcon />;
 };
