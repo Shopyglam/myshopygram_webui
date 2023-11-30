@@ -93,4 +93,21 @@ export const validateGSTNumber=(gstNumber:string)=> {
 
   return "";
 }
+export const validateBankAccountNumber=(accountNumber:string)=>{
+  const accountNumberRegex = /^[0-9]{9,18}$/;
+  if (!accountNumberRegex.test(accountNumber)) {
+    return "Invalid bank account number. Please enter a valid account number between 9 and 18 digits.";
+  }
+
+  return "";
+}
+
+export const validateIFSCCode=(ifscCode:string)=> {
+  const ifscRegex = /^[A-Za-z]{4}[0][A-Z0-9]{6}$/;
+  if (!ifscRegex.test(ifscCode)) {
+    return "Invalid IFSC code. Please enter a valid 11-character IFSC code.";
+  }
+
+  return "";
+}
 
