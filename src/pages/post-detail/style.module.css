@@ -1,0 +1,30 @@
+.centerContainer img {
+  border-radius: 50%;
+  height: 50px;
+}
+.container {
+  text-align: center;
+}
+
+.hrLines {
+  display: flex;
+  flex-direction: row;
+}
+
+.hrLines::before,
+.hrLines::after {
+  content: "";
+  flex: 1 1;
+  border-bottom: 1px solid #d7d9d9;
+  margin: auto;
+}
+
+.text {
+  margin: 5px 18px 3px 18px;
+  color: black;
+  font-weight: 500;
+}
+
+.subtitle {
+  color: black;
+}
