@@ -6,6 +6,7 @@ interface TextareasData {
   rows?: number;
   multiline?: boolean;
   className?: string;
+  placeholder?: string;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -14,6 +15,7 @@ export default function Textareas({
   multiline = true,
   rows = 1,
   className = '',
+  placeholder = 'Type here...',
   onChange,
 }: TextareasData) {
   
@@ -26,6 +28,7 @@ export default function Textareas({
         rows={rows}
         className={className}
         onChange={onChange}
+        placeholder={placeholder}
       />
     </>
   );

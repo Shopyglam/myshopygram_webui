@@ -6,7 +6,6 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import ModeEditOutlineOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutlined";
 import { sellerDashboardPage } from "../../data/navigations";
 import { MSButton } from "../../component/button";
 import { useRouter } from "next/navigation";
@@ -16,6 +15,7 @@ import {
   TERMS_AND_CONDITION, FOLLOWERS, DISPUTE
 } from '../../core/routes'
 import style from "./style.module.css";
+import { EditIcon } from "../../public/icons/uiMaterialIcons";
 
 const gotToProductList = () => { };
 const gotToPostList = () => { };
@@ -125,7 +125,7 @@ export default function Dashboardseller() {
             </Grid>
 
             <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
-              <ModeEditOutlineOutlinedIcon className="cursor-pointer"/>
+              <EditIcon/>
             </Grid>
           </Grid>
         </Box>
