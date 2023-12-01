@@ -12,7 +12,7 @@ interface DynamicImageProps {
   imagesList?: any
 }
 import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
-import { BottomDrawer } from '../drawar';
+import { BottomDrawer } from '../drawer';
 
 interface imagesListdata {
   id?: number;
