@@ -1,0 +1,100 @@
+/* YourComponent.css */
+.custom-card {
+    --color: black;
+  }
+  
+  .custom-card h4 {
+    font-weight: bolder;
+    font-size: 16px;
+    padding-left: 20px;
+  }
+  
+  .custom-card ion-input,
+  .custom-card ion-select {
+    border: solid lightgray 1px;
+    --padding-start: 10px;
+  }
+  
+  .custom-tag {
+    --border-radius: 5px;
+    font-weight: bold;
+    height: 30px;
+    box-shadow: 0px 0px 15px lightgray;
+  }
+  
+  .filter {
+    height: 100vh;
+  }
+  
+  .filter .criteria {
+    background: rgb(226, 226, 226);
+  }
+  
+  .filter .criteria ion-item {
+    --background: transparent;
+    border-bottom: solid lightgray 1px;
+    cursor: pointer;
+    --transition: var(--background) 1s ease-in-out;
+  }
+  
+  /* .filter ion-col {
+    padding: 0px;
+  }
+   */
+  .selected-criteria {
+    --background: white !important;
+    border-left: solid var(--ion-color-secondary) 4px;
+  }
+  
+  .filter-btn {
+    width: 150px;
+    height: 50px;
+    --border-radius: 5px;
+    margin-right: 15px;
+  }
+  
+  /* ion-header {
+    border-bottom: solid lightgray 1px;
+  } */
+  
+  .example-radio-group {
+    display: flex;
+    flex-direction: column;
+    margin: 5px 0;
+    align-items: flex-start;
+  }
+  
+  .example-radio-button {
+    margin: 5px 0px 23px 20px;
+  }
+  
+  .brand-label {
+    white-space: normal;
+    overflow: hidden;
+    float: right;
+    white-space: pre-line;
+    word-wrap: break-word;
+  }
+  /* style.module.css */
+.customCard {
+    --color: black;
+  }
+  
+  .customCard h4 {
+    font-weight: bolder;
+    font-size: 16px;
+    padding-left: 20px;
+  }
+  
+  .customCard ion-input,
+  .customCard ion-select {
+    border: solid lightgray 1px;
+    --padding-start: 10px;
+  }
+  
+  .filterButton {
+    height: 40px;
+  }
+  
+  /* Add other styles based on your requirements */
+  
