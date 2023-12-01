@@ -3,7 +3,7 @@ import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import IconButton from "@mui/material/IconButton";
 import React from "react";
-import { BottomDrawer } from "../../component/drawar";
+import { BottomDrawer } from "../../component/drawer";
 import styles from "../../pages/post-detail/style.module.css";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import { MSButton } from "../../component/button";
@@ -127,11 +127,11 @@ export default function PostDetail() {
         </div>
         <div className={styles.container}>
           <div className={styles.hrLines}>
-            <h4 className={`${styles.hrLines} ion-text-center`}>
-              <p className={styles.text}>More From</p>
+            <h4 className={`${styles.hrLines}`}>
+              <p className={`${styles.text} fs-14`}>More From</p>
             </h4>
           </div>
-          <p className={`${styles.subtitle} ion-text-center`}>{"abcde"}</p>
+          <p className={`${styles.subtitle} fs-16`}>{"abcde"}</p>
         </div>
       </div>
       <PostCard imagesList={itemData} />
