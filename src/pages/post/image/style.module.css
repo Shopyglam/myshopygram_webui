@@ -1,0 +1,18 @@
+.imageUpload {
+  position: fixed;
+  top: 45%;
+  float: left;
+}
+.processButton {
+  position: fixed;
+  bottom: 10%;
+  width: 100%;
+  padding-right: 20px;
+}
+@media (min-width: 1200px) {
+  .processButton {
+    position: fixed;
+    padding-right: 32%;
+    bottom: 1%;
+  }
+}
