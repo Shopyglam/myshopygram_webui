@@ -7,16 +7,16 @@ import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutlined';
 import { myAccountPage } from '../../data/navigations';
 import { settingPage } from '../../data/navigations';
 import style from './style.module.css';
 import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import { useRouter } from 'next/navigation';
-import { BottomDrawer } from '../../component/drawar';
+import { BottomDrawer } from '../../component/drawer';
 import { USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US,
          FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../core/routes';
+import { EditIcon } from '../../public/icons/uiMaterialIcons';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -104,7 +104,7 @@ export default function MyAccount() {
                             </Typography>
                         </Grid>
                         <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
-                            <ModeEditOutlineOutlinedIcon className="cursor-pointer"/>
+                            <EditIcon/>
                         </Grid>
                     </Grid>
                 </Box>
