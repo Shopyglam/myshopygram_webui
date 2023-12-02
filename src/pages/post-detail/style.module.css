@@ -28,3 +28,13 @@
 .subtitle {
   color: black;
 }
+.bottomtoplefts {
+  position: absolute;
+  bottom: 25px;
+  right: 5px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  display: inline-block;
+  cursor: pointer;
+}

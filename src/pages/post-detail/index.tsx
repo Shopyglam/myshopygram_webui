@@ -14,6 +14,9 @@ import PostCard from "../../component/post-cards";
 import { Swiper, SwiperSlide } from "swiper/react";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import "swiper/swiper-bundle.css";
+import commentIcon from "../../public/icons/icons comment.svg";
+import shareIcon from "../../public/icons/icons share.svg";
+import Share from "../../component/share";
 
 export default function PostDetail() {
   let datad = [
@@ -29,8 +32,8 @@ export default function PostDetail() {
   const itemData = [
     {
       img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
       ],
       title: "Storage",
       id: 1,
@@ -45,8 +48,8 @@ export default function PostDetail() {
     },
     {
       img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
       ],
       title: "Storage",
       id: 1,
@@ -105,7 +108,25 @@ export default function PostDetail() {
                 alt={itemData[0].title}
                 loading="lazy"
               />
-              <FavoriteBorderOutlinedIcon className="position-absolute bottom-4 right-4 text-white text-3xl" />
+              <div className={`${styles.bottomtoplefts}`}>
+                <FavoriteBorderOutlinedIcon className=" text-white mb-2 text-3xl" />
+                <img
+                  src={commentIcon.src}
+                  alt="comment"
+                  width="30px"
+                  className="mt-2"
+                />
+                <Share
+                  shareButtons={
+                    <img
+                      src={shareIcon.src}
+                      alt="share"
+                      width="30px"
+                      className="mt-2"
+                    />
+                  }
+                />
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
