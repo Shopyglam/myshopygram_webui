@@ -21,13 +21,13 @@ interface LeftNavigationData{
 }
 interface HeaderData {
   value: string;
-  selectedIcon: React.ReactNode;
-  unselectedIcon?: React.ReactNode;
+  selectedIcon: string;
+  unselectedIcon?: string;
 }
 interface TabData {
   value: string;
-  selectedIcon: React.ReactNode;
-  unselectedIcon: React.ReactNode;
+  selectedIcon: string;
+  unselectedIcon: string;
 }
 
 export default function LeftNavigation(prop: LeftNavigationData) {
@@ -77,8 +77,9 @@ export default function LeftNavigation(prop: LeftNavigationData) {
               onClick={() => handleChange(tab.value)}
             >
               <ListItemIcon>
-                {value === tab.value ? tab.selectedIcon : tab.unselectedIcon}
-              </ListItemIcon>
+              <img src={value === tab.value ? tab.selectedIcon : tab.unselectedIcon} alt="" width='25px'/>
+                {/* {value === tab.value ? tab.selectedIcon : tab.unselectedIcon} */}
+              </ListItemIcon> 
               <ListItemText primary={tab.value} />
             </ListItem>
           ))}
@@ -91,7 +92,7 @@ export default function LeftNavigation(prop: LeftNavigationData) {
               onClick={() => handleChange(tab.value)}
             >
               <ListItemIcon>
-                {value === tab.value ? tab.selectedIcon : tab.unselectedIcon}
+              <img src={value === tab.value ? tab.selectedIcon : tab.unselectedIcon} alt="" width='25px'/>
               </ListItemIcon>
               <ListItemText primary={tab.value} />
             </ListItem>
