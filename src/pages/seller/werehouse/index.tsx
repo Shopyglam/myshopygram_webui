@@ -1,6 +1,6 @@
 import router from "next/router";
 import React, { useState } from "react";
-import Header from "../../../component/subsHeader";
+import Header from "../../../component/subheader";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../component/input";
 import { MSButton } from "../../../component/button";
@@ -75,7 +75,7 @@ export default function PickAddress() {
   function handleSubmit() {}
   return (
     <>
-      <Header title="Add Pickup Address" onBackClick={handleBackClick} />
+      <Header title="Add Pickup Address" />
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs
