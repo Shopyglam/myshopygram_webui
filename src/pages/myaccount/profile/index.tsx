@@ -16,6 +16,7 @@ import {
 import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
+import { accountProfile } from "../../../data/pageTitles";
 
 export default function UserProfile() {
   const router = useRouter();
@@ -95,7 +96,7 @@ export default function UserProfile() {
   };
   return (
     <>
-      <Header title="My Profile" />
+      <Header title={accountProfile} />
       <input
         type="file"
         accept="image/*"

@@ -1,6 +1,7 @@
 import React from "react";
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
 import SubHeader from '../../../component/subheader';
+import { followersPage } from "../../../data/pageTitles";
 
 let followerData=[
    { 
@@ -33,7 +34,7 @@ export default function Follower(){
     return(
         <>
         <div>
-            <SubHeader title='Following'/>
+            <SubHeader title={followersPage}/>
             <div className='p-3 fs-14'>
                 <List >
                     <div>

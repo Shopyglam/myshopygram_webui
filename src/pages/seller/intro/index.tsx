@@ -3,12 +3,13 @@ import SubHeader from "../../../component/subheader";
 import IntroSvg from '../../../public/icons/seller-graphic.svg'
 import { BottomNavigation, Container } from "@mui/material";
 import { MSButton } from "../../../component/button";
+import { regSeller } from "../../../data/pageTitles";
 
 
 export default function sellerIntro(){
     return (
         <>
-        <SubHeader title="Register as a Seller"/>
+        <SubHeader title={regSeller}/>
         <Container maxWidth="sm">
         <img src={IntroSvg.src} alt="intro" width="80%" className="mt-5 mx-auto"/>
         </Container>

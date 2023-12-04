@@ -1,6 +1,7 @@
 import React from 'react';
 import shippingAndDelivery from '../../../../data/shippingAndDelivery.json';
 import SubHeader from '../../../../component/subheader';
+import { shippingDelivery } from '../../../../data/pageTitles';
 
 type DataItem = {
     description: string;
@@ -16,7 +17,7 @@ const ShippingAndDelivery: React.FC = () => {
 
     return (
         <>
-            <SubHeader title='Shipping-and-delivery'/>
+            <SubHeader title={shippingDelivery}/>
             <div className='p-3 fs-14'>
                 {shippingAndDelivery.map((item, index) => (
                     <div key={index} className='fs-14'>

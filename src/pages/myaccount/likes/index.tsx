@@ -1,6 +1,8 @@
 import React from "react";
 import MasonryImageList from "../../../component/post-cards";
 import SubHeader from "../../../component/subheader";
+import { likesPage } from '../../../data/pageTitles'
+
 export default function LikesPage(){
     const itemData = [
         {
@@ -103,7 +105,7 @@ export default function LikesPage(){
       ];
     return(
         <>
-        <SubHeader title="Like Post"/>
+        <SubHeader title={likesPage}/>
         <MasonryImageList imagesList={itemData}/>
         </>
     )

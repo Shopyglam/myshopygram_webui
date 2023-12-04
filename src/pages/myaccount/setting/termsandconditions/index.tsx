@@ -1,6 +1,7 @@
 import React from 'react';
 import termsConditionData from '../../../../data/termsAndCondition.json';
 import SubHeader from '../../../../component/subheader';
+import { termsAndCondition } from '../../../../data/pageTitles';
 
 type SuperPoint = {
   superPoint: string;
@@ -42,7 +43,7 @@ const TermsAndConditions: React.FC<Data> = () => {
 
   return (
     <>
-      <SubHeader title='Terms and Conditions'/>
+      <SubHeader title={termsAndCondition}/>
       <div className='p-3 fs-14 text-justify'>
         {termsConditionData.map((item, index) => (
           <div key={index}>

@@ -1,6 +1,7 @@
 import React from 'react';
 import SubHeader from '../../../../component/subheader';
 import styles from './style.module.css';
+import { privacy_Policy } from '../../../../data/pageTitles';
 const privacyPolicyData: DataItem[] = require('../../../../data/privacyPolicy.json');
 
 type DataItem = {
@@ -38,7 +39,7 @@ const privacyPolicy: React.FC<Data> = () => {
 
     return (
         <>
-            <SubHeader title='Privacy Policy'/>
+            <SubHeader title={privacy_Policy}/>
             <div className='p-3 fs-14'>
 
                 {privacyPolicyData.map((item, index) => (

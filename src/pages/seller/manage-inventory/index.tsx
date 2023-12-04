@@ -2,6 +2,7 @@ import dynamic from 'next/dynamic';
 import styles from './style.module.css'
 import { DynamicFabButton } from '../../../component/fabButton';
 import {PlusIcon} from '../../../public/icons/uiMaterialIcons';
+import { manageInventory } from '../../../data/pageTitles';
 
 const ManageProductCard = dynamic(() => import("../../../component/manageProductCard"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../component/tabs"), { ssr: false });
@@ -12,7 +13,7 @@ export const ManageProducts = () => {
   return (
     <div>
     <div>
-      <SubHeader title="Manage Inventory" />
+      <SubHeader title={manageInventory} />
       <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[<ManageProductCard editOrUpdate='Update' />]} />
     </div>
     
