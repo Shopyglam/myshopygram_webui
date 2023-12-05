@@ -1,0 +1,170 @@
+import Avatar from "@mui/material/Avatar";
+import Card from "@mui/material/Card";
+import CardHeader from "@mui/material/CardHeader";
+import IconButton from "@mui/material/IconButton";
+import React from "react";
+import { BottomDrawer } from "../../component/drawer";
+import styles from "../../pages/post-detail/style.module.css";
+import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
+import { MSButton } from "../../component/button";
+import Grid from "@mui/material/Grid";
+import IconButtons from "../../component/icon-button";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import PostCard from "../../component/post-cards";
+import { Swiper, SwiperSlide } from "swiper/react";
+import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import "swiper/swiper-bundle.css";
+import commentIcon from "../../public/icons/icons comment.svg";
+import shareIcon from "../../public/icons/icons share.svg";
+import Share from "../../component/share";
+
+export default function PostDetail() {
+  let datad = [
+    {
+      name: "Hide Post",
+      id: "1",
+    },
+    { name: "Turn of notification for newShirt", id: "2" },
+    { name: "Report Post", id: "3" },
+
+    { name: "Cancle", id: "4" },
+  ];
+  const itemData = [
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 1,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 1,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 1,
+    },
+  ];
+
+  return (
+    <div className="mb-10">
+      <Card className="shadow-none">
+        <Grid container spacing={1}>
+          <Grid item xs={1}>
+            <IconButtons
+              iconName={<ChevronLeftIcon className="text-3xl mt-2" />}
+            />
+          </Grid>
+          <Grid item xs={11}>
+            <CardHeader
+              className={styles.profileCard}
+              avatar={
+                <div>
+                  <Avatar className="inline-block m-0">
+                    <img
+                      src={`https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971924695441_shopygram_image.webp`}
+                      alt="profile"
+                    />
+                  </Avatar>
+                </div>
+              }
+              action={
+                <div>
+                  <MSButton
+                    color="msSecondaryBgColor"
+                    text="Following"
+                    className="rounded-full"
+                  />
+                  <IconButton aria-label="settings" className="mr-1">
+                    <BottomDrawer
+                      buttonName={<MoreVertOutlinedIcon />}
+                      data={datad}
+                    />
+                  </IconButton>
+                </div>
+              }
+            />
+          </Grid>
+        </Grid>
+      </Card>
+      <div className="mb-4 object-cover aspect-auto w-full h-full">
+        <Swiper className="z-0">
+          {itemData[0].img.map((y: string) => (
+            <SwiperSlide>
+              <img
+                className="w-full rounded-md"
+                srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                src={`${y}?w=248&fit=crop&auto=format`}
+                alt={itemData[0].title}
+                loading="lazy"
+              />
+              <div className={`${styles.bottomtoplefts}`}>
+                <FavoriteBorderOutlinedIcon className=" text-white mb-2 text-3xl" />
+                <img
+                  src={commentIcon.src}
+                  alt="comment"
+                  width="30px"
+                  className="mt-2"
+                />
+                <Share
+                  shareButtons={
+                    <img
+                      src={shareIcon.src}
+                      alt="share"
+                      width="30px"
+                      className="mt-2"
+                    />
+                  }
+                />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <p>{itemData[0].title}</p>
+      </div>
+      <MSButton
+        color="msSecondaryBgColor"
+        text="Shop Now"
+        className="w-full rounded-full"
+      />
+      <div>
+        <div className={`${styles.centerContainer}`}>
+          <img
+            src={itemData[0].img[0]}
+            alt="Profile-picture"
+            width="50px"
+            className="rounded-3xl mt-2 mx-auto"
+          />
+        </div>
+        <div className={styles.container}>
+          <div className={styles.hrLines}>
+            <h4 className={`${styles.hrLines}`}>
+              <p className={`${styles.text} fs-14`}>More From</p>
+            </h4>
+          </div>
+          <p className={`${styles.subtitle} fs-16`}>{"abcde"}</p>
+        </div>
+      </div>
+      <PostCard imagesList={itemData} />
+      <div>
+        <h4
+          className={`text-center ${styles.hrLines}`}
+          style={{ marginBottom: "0px!important" }}
+        >
+          <p className={`${styles.text}`}>Similer</p>
+        </h4>
+      </div>
+      <PostCard imagesList={itemData} />
+    </div>
+  );
+}
