@@ -27,6 +27,7 @@
     "react-dom": "^18.2.0",
     "react-mentions": "^4.4.10",
     "react-otp-input": "^3.1.0",
+    "react-share-on-social": "^1.0.12",
     "sass": "^1.69.4",
     "swiper": "^11.0.3",
     "typescript": "^5.2.2"

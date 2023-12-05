@@ -47,7 +47,7 @@ export default function Address() {
     let errorMessage = "";
 
     if (key === "username") {
-      errorMessage = validateRequiredField(value);
+      errorMessage = validateRequiredField(value) || validateCharactersAllowed(value);
     }
     if (key === "Address") {
       errorMessage = validateRequiredField(value);
@@ -87,6 +87,7 @@ export default function Address() {
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs
+            placeholder="Full Name"
             label="Full Name*"
             className={`${styles.field} w-full`}
             onChange={(e) => handleInputChange("username", e.target.value)}
@@ -97,6 +98,7 @@ export default function Address() {
           )}
           <br />
           <Inputs
+            placeholder="Address"
             label="Address*"
             className={styles.field}
             onChange={(e) => handleInputChange("Address", e.target.value)}
@@ -107,6 +109,7 @@ export default function Address() {
           )}
           <br />
           <Inputs
+            placeholder="Road"
             label="Road*"
             className={styles.field}
             onChange={(e) => handleInputChange("Road", e.target.value)}
@@ -117,6 +120,7 @@ export default function Address() {
           )}
           <br />
           <Inputs
+            placeholder="Area"
             label="Area*"
             onChange={(e) => handleInputChange("Area", e.target.value)}
           />
@@ -125,6 +129,7 @@ export default function Address() {
           )}
           <br />
           <Inputs
+            placeholder="Pincode"
             label="Pincode*"
             onChange={(e) => handleInputChange("Pincode", e.target.value, 10)}
             type="number"
@@ -134,6 +139,7 @@ export default function Address() {
           )}
           <br />
           <Inputs
+            placeholder="State"
             label="State*"
             onChange={(e) => handleInputChange("State", e.target.value)}
             readonly={true}
@@ -143,6 +149,7 @@ export default function Address() {
           )}
           <br />
           <Inputs
+            placeholder="City"
             label="City*"
             onChange={(e) => handleInputChange("City", e.target.value)}
             readonly={true}
@@ -152,6 +159,7 @@ export default function Address() {
           )}
           <br />
           <Inputs
+            placeholder="Phone Number"
             label="Phone Number*"
             onChange={(e) => handleInputChange("number", e.target.value, 10)}
             type="number"
@@ -163,6 +171,7 @@ export default function Address() {
           {myData ? (
             <>
               <Inputs
+                placeholder="Other Address Type"
                 label="Other Address Type*"
                 onChange={(e) =>
                   handleInputChange("otheraddress", e.target.value)
