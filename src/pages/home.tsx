@@ -3,7 +3,10 @@ import StoryList from "../component/story";
 import React, { useState } from "react";
 import { MSButton } from "../component/button";
 import { Grid } from "@mui/material";
-import styles from '../pages/home.module.css';
+import styles from "../pages/home.module.css";
+import Searchs from "../component/search";
+import ShopygramLogo from "../public/icons/Shopygram logo (1).svg";
+import LeftNavigations from "../shared/LeftNavigations.module.css";
 
 const itemData = [
   {
@@ -147,18 +150,34 @@ const Home2: React.FC = () => {
   };
   return (
     <>
-    <Grid container spacing={2} >
-    {postTypesList.map((type) => (
-      <Grid item xs={4} key={type}>
-        <MSButton
-          className={postType === type ? styles.active : styles.inactive}
-          color="msSecondaryBgColor"
-          text={type}
-          onClick={() => handlePostTypeChange(type)}
-        />
+      <div
+        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} rounded-md p-2`}
+      >
+        <Grid container spacing={2}>
+          <Grid item xs={2}>
+            <img src={ShopygramLogo.src} alt="" className="mt-2" />
+          </Grid>
+          <Grid item xs={10}>
+            <Searchs
+              text="Search..."
+              size="large"
+              className="w-full rounded-full mt-2 bg-white"
+            />
+          </Grid>
+        </Grid>
+      </div>
+      <Grid container spacing={2}>
+        {postTypesList.map((type) => (
+          <Grid item xs={4} key={type}>
+            <MSButton
+              className={postType === type ? styles.active : styles.inactive}
+              color="msSecondaryBgColor"
+              text={type}
+              onClick={() => handlePostTypeChange(type)}
+            />
+          </Grid>
+        ))}
       </Grid>
-    ))}
-  </Grid>
       <StoryList storydata={storydata} />
       <MasonryImageList imagesList={itemData} />
     </>

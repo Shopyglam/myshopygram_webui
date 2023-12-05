@@ -3,3 +3,17 @@
       display: none;
     }
   }
+  .followButton{
+    height: 30px;
+    width: 30px;
+  }
+
+  .inlineFlex{
+    display: inline-flex;
+  }
+  .userProfileCard{
+    background-color: #D0E7EC;
+    border-radius: 10px;
+    margin: 5px;
+  }
+  
