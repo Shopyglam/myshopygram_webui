@@ -13,6 +13,9 @@ import theme from "../../styles/theme";
 import { DialogAlerts } from "../dialog";
 import { useState } from "react";
 import  ModalProduct  from "../Group-modal";
+import { MSButton } from "../button";
+import { ResellerCard } from "../reseller-card";
+import style from "../../pages/seller/shop/style.module.css"
 
 interface DynamicDialogProps {
     handleSave?: (e: React.FormEvent) => void;
@@ -30,7 +33,7 @@ export const ScrollDialogg: React.FC<DynamicDialogProps> = ({
     handleSave = (e) => { },
     buttonLabel = 'open Me',
     // dialogTitle = 'Add Group',
-    cancelButtonLabel = 'Cancel',
+    // cancelButtonLabel = 'Cancel',
     agreeButtonLabel = 'Save',
     dialogText,
     disableAgreeButton = false,
@@ -97,6 +100,13 @@ export const ScrollDialogg: React.FC<DynamicDialogProps> = ({
             tabIndex={-1}
           >
            <Inputs label="Group Name" className="w-full"/>
+           <div className={style.cardContainer}>
+          <ResellerCard  />
+          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
+          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
+          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
+          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
+        </div>
            <DynamicFabButton
                     iconName={<AddIcon />}
                     color="msSecondaryBgColor"
@@ -111,8 +121,8 @@ export const ScrollDialogg: React.FC<DynamicDialogProps> = ({
 
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose}>{cancelButtonLabel}</Button>
-          <Button onClick={handleClose}>{agreeButtonLabel}</Button>
+          {/* <Button onClick={handleClose}>{cancelButtonLabel}</Button> */}
+          <MSButton onClick={handleClose} className="w-full" text="Save" color="msSecondaryBgColor"/>
         </DialogActions>
       </Dialog>
     </React.Fragment>
