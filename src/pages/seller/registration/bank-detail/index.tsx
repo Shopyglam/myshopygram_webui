@@ -70,6 +70,7 @@ export default function BackDetails() {
         <FormControl className="w-full">
           <Inputs
             label="Bank Account No.*"
+            placeholder="Bank Account No"
             className={`${styles.field} w-full`}
             onChange={(e) => handleInputChange("BankAccountNo", e.target.value)}
             variant="outlined"
@@ -81,6 +82,7 @@ export default function BackDetails() {
           <br />
           <Inputs
             label="Account Holder Name*"
+            placeholder="Account Holder Name"
             className={styles.field}
             onChange={(e) =>
               handleInputChange("AccountHolderName", e.target.value)
@@ -94,6 +96,7 @@ export default function BackDetails() {
 
           <Inputs
             label="Bank Name*"
+            placeholder="Bank Name"
             onChange={(e) => handleInputChange("BankName", e.target.value)}
           />
           {userNameTouched && formErrors.BankName && (
@@ -103,6 +106,7 @@ export default function BackDetails() {
 
           <Inputs
             label="IFSC Code*"
+            placeholder="IFSC Code"
             onChange={(e) => handleInputChange("IFSCCode", e.target.value)}
           />
           {userNameTouched && formErrors.IFSCCode && (
@@ -111,6 +115,7 @@ export default function BackDetails() {
           <br />
           <Inputs
             label="Branch Name*"
+            placeholder="Branch Name"
             onChange={(e) => handleInputChange("BranchName", e.target.value)}
           />
           {userNameTouched && formErrors.BranchName && (

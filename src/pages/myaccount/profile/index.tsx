@@ -114,6 +114,7 @@ export default function UserProfile() {
         <FormControl className="w-full">
           <Inputs
             label="User Name*"
+            placeholder="User Name"
             className={`${styles.field} w-full`}
             onChange={(e) => handleInputChange("username", e.target.value)}
             variant="outlined"
@@ -124,6 +125,7 @@ export default function UserProfile() {
           <br />
           <Inputs
             label="First Name*"
+            placeholder="First Name"
             className={styles.field}
             onChange={(e) => handleInputChange("firstname", e.target.value)}
             variant="outlined"
@@ -134,6 +136,7 @@ export default function UserProfile() {
           <br />
           <Inputs
             label="Last Name*"
+            placeholder="Last Name"
             className={styles.field}
             onChange={(e) => handleInputChange("lastname", e.target.value)}
             variant="outlined"
@@ -144,6 +147,7 @@ export default function UserProfile() {
           <br />
           <Inputs
             label="Email*"
+            placeholder="Email"
             onChange={(e) => handleInputChange("email", e.target.value)}
             type="email"
           />
@@ -153,6 +157,7 @@ export default function UserProfile() {
           <br />
           <Inputs
             label="Phone Number*"
+            placeholder="Phone Number"
             onChange={(e) => handleInputChange("number", e.target.value, 10)}
             type="number"
           />
@@ -161,6 +166,7 @@ export default function UserProfile() {
           )}
           <br />
           <Inputs
+          placeholder="Birth Date"
             label="Date Of Birth YYYY-MM-DD"
             onChange={(e) => handleInputChange("DateOfBirth", e.target.value)}
           />

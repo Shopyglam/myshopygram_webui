@@ -110,6 +110,7 @@ const YourComponent = () => {
         <form onSubmit={handleFormSubmit} className={styles.dashboard}>
           <Inputs
             type="text"
+            placeholder='Name'
             label="Name"
             onChange={(e: ChangeEvent<HTMLInputElement>) => handleNameChange(e, 10)}
             className={styles.input}
@@ -119,6 +120,7 @@ const YourComponent = () => {
           <br /><br />
           <Inputs
             label="Phone Number"
+            placeholder='Phone Number'
             onChange={(e: ChangeEvent<HTMLInputElement>) => handlePhoneNumberChange(e, 10)}
             required
             className={styles.input}
@@ -127,6 +129,7 @@ const YourComponent = () => {
           <br /><br />
           <Inputs
             type="email"
+            placeholder='Email'
             label="Email"
             onChange={handleEmailChange}
             required
@@ -136,6 +139,7 @@ const YourComponent = () => {
           <br /><br />
           <Inputs
             label="Message"
+            placeholder='Messege'
             className={styles.input}
           />
           <br /><br />
