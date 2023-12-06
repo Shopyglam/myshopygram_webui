@@ -8,6 +8,7 @@ import ListItem from "@mui/material/ListItem";
 import ListItemAvatar from "@mui/material/ListItemAvatar";
 import ListItemText from "@mui/material/ListItemText";
 import Avatar from "@mui/material/Avatar";
+import { notification } from "../../data/pageTitles";
 
 let notificationData = [
   {
@@ -50,7 +51,7 @@ let notificationData = [
 export default function Notification() {
   return (
     <>
-    <SubHeader title="Notification"/>
+    <SubHeader title={notification}/>
      <List>
         {notificationData.map(({ title, description, created,person }, index) => (
             <Card className="mt-2">

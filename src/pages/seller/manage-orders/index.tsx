@@ -5,6 +5,7 @@ import Tab from '@mui/material/Tab';
 import SubHeader from '../../../component/subheader';
 import { ordersTabs } from '../../../data/navigations';
 import styles from './style.module.css'
+import { manageOrders } from '../../../data/pageTitles';
 
 export function ManageOrders() {
   const [value, setValue] = React.useState(0);
@@ -52,7 +53,7 @@ export function ManageOrders() {
 
   return (
     <>
-      <SubHeader title='Manage Orders' />
+      <SubHeader title={manageOrders} />
       <Box
         sx={{
           flexGrow: 1,

@@ -6,7 +6,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import { sellerDashboardPage } from "../../data/navigations";
+import { sellerDashboardPage, dashboardPage, products, posts, followers } from "../../data/navigations";
 import { MSButton } from "../../component/button";
 import { useRouter } from "next/navigation";
 import {
@@ -86,7 +86,7 @@ export default function Dashboardseller() {
   };
   return (
     <div>
-      <h2 className={style.header}>Dashboard of Usman Ustaad</h2>
+      <h2 className={style.header}>{dashboardPage}{"Seller Name"}</h2>
       <div>
         <Box sx={{ flexGrow: 2 }}>
           <Grid container className={style.topMenu}>
@@ -96,17 +96,17 @@ export default function Dashboardseller() {
             <Grid xs onClick={gotToProductList} className="cursor-pointer">
               <strong>{"143"}</strong>
               <br />
-              <strong>Products</strong>
+              <strong>{products}</strong>
             </Grid>
             <Grid xs onClick={gotToPostList} className="cursor-pointer">
               <strong>{"229"}</strong>
               <br />
-              <strong>Post</strong>
+              <strong>{posts}</strong>
             </Grid>
             <Grid xs onClick={gotToFollowers} className="cursor-pointer">
               <strong>{"50"}</strong>
               <br />
-              <strong>Followers</strong>
+              <strong>{followers}</strong>
             </Grid>
           </Grid>
         </Box>

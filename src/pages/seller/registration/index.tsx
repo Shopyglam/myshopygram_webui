@@ -15,6 +15,7 @@ import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
 import Textareas from "../../../component/textarea";
 import { useRouter } from "next/navigation";
+import { sellerRegister } from "../../../data/pageTitles";
 
 export default function SellerRegistration() {
   const [userNameTouched, setUserNameTouched] = useState(false);
@@ -105,7 +106,7 @@ export default function SellerRegistration() {
   }
   return (
     <>
-      <Header title=" Register as a Seller" />
+      <Header title={sellerRegister}/>
       <input
         type="file"
         accept="image/*"

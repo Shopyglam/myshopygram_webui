@@ -9,6 +9,7 @@ import {
   validateRequiredField,
 } from "../../helpers/formValidation";
 import router from "next/router";
+import { newPost } from "../../data/pageTitles";
 
 interface FormData {
   caption: string;
@@ -85,7 +86,7 @@ const AddPost: React.FC = () => {
 
   return (
     <>
-      <SubHeader title="Add New post" />
+      <SubHeader title={newPost} />
       <br />
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">

@@ -1,6 +1,7 @@
 import React from 'react';
 import aboutUsData from '../../../data/aboutus.json';
 import SubHeader from '../../../component/subheader';
+import { about_us } from '../../../data/pageTitles';
 
 type DataItem = {
   id: number;
@@ -20,7 +21,7 @@ const TermsAndConditions: React.FC<Data> = () => {
 
   return (
     <>
-      <SubHeader title='About-us'/>
+      <SubHeader title={about_us}/>
       <div className='p-3 fs-14'>
         {aboutUsData.map((item, index) => (
           <div key={index}>

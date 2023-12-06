@@ -1,11 +1,12 @@
 import SubHeader from "../../../component/subheader";
 import { WishlistCard } from "../../../component/wishlist-card";
 import styles from "./style.module.css"
+import { wishlistPage } from '../../../data/pageTitles'
 
 const Wishlist = () => {
   return (
     <>
-      <SubHeader title="My Wishlist" />
+      <SubHeader title={wishlistPage} />
       <div className={styles.cardContainer}>
         <WishlistCard
           wishlistImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16958082461881_shopygram_image.jpg"
