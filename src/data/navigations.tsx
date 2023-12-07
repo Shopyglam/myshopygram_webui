@@ -6,18 +6,13 @@ export const accountPage = "My Account"
 export const following = "Following";
 export const likes = "Likes";
 export const wishlist = "Wishlist";
-export interface AccountTab {
-  id: string;
-  name: string;
-}
 
-export const myAccountPage: AccountTab[] = [
-  { id: '1', name: 'Orders' },
-  { id: '2', name: 'Address' },
-  { id: '3', name: 'Payments' },
-  { id: '4', name: 'About Us' },
-  { id: '5', name: 'Contact Us' },
-];
+// seller dashboard  Navigation
+
+export const dashboardPage = "Dashboard"
+export const products = "Products";
+export const posts = "Posts";
+export const followers = "Followers";
 
 //  Setting Navigation
 export interface SettingTabs {
@@ -36,11 +31,6 @@ export const settingPage: SettingTabs[] = [
   { id: '8', name: 'Cancel' },
 ];
 
-// seller dashboard  Navigation
-export const dashboardPage = "My Account"
-export const products = "Products";
-export const posts = "Posts";
-export const followers = "Followers";
 
 // Orders Tabs
 export interface OrderTabs {
