@@ -1,7 +1,3 @@
-.iconSize {
-    font-size: 30px;
-    color: gray;
-}
 .dividers {
     width: 100%;
     padding: 0px;
@@ -28,12 +24,4 @@
 .userName {
     padding-left: 16px;
     margin: 15px 0px;
-}
-.topography {
-    margin: 0px;
-    color: gray;
-}
-.buttons {
-    padding: 0px 16px;
-    height: 50px;
 }
