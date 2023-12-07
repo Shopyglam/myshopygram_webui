@@ -8,6 +8,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import favicon from '../public/icons/favicon.png'
 import { APP_TITLE, APP_FONT } from '../core/constant';
 import Head from 'next/head';
+import { FONT_FAMILY, FONT_COLOR } from '../core/constant';
 
 function App({ Component, pageProps, router }: AppProps) {
   const isLoginPage = router.pathname === '/login';
@@ -35,6 +36,12 @@ function App({ Component, pageProps, router }: AppProps) {
           <Component {...pageProps} />
         </Layout>
       </ThemeProvider>
+      <style jsx global>{`
+        body {
+          font-family: ${FONT_FAMILY};
+          color : ${FONT_COLOR};
+        }
+      `}</style>
     </>
   );
 }

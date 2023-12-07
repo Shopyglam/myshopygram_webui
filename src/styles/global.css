@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    font-family: 'Roboto', sans-serif;
-    color: #000000;
-}
 
 :root {
     --ms-primary: rgb(29, 77, 3);
