@@ -3,12 +3,13 @@ import SubHeader from "../../component/subheader";
 import Inputs from "../../component/input";
 import { MSButton } from "../../component/button";
 import { Chip, FormControl } from "@mui/material";
-import styles from "../../pages/sample.module.scss";
+import styles from "../.././pages/sample.module.scss";
 import {
   validateCharactersAllowed,
   validateRequiredField,
 } from "../../helpers/formValidation";
 import router from "next/router";
+import { newPost } from "../../data/pageTitles";
 
 interface FormData {
   caption: string;
@@ -77,7 +78,7 @@ const AddPost: React.FC = () => {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (formData) {
-      // Handle form submission logic here
+      // logic 
       console.log(formData);
       
     }
@@ -85,7 +86,7 @@ const AddPost: React.FC = () => {
 
   return (
     <>
-      <SubHeader title="Add New post" />
+      <SubHeader title={newPost} />
       <br />
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
@@ -123,7 +124,7 @@ const AddPost: React.FC = () => {
                 label="Fashion"
                 variant="outlined"
                 onDelete={handleDelete(tag)}
-                className={styles.chip} // Add your chip styles
+                className={styles.chip} 
               />
             ))}
           </div>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { MSButton } from "../component/button";
 import { Grid } from "@mui/material";
 import styles from '../pages/home.module.css';
+import CategoryList from "../component/category"
 
 const itemData = [
   {
@@ -104,33 +105,83 @@ const itemData = [
     id: 12,
   },
 ];
-
-let storydata = [
+let datas=[
   {
     sellerImageUrl:
-      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-    sellerName: "Name1",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "kurta set",
     count: 1,
   },
   {
     sellerImageUrl:
-      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-    sellerName: "Name2",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Kurtis",
     count: 2,
   },
   {
     sellerImageUrl:
-      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-    sellerName: "Name3",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Tops & Tunics",
     count: 3,
   },
   {
     sellerImageUrl:
-      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-    sellerName: "Name4",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Legging",
     count: 4,
+  },{
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Maternity",
+    count: 5,
   },
-];
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Sarees",
+    count: 6,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Winter Wear",
+    count: 7,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Anarkali set",
+    count: 8,
+  },
+
+]
+
+// let storydata = [
+//   {
+//     sellerImageUrl:
+//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+//     sellerName: "Name1",
+//     count: 1,
+//   },
+//   {
+//     sellerImageUrl:
+//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+//     sellerName: "Name2",
+//     count: 2,
+//   },
+//   {
+//     sellerImageUrl:
+//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+//     sellerName: "Name3",
+//     count: 3,
+//   },
+//   {
+//     sellerImageUrl:
+//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+//     sellerName: "Name4",
+//     count: 4,
+//   },
+// ];
 const Home2: React.FC = () => {
   const postTypesList = ["Following", "Trending", "For You"];
   const [postType, setPostType] = useState("Trending");
@@ -147,6 +198,7 @@ const Home2: React.FC = () => {
   };
   return (
     <>
+      <CategoryList categorydata={datas}  />
     <Grid container spacing={2} >
     {postTypesList.map((type) => (
       <Grid item xs={4} key={type}>
@@ -159,7 +211,7 @@ const Home2: React.FC = () => {
       </Grid>
     ))}
   </Grid>
-      <StoryList storydata={storydata} />
+      {/* <StoryList storydata={storydata} /> */}
       <MasonryImageList imagesList={itemData} />
     </>
   );

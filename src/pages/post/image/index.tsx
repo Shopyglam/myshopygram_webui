@@ -4,6 +4,7 @@ import { MSButton } from "../../../component/button";
 import IconButtons from "../../../component/icon-button";
 import CancelIcon from "@mui/icons-material/Cancel";
 import styles from "../../post/image/style.module.css";
+import { selectPostMedia } from "../../../data/pageTitles";
 
 export default function PostImage() {
   const [imageList, setImageList] = useState<File[]>([]);
@@ -34,7 +35,7 @@ export default function PostImage() {
   return (
     <>
       <div>
-        <SubHeader title="Select Post Media" />
+        <SubHeader title={selectPostMedia} />
         <div>
           {imageList.map((x: any) => (
             <div>

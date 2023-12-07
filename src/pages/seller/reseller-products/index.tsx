@@ -7,6 +7,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { AFFILIATED_PRODUCT } from '../../../core/routes'
 import { useRouter } from 'next/navigation';
 import {PlusIcon} from '../../../public/icons/uiMaterialIcons';
+import { resellerProducts } from '../../../data/pageTitles';
 
 const ResellerProduct = () => {
     const router = useRouter();
@@ -18,7 +19,7 @@ const ResellerProduct = () => {
     return (
         <div >
             <div className='flex items-center'>
-                <SubHeader title='My Reseller Products'/>
+                <SubHeader title={resellerProducts}/>
                 <span onClick={goToAffiliatedProduct}>
                     <SearchIcon className='cursor-pointer'/>
                 </span>

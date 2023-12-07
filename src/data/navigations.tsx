@@ -1,4 +1,8 @@
 // Account Navigation
+export const accountPage = "My Account"
+export const following = "Following";
+export const likes = "Likes";
+export const wishlist = "Wishlist";
 export interface AccountTab {
   id: string;
   name: string;
@@ -30,7 +34,10 @@ export const settingPage: SettingTabs[] = [
 ];
 
 // seller dashboard  Navigation
-
+export const dashboardPage = "My Account"
+export const products = "Products";
+export const posts = "Posts";
+export const followers = "Followers";
 export interface DashboardTab {
   id: string;
   name: string;

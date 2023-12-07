@@ -13,6 +13,7 @@ import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../../component/button";
 import { useRouter } from "next/navigation";
+import { bankDetail } from "../../../../data/pageTitles";
 
 export default function BackDetails() {
   const [userNameTouched, setUserNameTouched] = useState(false);
@@ -65,7 +66,7 @@ export default function BackDetails() {
   }
   return (
     <>
-    <Header title="Bank Detail"/>
+    <Header title={bankDetail}/>
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs

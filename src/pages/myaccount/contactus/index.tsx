@@ -15,6 +15,7 @@ import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
 import Inputs from '../../../component/input';
 import SubHeader from '../../../component/subheader';
+import { contact_us } from '../../../data/pageTitles';
 
 
 const YourComponent = () => {
@@ -96,7 +97,7 @@ const YourComponent = () => {
 
   return (
     <>
-    <SubHeader title='Contact -us'/>
+    <SubHeader title={contact_us}/>
       <nav className="header-nav">
       </nav>
       <div className="py-0 px-5">
