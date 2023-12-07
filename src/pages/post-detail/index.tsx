@@ -17,6 +17,7 @@ import "swiper/swiper-bundle.css";
 import commentIcon from "../../public/icons/icons comment.svg";
 import shareIcon from "../../public/icons/icons share.svg";
 import Share from "../../component/share";
+import { POST_DETAIL } from "../../core/routes";
 
 export default function PostDetail() {
   let datad = [
@@ -117,6 +118,7 @@ export default function PostDetail() {
                   className="mt-2"
                 />
                 <Share
+                  path={POST_DETAIL}
                   shareButtons={
                     <img
                       src={shareIcon.src}
