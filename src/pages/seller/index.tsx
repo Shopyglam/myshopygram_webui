@@ -2,7 +2,8 @@ import * as React from "react";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import { sellerDashboardPage, dashboardPage, products, posts, followers } from "../../data/navigations";
+import { dashboardPage, products, posts, followers } from "../../data/navigations";
+import { sellerDashboardPage } from "../../core/interface/navigationConstants";
 import { MSButton } from "../../component/button";
 import { useRouter } from "next/navigation";
 import { SELLER_REGISTRATION, FOLLOWERS } from '../../core/routes'
