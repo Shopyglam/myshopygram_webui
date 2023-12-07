@@ -31,6 +31,7 @@ import {
   RETURN_REFUND_POLICY,
   SHIPPING_AND_DELIVERY,
 } from "../core/routes";
+import Grid from "@material-ui/core/Grid";
 
 interface LeftNavigationData {
   iconSize?: string;
@@ -118,15 +119,36 @@ export default function LeftNavigation(prop: LeftNavigationData) {
         variant="permanent"
         anchor="left"
       >
-        <div className={`${styles.userProfileCard}`}>
-          {/* <p> */}
+        {/* <div className={`${styles.userProfileCard}`}>
           <div className="mx-auto text-center mt-2">
             <Avatar src="/broken-image.jpg" className="mx-auto" />
             <h5>Guest00</h5>
             <h1 className="my-4">Sign up/Login</h1>
           </div>
 
-          {/* </p> */}
+        </div> */}
+        <div className={`${styles.userProfileCard}`}>
+          <div className="mx-auto text-center mt-2">
+            <Avatar
+              src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812634956_shopygram_image.webp"
+              className="mx-auto"
+            />
+            <h5 className="mt-2">abdul hashim</h5>
+            <h1>abdul@gmail.com</h1>
+            <h1>7028695046</h1>
+          </div>
+          <Grid container className="text-center mt-2">
+            <Grid xs className="cursor-pointer">
+              <strong>{"2"}</strong>
+              <br />
+              <strong>Following</strong>
+            </Grid>
+            <Grid xs className="cursor-pointer">
+              <strong>{"2"}</strong>
+              <br />
+              <strong>Likes</strong>
+            </Grid>
+          </Grid>
         </div>
         {/* <Typography
           variant="h6"

@@ -155,13 +155,13 @@ const Home2: React.FC = () => {
       >
         <Grid container spacing={2}>
           <Grid item xs={2}>
-            <img src={ShopygramLogo.src} alt="" className="mt-2" />
+            <img src={ShopygramLogo.src} alt=""  />
           </Grid>
           <Grid item xs={10}>
             <Searchs
               text="Search..."
               size="large"
-              className="w-full rounded-full mt-2 bg-white"
+              className="w-full rounded-full bg-white"
             />
           </Grid>
         </Grid>
