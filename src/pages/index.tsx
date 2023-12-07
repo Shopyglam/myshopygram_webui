@@ -34,45 +34,53 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   const tabData = [
     {
       value: 'Home',
-      selectedIcon: <HouseIcon className={styles.iconSize} />,
-      unselectedIcon: <HouseOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: <HouseIcon className='fs-32 iconColor' />,
+      unselectedIcon: <HouseOutlinedIcon className='fs-32 iconColor' />,
+      path:'/home'
     },
     {
       value: 'Explore',
-      selectedIcon: <SearchIcon className={styles.iconSize} />,
-      unselectedIcon: <SearchOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: <SearchIcon className='fs-32 iconColor' />,
+      unselectedIcon: <SearchOutlinedIcon className='fs-32 iconColor' />,
+      path:'/search-explore'
     },
     {
       value: 'Seller',
-      selectedIcon: <AddCircleIcon className={styles.iconSize} />,
-      unselectedIcon: <AddCircleOutlineOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: <AddCircleIcon className='fs-32 iconColor' />,
+      unselectedIcon: <AddCircleOutlineOutlinedIcon className='fs-32 iconColor' />,
+      path:'/seller'
     },
     {
       value: 'Bag',
-      selectedIcon: <ShoppingBagIcon className={styles.iconSize} />,
-      unselectedIcon: <ShoppingBagOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: <ShoppingBagIcon className='fs-32 iconColor' />,
+      unselectedIcon: <ShoppingBagOutlinedIcon className='fs-32 iconColor' />,
+      path:'/bag'
     },
     {
       value: 'Profile',
-      selectedIcon: <AccountCircleIcon className={styles.iconSize} />,
-      unselectedIcon: <AccountCircleOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: <AccountCircleIcon className='fs-32 iconColor' />,
+      unselectedIcon: <AccountCircleOutlinedIcon className='fs-32 iconColor' />,
+      path:'/myaccount'
     },
   ];
   let headerData = [
     {
       value: 'Notification',
-      selectedIcon: <Badge badgeContent={17} color="error"><NotificationsIcon style={{ color: "black" }} className={styles.iconSize} /></Badge>,
-      unselectedIcon: <Badge badgeContent={17} color="error" style={{ color: "black" }} ><NotificationsNoneOutlinedIcon className={styles.iconSize} /></Badge>
+      selectedIcon: <Badge badgeContent={17} color="error"><NotificationsIcon className='fs-32 iconColor' /></Badge>,
+      unselectedIcon: <Badge badgeContent={17} color="error" ><NotificationsNoneOutlinedIcon className='fs-32 iconColor' /></Badge>,
+      path:'/notification'
     },
     {
       value: 'Wishlist',
-      unselectedIcon: <BookmarkBorderOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />,
-      selectedIcon: <BookmarkOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />
+      unselectedIcon: <BookmarkBorderOutlinedIcon className='fs-32 iconColor' />,
+      selectedIcon: <BookmarkOutlinedIcon className='fs-32 iconColor' />,
+      path:'/myaccount/wishlist'
     },
     {
       value: 'Categrory',
-      selectedIcon: <GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />,
-      unselectedIcon: <GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />
+      selectedIcon: <GridViewOutlinedIcon className='fs-32 iconColor' />,
+      unselectedIcon: <GridViewOutlinedIcon className='fs-32 iconColor' />,
+      path:'/categrory'
     }
   ]
   return (
@@ -82,7 +90,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
     }
     <div className='flex'>
       <div>
-        {showSidebars && <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
+        {showSidebars && <LeftNavigation iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
       </div>
       <div className='center'>
         <div>{children}</div>
@@ -91,7 +99,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
         {showSidebars && <RightNavigation />}
       </div>
     </div>
-    <ButtomBar iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
+    <ButtomBar iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
     </>
   );
 };

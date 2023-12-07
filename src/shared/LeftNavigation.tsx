@@ -9,7 +9,6 @@ import {
 } from "@mui/material";
 import styles from '../shared/LeftNavigations.module.css'
 import { useRouter } from "next/navigation";
-import {HOME,SELLER,MYACCOUNT, WISHLIST,EXPRLORE,BAG,NOTIFICATION} from '../core/routes'
 
 interface LeftNavigationData{
   iconSize ?:string;
@@ -23,11 +22,13 @@ interface HeaderData {
   value: string;
   selectedIcon: React.ReactNode;
   unselectedIcon?: React.ReactNode;
+  path:string;
 }
 interface TabData {
   value: string;
   selectedIcon: React.ReactNode;
   unselectedIcon: React.ReactNode;
+  path:string;
 }
 
 export default function LeftNavigation(prop: LeftNavigationData) {
@@ -35,27 +36,16 @@ export default function LeftNavigation(prop: LeftNavigationData) {
   const [value, setValue] = useState('recents');
   const handleChange = (newValue:string) => {
     setValue(newValue);
-    if (newValue=='Home') {
-      router.push(HOME)
+    prop?.headerData.map((x:HeaderData)=>{
+      if (newValue === x.value) {
+        router.push(x.path)
       }
-      else if (newValue=='Explore') {
-        router.push(EXPRLORE)
+    })
+    prop?.tabData.map((x:TabData)=>{
+      if (newValue === x.value) {
+        router.push(x.path)
       }
-      else if (newValue=='Seller') {
-        router.push(SELLER)
-      }
-      else if (newValue=='Bag') {
-        router.push(BAG)
-      }
-      else if (newValue=='Profile') {
-        router.push(MYACCOUNT)
-      }
-      else if (newValue=='Wishlist') {
-        router.push(WISHLIST)
-      }
-      else if (newValue=='Notification') {
-        router.push(NOTIFICATION)
-      }
+    })
   };
   return (
     <div>
