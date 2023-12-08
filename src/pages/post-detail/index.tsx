@@ -92,10 +92,10 @@ export default function PostDetail() {
                     className="rounded-full"
                   />
                   <IconButton aria-label="settings" className="mr-1">
-                    <BottomDrawer
+                    {/* <BottomDrawer
                       buttonName={<MoreVertOutlinedIcon />}
                       data={datad}
-                    />
+                    /> */}
                   </IconButton>
                 </div>
               }

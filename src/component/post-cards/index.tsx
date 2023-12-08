@@ -73,7 +73,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                 }
                 action={
                   <IconButton aria-label="settings" className='mr-1'>
-                    <BottomDrawer buttonName={<MoreVertOutlinedIcon />} data={datad}/>
+                    {/* <BottomDrawer buttonName={<MoreVertOutlinedIcon />} data={datad}/> */}
                   </IconButton>
                 }
               />
