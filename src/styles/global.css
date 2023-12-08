@@ -25,6 +25,10 @@ body {
     color: var(--ms-red);
 }
 
+.msGrayColor {
+    color: #666666;
+}
+
 .fs-12 {
     font-size: 12px;
 }
