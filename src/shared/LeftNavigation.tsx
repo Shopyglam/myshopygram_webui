@@ -129,10 +129,8 @@ export default function LeftNavigation(prop: LeftNavigationData) {
         </div> */}
         <div className={`${styles.userProfileCard}`}>
           <div className="mx-auto text-center mt-2">
-            <Avatar
-              src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812634956_shopygram_image.webp"
-              className="mx-auto"
-            />
+              <img src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812634956_shopygram_image.webp" alt="" className={styles.user_profile}/>
+            
             <h5 className="mt-2">abdul hashim</h5>
             <h1>abdul@gmail.com</h1>
             <h1>7028695046</h1>
