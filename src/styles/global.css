@@ -44,14 +44,20 @@ body {
 .fs-16 {
     font-size: 16px;
 }
+.fs-32 {
+    font-size: 32px;
+}
 
 .flex {
     justify-content: space-between;
 }
 
 .center {
-    width: 70%;
-    padding-right: 40px;
+    /* max-width: 900px; */
+    width:70%;
+    margin: auto;
+    padding-right: 100px;
+    padding-left: 25px;
 }
 
 @media (max-width: 1200px) {
@@ -74,4 +80,7 @@ body {
 
 .css-11b3ww9-MuiPaper-root-MuiAppBar-root {
     position: relative !important;
+}
+.iconColor{
+    color: black;
 }

@@ -1,9 +1,9 @@
 // import React from "react";
-import Cards from "../../../../component/card";
+import AddressListCard from "../../../../component/address-list-card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import Router from "next/router";
-import {PlusIcon} from "../../../../public/icons/uiMaterialIcons";
+import {PlusIcon} from "../../../../component/MUI-icons";
 import { accountAddressList } from "../../../../data/pageTitles";
 export default function AddressList(){
   function handleRediret (){
@@ -64,7 +64,7 @@ export default function AddressList(){
     return(
         <>
         <SubHeader title={accountAddressList}/>
-        <Cards  content={listOfAddress} action="Edit" FlatNo="FlatNo" Contact="Contact"  />
+        <AddressListCard  content={listOfAddress} action="Edit" FlatNo="FlatNo" Contact="Contact"  />
         <DynamicFabButton iconName={<PlusIcon/>} color="msSecondaryBgColor" className="fabStyle" onClick={handleRediret}/>
         </>
     )

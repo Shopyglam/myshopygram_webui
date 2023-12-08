@@ -18,6 +18,7 @@ import commentIcon from "../../public/icons/icons comment.svg";
 import shareIcon from "../../public/icons/icons share.svg";
 import Share from "../../component/share";
 import CommentModal from './comment';
+import { POST_DETAIL } from "../../core/routes";
 
 export default function PostDetail() {
   const [isCommentModalOpen, setCommentModalOpen] = React.useState(false);
@@ -127,6 +128,7 @@ export default function PostDetail() {
                 )}
 
                 <Share
+                  path={POST_DETAIL}
                   shareButtons={
                     <img
                       src={shareIcon.src}
