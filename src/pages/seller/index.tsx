@@ -15,7 +15,7 @@ import {
   TERMS_AND_CONDITION, FOLLOWERS, DISPUTE
 } from '../../core/routes'
 import style from "./style.module.css";
-import { EditIcon } from "../../public/icons/uiMaterialIcons";
+import { EditIcon } from "../../component/MUI-icons";
 
 const gotToProductList = () => { };
 const gotToPostList = () => { };
