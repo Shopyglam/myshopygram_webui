@@ -1,12 +1,15 @@
+// MUI Fontfamily 
+
 import { createTheme } from '@mui/material/styles';
+import { FONT_FAMILY, FONT_COLOR } from '../core/constant'
 
 const theme = createTheme({
   typography: {
-    fontFamily: 'Roboto, sans-serif',
+    fontFamily: FONT_FAMILY,
   },
   palette: {
     text: {
-      primary: '#000000',
+      primary: FONT_COLOR,
     },
   },
 });
