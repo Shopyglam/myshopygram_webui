@@ -15,18 +15,18 @@ interface HeaderData {
   value: string;
   selectedIcon: string;
   unselectedIcon: string;
+  path:string;
 }
 
 export default function Header(props: HeaderProps) {
   const [selectedIcon, setSelectedIcon] = useState<React.ReactNode>('');
       const router =useRouter();
   const handleIconChange = (newIcon: React.ReactNode) => {
-    if (newIcon=='Notification') {
-      router.push(NOTIFICATION)
+    props?.headerData.map((x:HeaderData)=>{
+      if (newIcon === x.value) {
+        router.push(x.path)
       }
-      else if (newIcon=='Wishlist') {
-        router.push(WISHLIST)
-      }
+    })
   };
   return (
     <div className='headerColor'>

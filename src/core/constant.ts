@@ -48,3 +48,5 @@ export const notification = 'Notification';
 export const orderConfirmation = 'Order Confirmation';
 export const selectPostMedia = 'Select Post Media';
 export const newPost = 'Add New Post';
+export const FONT_FAMILY = 'Roboto, sans-serif';
+export const FONT_COLOR = '#000000';
