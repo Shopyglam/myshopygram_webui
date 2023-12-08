@@ -15,30 +15,18 @@ interface TabData {
   value: string;
   selectedIcon: string;
   unselectedIcon: string;
+  path:string
 }
 export default function ButtomBar(props: ButtombarData) {
   const router = useRouter();
   const [value, setValue] = useState('recents');
   const handleChange = (event: React.SyntheticEvent<Element, Event>, newValue: string) => {
     setValue(newValue);
-    if (newValue=='Home') {
-    router.push(HOME)
-    }
-    else if (newValue=='Explore') {
-      router.push(EXPRLORE)
-    }
-    else if (newValue=='Seller') {
-      router.push(SELLER)
-    }
-    else if (newValue=='Bag') {
-      router.push(BAG)
-    }
-    else if (newValue=='Profile') {
-      router.push(MYACCOUNT)
-    }
-    else if (newValue=='Wishlist') {
-      router.push(WISHLIST)
-    }
+    props?.tabData.map((x:TabData)=>{
+      if (newValue === x.value) {
+        router.push(x.path)
+      }
+    })
   };
   return (
     <Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block", lg: "none" } }} >

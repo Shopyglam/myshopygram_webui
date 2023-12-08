@@ -44,6 +44,9 @@ body {
 .fs-16 {
     font-size: 16px;
 }
+.fs-32 {
+    font-size: 32px;
+}
 
 .flex {
     justify-content: space-between;
@@ -77,4 +80,7 @@ body {
 
 .css-11b3ww9-MuiPaper-root-MuiAppBar-root {
     position: relative !important;
+}
+.iconColor{
+    color: black;
 }
