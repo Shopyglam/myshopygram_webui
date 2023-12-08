@@ -7,8 +7,7 @@ import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import { myAccountPage } from '../../data/navigations';
-import { settingPage } from '../../data/navigations';
+import { myAccountPage, settingPage, following, likes, wishlist, accountPage } from '../../data/navigations';
 import style from './style.module.css';
 import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
@@ -16,7 +15,7 @@ import { useRouter } from 'next/navigation';
 import { BottomDrawer } from '../../component/drawer';
 import { USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US,
          FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../core/routes';
-import { EditIcon } from '../../public/icons/uiMaterialIcons';
+import { EditIcon } from '../../component/MUI-icons';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -66,7 +65,7 @@ export default function MyAccount() {
     };
     return (
         <div>
-            <h2 className={style.header}>My Account</h2>
+            <h2 className={style.header}>{accountPage}</h2>
             <div>
                 <Box sx={{ flexGrow: 2 }}>
                     <Grid container className={style.topMenu}>
@@ -76,17 +75,17 @@ export default function MyAccount() {
                         <Grid xs onClick={() => navigate(FOLLOWING)} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
-                            <strong>Following</strong>
+                            <strong>{following}</strong>
                         </Grid>
                         <Grid xs onClick={() => navigate(LIKES)} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
-                            <strong>Likes</strong>
+                            <strong>{likes}</strong>
                         </Grid>
                         <Grid xs onClick={() => navigate(WISHLIST)} className='cursor-pointer'>
                             <strong>{'2'}</strong>
                             <br />
-                            <strong>Wishlist</strong>
+                            <strong>{wishlist}</strong>
                         </Grid>
                     </Grid>
                 </Box>

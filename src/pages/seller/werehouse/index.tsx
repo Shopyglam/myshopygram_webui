@@ -1,6 +1,5 @@
 import router from "next/router";
 import React, { useState } from "react";
-import Header from "../../../component/subheader";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../component/input";
 import { MSButton } from "../../../component/button";
@@ -12,6 +11,8 @@ import {
   validateOnlyNumbers,
   validateRequiredField,
 } from "../../../helpers/formValidation";
+import { pickupAddress } from "../../../data/pageTitles";
+import SubHeader from "../../../component/subheader";
 
 export default function PickAddress() {
   const [myData, setMyData] = useState(false);
@@ -75,7 +76,7 @@ export default function PickAddress() {
   function handleSubmit() {}
   return (
     <>
-      <Header title="Add Pickup Address" />
+      <SubHeader title={pickupAddress}/>
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs

@@ -12,6 +12,7 @@ import {
 import Textareas from "../../../../component/textarea";
 import { useRouter } from "next/navigation";
 import {BANKDETAIL} from '../../../../core/routes'
+import { Kyc } from "../../../../data/pageTitles";
 
 export default function KYC() {
   const [panCardImage1, setPanCardImage1] = useState<File | null>(null);
@@ -100,7 +101,7 @@ export default function KYC() {
   }
   return (
     <>
-      <SubHeader title="Kyc" />
+      <SubHeader title={Kyc} />
       <Inputs
         label="Pan Card Number*"
         placeholder="Pan Card Number*"
@@ -205,6 +206,7 @@ export default function KYC() {
 
       <Textareas
         label="GST Address (If Available)*"
+        placeholder="GST Address (If Available)"
         rows={3}
         className="w-full mt-4"
         onChange={(e) => handleInputChange("gstAddress", e.target.value)}

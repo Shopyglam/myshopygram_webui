@@ -3,17 +3,27 @@ import dynamic from "next/dynamic";
 const ShareOnSocial = dynamic(() => import("react-share-on-social"), {
   ssr: false,
 });
-interface ShareData{
-    shareButtons?:any;
+interface ShareData {
+  shareButtons?: any;
+  path?: string;
+  textToShare?: string;
+  linkTitle?: string;
+  linkMetaDesc?: string;
 }
-export default function Share({shareButtons={}}:ShareData) {
+export default function Share({
+  shareButtons = {},
+  path = "",
+  textToShare = "Check out this awesome content!",
+  linkTitle = "Awesome Content",
+  linkMetaDesc = "This is really cool!",
+}: ShareData) {
   return (
     <>
       <ShareOnSocial
-        textToShare="Check out this awesome content!"
-        link="https://example.com"
-        linkTitle="Awesome Content"
-        linkMetaDesc="This is really cool!"
+        textToShare={textToShare}
+        link={path}
+        linkTitle={linkTitle}
+        linkMetaDesc={linkMetaDesc}
         noReferer
       >
         {shareButtons}

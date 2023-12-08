@@ -1,30 +1,20 @@
 import * as React from "react";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemText from "@mui/material/ListItemText";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import { sellerDashboardPage } from "../../data/navigations";
+import { dashboardPage, products, posts, followers } from "../../data/navigations";
+import { sellerDashboardPage } from "../../core/interface/navigationConstants";
 import { MSButton } from "../../component/button";
 import { useRouter } from "next/navigation";
-import {
-  SELLER_REGISTRATION,  MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST, ORDERS, SELLER_REPORT,
-  SELLER_PAYMENT, RESELLER_PRODUCT, RESELLER_COMMISSION, PICKUP_ADDRESS,WATCH_AND_LEARN, FAQS, 
-  TERMS_AND_CONDITION, FOLLOWERS, DISPUTE
-} from '../../core/routes'
+import { SELLER_REGISTRATION, FOLLOWERS } from '../../core/routes'
 import style from "./style.module.css";
-import { EditIcon } from "../../public/icons/uiMaterialIcons";
+import ListItems from "../../component/list-Item";
+import { EditIcon } from "../../component/MUI-icons";
 
 const gotToProductList = () => { };
 const gotToPostList = () => { };
 const gotoAddPost = () => { };
 const gotoAddProduct = () => { };
-
-type Page = {
-  name: string;
-};
 
 export default function Dashboardseller() {
   const router = useRouter();
@@ -32,61 +22,13 @@ export default function Dashboardseller() {
   function onEditProfile() {
     router.push(SELLER_REGISTRATION)
   };
-
   const gotToFollowers = () => {
     router.push(FOLLOWERS);
   };
 
-  const goToSellerPages = (page: Page) => {
-    switch (page.name) {
-      case 'My Shop':
-        router.push(MY_SHOP);
-        break;
-      case 'Products':
-        router.push(MANAGE_PRODUCTS);
-        break;
-      case 'Inventory':
-        router.push(MANAGE_INVENTORY);
-        break;
-      case 'Manage Post':
-        router.push(MANAGE_POST);
-        break;
-      case 'Orders':
-        router.push(ORDERS);
-        break;
-      case 'Sales Report':
-        router.push(SELLER_REPORT);
-        break;
-      case 'Payment':
-        router.push(SELLER_PAYMENT);
-        break;
-        case 'Dispute':
-          router.push(DISPUTE);
-          break;
-      case 'Reseller Products':
-        router.push(RESELLER_PRODUCT);
-        break;
-      case 'Reseller Commission':
-        router.push(RESELLER_COMMISSION);
-        break;
-      case 'Pickup Address':
-        router.push(PICKUP_ADDRESS);
-        break;
-      case 'Watch and learn':
-        router.push(WATCH_AND_LEARN);
-        break;
-      case 'FAQs':
-        router.push(FAQS);
-        break;
-      case 'Terms & Conditions':
-        router.push(TERMS_AND_CONDITION);
-        break;
-      default:
-    }
-  };
   return (
     <div>
-      <h2 className={style.header}>Dashboard of Usman Ustaad</h2>
+      <h2 className={style.header}>{dashboardPage}{"Seller Name"}</h2>
       <div>
         <Box sx={{ flexGrow: 2 }}>
           <Grid container className={style.topMenu}>
@@ -96,17 +38,17 @@ export default function Dashboardseller() {
             <Grid xs onClick={gotToProductList} className="cursor-pointer">
               <strong>{"143"}</strong>
               <br />
-              <strong>Products</strong>
+              <strong>{products}</strong>
             </Grid>
             <Grid xs onClick={gotToPostList} className="cursor-pointer">
               <strong>{"229"}</strong>
               <br />
-              <strong>Post</strong>
+              <strong>{posts}</strong>
             </Grid>
             <Grid xs onClick={gotToFollowers} className="cursor-pointer">
               <strong>{"50"}</strong>
               <br />
-              <strong>Followers</strong>
+              <strong>{followers}</strong>
             </Grid>
           </Grid>
         </Box>
@@ -123,9 +65,8 @@ export default function Dashboardseller() {
                 text="verified"
               />
             </Grid>
-
             <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
-              <EditIcon/>
+              <EditIcon />
             </Grid>
           </Grid>
         </Box>
@@ -140,7 +81,6 @@ export default function Dashboardseller() {
                 className="w-full"
                 text="+Add Product"
                 variant="text"
-
               />
             </Grid>
             <Grid item xs={6}>
@@ -153,7 +93,6 @@ export default function Dashboardseller() {
             </Grid>
           </Grid>
         </Box>
-
         <Box className="pt-1">
           <Grid container spacing={2}>
             <Grid item xs={6}>
@@ -175,20 +114,7 @@ export default function Dashboardseller() {
           </Grid>
         </Box>
       </div>
-      <List
-        className={style.dividers}
-        component="nav"
-        aria-label="account folders"
-      >
-        {sellerDashboardPage.map((page, index) => (
-          <div key={index}>
-            <ListItem button divider className={style.buttons}>
-              <ListItemText primary={page.name} onClick={() => goToSellerPages(page)} />
-              <ChevronRightIcon className={style.iconSize} />
-            </ListItem>
-          </div>
-        ))}
-      </List>
+      <ListItems tabsAndPathData={sellerDashboardPage} />
     </div>
   );
 }

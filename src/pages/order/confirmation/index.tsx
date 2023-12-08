@@ -7,11 +7,12 @@ import { CardActionArea } from '@mui/material';
 import SubHeader from '../../../component/subheader';
 import { MSButton } from '../../../component/button';
 import Tick from '../../../public/icons/108f022c0c40a33f17ef0f008672f648.gif'
+import { orderConfirmation } from '../../../data/pageTitles';
 
 export default function ActionAreaCard() {
     return (
         <>
-        <SubHeader title='Order Confirmation'/>
+        <SubHeader title={orderConfirmation}/>
       <Card className='mt-2 rounded-2xl'>
         <div>
         <img src={Tick.src} alt="tick" width='100px' height='100px' className='text-center align-middle justify-center mx-auto'/>

@@ -11,6 +11,7 @@ import {
   validateRequiredField,
 } from "../../../helpers/formValidation";
 import SubHeader from "../../../component/subheader";
+import { accountAddress } from "../../../data/pageTitles";
 
 export default function Address() {
   const [myData, setMyData] = useState(false);
@@ -83,7 +84,7 @@ export default function Address() {
   function handleSubmit() {}
   return (
     <>
-      <SubHeader title="My Address"/>
+      <SubHeader title={accountAddress}/>
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs

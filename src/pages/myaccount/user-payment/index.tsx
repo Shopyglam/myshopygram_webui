@@ -9,6 +9,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
+import { accountPayments } from '../../../data/pageTitles';
 
 const goToOrderDetail = () => {
 }
@@ -16,7 +17,7 @@ const goToOrderDetail = () => {
 const UserPayment = () => {
     return (
         <>
-            <SubHeader title='Payments'/>
+            <SubHeader title={accountPayments}/>
             <Box sx={{ flexGrow: 1 }}>
                 <Grid container className='p-3' >
                     <Grid item xs={8} >

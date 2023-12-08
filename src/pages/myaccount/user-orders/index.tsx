@@ -1,11 +1,12 @@
 import React from 'react';
 import SubHeader from '../../../component/subheader';
 import { UserOrder } from '../../../component/userorder';
+import { accountOrder } from '../../../data/pageTitles';
 
 const UserOrders = () => {
     return (
         <>
-            <SubHeader title='Orders' />
+            <SubHeader title={accountOrder} />
             <div className='my-2.5'>
                 <UserOrder
                  orderImg='https://media.licdn.com/dms/image/C4E22AQFBfMerYMdVng/feedshare-shrink_800/0/1647875170707?e=1701907200&v=beta&t=fHwUIxkcm0m41T4gF0DvXRLc-L7G90ayEvySOlos-xY' 

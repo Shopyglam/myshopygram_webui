@@ -1,9 +1,10 @@
 // import React from "react";
-import Cards from "../../../../component/card";
+import AddressListCard from "../../../../component/address-list-card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import Router from "next/router";
-import {PlusIcon} from "../../../../public/icons/uiMaterialIcons";
+import {PlusIcon} from "../../../../component/MUI-icons";
+import { pickupAddressList } from "../../../../data/pageTitles";
 export default function PickAddressList(){
   function handleRediret (){
     Router.push('/seller/werehouse');
@@ -65,8 +66,8 @@ export default function PickAddressList(){
     };
     return(
         <>
-        <SubHeader title="Pickup Address List"/>
-        <Cards  content={listOfAddress} FlatNo="FlatNo" Contact="Contact"  />
+        <SubHeader title={pickupAddressList}/>
+        <AddressListCard  content={listOfAddress} FlatNo="FlatNo" Contact="Contact"  />
         <DynamicFabButton iconName={<PlusIcon/>} color="msSecondaryBgColor" className="fabStyle" onClick={handleRediret}/>
         </>
     )

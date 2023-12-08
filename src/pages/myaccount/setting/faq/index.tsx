@@ -5,6 +5,7 @@ import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { MSLOGO } from '../../../../core/constant';
 import styles from './style.module.css'
+import { Faqs } from '../../../../data/pageTitles';
 
 type DataItem = {
     points: string;
@@ -19,7 +20,7 @@ interface Data {
 const FaqPage: React.FC<Data> = () => {
     return (
         <>
-            <SubHeader title='FAQ'/>       
+            <SubHeader title={Faqs}/>       
             <div className='p-3 fs-14'>
                 <div className={styles.logo}>                 
                     <img src={MSLOGO}/>

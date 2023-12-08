@@ -8,6 +8,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import styles from './style.module.css'
+import { returnRefund } from '../../../../data/pageTitles';
 
 type DataItem = {
     introduction: string;
@@ -26,7 +27,7 @@ const ReturnRefundsPolicy: React.FC<Data> = () => {
 
     return (
         <>
-            <SubHeader title='Return, Refunds And Replacement Policy'/>
+            <SubHeader title={returnRefund}/>
             <div className='p-3 fs-14'>
                 {returnRefundsData.map((item, index) => (
                     <div key={index} className='text-justify'>

@@ -10,11 +10,18 @@ interface StoryData {
 interface StoryListProps {
   storydata: StoryData[];
 }
-const StoryList: React.FC<StoryListProps> = ({ storydata }) => {
+let storyListData = [
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    sellerName: "Name1",
+    count: 1,
+  }]
+const StoryList: React.FC<StoryListProps> = ({ storydata=storyListData }) => {
   return (
     <div className={Styles.storyList}>
         <>
-          <p className="ion-margin-start userNames">Creator You Follow</p>
+          {/* <p className="ion-margin-start userNames">Creator You Follow</p> */}
           <div className={Styles.scrollhorizontal}>
             {storydata.map((itemdata, index) => (
               <div className={Styles.scrollitem} key={index}>

@@ -1,4 +1,11 @@
+
+
+
 // Account Navigation
+export const accountPage = "My Account"
+export const following = "Following";
+export const likes = "Likes";
+export const wishlist = "Wishlist";
 export interface AccountTab {
   id: string;
   name: string;
@@ -29,29 +36,25 @@ export const settingPage: SettingTabs[] = [
   { id: '8', name: 'Cancel' },
 ];
 
-// seller dashboard  Navigation
-
-export interface DashboardTab {
-  id: string;
-  name: string;
-}
-
-export const sellerDashboardPage: DashboardTab[] = [
-  { id: '1', name: 'My Shop' },
-  { id: '2', name: 'Products' },
-  { id: '3', name: 'Inventory' },
-  { id: '4', name: 'Manage Post' },
-  { id: '5', name: 'Orders' },
-  { id: '6', name: 'Sales Report' },
-  { id: '7', name: 'Payment' },
-  { id: '8', name: 'Dispute' },
-  { id: '9', name: 'Reseller Products' },
-  { id: '10', name: 'Reseller Commission' },
-  { id: '11', name: 'Pickup Address' },
-  { id: '12', name: 'Watch and learn' },
-  { id: '13', name: 'FAQs' },
-  { id: '14', name: 'Terms & Conditions' },
+export const feedSettingPage: SettingTabs[] = [
+  { id: '8', name: 'About Us' },
+  { id: '9', name: 'Contact Us' },
+  { id: '1', name: 'Terms and Conditions' },
+  { id: '2', name: 'Privacy Policy' },
+  { id: '3', name: 'Support' },
+  { id: '4', name: 'FAQs' },
+  { id: '5', name: 'Returns & Refunds Policy' },
+  { id: '6', name: 'Shipping-and-delivery' },
+  { id: '7', name: 'Log-out' },
+  // { id: '8', name: 'Cancel' },
+ 
 ];
+
+// seller dashboard  Navigation
+export const dashboardPage = "My Account"
+export const products = "Products";
+export const posts = "Posts";
+export const followers = "Followers";
 
 // Orders Tabs
 export interface OrderTabs {
