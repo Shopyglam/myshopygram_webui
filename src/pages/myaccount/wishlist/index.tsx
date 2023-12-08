@@ -2,8 +2,6 @@ import SubHeader from "../../../component/subheader";
 import { WishlistCard } from "../../../component/wishlist-card";
 import styles from "./style.module.css"
 import { wishlistPage } from '../../../data/pageTitles'
-import LoadingButtons from "../../../component/loading-button";
-
 const Wishlist = () => {
   return (
     <>
@@ -20,7 +18,6 @@ const Wishlist = () => {
           buttonName="Move to Bag"
         />
       </div>
-      <LoadingButtons/>
     </>
   )
 }
