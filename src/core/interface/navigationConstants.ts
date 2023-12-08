@@ -33,3 +33,14 @@ export const myAccountPage: NavigateTabData[] = [
     { id: '4', name: 'About Us', path: ABOUT_US },
     { id: '5', name: 'Contact Us', path: CONTACT_US },
 ];
+
+export const settingPage: NavigateTabData[] = [
+    { id: '1', name: 'Terms and Conditions', path: TERMS_AND_CONDITION },
+    { id: '2', name: 'Privacy Policy', path: PRIVACY_POLICY },
+    { id: '3', name: 'Support', path: SUPPORT },
+    { id: '4', name: 'FAQs', path: FAQS },
+    { id: '5', name: 'Returns & Refunds Policy', path: RETURN_REFUND_POLICY },
+    { id: '6', name: 'Shipping-and-delivery', path: SHIPPING_AND_DELIVERY },
+    { id: '7', name: 'Log-out', path: '' },
+    { id: '8', name: 'Cancel', path: '' },
+];

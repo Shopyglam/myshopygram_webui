@@ -1,13 +1,10 @@
 import * as React from 'react';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import { settingPage, following, likes, wishlist, accountPage } from '../../data/navigations';
+import { following, likes, wishlist, accountPage } from '../../data/navigations';
+import { settingPage } from '../../core/interface/navigationConstants';
 import { myAccountPage } from '../../core/interface/navigationConstants';
 import style from './style.module.css';
 import { styled } from '@mui/material/styles';
@@ -86,12 +83,7 @@ export default function MyAccount() {
                 </Box>
             </div>
             <ListItems tabsAndPathData={myAccountPage} />
-            <List className={style.dividers} component="nav" aria-label="account folders">
-                <ListItem button divider className={style.buttons}>
-                    <ListItemText primary={<BottomDrawer buttonName='Setting' data={settingPage} />} />
-                    <ChevronRightIcon className={style.iconSize} />
-                </ListItem>
-            </List>
+            <BottomDrawer tabsAndPathData={settingPage} buttonName='Setting'/>
         </div>
     );
 }
