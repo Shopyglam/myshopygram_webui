@@ -17,9 +17,11 @@ import "swiper/swiper-bundle.css";
 import commentIcon from "../../public/icons/icons comment.svg";
 import shareIcon from "../../public/icons/icons share.svg";
 import Share from "../../component/share";
+import CommentModal from './comment';
 import { POST_DETAIL } from "../../core/routes";
 
 export default function PostDetail() {
+  const [isCommentModalOpen, setCommentModalOpen] = React.useState(false);
   let datad = [
     {
       name: "Hide Post",
@@ -56,6 +58,9 @@ export default function PostDetail() {
       id: 1,
     },
   ];
+  const handleCommentIconClick = () => {
+    setCommentModalOpen(true);
+  };
 
   return (
     <div className="mb-10">
@@ -116,7 +121,12 @@ export default function PostDetail() {
                   alt="comment"
                   width="30px"
                   className="mt-2"
+                  onClick={() => setCommentModalOpen(true)}
                 />
+                {isCommentModalOpen && (
+                  <CommentModal isOpen={isCommentModalOpen} onClose={() => setCommentModalOpen(false)} />
+                )}
+
                 <Share
                   path={POST_DETAIL}
                   shareButtons={
