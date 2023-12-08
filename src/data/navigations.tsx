@@ -21,6 +21,24 @@ export interface SettingTabs {
 }
 
 
+export const feedSettingPage: SettingTabs[] = [
+  { id: '8', name: 'About Us' },
+  { id: '9', name: 'Contact Us' },
+  { id: '1', name: 'Terms and Conditions' },
+  { id: '2', name: 'Privacy Policy' },
+  { id: '3', name: 'Support' },
+  { id: '4', name: 'FAQs' },
+  { id: '5', name: 'Returns & Refunds Policy' },
+  { id: '6', name: 'Shipping-and-delivery' },
+  { id: '7', name: 'Log-out' },
+  // { id: '8', name: 'Cancel' },
+ 
+];
+
+export interface DashboardTab {
+  id: string;
+  name: string;
+}
 
 
 // Orders Tabs

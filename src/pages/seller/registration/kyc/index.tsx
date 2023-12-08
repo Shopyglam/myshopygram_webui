@@ -206,6 +206,7 @@ export default function KYC() {
 
       <Textareas
         label="GST Address (If Available)*"
+        placeholder="GST Address (If Available)"
         rows={3}
         className="w-full mt-4"
         onChange={(e) => handleInputChange("gstAddress", e.target.value)}
