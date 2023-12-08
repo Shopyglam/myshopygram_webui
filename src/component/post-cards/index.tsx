@@ -51,9 +51,9 @@ export default function PostCard({ imagesList = [] }: DynamicImageProps) {
       {imagesList.map((item: imagesListdata) => (
         <ImageListItem key={item.id} >
 
-          <div className='p-0 shadow-none'>
+          <div className='p-0'>
           {currentPath!='/search-explore'?  
-            <Card className={styles.profileCard} >
+            <Card className={`${styles.profileCard} shadow-none`} >
               <CardHeader
                 className={styles.profileCard}
                 avatar={
