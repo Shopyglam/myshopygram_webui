@@ -8,20 +8,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import Slide from '@mui/material/Slide';
 import { Avatar, Divider, List, ListItem, ListItemAvatar, ListItemText, useMediaQuery } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
-import { MSButton } from '../button';
+import { MSButton } from '../../component/button';
 import { MentionsInput, Mention } from 'react-mentions';
-
-interface DynamicDialogProps {
-  handleSave?: (e: React.FormEvent) => void;
-  buttonLabel?: string;
-  dialogTitle?: string;
-  dialogData?: [];
-  className?: string;
-}
-interface SuggestionDataItem {
-  id: string;
-  display: string;
-}
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & {
@@ -32,13 +20,8 @@ const Transition = React.forwardRef(function Transition(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-const FullScreenDialog: React.FC<DynamicDialogProps> = ({
-  handleSave = (e) => { },
-  buttonLabel = 'open Me',
-  dialogTitle = 'This is Dummy Title',
-  dialogData = '',
-  className = '',
-}) => {
+export default function CommentModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
+  const [isCommentModalOpen, setCommentModalOpen] = React.useState(false);
   const [open, setOpen] = useState(false);
   const isSmallScreen = useMediaQuery('(max-width:600px)');
   const isMediumScreen = useMediaQuery('(min-width:601px) and (max-width:900px)');
@@ -65,6 +48,11 @@ const FullScreenDialog: React.FC<DynamicDialogProps> = ({
     setValue(e.target.value);
   };
 
+  interface SuggestionDataItem {
+    id: string;
+    display: string;
+  }
+
   const users: SuggestionDataItem[] = [
     { id: '1', display: 'Abdul' },
     { id: '2', display: 'Muzzammil' },
@@ -73,31 +61,25 @@ const FullScreenDialog: React.FC<DynamicDialogProps> = ({
 
   return (
     <>
-      <MSButton onClick={handleClickOpen} text={buttonLabel} />
       <Dialog
         fullScreen
-        open={open}
-        onClose={handleClose}
+        open={isOpen}
+        onClose={onClose}
         TransitionComponent={Transition}
-        sx={{
-          maxWidth: dialogWidth,
-          width: '100%',
-          marginLeft: 'auto',
-          marginRight: 'auto',
-        }}
+        sx={{maxWidth: dialogWidth, width: '100%',marginLeft: 'auto',marginRight: 'auto'}}
       >
-        <AppBar sx={{ position: 'relative' }}>
-          <Toolbar className="bg-white text-black pr-2">
-            <Typography sx={{ ml: 2, flex: 1 }} className="" variant="h6" component="div">
-              {dialogTitle}
+        <AppBar sx={{ position: 'relative' }} className='p-0'>
+          <Toolbar className="bg-white text-black">
+            <Typography sx={{ ml: 2, flex: 1 }}  variant="h6" component="div">
+              Comment
             </Typography>
-            <IconButton color="inherit" onClick={handleClose} aria-label="close">
+            <IconButton color="inherit" onClick={onClose} aria-label="close">
               <CloseIcon />
             </IconButton>
           </Toolbar>
         </AppBar>
-        <div className="absolute bottom-4 w-full p-3">
 
+        <div className="absolute bottom-4 w-full p-3">
           <MentionsInput
             value={value}
             allowSuggestionsAboveCursor={true}
@@ -129,12 +111,9 @@ const FullScreenDialog: React.FC<DynamicDialogProps> = ({
               )}
             />
           </MentionsInput>
-
           <MSButton text="Post Comment" className="w-full rounded-xl" />
         </div>
       </Dialog>
     </>
   );
 };
-
-export default FullScreenDialog;
