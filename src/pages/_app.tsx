@@ -1,13 +1,14 @@
-import Layout from ".";
-import "../styles/global.css";
-import type { AppProps } from "next/app";
-import { useEffect } from "react";
-import { HOME } from "../core/routes";
-import theme from "../styles/theme";
-import { ThemeProvider } from "@mui/material/styles";
-import favicon from "../public/icons/favicon.png";
-import { APP_TITLE, APP_FONT } from "../core/constant";
-import Head from "next/head";
+import Layout from '.';
+import '../styles/global.css';
+import type { AppProps } from 'next/app';
+import { useEffect } from 'react';
+import { HOME } from '../core/routes'
+import theme from '../styles/theme';
+import { ThemeProvider } from '@mui/material/styles';
+import favicon from '../public/icons/favicon.png'
+import { APP_TITLE, APP_FONT } from '../core/constant';
+import Head from 'next/head';
+import { FONT_FAMILY, FONT_COLOR } from '../core/constant';
 import { Provider } from "react-redux";
 import { store } from "../redux/store";
 
@@ -39,6 +40,12 @@ function App({ Component, pageProps, router }: AppProps) {
           </Layout>
         </Provider>
       </ThemeProvider>
+      <style jsx global>{`
+        body {
+          font-family: ${FONT_FAMILY};
+          color : ${FONT_COLOR};
+        }
+      `}</style>
     </>
   );
 }
