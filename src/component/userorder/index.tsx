@@ -53,16 +53,16 @@ export const UserOrder: React.FC<DynamicUserOrderProps> = (
                                         <strong>
                                             {name}
                                         </strong>
-                                        <p className="text-[#666666]">
+                                        <p className="msGrayColor">
                                             {description}
                                         </p>
                                         <Grid container spacing={1}>
                                             <Grid item xs={6}>
-                                                <span className="text-[#666666]">Size : </span>
+                                                <span className="msGrayColor">Size : </span>
                                                 <strong> {size}</strong>
                                             </Grid>
                                             <Grid item xs={6}>
-                                                <span className="text-[#666666]"> Qty :  </span>
+                                                <span className="msGrayColor]"> Qty :  </span>
                                                 <strong> {quantity} </strong>
                                             </Grid>
                                         </Grid>
