@@ -13,8 +13,8 @@ interface HeaderProps {
 }
 interface HeaderData {
   value: string;
-  selectedIcon: React.ReactNode;
-  unselectedIcon: React.ReactNode;
+  selectedIcon: string;
+  unselectedIcon: string;
   path:string;
 }
 
@@ -35,14 +35,15 @@ export default function Header(props: HeaderProps) {
           <Typography>
             <img src={props.logo} alt="logo" className={style.logo} />
           </Typography>
-          <div className='absolute right-2'>
-            <Box sx={{ flexGrow: 1 }}>
+          <div className='absolute right-2' style={{display:'contents'}}>
+            <Box sx={{ flexGrow: 1 ,display:'inline-flex',float:'right',justifyContent:'space-around'}}>
               {props.headerData.map((x: HeaderData) => (
-                <IconButtons
-                  key={x.value}
-                  iconName={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon}
-                  onClick={() => handleIconChange(x.value)}
-                />
+                // <IconButtons
+                //   key={x.value}
+                //   iconName={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon}
+                //   onClick={() => handleIconChange(x.value)}
+                // />
+                <img src={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon} alt="" width='25px' onClick={() => handleIconChange(x.value)}/>
               ))}
             </Box>
           </div>

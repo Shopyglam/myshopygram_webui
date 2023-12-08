@@ -53,8 +53,11 @@ body {
 }
 
 .center {
-    width: 70%;
-    padding-right: 40px;
+    /* max-width: 900px; */
+    width:70%;
+    margin: auto;
+    padding-right: 100px;
+    padding-left: 25px;
 }
 
 @media (max-width: 1200px) {

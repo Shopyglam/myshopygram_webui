@@ -13,8 +13,8 @@ interface ButtombarData{
 }
 interface TabData {
   value: string;
-  selectedIcon: React.ReactNode;
-  unselectedIcon: React.ReactNode;
+  selectedIcon: string;
+  unselectedIcon: string;
   path:string
 }
 export default function ButtomBar(props: ButtombarData) {
@@ -30,14 +30,20 @@ export default function ButtomBar(props: ButtombarData) {
   };
   return (
     <Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block", lg: "none" } }} >
-      <BottomNavigation sx={{ flexGrow: 1 }} className={props.footerMain} value={value} onChange={handleChange}>
+      <BottomNavigation sx={{ flexGrow: 1,display:'inline-flex',justifyContent:'space-between' }} className={props.footerMain} value={value} onChange={handleChange}>
         {props?.tabData?.map((tab: TabData) => (
-          <BottomNavigationAction
-            key={tab.value}
-            className={props.tabButton}
-            value={tab.value}
-            icon={value === tab.value ? tab.selectedIcon : tab.unselectedIcon}
-          />
+             <BottomNavigationAction
+             key={tab.value}
+             className={props.tabButton}
+             value={tab.value}
+             icon={
+               <img
+                 src={value === tab.value ? tab.selectedIcon : tab.unselectedIcon}
+                 alt=""
+                 width="25px"                                                                                                                                                                 
+               />
+             }
+           />
         ))}
       </BottomNavigation>
     </Box>
