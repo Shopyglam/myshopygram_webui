@@ -1,10 +1,10 @@
 import {
-    MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST,ORDERS, SELLER_REPORT, SELLER_PAYMENT, 
-    DISPUTE, RESELLER_PRODUCT, RESELLER_COMMISSION, PICKUP_ADDRESS, WATCH_AND_LEARN, TERMS_AND_CONDITION, 
-    FAQS, USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US, PRIVACY_POLICY, 
+    MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST, ORDERS, SELLER_REPORT, SELLER_PAYMENT,
+    DISPUTE, RESELLER_PRODUCT, RESELLER_COMMISSION, PICKUP_ADDRESS, WATCH_AND_LEARN, TERMS_AND_CONDITION,
+    FAQS, USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US, PRIVACY_POLICY,
     SUPPORT, RETURN_REFUND_POLICY, SHIPPING_AND_DELIVERY,
 } from './routes'
-import { NavigateTabData } from './interface/navigation'
+import { NavigateTabData, SettingTabs } from './interface/navigation'
 
 // Seller Page
 
@@ -59,3 +59,17 @@ export const dashboardPage = "Dashboard"
 export const products = "Products";
 export const posts = "Posts";
 export const followers = "Followers";
+
+//  Left navigation's
+
+export const feedSettingPage: SettingTabs[] = [
+    { id: '8', name: 'About Us' },
+    { id: '9', name: 'Contact Us' },
+    { id: '1', name: 'Terms and Conditions' },
+    { id: '2', name: 'Privacy Policy' },
+    { id: '3', name: 'Support' },
+    { id: '4', name: 'FAQs' },
+    { id: '5', name: 'Returns & Refunds Policy' },
+    { id: '6', name: 'Shipping-and-delivery' },
+    { id: '7', name: 'Log-out' },
+];

@@ -4,3 +4,7 @@ export interface NavigateTabData {
     name: string;
     path: string;
 }
+export interface SettingTabs {
+    id: string;
+    name: string;
+  }

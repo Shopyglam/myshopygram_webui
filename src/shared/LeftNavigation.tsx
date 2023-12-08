@@ -13,7 +13,7 @@ import Card from "@material-ui/core/Card";
 import Avatar from "@material-ui/core/Avatar";
 import appStore from "../public/icons/Googal play.png";
 import appleStore from "../public/icons/apple.png";
-import { feedSettingPage } from "../data/navigations";
+import { feedSettingPage } from "../core/navigationConstants";
 
 import Grid from "@material-ui/core/Grid";
 
