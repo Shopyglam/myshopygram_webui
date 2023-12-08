@@ -3,3 +3,30 @@
       display: none;
     }
   }
+  .followButton{
+    height: 30px;
+    width: 30px;
+  }
+
+  .inlineFlex{
+    display: inline-flex;
+  }
+  .userProfileCard{
+    background-color: #D0E7EC;
+    border-radius: 15px;
+    margin:5px 0px;
+  }
+
+  .scrollContainer {
+    width: 100%; /* Set the width of your container */
+    overflow-x: auto; /* Enable horizontal scrolling if content overflows */
+    white-space: nowrap; /* Prevent line breaks for inline content */
+  }
+  
+  .scrollcontent {
+    display: inline-block; /* Make sure each item is on a single line */
+    /* Add additional styling for each content item */
+    margin-right: 10px; /* Add some space between items */
+  }
+  
+  
