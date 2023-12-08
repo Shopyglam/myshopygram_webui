@@ -7,7 +7,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { AFFILIATED_PRODUCT } from '../../../core/routes'
 import { useRouter } from 'next/navigation';
 import {PlusIcon} from '../../../public/icons/uiMaterialIcons';
-import { resellerProducts } from '../../../data/pageTitles';
+import { resellerProducts } from '../../../core/constant';
 
 const ResellerProduct = () => {
     const router = useRouter();

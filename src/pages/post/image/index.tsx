@@ -4,7 +4,7 @@ import { MSButton } from "../../../component/button";
 import IconButtons from "../../../component/icon-button";
 import CancelIcon from "@mui/icons-material/Cancel";
 import styles from "../../post/image/style.module.css";
-import { selectPostMedia } from "../../../data/pageTitles";
+import { selectPostMedia } from "../../../core/constant";
 
 export default function PostImage() {
   const [imageList, setImageList] = useState<File[]>([]);

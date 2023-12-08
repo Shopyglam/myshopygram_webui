@@ -4,7 +4,7 @@ import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import Router from "next/router";
 import {PlusIcon} from "../../../../public/icons/uiMaterialIcons";
-import { pickupAddressList } from "../../../../data/pageTitles";
+import { pickupAddressList } from "../../../../core/constant";
 export default function PickAddressList(){
   function handleRediret (){
     Router.push('/seller/werehouse');

@@ -1,7 +1,7 @@
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
 import SubHeader from '../../../component/subheader';
 import styles from '../user/following.module.css';
-import {followingPage} from '../../../data/pageTitles'
+import {followingPage} from '../../../core/constant'
 
 export default function Following() {
     return (

@@ -11,7 +11,7 @@ import {
   validateOnlyNumbers,
   validateRequiredField,
 } from "../../../helpers/formValidation";
-import { pickupAddress } from "../../../data/pageTitles";
+import { pickupAddress } from "../../../core/constant";
 import SubHeader from "../../../component/subheader";
 
 export default function PickAddress() {

@@ -1,4 +1,3 @@
-
 // Dashboard and Account page 
 export interface NavigateTabData {
     id: string;

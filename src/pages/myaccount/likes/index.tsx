@@ -1,7 +1,7 @@
 import React from "react";
 import MasonryImageList from "../../../component/post-cards";
 import SubHeader from "../../../component/subheader";
-import { likesPage } from '../../../data/pageTitles'
+import { likesPage } from '../../../core/constant'
 
 export default function LikesPage(){
     const itemData = [

@@ -9,7 +9,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { accountPayments } from '../../../data/pageTitles';
+import { accountPayments } from '../../../core/constant';
 
 const goToOrderDetail = () => {
 }

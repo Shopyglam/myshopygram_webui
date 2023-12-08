@@ -1,13 +1,12 @@
 import {
-    SELLER_REGISTRATION, FOLLOWERS, MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST,
-    ORDERS, SELLER_REPORT, SELLER_PAYMENT, DISPUTE, RESELLER_PRODUCT, RESELLER_COMMISSION,
-    PICKUP_ADDRESS, WATCH_AND_LEARN, AFFILIATED_PRODUCT, USER, MYACCOUNT, EXPRLORE, BAG,
-    NOTIFICATION, KYC, BANKDETAIL, SHOPCREATED, TERMS_AND_CONDITION, FAQS, USER_PROFILE, USER_ORDER,
-    USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US, PRIVACY_POLICY, SUPPORT, RETURN_REFUND_POLICY,
-    SHIPPING_AND_DELIVERY,
-} from '../routes'
-import { NavigateTabData } from './interfaces'
+    MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST,ORDERS, SELLER_REPORT, SELLER_PAYMENT, 
+    DISPUTE, RESELLER_PRODUCT, RESELLER_COMMISSION, PICKUP_ADDRESS, WATCH_AND_LEARN, TERMS_AND_CONDITION, 
+    FAQS, USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US, PRIVACY_POLICY, 
+    SUPPORT, RETURN_REFUND_POLICY, SHIPPING_AND_DELIVERY,
+} from './routes'
+import { NavigateTabData } from './interface/navigation'
 
+// Seller Page
 
 export const sellerDashboardPage: NavigateTabData[] = [
     { id: '1', name: 'My Shop', path: '' },                     // Page Pending
@@ -26,6 +25,8 @@ export const sellerDashboardPage: NavigateTabData[] = [
     { id: '14', name: 'Terms & Conditions', path: TERMS_AND_CONDITION },
 ];
 
+// Account Page
+
 export const myAccountPage: NavigateTabData[] = [
     { id: '1', name: 'Orders', path: USER_ORDER },
     { id: '2', name: 'Address', path: USER_ADDRESS },
@@ -33,6 +34,8 @@ export const myAccountPage: NavigateTabData[] = [
     { id: '4', name: 'About Us', path: ABOUT_US },
     { id: '5', name: 'Contact Us', path: CONTACT_US },
 ];
+
+//  Setting Page
 
 export const settingPage: NavigateTabData[] = [
     { id: '1', name: 'Terms and Conditions', path: TERMS_AND_CONDITION },
@@ -44,3 +47,15 @@ export const settingPage: NavigateTabData[] = [
     { id: '7', name: 'Log-out', path: '' },
     { id: '8', name: 'Cancel', path: '' },
 ];
+
+// Account Navigation
+export const accountPage = "My Account"
+export const following = "Following";
+export const likes = "Likes";
+export const wishlist = "Wishlist";
+
+// seller dashboard  Navigation
+export const dashboardPage = "Dashboard"
+export const products = "Products";
+export const posts = "Posts";
+export const followers = "Followers";

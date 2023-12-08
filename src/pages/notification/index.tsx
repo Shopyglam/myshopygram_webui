@@ -8,7 +8,7 @@ import ListItem from "@mui/material/ListItem";
 import ListItemAvatar from "@mui/material/ListItemAvatar";
 import ListItemText from "@mui/material/ListItemText";
 import Avatar from "@mui/material/Avatar";
-import { notification } from "../../data/pageTitles";
+import { notification } from "../../core/constant";
 
 let notificationData = [
   {

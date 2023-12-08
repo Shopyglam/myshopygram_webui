@@ -11,7 +11,7 @@ import {
   validateRequiredField,
 } from "../../../helpers/formValidation";
 import SubHeader from "../../../component/subheader";
-import { accountAddress } from "../../../data/pageTitles";
+import { accountAddress } from "../../../core/constant";
 
 export default function Address() {
   const [myData, setMyData] = useState(false);

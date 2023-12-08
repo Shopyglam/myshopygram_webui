@@ -13,7 +13,7 @@ import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../../component/button";
 import { useRouter } from "next/navigation";
-import { bankDetail } from "../../../../data/pageTitles";
+import { bankDetail } from "../../../../core/constant";
 
 export default function BackDetails() {
   const [userNameTouched, setUserNameTouched] = useState(false);

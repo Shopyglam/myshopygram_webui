@@ -8,7 +8,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import styles from './style.module.css'
-import { returnRefund } from '../../../../data/pageTitles';
+import { returnRefund } from '../../../../core/constant';
 
 type DataItem = {
     introduction: string;
