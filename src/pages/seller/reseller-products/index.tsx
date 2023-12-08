@@ -6,8 +6,8 @@ import { DynamicFabButton } from '../../../component/fabButton';
 import SearchIcon from "@mui/icons-material/Search";
 import { AFFILIATED_PRODUCT } from '../../../core/routes'
 import { useRouter } from 'next/navigation';
-import {PlusIcon} from '../../../public/icons/uiMaterialIcons';
 import { resellerProducts } from '../../../core/constant';
+import {PlusIcon} from '../../../component/MUI-icons';
 
 const ResellerProduct = () => {
     const router = useRouter();

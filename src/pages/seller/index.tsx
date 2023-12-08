@@ -8,8 +8,8 @@ import { MSButton } from "../../component/button";
 import { useRouter } from "next/navigation";
 import { SELLER_REGISTRATION, FOLLOWERS } from '../../core/routes'
 import style from "./style.module.css";
-import { EditIcon } from "../../public/icons/uiMaterialIcons";
 import ListItems from "../../component/list-Item";
+import { EditIcon } from "../../component/MUI-icons";
 
 const gotToProductList = () => { };
 const gotToPostList = () => { };

@@ -22,7 +22,21 @@ import { MSLOGO } from '../core/constant';
 import LeftNavigation from '../shared/LeftNavigation';
 import RightNavigation from '../shared/RightNavigation';
 import { useRouter } from 'next/router';
-import { ReactNode } from 'react';
+import shape1 from '../public/icons/shape (1).svg' 
+import shape2 from '../public/icons/shape (2).svg' 
+import nitification2 from '../public/icons/shape (3).svg' 
+import shape4 from '../public/icons/shape (4).svg'
+import vecter from '../public/icons/Vector (2).svg'
+import nitification from '../public/icons/Notification Vector (2).svg'
+import grid from '../public/icons/grid-4.svg'
+import grid2 from '../public/icons/Category vector (1).svg'
+import Search from '../public/icons/Search.svg'
+import Search2 from '../public/icons/Search.svg'
+import home from '../public/icons/home-1.svg'
+import home2 from '../public/icons/Home Vector (2).svg'
+import wishlistv from '../public/icons/Wishlist vector (1).svg'
+import bag1 from '../public/icons/bag vector (3).svg'
+import profile from '../public/icons/Profile.svg'
 interface LayoutProps {
   children: React.ReactNode;
   showSidebars?: boolean;
@@ -34,45 +48,45 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   const tabData = [
     {
       value: 'Home',
-      selectedIcon: <HouseIcon className={styles.iconSize} />,
-      unselectedIcon: <HouseOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: home2.src,
+      unselectedIcon: home.src,
     },
     {
       value: 'Explore',
-      selectedIcon: <SearchIcon className={styles.iconSize} />,
-      unselectedIcon: <SearchOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: Search2.src,
+      unselectedIcon: Search.src,
     },
     {
       value: 'Seller',
-      selectedIcon: <AddCircleIcon className={styles.iconSize} />,
-      unselectedIcon: <AddCircleOutlineOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: shape1.src,
+      unselectedIcon: shape1.src,
     },
     {
       value: 'Bag',
-      selectedIcon: <ShoppingBagIcon className={styles.iconSize} />,
-      unselectedIcon: <ShoppingBagOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: bag1.src,
+      unselectedIcon: vecter.src,
     },
     {
       value: 'Profile',
-      selectedIcon: <AccountCircleIcon className={styles.iconSize} />,
-      unselectedIcon: <AccountCircleOutlinedIcon className={styles.iconSize} />,
+      selectedIcon: profile.src,
+      unselectedIcon: shape4.src,
     },
   ];
   let headerData = [
     {
       value: 'Notification',
-      selectedIcon: <Badge badgeContent={17} color="error"><NotificationsIcon style={{ color: "black" }} className={styles.iconSize} /></Badge>,
-      unselectedIcon: <Badge badgeContent={17} color="error" style={{ color: "black" }} ><NotificationsNoneOutlinedIcon className={styles.iconSize} /></Badge>
+      selectedIcon: nitification.src,
+      unselectedIcon: nitification2.src
     },
     {
       value: 'Wishlist',
-      unselectedIcon: <BookmarkBorderOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />,
-      selectedIcon: <BookmarkOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />
+      unselectedIcon: shape2.src,
+      selectedIcon: wishlistv.src
     },
     {
       value: 'Categrory',
-      selectedIcon: <GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />,
-      unselectedIcon: <GridViewOutlinedIcon style={{ color: "black" }} className={styles.iconSize} />
+      selectedIcon: grid2.src,
+      unselectedIcon: grid.src
     }
   ]
   return (

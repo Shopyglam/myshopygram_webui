@@ -12,8 +12,8 @@ import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import { useRouter } from 'next/navigation';
 import { BottomDrawer } from '../../component/drawer';
 import { FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../core/routes';
-import { EditIcon } from '../../public/icons/uiMaterialIcons';
 import ListItems from '../../component/list-Item';
+import { EditIcon } from '../../component/MUI-icons';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
