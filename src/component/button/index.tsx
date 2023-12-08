@@ -9,6 +9,7 @@ interface DynamicButtonProps {
   className?: string;
   disabled?: boolean;
   type?: "submit" | "button" | "reset";
+  startIcon?:React.ReactNode;
 }
 export const MSButton: React.FC<DynamicButtonProps> = (
   {
@@ -19,7 +20,8 @@ export const MSButton: React.FC<DynamicButtonProps> = (
     variant = 'contained',
     disabled,
     type,
-    className = ''
+    className = '',
+    startIcon
   }) => {
   return (
     <Button
@@ -29,6 +31,7 @@ export const MSButton: React.FC<DynamicButtonProps> = (
       className={`${color} ${className} normal-case !important`}
       disabled={disabled}
       type={type}
+      startIcon={startIcon}
     >
       {text}
     </Button>);
