@@ -1,5 +1,6 @@
 import React from 'react';
 import LoadingButton from '@mui/lab/LoadingButton';
+import SaveIcon from '@mui/icons-material/Save';
 interface DynamicButtonLoderProps {
   text?: string;
   onClick?: () => void;
@@ -10,7 +11,7 @@ interface DynamicButtonLoderProps {
   loadingPosition?:'start' | 'end';
   icon?:React.ReactNode
 }
-export default function LoadingButtons({text='exaple',onClick=()=>{},disabled=true,color='msSecondaryBgColor',variant="contained",size="large",loadingPosition="start",icon}:DynamicButtonLoderProps){
+export default function LoadingButtons({text='exaple',onClick=()=>{},disabled=true,color='msSecondaryBgColor',variant="contained",size="large",loadingPosition="start",icon=<SaveIcon/>}:DynamicButtonLoderProps){
     return (
        <>
         <LoadingButton

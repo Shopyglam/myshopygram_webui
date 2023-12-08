@@ -2,7 +2,6 @@ import SubHeader from "../../../component/subheader";
 import { WishlistCard } from "../../../component/wishlist-card";
 import styles from "./style.module.css"
 import { wishlistPage } from '../../../data/pageTitles'
-
 const Wishlist = () => {
   return (
     <>
