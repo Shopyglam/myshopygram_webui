@@ -1,13 +1,15 @@
-import Layout from '.';
-import '../styles/global.css';
-import type { AppProps } from 'next/app';
-import { useEffect } from 'react';
-import { HOME } from '../core/routes'
-import theme from '../styles/theme';
-import { ThemeProvider } from '@mui/material/styles';
-import favicon from '../public/icons/favicon.png'
-import { APP_TITLE, APP_FONT } from '../core/constant';
-import Head from 'next/head';
+import Layout from ".";
+import "../styles/global.css";
+import type { AppProps } from "next/app";
+import { useEffect } from "react";
+import { HOME } from "../core/routes";
+import theme from "../styles/theme";
+import { ThemeProvider } from "@mui/material/styles";
+import favicon from "../public/icons/favicon.png";
+import { APP_TITLE, APP_FONT } from "../core/constant";
+import Head from "next/head";
+import { Provider } from "react-redux";
+import { store } from "../redux/store";
 
 function App({ Component, pageProps, router }: AppProps) {
   const isLoginPage = router.pathname === '/login';
@@ -31,9 +33,11 @@ function App({ Component, pageProps, router }: AppProps) {
         <link rel="icon" href={favicon.src} />
       </Head>
       <ThemeProvider theme={theme}>
-        <Layout showSidebars={showSidebars}>
-          <Component {...pageProps} />
-        </Layout>
+        <Provider store={store}>
+          <Layout showSidebars={showSidebars}>
+            <Component {...pageProps} />
+          </Layout>
+        </Provider>
       </ThemeProvider>
     </>
   );
