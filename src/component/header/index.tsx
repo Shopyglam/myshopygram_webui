@@ -36,14 +36,14 @@ export default function Header(props: HeaderProps) {
             <img src={props.logo} alt="logo" className={style.logo} />
           </Typography>
           <div className='absolute right-2' style={{display:'contents'}}>
-            <Box sx={{ flexGrow: 1 ,display:'inline-flex',float:'right',justifyContent:'space-around'}}>
+            <Box sx={{ flexGrow: 1 ,display:'inline-flex',float:'right',justifyContent:'end'}}>
               {props.headerData.map((x: HeaderData) => (
                 // <IconButtons
                 //   key={x.value}
                 //   iconName={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon}
                 //   onClick={() => handleIconChange(x.value)}
                 // />
-                <img src={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon} alt="" width='25px' onClick={() => handleIconChange(x.value)}/>
+                <img src={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon} alt="" width='25px' className='mx-2' onClick={() => handleIconChange(x.value)}/>
               ))}
             </Box>
           </div>
