@@ -11,19 +11,24 @@ import styles from './style.module.css';
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 type Anchor = 'bottom';
+const defaultTabsData: DashboardTab[] = [
+    { id: '1', name: 'First Tab', path: '' },
+    { id: '2', name: 'Second Tab', path: '' },
+    { id: '3', name: 'Third Tab', path: '' },
+  ];
 interface DynamicData {
     buttonName?: React.ReactNode | string;
-    tabsAndPathData: DashboardTab[];
+    tabsAndPathData?: DashboardTab[];
 }
 interface DashboardTab {
     id: string;
-    name: string;
-    path: string;
+    name : string;
+    path ?: string;
 }
 
 export const BottomDrawer: React.FC<DynamicData> = (
     {
-        tabsAndPathData,
+        tabsAndPathData = defaultTabsData,
         buttonName = 'Button',
     }) => {
     const theme = useTheme();
@@ -32,7 +37,7 @@ export const BottomDrawer: React.FC<DynamicData> = (
     });
 
     const router = useRouter();
-    const goToPages = (path: string) => {
+    const goToPages = (path: string = '') => {
         router.push(path);
     };
 

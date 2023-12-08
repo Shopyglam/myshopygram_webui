@@ -16,7 +16,7 @@ import {
 import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
-import { accountProfile } from "../../../data/pageTitles";
+import { accountProfile } from "../../../core/constant";
 
 export default function UserProfile() {
   const router = useRouter();

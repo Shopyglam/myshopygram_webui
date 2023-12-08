@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic';
 import styles from './style.module.css'
-import { dispute } from '../../../data/pageTitles';
+import { dispute } from '../../../core/constant';
 
 const ManageProductCard = dynamic(() => import("../../../component/manageProductCard"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../component/tabs"), { ssr: false });

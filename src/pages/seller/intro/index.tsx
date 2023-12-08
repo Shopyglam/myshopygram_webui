@@ -3,7 +3,7 @@ import SubHeader from "../../../component/subheader";
 import IntroSvg from '../../../public/icons/seller-graphic.svg'
 import { BottomNavigation, Container } from "@mui/material";
 import { MSButton } from "../../../component/button";
-import { regSeller } from "../../../data/pageTitles";
+import { regSeller } from "../../../core/constant";
 
 
 export default function sellerIntro(){

@@ -3,8 +3,8 @@ import AddressListCard from "../../../../component/address-list-card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import Router from "next/router";
+import { pickupAddressList } from "../../../../core/constant";
 import {PlusIcon} from "../../../../component/MUI-icons";
-import { pickupAddressList } from "../../../../data/pageTitles";
 export default function PickAddressList(){
   function handleRediret (){
     Router.push('/seller/werehouse');

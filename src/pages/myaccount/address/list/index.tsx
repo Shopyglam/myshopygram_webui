@@ -3,8 +3,8 @@ import AddressListCard from "../../../../component/address-list-card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import Router from "next/router";
+import { accountAddressList } from "../../../../core/constant";
 import {PlusIcon} from "../../../../component/MUI-icons";
-import { accountAddressList } from "../../../../data/pageTitles";
 export default function AddressList(){
   function handleRediret (){
     Router.push('/myaccount/address');

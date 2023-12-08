@@ -1,18 +1,20 @@
-
-
-
 // Account Navigation
 export const accountPage = "My Account"
 export const following = "Following";
 export const likes = "Likes";
 export const wishlist = "Wishlist";
+export interface AccountTab {
+  id: string;
+  name: string;
+}
 
-// seller dashboard  Navigation
-
-export const dashboardPage = "Dashboard"
-export const products = "Products";
-export const posts = "Posts";
-export const followers = "Followers";
+export const myAccountPage: AccountTab[] = [
+  { id: '1', name: 'Orders' },
+  { id: '2', name: 'Address' },
+  { id: '3', name: 'Payments' },
+  { id: '4', name: 'About Us' },
+  { id: '5', name: 'Contact Us' },
+];
 
 //  Setting Navigation
 export interface SettingTabs {
@@ -20,6 +22,16 @@ export interface SettingTabs {
   name: string;
 }
 
+export const settingPage: SettingTabs[] = [
+  { id: '1', name: 'Terms and Conditions' },
+  { id: '2', name: 'Privacy Policy' },
+  { id: '3', name: 'Support' },
+  { id: '4', name: 'FAQs' },
+  { id: '5', name: 'Returns & Refunds Policy' },
+  { id: '6', name: 'Shipping-and-delivery' },
+  { id: '7', name: 'Log-out' },
+  { id: '8', name: 'Cancel' },
+];
 
 export const feedSettingPage: SettingTabs[] = [
   { id: '8', name: 'About Us' },
@@ -35,6 +47,11 @@ export const feedSettingPage: SettingTabs[] = [
  
 ];
 
+// seller dashboard  Navigation
+export const dashboardPage = "My Account"
+export const products = "Products";
+export const posts = "Posts";
+export const followers = "Followers";
 export interface DashboardTab {
   id: string;
   name: string;

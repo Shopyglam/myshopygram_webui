@@ -15,7 +15,7 @@ import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
 import Textareas from "../../../component/textarea";
 import { useRouter } from "next/navigation";
-import { sellerRegister } from "../../../data/pageTitles";
+import { sellerRegister } from "../../../core/constant";
 
 export default function SellerRegistration() {
   const [userNameTouched, setUserNameTouched] = useState(false);
