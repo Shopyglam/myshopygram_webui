@@ -3,7 +3,7 @@ import Cards from "../../../../component/card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import Router from "next/router";
-import {PlusIcon} from "../../../../public/icons/uiMaterialIcons";
+import {PlusIcon} from "../../../../component/MUI-icons";
 import { accountAddressList } from "../../../../data/pageTitles";
 export default function AddressList(){
   function handleRediret (){
