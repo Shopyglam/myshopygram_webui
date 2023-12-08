@@ -2,12 +2,14 @@ import {
     SELLER_REGISTRATION, FOLLOWERS, MY_SHOP, MANAGE_PRODUCTS, MANAGE_INVENTORY, MANAGE_POST,
     ORDERS, SELLER_REPORT, SELLER_PAYMENT, DISPUTE, RESELLER_PRODUCT, RESELLER_COMMISSION,
     PICKUP_ADDRESS, WATCH_AND_LEARN, AFFILIATED_PRODUCT, USER, MYACCOUNT, EXPRLORE, BAG,
-    NOTIFICATION, KYC, BANKDETAIL, SHOPCREATED, TERMS_AND_CONDITION, FAQS
+    NOTIFICATION, KYC, BANKDETAIL, SHOPCREATED, TERMS_AND_CONDITION, FAQS, USER_PROFILE, USER_ORDER,
+    USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US, PRIVACY_POLICY, SUPPORT, RETURN_REFUND_POLICY,
+    SHIPPING_AND_DELIVERY,
 } from '../routes'
-import { DashboardNavigate } from './interfaces'
+import { NavigateTabData } from './interfaces'
 
 
-export const sellerDashboardPage: DashboardNavigate[] = [
+export const sellerDashboardPage: NavigateTabData[] = [
     { id: '1', name: 'My Shop', path: '' },                     // Page Pending
     { id: '2', name: 'Products', path: MANAGE_PRODUCTS },
     { id: '3', name: 'Inventory', path: MANAGE_INVENTORY },
@@ -22,4 +24,12 @@ export const sellerDashboardPage: DashboardNavigate[] = [
     { id: '12', name: 'Watch and learn', path: WATCH_AND_LEARN },
     { id: '13', name: 'FAQs', path: FAQS },
     { id: '14', name: 'Terms & Conditions', path: TERMS_AND_CONDITION },
+];
+
+export const myAccountPage: NavigateTabData[] = [
+    { id: '1', name: 'Orders', path: USER_ORDER },
+    { id: '2', name: 'Address', path: USER_ADDRESS },
+    { id: '3', name: 'Payments', path: USER_PAYMENT },
+    { id: '4', name: 'About Us', path: ABOUT_US },
+    { id: '5', name: 'Contact Us', path: CONTACT_US },
 ];

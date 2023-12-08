@@ -6,18 +6,13 @@ export const accountPage = "My Account"
 export const following = "Following";
 export const likes = "Likes";
 export const wishlist = "Wishlist";
-export interface AccountTab {
-  id: string;
-  name: string;
-}
 
-export const myAccountPage: AccountTab[] = [
-  { id: '1', name: 'Orders' },
-  { id: '2', name: 'Address' },
-  { id: '3', name: 'Payments' },
-  { id: '4', name: 'About Us' },
-  { id: '5', name: 'Contact Us' },
-];
+// seller dashboard  Navigation
+
+export const dashboardPage = "Dashboard"
+export const products = "Products";
+export const posts = "Posts";
+export const followers = "Followers";
 
 //  Setting Navigation
 export interface SettingTabs {
@@ -50,11 +45,27 @@ export const feedSettingPage: SettingTabs[] = [
  
 ];
 
-// seller dashboard  Navigation
-export const dashboardPage = "My Account"
-export const products = "Products";
-export const posts = "Posts";
-export const followers = "Followers";
+export interface DashboardTab {
+  id: string;
+  name: string;
+}
+
+export const sellerDashboardPage: DashboardTab[] = [
+  { id: '1', name: 'My Shop' },
+  { id: '2', name: 'Products' },
+  { id: '3', name: 'Inventory' },
+  { id: '4', name: 'Manage Post' },
+  { id: '5', name: 'Orders' },
+  { id: '6', name: 'Sales Report' },
+  { id: '7', name: 'Payment' },
+  { id: '8', name: 'Dispute' },
+  { id: '9', name: 'Reseller Products' },
+  { id: '10', name: 'Reseller Commission' },
+  { id: '11', name: 'Pickup Address' },
+  { id: '12', name: 'Watch and learn' },
+  { id: '13', name: 'FAQs' },
+  { id: '14', name: 'Terms & Conditions' },
+];
 
 // Orders Tabs
 export interface OrderTabs {
