@@ -25,7 +25,7 @@ interface contentData{
   };
 }
 
-export default function Cards(props: DynamicCardProps) {
+export default function AddressListCard(props: DynamicCardProps) {
   return (
     <>
       {props.content ? props.content.map((data: contentData) => (

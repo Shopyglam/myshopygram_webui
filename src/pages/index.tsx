@@ -2,21 +2,6 @@ import 'bootstrap/dist/css/bootstrap.css'
 import Header from '../component/header/index';
 import ButtomBar from '../component/bottombar/index';
 import styles from '../component/bottombar/style.module.css'
-import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
-import HouseOutlinedIcon from '@mui/icons-material/HouseOutlined';
-import HouseIcon from '@mui/icons-material/House';
-import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
-import SearchIcon from '@mui/icons-material/Search';
-import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
-import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
-import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
-import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
-import BookmarkOutlinedIcon from '@mui/icons-material/BookmarkOutlined';
 import { Badge } from '@mui/material';
 import { MSLOGO } from '../core/constant';
 import LeftNavigation from '../shared/LeftNavigation';
@@ -50,43 +35,52 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       value: 'Home',
       selectedIcon: home2.src,
       unselectedIcon: home.src,
+      path:'/home'
     },
     {
       value: 'Explore',
       selectedIcon: Search2.src,
       unselectedIcon: Search.src,
+      path:'/search-explore'
     },
     {
       value: 'Seller',
       selectedIcon: shape1.src,
       unselectedIcon: shape1.src,
+      path:'/seller'
     },
     {
       value: 'Bag',
       selectedIcon: bag1.src,
       unselectedIcon: vecter.src,
+      path:'/bag'
     },
     {
       value: 'Profile',
       selectedIcon: profile.src,
       unselectedIcon: shape4.src,
+      path:'/myaccount'
     },
   ];
   let headerData = [
     {
       value: 'Notification',
       selectedIcon: nitification.src,
-      unselectedIcon: nitification2.src
+      unselectedIcon: nitification2.src,
+      path:'/notification'
     },
     {
       value: 'Wishlist',
       unselectedIcon: shape2.src,
-      selectedIcon: wishlistv.src
+      selectedIcon: wishlistv.src,
+      path:'/myaccount/wishlist'
     },
     {
       value: 'Categrory',
       selectedIcon: grid2.src,
-      unselectedIcon: grid.src
+      unselectedIcon: grid.src,
+      path:'/categrory'
+      
     }
   ]
   return (
@@ -96,7 +90,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
     }
     <div className='flex'>
       <div>
-        {showSidebars && <LeftNavigation iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
+        {showSidebars && <LeftNavigation iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
       </div>
       <div className='center'>
         <div>{children}</div>
@@ -105,7 +99,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
         {showSidebars && <RightNavigation />}
       </div>
     </div>
-    <ButtomBar iconSize={styles.iconSize} tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
+    <ButtomBar iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
     </>
   );
 };

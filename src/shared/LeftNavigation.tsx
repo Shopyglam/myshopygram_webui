@@ -9,28 +9,12 @@ import {
 } from "@mui/material";
 import styles from "../shared/LeftNavigations.module.css";
 import { useRouter } from "next/navigation";
-import {
-  HOME,
-  SELLER,
-  MYACCOUNT,
-  WISHLIST,
-  EXPRLORE,
-  BAG,
-  NOTIFICATION,
-} from "../core/routes";
 import Card from "@material-ui/core/Card";
 import Avatar from "@material-ui/core/Avatar";
 import appStore from "../public/icons/Googal play.png";
 import appleStore from "../public/icons/apple.png";
 import { feedSettingPage } from "../data/navigations";
-import {
-  TERMS_AND_CONDITION,
-  PRIVACY_POLICY,
-  SUPPORT,
-  FAQS,
-  RETURN_REFUND_POLICY,
-  SHIPPING_AND_DELIVERY,
-} from "../core/routes";
+
 import Grid from "@material-ui/core/Grid";
 
 interface LeftNavigationData {
@@ -43,13 +27,15 @@ interface LeftNavigationData {
 }
 interface HeaderData {
   value: string;
-  selectedIcon: string;
+  selectedIcon?: string;
   unselectedIcon?: string;
+  path:string;
 }
 interface TabData {
   value: string;
-  selectedIcon: string;
-  unselectedIcon: string;
+  selectedIcon?: string;
+  unselectedIcon?: string;
+  path:string;
 }
 
 export default function LeftNavigation(prop: LeftNavigationData) {
@@ -57,58 +43,16 @@ export default function LeftNavigation(prop: LeftNavigationData) {
   const [value, setValue] = useState("recents");
   const handleChange = (newValue: string) => {
     setValue(newValue);
-    switch (newValue) {
-      case "Home":
-        router.push(HOME);
-        break;
-      case "Explore":
-        router.push(EXPRLORE);
-        break;
-      case "Seller":
-        router.push(SELLER);
-        break;
-      case "Bag":
-        router.push(BAG);
-        break;
-      case "Profile":
-        router.push(MYACCOUNT);
-        break;
-      case "Wishlist":
-        router.push(WISHLIST);
-        break;
-      case "Notification":
-        router.push(NOTIFICATION);
-        break;
-      case "Terms and Conditions":
-        router.push(TERMS_AND_CONDITION);
-        break;
-      case "Privacy Policy":
-        router.push(PRIVACY_POLICY);
-        break;
-      case "Support":
-        router.push(SUPPORT);
-        break;
-      case "FAQs":
-        router.push(FAQS);
-        break;
-      case "Returns & Refunds Policy":
-        router.push(RETURN_REFUND_POLICY);
-        break;
-      case "Shipping-and-delivery":
-        router.push(SHIPPING_AND_DELIVERY);
-        break;
-      case "Log-out":
-        router.push("/logout");
-        break;
-      case "About Us":
-        router.push("/about");
-        break;
-      case "Contact Us":
-        router.push("/contact");
-        break;
-      default:
-        break;
-    }
+    prop?.headerData.map((x:HeaderData)=>{
+      if (newValue === x.value) {
+        router.push(x.path)
+      }
+    })
+    prop?.tabData.map((x:TabData)=>{
+      if (newValue === x.value) {
+        router.push(x.path)
+      }
+    })
   };
   console.log(feedSettingPage);
 
