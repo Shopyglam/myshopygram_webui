@@ -11,10 +11,10 @@ interface DynamicCardProps {
   className?: string;
   content?: contentData[] | null;
   action?: string;
-  FlatNo?:string;
-  Contact?:string
+  FlatNo?: string;
+  Contact?: string
 }
-interface contentData{
+interface contentData {
   address: {
     street: string;
     city: string;
@@ -36,8 +36,8 @@ export default function AddressListCard(props: DynamicCardProps) {
         >
           <CardActionArea>
             <CardContent>
-             {!props.action? <strong className="mt-2">Aproved</strong>:''}
-             {!props.action? <strong className="mt-2 float-right text-blue-500">Edit</strong>:''}
+              {!props.action ? <strong className="mt-2">Aproved</strong> : ''}
+              {!props.action ? <strong className="mt-2 float-right text-blue-500">Edit</strong> : ''}
               <Typography variant={props.variant}>
                 {props.FlatNo} :{data?.address?.street}
               </Typography>
@@ -49,14 +49,14 @@ export default function AddressListCard(props: DynamicCardProps) {
                 <span className="font-bold"> {props.Contact}</span>:
                 {data?.address?.Contact}
               </Typography>
-             {props.action? <hr />:''}
+              {props.action ? <hr /> : ''}
               <Typography className="text-center align-middle mt-2">
                 {props.action}
               </Typography>
             </CardContent>
           </CardActionArea>
         </Card>
-      )) :''}
+      )) : ''}
     </>
   );
 }

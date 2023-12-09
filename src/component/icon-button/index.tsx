@@ -1,20 +1,21 @@
 import React from "react";
 import IconButton from "@mui/material/IconButton";
+import InsertEmoticonIcon from '@mui/icons-material/InsertEmoticon';
 
 interface DynamicIconButton {
   onClick?: () => void;
-  size?: "small" | "medium" | "large"; 
+  size?: "small" | "medium" | "large";
   ariaLabel?: string;
   iconName?: React.ReactNode;
-  className?:string
+  className?: string
 }
 
 const IconButtons: React.FC<DynamicIconButton> = ({
-  onClick = () => {},
+  onClick = () => { },
   size = "medium",
   ariaLabel = "iconName",
-  iconName,
-  className=''
+  iconName = <InsertEmoticonIcon />,
+  className = ''
 }) => {
   return (
     <IconButton aria-label={ariaLabel} onClick={onClick} size={size} className={className}>

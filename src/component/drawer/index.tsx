@@ -15,21 +15,25 @@ const defaultTabsData: DashboardTab[] = [
     { id: '1', name: 'First Tab', path: '' },
     { id: '2', name: 'Second Tab', path: '' },
     { id: '3', name: 'Third Tab', path: '' },
-  ];
+];
+
 interface DynamicData {
     buttonName?: React.ReactNode | string;
     tabsAndPathData?: DashboardTab[];
+    showIcon?: boolean; 
 }
+
 interface DashboardTab {
     id: string;
-    name : string;
-    path ?: string;
+    name: string;
+    path?: string;
 }
 
 export const BottomDrawer: React.FC<DynamicData> = (
     {
         tabsAndPathData = defaultTabsData,
         buttonName = 'Button',
+        showIcon = true, 
     }) => {
     const theme = useTheme();
     const [state, setState] = React.useState({
@@ -71,6 +75,7 @@ export const BottomDrawer: React.FC<DynamicData> = (
             </List>
         </Box>
     );
+
     return (
         <div>
             <p
@@ -78,7 +83,7 @@ export const BottomDrawer: React.FC<DynamicData> = (
                 onClick={toggleDrawer('bottom', true)}
             >
                 {buttonName}
-                <ChevronRightIcon className={styles.iconSize} />
+                {showIcon && <ChevronRightIcon className={styles.iconSize} />}
             </p>
             <hr className='text-gray-400' />
             <Drawer

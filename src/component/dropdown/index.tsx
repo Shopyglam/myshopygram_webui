@@ -6,17 +6,19 @@ import React from "react";
 import InputLabel from '@mui/material/InputLabel';
 
 interface Dropdown {
+  labelName?: string;
   options?: string[];
   onOptionChange?: (event: SelectChangeEvent<string> | undefined) => void;
   labelId?: string;
   size?: "small" | "medium" | undefined;
   className?: string;
   label?: String;
-  selectedOption:string
+  selectedOption?: string
 }
 
 export default function Dropdowns({
-  options = ["abcd", "1234", "1ab2c4"],
+  labelName = 'Name',
+  options = ["ABCD", "1234", "A1B2C3"],
   onOptionChange,
   labelId = "demo-simple-select-label",
   size = "medium",
@@ -27,7 +29,7 @@ export default function Dropdowns({
 
   return (
     <FormControl>
-      <InputLabel id="demo-simple-select-label">Age</InputLabel>
+      <InputLabel id="demo-simple-select-label">{labelName}</InputLabel>
       <Select
         label={label}
         size={size}
