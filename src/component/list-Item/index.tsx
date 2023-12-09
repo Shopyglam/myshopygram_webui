@@ -1,3 +1,4 @@
+import React from "react";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
@@ -12,11 +13,20 @@ interface DashboardTab {
 }
 
 interface DynamicListProps {
-    tabsAndPathData: DashboardTab[];
+    tabsAndPathData?: DashboardTab[];
+    showIcon?: boolean; 
 }
 
-export const ListItems: React.FC<DynamicListProps> = ({ tabsAndPathData }) => {
+const defaultTabsAndPathData: DashboardTab[] = [
+    { id: "1", name: "Default Tab 1", path: "/default-tab-1" },
+    { id: "2", name: "Default Tab 2", path: "/default-tab-2" },
+];
+
+export const ListItems: React.FC<DynamicListProps> = ({ 
+    tabsAndPathData = defaultTabsAndPathData, showIcon = true 
+}) => {
     const router = useRouter();
+
     const goToSellerPage = (path: string) => {
         router.push(path);
     };
@@ -28,7 +38,7 @@ export const ListItems: React.FC<DynamicListProps> = ({ tabsAndPathData }) => {
                     <div key={page.id}>
                         <ListItem button divider className={style.buttons} onClick={() => goToSellerPage(page.path)}>
                             <ListItemText primary={page.name} />
-                            <ChevronRightIcon className={style.iconSize} />
+                            {showIcon && <ChevronRightIcon className={style.iconSize} />}
                         </ListItem>
                     </div>
                 ))}

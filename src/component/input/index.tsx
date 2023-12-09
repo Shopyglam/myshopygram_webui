@@ -11,24 +11,24 @@ interface DynamicInputProps {
   placeholder?: string;
   type?: string;
   InputProps?: {};
-  label?:string;
+  label?: string;
   required?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void; // Update the type
-  value?:string
-  readonly?:boolean,
-  icon?:React.ReactNode
+  value?: string
+  readonly?: boolean,
+  icon?: React.ReactNode
 }
 
 export default function Inputs({
   className = '',
-  label = 'name',
-  placeholder = 'name',
+  label = 'label',
+  placeholder = 'Type here...',
   type = 'text',
   InputProps = {},
-  onChange = () => {},
-  onKeyDown = () => {}, // Use the correct type here
-  value, 
+  onChange = () => { },
+  onKeyDown = () => { },
+  value,
   readonly,
   icon
 }: DynamicInputProps) {
@@ -36,14 +36,16 @@ export default function Inputs({
     <TextField
       className={className}
       type={type}
-      InputProps={{ ...InputProps,className:styles.textFieldStyles,readOnly:readonly, startAdornment: (
-        <InputAdornment position="start">
-          {icon}
-        </InputAdornment>
-      ),}}
+      InputProps={{
+        ...InputProps, className: styles.textFieldStyles, readOnly: readonly, endAdornment: (
+          <InputAdornment position="start">
+            {icon}
+          </InputAdornment>
+        ),
+      }}
       placeholder={placeholder}
       onChange={onChange}
-      onKeyDown={onKeyDown} // Pass the onKeyDown prop
+      onKeyDown={onKeyDown}
       label={label}
       value={value}
     />
