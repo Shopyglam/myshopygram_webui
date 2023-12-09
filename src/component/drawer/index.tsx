@@ -85,7 +85,6 @@ export const BottomDrawer: React.FC<DynamicData> = (
                 {buttonName}
                 {showIcon && <ChevronRightIcon className={styles.iconSize} />}
             </p>
-            <hr className='text-gray-400' />
             <Drawer
                 PaperProps={{
                     sx: {
