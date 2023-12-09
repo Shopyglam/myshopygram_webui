@@ -6,6 +6,7 @@ import { MSButton } from "../../../component/button";
 import styles from "../../../pages/seller/registration/style.module.css";
 import {
   validateCharactersAllowed,
+  validateCharactersLimit,
   validateNumberLimit,
   validateOnlyCharacters,
   validateOnlyNumbers,
@@ -61,7 +62,7 @@ export default function PickAddress() {
       errorMessage =
         validateRequiredField(value) ||
         validateOnlyNumbers(value) ||
-        validateNumberLimit(value, limit || 10);
+        validateCharactersLimit(value, limit || 10);
     }
     if (key === "State") {
       errorMessage =

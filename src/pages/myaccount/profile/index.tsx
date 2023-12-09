@@ -8,6 +8,7 @@ import Inputs from "../../../component/input";
 import {
   validateBirthDate,
   validateCharactersAllowed,
+  validateCharactersLimit,
   validateEmail,
   validateNumberLimit,
   validateOnlyNumbers,
@@ -64,7 +65,7 @@ export default function UserProfile() {
     }
     if (key === "number") {
       errorMessage =
-        validateNumberLimit(value, limit || 10) ||
+      validateCharactersLimit(value, limit || 10) ||
         validateRequiredField(value) ||
         validateOnlyNumbers(value);
     }

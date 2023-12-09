@@ -6,7 +6,7 @@ import { MSButton } from "../../component/button";
 import Inputs from "../../component/input";
 import indiaFlag from '../../public/icons/indiaFlag.png'
 import ShopygramIcon from '../../public/icons/shopygram 1.png'
-import { validateNumberLimit, validateOnlyNumbers, validateRequiredField } from "../../helpers/formValidation";
+import { validateCharactersLimit, validateNumberLimit, validateOnlyNumbers, validateRequiredField } from "../../helpers/formValidation";
 
 let phoneError: string;
 export default function Logins() {
@@ -23,7 +23,7 @@ export default function Logins() {
     setPhoneNumber(e.target.value);
     setPhoneNumberTouched(true);
     const inputValue = e.target.value;
-    phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(inputValue) || validateOnlyNumbers(inputValue);
+    phoneError = validateCharactersLimit(inputValue, limit) || validateRequiredField(inputValue) || validateOnlyNumbers(inputValue);
     setErrors((prevErrors) => ({
       ...prevErrors,
       phonenumber: phoneError

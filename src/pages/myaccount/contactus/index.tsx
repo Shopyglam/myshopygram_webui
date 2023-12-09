@@ -68,7 +68,7 @@ const YourComponent = () => {
     setPhoneNumber(event.target.value);
     setPhoneNumberTouched(true);
     const inputValue = event.target.value;
-    const phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
+    const phoneError = validateCharactersLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
     setErrors((prevErrors) => ({
       ...prevErrors,
       phonenumber: phoneError
