@@ -35,7 +35,7 @@ const ConversionPage = () => {
                         buttonStyle="rounded-3xl"
                         dialogTitle="Close Dispute"
                         cancelButtonLabel="Cancel"
-                        dialogText={
+                        contentData={
                             <div>
                                 <Inputs
                                     className="w-full"

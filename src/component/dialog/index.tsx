@@ -7,19 +7,23 @@ import React, { useState } from 'react';
 import { MSButton } from '../button';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
-import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
+import Slide from '@mui/material/Slide';
+import { TransitionProps } from '@mui/material/transitions';
 
 interface DynamicDialogProps {
     handleSave?: (e: React.FormEvent) => void;
-    buttonLabel?: string;
+    buttonLabel?: React.ReactNode;
     dialogTitle?: string;
-    dialogText?: React.ReactNode;
+    contentData?: React.ReactNode;
     cancelButtonLabel?: string;
     agreeButtonLabel?: string;
+    hideCancelButton?: boolean;
+    hideAgreeButton?: boolean;
     className?: string;
     buttonStyle?: string;
     disableAgreeButton?: React.ReactNode;
+    fullScreen?: boolean;
 }
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
@@ -35,16 +39,28 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     },
 }));
 
+const Transition = React.forwardRef(function Transition(
+    props: TransitionProps & {
+        children: React.ReactElement;
+    },
+    ref: React.Ref<unknown>,
+) {
+    return <Slide direction="up" ref={ref} {...props} />;
+});
+
 export const DialogAlerts: React.FC<DynamicDialogProps> = ({
     handleSave = (e) => { },
-    buttonLabel = 'open Me',
+    buttonLabel = 'Click To Open',
     dialogTitle = 'This is Dummy Title',
     cancelButtonLabel = 'Cancel',
     agreeButtonLabel = 'Save',
-    dialogText,
+    contentData = 'Add content data',
+    hideCancelButton = false,
+    hideAgreeButton = false,
     disableAgreeButton = false,
     buttonStyle = '',
     className = '',
+    fullScreen = false,
 }) => {
     const [open, setOpen] = useState(false);
 
@@ -63,7 +79,13 @@ export const DialogAlerts: React.FC<DynamicDialogProps> = ({
                 text={buttonLabel}
                 className={buttonStyle}
             />
-            <BootstrapDialog onClose={handleClose} aria-labelledby="customized-dialog-title" open={open}>
+            <BootstrapDialog
+                onClose={handleClose}
+                aria-labelledby="customized-dialog-title"
+                open={open}
+                fullScreen={fullScreen}
+                TransitionComponent={Transition}
+            >
                 <DialogTitle sx={{ m: 0, p: 2 }} id="customized-dialog-title">
                     {dialogTitle}
                 </DialogTitle>
@@ -80,11 +102,17 @@ export const DialogAlerts: React.FC<DynamicDialogProps> = ({
                     <CloseIcon />
                 </IconButton>
                 <DialogContent dividers>
-                    <Typography gutterBottom>{dialogText}</Typography>
+                    <div>
+                        {contentData}
+                    </div>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose}>{cancelButtonLabel}</Button>
-                    <Button onClick={handleSave} autoFocus disabled={!!disableAgreeButton} >{agreeButtonLabel}</Button>
+                    {!hideCancelButton && (
+                        <Button onClick={handleClose}>{cancelButtonLabel}</Button>
+                    )}
+                    {!hideAgreeButton && (
+                        <Button onClick={handleSave} autoFocus disabled={!!disableAgreeButton}>{agreeButtonLabel}</Button>
+                    )}
                 </DialogActions>
             </BootstrapDialog>
         </>
