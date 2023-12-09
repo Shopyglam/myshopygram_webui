@@ -63,6 +63,7 @@ export default function Dashboardseller() {
                 size="small"
                 className="ml-12"
                 text="verified"
+                
               />
             </Grid>
             <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
@@ -80,7 +81,6 @@ export default function Dashboardseller() {
                 size="medium"
                 className="w-full"
                 text="+Add Product"
-                variant="text"
               />
             </Grid>
             <Grid item xs={6}>
