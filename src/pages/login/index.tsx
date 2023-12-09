@@ -45,7 +45,7 @@ export default function Logins() {
         <Inputs
           className={`${styles.inputNumber} w-full rounded-full`}
           text="Number"
-          label="number"
+          label=""
           placeholder="Please Enter Your Mobile number"
           type="number"
           InputProps={{
