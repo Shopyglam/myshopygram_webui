@@ -1,5 +1,5 @@
 // import React from "react";
-import AddressListCard from "../../../../component/address-list-card";
+import { AddressListCard } from "../../../../component/address-list-card";
 import SubHeader from "../../../../component/subheader";
 import { DynamicFabButton } from "../../../../component/fabButton";
 import Router from "next/router";
