@@ -8,11 +8,12 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
 import { useRouter } from 'next/router';
 import MoreVertOutlinedIcon from '@mui/icons-material/MoreVertOutlined';
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
+import { BottomDrawer } from '../drawer';
+
 interface DynamicImageProps {
   imagesList?: any
 }
-import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
-import { BottomDrawer } from '../drawer';
 
 interface imagesListdata {
   id?: number;
@@ -72,8 +73,12 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                   </Avatar>
                 }
                 action={
-                  <IconButton aria-label="settings" className='mr-1'>
-                    {/* <BottomDrawer buttonName={<MoreVertOutlinedIcon />} data={datad}/> */}
+                  <IconButton aria-label="settings" className='mr-0'>
+                    <BottomDrawer 
+                     buttonName={<MoreVertOutlinedIcon />} 
+                     tabsAndPathData={datad}
+                     showIcon={false}
+                     />
                   </IconButton>
                 }
               />

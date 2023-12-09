@@ -83,7 +83,11 @@ export default function MyAccount() {
                 </Box>
             </div>
             <ListItems tabsAndPathData={myAccountPage} />
+            <div className={style.bottomDrawer}>
             <BottomDrawer tabsAndPathData={settingPage} buttonName='Setting'/>
+            </div>
+            <hr className='text-gray-400' />
+
         </div>
     );
 }
