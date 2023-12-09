@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { DialogAlerts } from "../../../../component/dialog";
+import { DialogBox } from "../../../../component/dialog";
 import Inputs from "../../../../component/input";
 import SubHeader from "../../../../component/subheader";
 import { validateRequiredField } from "../../../../helpers/formValidation";
@@ -30,13 +30,13 @@ const ConversionPage = () => {
             <div className="flex items-center">
                 <SubHeader title={orderId} />
                 <div>
-                    <DialogAlerts
+                    <DialogBox
                         buttonLabel="Close Dispute"
                         buttonStyle="rounded-3xl"
                         dialogTitle="Close Dispute"
                         cancelButtonLabel="Cancel"
                         contentData={
-                            <div>
+                            <div className="p-5">
                                 <Inputs
                                     className="w-full"
                                     label="Reason *"

@@ -30,9 +30,6 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     '& .MuiDialogContent-root': {
         padding: theme.spacing(5),
     },
-    '& .MuiDialogActions-root': {
-        padding: theme.spacing(2),
-    },
     '& .MuiPaper-root': {
         maxWidth: 'md',
         width: '100%',
@@ -48,7 +45,7 @@ const Transition = React.forwardRef(function Transition(
     return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export const DialogAlerts: React.FC<DynamicDialogProps> = ({
+export const DialogBox: React.FC<DynamicDialogProps> = ({
     handleSave = (e) => { },
     buttonLabel = 'Click To Open',
     dialogTitle = 'This is Dummy Title',
@@ -101,7 +98,7 @@ export const DialogAlerts: React.FC<DynamicDialogProps> = ({
                 >
                     <CloseIcon />
                 </IconButton>
-                <DialogContent dividers>
+                <DialogContent dividers className='p-0'>
                     <div>
                         {contentData}
                     </div>
