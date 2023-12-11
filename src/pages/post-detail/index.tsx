@@ -35,6 +35,8 @@ export default function PostDetail() {
       img: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541870_shopygram_image.webp",
       ],
       title: "Storage",
       id: 1,
@@ -43,6 +45,22 @@ export default function PostDetail() {
       img: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 1,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 1,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
       ],
       title: "Storage",
       id: 1,
@@ -57,7 +75,7 @@ export default function PostDetail() {
     },
   ];
   const setCommentModalOpen = () => {
-    console.log('Open Modal');
+    console.log("Open Modal");
   };
 
   return (
@@ -93,7 +111,7 @@ export default function PostDetail() {
                     <BottomDrawer
                       buttonName={<MoreVertOutlinedIcon />}
                       tabsAndPathData={datad}
-                      showIcon = {false}
+                      showIcon={false}
                     />
                   </IconButton>
                 </div>
@@ -102,43 +120,44 @@ export default function PostDetail() {
           </Grid>
         </Grid>
       </Card>
-      <div className="mb-4 object-cover aspect-auto w-full h-full">
-        <Swiper className="z-0">
-          {itemData[0].img.map((y: string) => (
-            <SwiperSlide>
+      <Grid
+        container
+        spacing={1}
+        className="mb-4 object-cover aspect-auto w-full h-full"
+      >
+        <Grid item xs={6} className="position-relative ">
+          <div>
+            <img src={itemData[0].img[0]} alt="" className=" rounded-lg" />
+            <div className={`${styles.bottomtoplefts}`}>
+              <FavoriteBorderOutlinedIcon className=" text-white mb-2 text-3xl" />
               <img
-                className="w-full rounded-md"
-                srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
-                src={`${y}?w=248&fit=crop&auto=format`}
-                alt={itemData[0].title}
-                loading="lazy"
+                src={commentIcon.src}
+                alt="comment"
+                width="30px"
+                onClick={() => setCommentModalOpen()}
               />
-              <div className={`${styles.bottomtoplefts}`}>
-                <FavoriteBorderOutlinedIcon className=" text-white mb-2 text-3xl" />
-                <img
-                  src={commentIcon.src}
-                  alt="comment"
-                  width="30px"
-                  className="mt-2"
-                  onClick={() => setCommentModalOpen()}
-                />
-                <Share
-                  path={POST_DETAIL}
-                  shareButtons={
-                    <img
-                      src={shareIcon.src}
-                      alt="share"
-                      width="30px"
-                      className="mt-2"
-                    />
-                  }
-                />
-              </div>
-            </SwiperSlide>
+              <Share
+                path={POST_DETAIL}
+                shareButtons={
+                  <img
+                    src={shareIcon.src}
+                    alt="share"
+                    width="30px"
+                    className="mt-2"
+                  />
+                }
+              />
+            </div>
+          </div>
+        </Grid>
+        <Grid item xs={6} container justifyContent="flex-start">
+          {itemData[0].img.map((x) => (
+            <Grid item xs={6} className="px-0.5" key={x}>
+              <img src={x} alt="" className=" rounded-lg" />
+            </Grid>
           ))}
-        </Swiper>
-        <p>{itemData[0].title}</p>
-      </div>
+        </Grid>
+      </Grid>
       <MSButton
         color="msSecondaryBgColor"
         text="Shop Now"
