@@ -21,13 +21,10 @@
 
 .text {
   margin: 5px 18px 3px 18px;
-  color: black;
   font-weight: 500;
 }
 
-.subtitle {
-  color: black;
-}
+
 .bottomtoplefts {
   position: absolute;
   bottom: 25px;

@@ -34,10 +34,10 @@ const StoryList: React.FC<StoryListProps> = ({ storydata=storyListData }) => {
                     ) : (
                       <img src="assets/profile-persona.png" alt="image" className={Styles.imgWidth}/>
                     )}
-                    <p className={Styles.storycount}>{itemdata.count}</p>
+                    <p className={`${Styles.storycount} msWhiteColor msOrangebgColor`}>{itemdata.count}</p>
                   </div>
                 </div>
-                <div className={Styles.itemLabel}>{itemdata.sellerName}</div>
+                <div className={`${Styles.itemLabel} fs-14`}>{itemdata.sellerName}</div>
               </div>
             ))}
           </div>
