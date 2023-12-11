@@ -68,9 +68,8 @@ const Shoppage: React.FC = () => {
     }, []);
 
     const handleClick = () => {
-      // Handle the click action, e.g., open the component
       console.log("Button clicked!");
-      // Add logic to open the component here
+      //  logic fr handleclick
     };
 
     return (

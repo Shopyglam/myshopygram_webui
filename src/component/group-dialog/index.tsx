@@ -10,7 +10,6 @@ import SubHeader from "../subheader";
 import { DynamicFabButton } from "../fabButton";
 import AddIcon from '@mui/icons-material/Add';
 import theme from "../../styles/theme";
-import { DialogAlerts } from "../dialog";
 import { useState } from "react";
 import  ModalProduct  from "../Group-modal";
 import { MSButton } from "../button";
@@ -72,7 +71,6 @@ export const ScrollDialogg: React.FC<DynamicDialogProps> = ({
   const customStyles: React.CSSProperties = {
     backgroundColor: 'red',
     borderRadius: '10px',
-    // Add more custom styles as needed
   };
   return (
     <React.Fragment>
