@@ -3,7 +3,7 @@ import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { SelectChangeEvent } from "@mui/material";
 import React from "react";
-import InputLabel from '@mui/material/InputLabel';
+import InputLabel from "@mui/material/InputLabel";
 
 interface Dropdown {
   labelName?: string;
@@ -13,37 +13,38 @@ interface Dropdown {
   size?: "small" | "medium" | undefined;
   className?: string;
   label?: String;
-  selectedOption?: string
+  selectedOption?: string;
 }
 
 export default function Dropdowns({
-  labelName = 'Name',
+  labelName = "Name",
   options = ["ABCD", "1234", "A1B2C3"],
   onOptionChange,
   labelId = "demo-simple-select-label",
   size = "medium",
   className = "",
   label = "Dropdown",
-  selectedOption
+  selectedOption,
 }: Dropdown) {
-
   return (
-    <FormControl>
-      <InputLabel id="demo-simple-select-label">{labelName}</InputLabel>
-      <Select
-        label={label}
-        size={size}
-        className={className}
-        labelId={labelId}
-        value={selectedOption}
-        onChange={onOptionChange}
-      >
-        {options?.map((option) => (
-          <MenuItem key={option} value={option}>
-            {option}
-          </MenuItem>
-        ))}
-      </Select>
-    </FormControl>
+    <>
+      <FormControl className="w-full">
+        <InputLabel id="demo-simple-select-label">{labelName}</InputLabel>
+        <Select
+          label={label}
+          size={size}
+          className={className}
+          labelId={labelId}
+          value={selectedOption}
+          onChange={onOptionChange}
+        >
+          {options?.map((option) => (
+            <MenuItem key={option} value={option}>
+              {option}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+    </>
   );
 }
