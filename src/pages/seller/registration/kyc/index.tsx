@@ -12,7 +12,7 @@ import {
 import Textareas from "../../../../component/textarea";
 import { useRouter } from "next/navigation";
 import {BANKDETAIL} from '../../../../core/routes'
-import { Kyc } from "../../../../data/pageTitles";
+import { Kyc } from "../../../../core/constant";
 
 export default function KYC() {
   const [panCardImage1, setPanCardImage1] = useState<File | null>(null);

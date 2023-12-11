@@ -1,8 +1,8 @@
 import dynamic from 'next/dynamic';
 import styles from './style.module.css'
 import { DynamicFabButton } from '../../../component/fabButton';
+import { manageInventory } from '../../../core/constant';
 import {PlusIcon} from '../../../component/MUI-icons';
-import { manageInventory } from '../../../data/pageTitles';
 
 const ManageProductCard = dynamic(() => import("../../../component/manageProductCard"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../component/tabs"), { ssr: false });

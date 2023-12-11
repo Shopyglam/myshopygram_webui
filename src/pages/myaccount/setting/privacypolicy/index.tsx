@@ -1,7 +1,7 @@
 import React from 'react';
 import SubHeader from '../../../../component/subheader';
 import styles from './style.module.css';
-import { privacy_Policy } from '../../../../data/pageTitles';
+import { privacy_Policy } from '../../../../core/constant';
 const privacyPolicyData: DataItem[] = require('../../../../data/privacyPolicy.json');
 
 type DataItem = {

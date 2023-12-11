@@ -1,7 +1,7 @@
 import React from 'react';
 import Button from '@mui/material/Button';
 interface DynamicButtonProps {
-  text?: string;
+  text?: React.ReactNode;
   onClick?: () => void;
   color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
   variant?: 'text' | 'outlined' | 'contained';

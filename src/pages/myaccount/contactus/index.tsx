@@ -15,7 +15,7 @@ import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
 import Inputs from '../../../component/input';
 import SubHeader from '../../../component/subheader';
-import { contact_us } from '../../../data/pageTitles';
+import { contact_us } from '../../../core/constant';
 
 
 const YourComponent = () => {
@@ -68,7 +68,7 @@ const YourComponent = () => {
     setPhoneNumber(event.target.value);
     setPhoneNumberTouched(true);
     const inputValue = event.target.value;
-    const phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
+    const phoneError = validateCharactersLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
     setErrors((prevErrors) => ({
       ...prevErrors,
       phonenumber: phoneError

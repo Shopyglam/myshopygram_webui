@@ -1,22 +1,24 @@
 import React from 'react';
 import { Box, Fab } from '@mui/material';
+import { PlusIcon } from '../MUI-icons';
 
 interface DynamicFabInterface {
     color?: 'msPrimaryBgColor' | 'msSecondaryBgColor';
     size?: "small" | "medium" | "large";
-    iconName?: React.ReactNode;   
+    iconName?: React.ReactNode | React.ComponentType;   
     onClick?: () => void;
     ariaLabel?: string;
-    className?:string;
+    className?: string;
 }
+
 export const DynamicFabButton: React.FC<DynamicFabInterface> = (
     {
-        iconName,
+        iconName = PlusIcon,
         onClick = () => { },
         color = "msPrimaryBgColor",
         size = "large",
         ariaLabel = "iconName",
-        className=''
+        className = ''
     }
 ) => {
     return (
@@ -28,7 +30,7 @@ export const DynamicFabButton: React.FC<DynamicFabInterface> = (
                     aria-label={ariaLabel}
                     onClick={onClick}
                 >
-                    {iconName}
+                    {typeof iconName === 'function' ? <PlusIcon /> : iconName}
                 </Fab>
             </Box>
         </>

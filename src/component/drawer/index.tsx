@@ -6,26 +6,34 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import { useTheme } from '@mui/material/styles';
 import { useRouter } from 'next/router';
-import { TERMS_AND_CONDITION , PRIVACY_POLICY, SUPPORT, 
-        FAQS, RETURN_REFUND_POLICY, SHIPPING_AND_DELIVERY } from '../../core/routes'
-import style from "./style.module.css";
-
+import style from "../../pages/seller/style.module.css";
+import styles from './style.module.css';
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 type Anchor = 'bottom';
-type SettingTabs = { 
-    id: string; 
-    name: string;
-};
+const defaultTabsData: DashboardTab[] = [
+    { id: '1', name: 'First Tab', path: '' },
+    { id: '2', name: 'Second Tab', path: '' },
+    { id: '3', name: 'Third Tab', path: '' },
+];
 
 interface DynamicData {
-    buttonName?:  React.ReactNode|string;
-    data?: SettingTabs[];
+    buttonName?: React.ReactNode | string;
+    tabsAndPathData?: DashboardTab[];
+    showIcon?: boolean; 
+}
+
+interface DashboardTab {
+    id: string;
+    name: string;
+    path?: string;
 }
 
 export const BottomDrawer: React.FC<DynamicData> = (
-    { 
-        buttonName = 'Button', 
-        data = [] 
+    {
+        tabsAndPathData = defaultTabsData,
+        buttonName = 'Button',
+        showIcon = true, 
     }) => {
     const theme = useTheme();
     const [state, setState] = React.useState({
@@ -33,6 +41,9 @@ export const BottomDrawer: React.FC<DynamicData> = (
     });
 
     const router = useRouter();
+    const goToPages = (path: string = '') => {
+        router.push(path);
+    };
 
     const toggleDrawer = (anchor: Anchor, open: boolean) => (
         event: React.KeyboardEvent | React.MouseEvent
@@ -47,45 +58,19 @@ export const BottomDrawer: React.FC<DynamicData> = (
         setState({ ...state, [anchor]: open });
     };
 
-    const handleItemClick = (item: SettingTabs) => {
-        switch (item.name) {
-            case 'Terms and Conditions':
-                router.push(TERMS_AND_CONDITION);
-                break;
-            case 'Privacy Policy':
-                router.push(PRIVACY_POLICY);
-                break;
-            case 'Support':
-                router.push(SUPPORT);
-                break;
-            case 'FAQs':
-                router.push(FAQS);
-                break;
-            case 'Returns & Refunds Policy':
-                router.push(RETURN_REFUND_POLICY);
-                break;
-            case 'Shipping-and-delivery':
-                router.push(SHIPPING_AND_DELIVERY);
-                break;
-            case 'Log-out':
-                // history.push('myaccount/setting/log-out'); 
-                break;
-            default:
-        }
-        setState({ ...state, bottom: false });
-    };
-
     const list = (anchor: Anchor) => (
         <Box
             role="presentation"
             onClick={toggleDrawer(anchor, false)}
             onKeyDown={toggleDrawer(anchor, false)}
         >
-            <List>
-                {data.map((item) => (
-                    <ListItem button key={item.id} onClick={() => handleItemClick(item)}>
-                        <ListItemText primary={item.name} />
-                    </ListItem>
+            <List className={style.dividers} component="nav" aria-label="account folders">
+                {tabsAndPathData.map((page) => (
+                    <div key={page.id}>
+                        <ListItem button className={style.buttons} onClick={() => goToPages(page.path)}>
+                            <ListItemText primary={page.name} />
+                        </ListItem>
+                    </div>
                 ))}
             </List>
         </Box>
@@ -94,22 +79,23 @@ export const BottomDrawer: React.FC<DynamicData> = (
     return (
         <div>
             <p
-                className='p-0'
+                className={styles.buttons}
                 onClick={toggleDrawer('bottom', true)}
             >
                 {buttonName}
+                {showIcon && <ChevronRightIcon className={styles.iconSize} />}
             </p>
             <Drawer
                 PaperProps={{
                     sx: {
                         width: "65%",
                         [theme.breakpoints.down('md')]: {
-                            width: "65%", 
+                            width: "65%",
                         },
                         [theme.breakpoints.down('sm')]: {
-                            width: "100%", 
+                            width: "100%",
                         },
-                        margin: "auto", 
+                        margin: "auto",
                     },
                 }}
                 anchor="bottom"

@@ -1,20 +1,18 @@
 import * as React from 'react';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import { myAccountPage, settingPage, following, likes, wishlist, accountPage } from '../../data/navigations';
+import { following, likes, wishlist, accountPage } from '../../core/navigationConstants';
+import { settingPage } from '../../core/navigationConstants';
+import { myAccountPage } from '../../core/navigationConstants';
 import style from './style.module.css';
 import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import { useRouter } from 'next/navigation';
 import { BottomDrawer } from '../../component/drawer';
-import { USER_ORDER, USER_ADDRESS, USER_PAYMENT, ABOUT_US, CONTACT_US,
-         FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../core/routes';
+import { FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../core/routes';
+import ListItems from '../../component/list-Item';
 import { EditIcon } from '../../component/MUI-icons';
 
 const Accordion = styled((props: AccordionProps) => (
@@ -29,10 +27,6 @@ const Accordion = styled((props: AccordionProps) => (
     },
 }));
 
-type Page = {
-    name: string;
-};
-
 export default function MyAccount() {
     const router = useRouter();
     const navigate = (path: string) => {
@@ -43,26 +37,6 @@ export default function MyAccount() {
         router.push(USER_PROFILE)
     };
 
-    const goToAccountPages = (page: Page) => {
-        switch (page.name) {
-            case 'Orders':
-                router.push(USER_ORDER);
-                break;
-            case 'Address':
-                router.push(USER_ADDRESS);
-                break;
-            case 'Payments':
-                router.push(USER_PAYMENT);
-                break;
-            case 'About Us':
-                router.push(ABOUT_US);
-                break;
-            case 'Contact Us':
-                router.push(CONTACT_US);
-                break;
-            default:
-        }
-    };
     return (
         <div>
             <h2 className={style.header}>{accountPage}</h2>
@@ -103,28 +77,17 @@ export default function MyAccount() {
                             </Typography>
                         </Grid>
                         <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
-                            <EditIcon/>
+                            <EditIcon />
                         </Grid>
                     </Grid>
                 </Box>
             </div>
-            <List className={style.dividers} component="nav" aria-label="account folders">
-                {myAccountPage.map((pages, index) => (
-                    <div key={index}>
-                        <ListItem button divider className={style.buttons}>
-                            <ListItemText primary={pages.name} onClick={() => goToAccountPages(pages)} />
-                            <ChevronRightIcon className={style.iconSize} />
-                        </ListItem>
+            <ListItems tabsAndPathData={myAccountPage} />
+            <div className={style.bottomDrawer}>
+            <BottomDrawer tabsAndPathData={settingPage} buttonName='Setting'/>
+            </div>
+            <hr className='text-gray-400' />
 
-                    </div>
-                ))}
-            </List>
-            <List className={style.dividers} component="nav" aria-label="account folders">
-                <ListItem button divider className={style.buttons}>
-                    <ListItemText primary={<BottomDrawer buttonName='Setting' data={settingPage} />}/>
-                    <ChevronRightIcon className={style.iconSize} />
-                </ListItem>
-            </List>
         </div>
     );
 }

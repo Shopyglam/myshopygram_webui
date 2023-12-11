@@ -8,6 +8,7 @@ import Inputs from "../../../component/input";
 import {
   validateBirthDate,
   validateCharactersAllowed,
+  validateCharactersLimit,
   validateEmail,
   validateNumberLimit,
   validateOnlyNumbers,
@@ -16,7 +17,7 @@ import {
 import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
-import { accountProfile } from "../../../data/pageTitles";
+import { accountProfile } from "../../../core/constant";
 
 export default function UserProfile() {
   const router = useRouter();
@@ -64,7 +65,7 @@ export default function UserProfile() {
     }
     if (key === "number") {
       errorMessage =
-        validateNumberLimit(value, limit || 10) ||
+      validateCharactersLimit(value, limit || 10) ||
         validateRequiredField(value) ||
         validateOnlyNumbers(value);
     }

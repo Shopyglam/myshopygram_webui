@@ -1,7 +1,7 @@
 import React from 'react';
 import SubHeader from '../../../component/subheader';
 import { UserOrder } from '../../../component/userorder';
-import { accountOrder } from '../../../data/pageTitles';
+import { accountOrder } from '../../../core/constant';
 
 const UserOrders = () => {
     return (

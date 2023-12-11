@@ -3,24 +3,11 @@
   width: 100%;
   padding: 0px;
 }
-.header {
-  padding: 0px 20px;
-  margin: 10px 0px 15px 0px;
-  font-weight: bold;
-  /* font-size: 20px; */
-}
 .avatar {
   border-radius: 50%;
   width: 70px;
   height: 70px;
   margin: 0px 20px;
-}
-.topMenu {
-  text-align: center;
-  display: flex;
-  font-size: 13px;
-  align-items: center;
-  justify-content: center;
 }
 .userName {
   padding-left: 16px;
