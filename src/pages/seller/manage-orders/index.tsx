@@ -3,12 +3,32 @@ import Box from '@mui/material/Box';
 import Tabs, { tabsClasses } from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import SubHeader from '../../../component/subheader';
-import { ordersTabs } from '../../../data/navigations';
 import styles from './style.module.css'
-import { manageOrders } from '../../../data/pageTitles';
+import { manageOrders } from '../../../core/constant';
 
 export function ManageOrders() {
   const [value, setValue] = React.useState(0);
+
+  interface OrderLabels {
+    id: string;
+    label: string;
+  }
+  const ordersTabs: OrderLabels[] = [
+    { id: '1', label: 'All' },
+    { id: '2', label: 'Ordered' },
+    { id: '3', label: 'Accepted' },
+    { id: '4', label: 'Ready' },
+    { id: '5', label: 'Shipped' },
+    { id: '6', label: 'Delivered' },
+    { id: '7', label: 'Cancelled' },
+    { id: '8', label: 'Failed' },
+    { id: '9', label: 'Undelivered' },
+    { id: '10', label: 'Return Requested' },
+    { id: '11', label: 'Return Approved' },
+    { id: '12', label: 'Return Shipped' },
+    { id: '13', label: 'Return Received' },
+    { id: '14', label: 'Refunded' },
+  ]
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);

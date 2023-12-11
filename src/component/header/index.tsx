@@ -13,20 +13,20 @@ interface HeaderProps {
 }
 interface HeaderData {
   value: string;
-  selectedIcon: React.ReactNode;
-  unselectedIcon: React.ReactNode;
+  selectedIcon: string;
+  unselectedIcon: string;
+  path:string;
 }
 
 export default function Header(props: HeaderProps) {
   const [selectedIcon, setSelectedIcon] = useState<React.ReactNode>('');
       const router =useRouter();
   const handleIconChange = (newIcon: React.ReactNode) => {
-    if (newIcon=='Notification') {
-      router.push(NOTIFICATION)
+    props?.headerData.map((x:HeaderData)=>{
+      if (newIcon === x.value) {
+        router.push(x.path)
       }
-      else if (newIcon=='Wishlist') {
-        router.push(WISHLIST)
-      }
+    })
   };
   return (
     <div className='headerColor'>
@@ -35,14 +35,15 @@ export default function Header(props: HeaderProps) {
           <Typography>
             <img src={props.logo} alt="logo" className={style.logo} />
           </Typography>
-          <div className='absolute right-2'>
-            <Box sx={{ flexGrow: 1 }}>
+          <div className='absolute right-2' style={{display:'contents'}}>
+            <Box sx={{ flexGrow: 1 ,display:'inline-flex',float:'right',justifyContent:'end'}}>
               {props.headerData.map((x: HeaderData) => (
-                <IconButtons
-                  key={x.value}
-                  iconName={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon}
-                  onClick={() => handleIconChange(x.value)}
-                />
+                // <IconButtons
+                //   key={x.value}
+                //   iconName={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon}
+                //   onClick={() => handleIconChange(x.value)}
+                // />
+                <img src={selectedIcon === x.unselectedIcon ? x.selectedIcon : x.unselectedIcon} alt="" width='25px' className='mx-2' onClick={() => handleIconChange(x.value)}/>
               ))}
             </Box>
           </div>

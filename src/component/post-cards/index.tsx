@@ -8,19 +8,30 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/swiper-bundle.css';
 import { useRouter } from 'next/router';
 import MoreVertOutlinedIcon from '@mui/icons-material/MoreVertOutlined';
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
+import { BottomDrawer } from '../drawer';
+
 interface DynamicImageProps {
   imagesList?: any
 }
-import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
-import { BottomDrawer } from '../drawer';
 
 interface imagesListdata {
   id?: number;
   img?: any;
   title?: string
 }
+const itemData = [
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 1,
+  }
+]
 
-export default function PostCard({ imagesList = [] }: DynamicImageProps) {
+export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   const router = useRouter();
   const currentPath = router.pathname;
   const [viewportWidth, setViewportWidth] = useState<number>();
@@ -49,31 +60,34 @@ export default function PostCard({ imagesList = [] }: DynamicImageProps) {
     <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
 
       {imagesList.map((item: imagesListdata) => (
-        <ImageListItem key={item.id} >
+        <ImageListItem key={item?.id} >
 
-          <div className='p-0 shadow-none'>
+          <div className='p-0'>
           {currentPath!='/search-explore'?  
-            <Card className={styles.profileCard} >
+            <Card className={`${styles.profileCard} shadow-none`} >
               <CardHeader
                 className={styles.profileCard}
                 avatar={
-                  <Avatar style={{ width: '22px', height: '22px', margin: '0px' }}>
-                    <img src={`${item.img[0]}`} alt="profile" />
+                  <Avatar className={`${styles.avt_profile}`}>
+                    <img src={`${item?.img[0]}`} alt="profile" />
                   </Avatar>
                 }
                 action={
-                  <IconButton aria-label="settings" className='mr-1'>
-                    <BottomDrawer buttonName={<MoreVertOutlinedIcon />} data={datad}/>
+                  <IconButton aria-label="settings" className='mr-0'>
+                    <BottomDrawer 
+                     buttonName={<MoreVertOutlinedIcon />} 
+                     tabsAndPathData={datad}
+                     showIcon={false}
+                     />
                   </IconButton>
                 }
-                // title="Shrimp"
               />
             </Card>
             :''} 
           </div>
           <Swiper className='z-0'>
-            {item.img.map((y: string) => (
-              <SwiperSlide>
+            {item?.img?.map((y: string) => (
+              <SwiperSlide >
                 <img
                   style={{ borderRadius: '12px' }}
                   srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}

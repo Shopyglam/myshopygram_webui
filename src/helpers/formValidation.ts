@@ -11,20 +11,26 @@ export const validateRequiredField = (field: string) => {
     }
     return '';
   };
-  
+
+
   export const validateOnlyNumbers = (field: string) => {
     if (!/^\d+$/.test(field)) {
       return 'Only numbers are allowed.';
     }
     return '';
   };
-
   export const validateCharactersLimit = (field: string, limit: number) => {
-    if (!/^\d$/.test(field)) {
-      return `Invalid. Max ${limit} character are allowed.`;
+    if (field.length > limit) {
+      return `Invalid. Maximum ${limit} characters allowed.`;
     }
     return '';
   };
+  // export const validateCharactersLimit = (field: string, limit: number) => {
+  //   if (!/^\d$/.test(field)) {
+  //     return `Invalid. Max ${limit} character are allowed.`;
+  //   }
+  //   return '';
+  // };
 
   export const validateOnlyCharacters = (field: string) => {
     if (!/^[a-zA-Z]+$/.test(field)) {

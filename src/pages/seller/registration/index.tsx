@@ -15,7 +15,7 @@ import { FormControl } from "@mui/material";
 import { MSButton } from "../../../component/button";
 import Textareas from "../../../component/textarea";
 import { useRouter } from "next/navigation";
-import { sellerRegister } from "../../../data/pageTitles";
+import { sellerRegister } from "../../../core/constant";
 
 export default function SellerRegistration() {
   const [userNameTouched, setUserNameTouched] = useState(false);
@@ -192,6 +192,15 @@ export default function SellerRegistration() {
           )}
           <br />
           <Inputs
+            label="City*"
+            onChange={(e) => handleInputChange("city", e.target.value)}
+            required
+          />
+          {userNameTouched && formErrors.city && (
+            <p className="msRedColor">{formErrors.city}</p>
+          )}
+          <br />
+          <Inputs
             label="State*"
             onChange={(e) => handleInputChange("state", e.target.value)}
           />
@@ -199,13 +208,7 @@ export default function SellerRegistration() {
             <p className="msRedColor">{formErrors.state}</p>
           )}
           <br />
-          <Inputs
-            label="city*"
-            onChange={(e) => handleInputChange("city", e.target.value)}
-          />
-          {userNameTouched && formErrors.city && (
-            <p className="msRedColor">{formErrors.city}</p>
-          )}
+        
         </FormControl>
         <MSButton
           className={`${styles.subButton} w-full mt-5 rounded-full`}

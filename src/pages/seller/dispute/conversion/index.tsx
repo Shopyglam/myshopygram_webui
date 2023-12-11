@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { DialogAlerts } from "../../../../component/dialog";
+import { DialogBox } from "../../../../component/dialog";
 import Inputs from "../../../../component/input";
 import SubHeader from "../../../../component/subheader";
 import { validateRequiredField } from "../../../../helpers/formValidation";
@@ -30,34 +30,42 @@ const ConversionPage = () => {
       <div className="flex items-center">
         <SubHeader title={orderId} />
         <div>
-          <DialogAlerts
-            buttonLabel="Close Dispute"
-            buttonStyle="rounded-3xl"
-            dialogTitle="Close Dispute"
-            cancelButtonLabel="Cancel"
-            dialogText={
-              <div>
-                <Inputs
-                  className="w-full"
-                  label="Reason *"  
-                  placeholder="Reason type here..."
-                  required
-                  variant="outlined"
-                  onChange={(e) => handleInputChange("reason", e.target.value)}
-                  value={formData.reason}
-                />
-                {reasonTouched && formErrors.reason && (
-                  <p className="msRedColor">{formErrors.reason}</p>
-                )}
-              </div>
-            }
-            agreeButtonLabel="Save"
-            handleSave={handleSubmit}
-            disableAgreeButton={
-              Object.values(formData).some((value) => value.trim() === "") ||
-              !!Object.values(formErrors).find((error) => error)
-            }
-          />
+            <div className="flex items-center">
+                <SubHeader title={orderId} />
+                <div>
+                    <DialogBox
+                        buttonLabel="Close Dispute"
+                        buttonStyle="rounded-3xl"
+                        dialogTitle="Close Dispute"
+                        cancelButtonLabel="Cancel"
+                        contentData={
+                            <div className="p-5">
+                                <Inputs
+                                    className="w-full"
+                                    label="Reason *"
+                                    placeholder="Reason type here..."
+                                    required
+                                    variant="outlined"
+                                    onChange={(e) => handleInputChange("reason", e.target.value)}
+                                    value={formData.reason}
+                                />
+                                {reasonTouched && formErrors.reason && (
+                                    <p className="msRedColor">{formErrors.reason}</p>
+                                )}
+                            </div>
+                        }
+                        agreeButtonLabel="Save"
+                        handleSave={handleSubmit}
+                        disableAgreeButton={Object.values(formData).some((value) =>
+                        value.trim() === "") || !!Object.values(formErrors).find((error) => error)}
+                    />
+                </div>
+            </div>
+            <div>
+                    <h2>
+                        CHAT DATA
+                    </h2>
+            </div>
         </div>
       </div>
       <div>

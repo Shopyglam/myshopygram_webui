@@ -2,7 +2,7 @@ import { MSButton } from "../../../../component/button";
 import SubHeader from "../../../../component/subheader";
 import { useState } from "react";
 import supportData from "../../../../data/support.json"
-import { support } from "../../../../data/pageTitles";
+import { support } from "../../../../core/constant";
 
 type DataItem = {
   title: string;

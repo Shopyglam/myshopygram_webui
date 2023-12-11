@@ -2,7 +2,7 @@ import Avatar from "@mui/material/Avatar";
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import IconButton from "@mui/material/IconButton";
-import React from "react";
+import React, { useState } from "react";
 import { BottomDrawer } from "../../component/drawer";
 import styles from "../../pages/post-detail/style.module.css";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
@@ -17,6 +17,7 @@ import "swiper/swiper-bundle.css";
 import commentIcon from "../../public/icons/icons comment.svg";
 import shareIcon from "../../public/icons/icons share.svg";
 import Share from "../../component/share";
+import { POST_DETAIL } from "../../core/routes";
 
 export default function PostDetail() {
   let datad = [
@@ -55,6 +56,9 @@ export default function PostDetail() {
       id: 1,
     },
   ];
+  const setCommentModalOpen = () => {
+    console.log('Open Modal');
+  };
 
   return (
     <div className="mb-10">
@@ -88,7 +92,8 @@ export default function PostDetail() {
                   <IconButton aria-label="settings" className="mr-1">
                     <BottomDrawer
                       buttonName={<MoreVertOutlinedIcon />}
-                      data={datad}
+                      tabsAndPathData={datad}
+                      showIcon = {false}
                     />
                   </IconButton>
                 </div>
@@ -115,8 +120,10 @@ export default function PostDetail() {
                   alt="comment"
                   width="30px"
                   className="mt-2"
+                  onClick={() => setCommentModalOpen()}
                 />
                 <Share
+                  path={POST_DETAIL}
                   shareButtons={
                     <img
                       src={shareIcon.src}

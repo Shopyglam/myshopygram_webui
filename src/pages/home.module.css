@@ -1,16 +1,14 @@
 .active {
-    border-radius: 30px;
-    margin: 5px;
-    height: 40px;
-    width: 100%;
-    background: #D0E7EC !important;
-    color: black !important;
-  }
-  .inactive {
-    border-radius: 30px;
-    margin: 5px;
-    height: 40px;
-    width: 100%;
-    color: black !important;
-    background: #CDCDCD !important;
-  }
+  border-radius: 30px;
+  margin: 5px;
+  height: 40px;
+  width: 100%;
+  background: #d0e7ec !important;
+}
+.inactive {
+  border-radius: 30px;
+  margin: 5px;
+  height: 40px;
+  width: 100%;
+  background: #cdcdcd !important;
+}

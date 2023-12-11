@@ -5,6 +5,10 @@ import { MSButton } from "../component/button";
 import { Grid } from "@mui/material";
 import styles from '../pages/home.module.css';
 import CategoryList from "../component/category"
+import styles from "../pages/home.module.css";
+import Searchs from "../component/search";
+import ShopygramLogo from "../public/icons/Shopygram logo (1).svg";
+import LeftNavigations from "../shared/LeftNavigations.module.css";
 
 const itemData = [
   {

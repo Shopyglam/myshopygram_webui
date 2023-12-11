@@ -2,33 +2,49 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { SelectChangeEvent } from "@mui/material";
+import React from "react";
+import InputLabel from "@mui/material/InputLabel";
 
-interface DropdownProps {
+interface Dropdown {
+  labelName?: string;
   options?: string[];
-  selectedOption?: string;
-  onOptionChange: (option: string) => void;
+  onOptionChange?: (event: SelectChangeEvent<string> | undefined) => void;
   labelId?: string;
-  size?: 'small' | 'medium' | 'large';
+  size?: "small" | "medium" | undefined;
+  className?: string;
+  label?: String;
+  selectedOption?: string;
 }
 
-export default function Dropdowns(props: DropdownProps) {
-  const handleOptionChange = (event: SelectChangeEvent<string>) => {
-    props.onOptionChange(event.target.value);
-  };
-
+export default function Dropdowns({
+  labelName = "Name",
+  options = ["ABCD", "1234", "A1B2C3"],
+  onOptionChange,
+  labelId = "demo-simple-select-label",
+  size = "medium",
+  className = "",
+  label = "Dropdown",
+  selectedOption,
+}: Dropdown) {
   return (
-    <FormControl>
-      <Select
-        labelId={props.labelId}
-        value={props.selectedOption}
-        onChange={handleOptionChange}
-      >
-        {props?.options?.map((option) => (
-          <MenuItem key={option} value={option}>
-            {option}
-          </MenuItem>
-        ))}
-      </Select>
-    </FormControl>
+    <>
+      <FormControl className="w-full">
+        <InputLabel id="demo-simple-select-label">{labelName}</InputLabel>
+        <Select
+          label={label}
+          size={size}
+          className={className}
+          labelId={labelId}
+          value={selectedOption}
+          onChange={onOptionChange}
+        >
+          {options?.map((option) => (
+            <MenuItem key={option} value={option}>
+              {option}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+    </>
   );
 }

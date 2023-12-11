@@ -70,7 +70,7 @@ export default function Otps(props:otpDynamicData) {
           <div className='mb-2'>
           <span >Sent to +91-{'7028695046'}</span>
           &nbsp;<a
-            className={styles.customAnchor}
+            className={`${styles.customAnchor} msSecondaryColor`}
             href="javascript:void(0)"
             
             >Edit</a>
@@ -95,7 +95,7 @@ export default function Otps(props:otpDynamicData) {
           }}
       />
     <p  className='mt-2'>You Can Resend OTP in: <strong>{2}</strong> Seconds</p>
-    <a className={`${styles.customAnchor} ${styles.ResendOtp}`}>Resend Code</a><br />
+    <a className={`${styles.customAnchor} ${styles.ResendOtp} msSecondaryColor`}>Resend Code</a><br />
     <MSButton
         size="large"
         variant="contained"

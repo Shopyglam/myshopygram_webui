@@ -5,13 +5,14 @@ import { MSButton } from "../../../component/button";
 import styles from "../../../pages/seller/registration/style.module.css";
 import {
   validateCharactersAllowed,
+  validateCharactersLimit,
   validateNumberLimit,
   validateOnlyCharacters,
   validateOnlyNumbers,
   validateRequiredField,
 } from "../../../helpers/formValidation";
 import SubHeader from "../../../component/subheader";
-import { accountAddress } from "../../../data/pageTitles";
+import { accountAddress } from "../../../core/constant";
 
 export default function Address() {
   const [myData, setMyData] = useState(false);
@@ -66,7 +67,7 @@ export default function Address() {
       errorMessage =
         validateRequiredField(value) ||
         validateOnlyNumbers(value) ||
-        validateNumberLimit(value, limit || 10);
+        validateCharactersLimit(value, limit || 10);
     }
     if (key === "State") {
       errorMessage =
@@ -96,6 +97,16 @@ export default function Address() {
           />
           {userNameTouched && formErrors.username && (
             <p className="msRedColor">{formErrors.username}</p>
+          )}
+          <br />
+          <Inputs
+            placeholder="Phone Number"
+            label="Phone Number*"
+            onChange={(e) => handleInputChange("number", e.target.value, 10)}
+            type="number"
+          />
+          {userNameTouched && formErrors.number && (
+            <p className="msRedColor">{formErrors.number}</p>
           )}
           <br />
           <Inputs
@@ -140,16 +151,6 @@ export default function Address() {
           )}
           <br />
           <Inputs
-            placeholder="State"
-            label="State*"
-            onChange={(e) => handleInputChange("State", e.target.value)}
-            readonly={true}
-          />
-          {userNameTouched && formErrors.State && (
-            <p className="msRedColor">{formErrors.State}</p>
-          )}
-          <br />
-          <Inputs
             placeholder="City"
             label="City*"
             onChange={(e) => handleInputChange("City", e.target.value)}
@@ -160,15 +161,17 @@ export default function Address() {
           )}
           <br />
           <Inputs
-            placeholder="Phone Number"
-            label="Phone Number*"
-            onChange={(e) => handleInputChange("number", e.target.value, 10)}
-            type="number"
+            placeholder="State"
+            label="State*"
+            onChange={(e) => handleInputChange("State", e.target.value)}
+            readonly={true}
           />
-          {userNameTouched && formErrors.number && (
-            <p className="msRedColor">{formErrors.number}</p>
+          {userNameTouched && formErrors.State && (
+            <p className="msRedColor">{formErrors.State}</p>
           )}
           <br />
+          
+
           {myData ? (
             <>
               <Inputs

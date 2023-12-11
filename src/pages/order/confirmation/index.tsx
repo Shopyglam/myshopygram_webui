@@ -7,7 +7,7 @@ import { CardActionArea } from '@mui/material';
 import SubHeader from '../../../component/subheader';
 import { MSButton } from '../../../component/button';
 import Tick from '../../../public/icons/108f022c0c40a33f17ef0f008672f648.gif'
-import { orderConfirmation } from '../../../data/pageTitles';
+import { orderConfirmation } from '../../../core/constant';
 
 export default function ActionAreaCard() {
     return (

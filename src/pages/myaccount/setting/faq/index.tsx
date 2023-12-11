@@ -5,7 +5,7 @@ import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { MSLOGO } from '../../../../core/constant';
 import styles from './style.module.css'
-import { Faqs } from '../../../../data/pageTitles';
+import { Faqs } from '../../../../core/constant';
 
 type DataItem = {
     points: string;

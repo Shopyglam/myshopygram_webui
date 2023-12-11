@@ -1,7 +1,7 @@
 import React from "react";
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
 import SubHeader from '../../../component/subheader';
-import { followersPage } from "../../../data/pageTitles";
+import { followersPage } from "../../../core/constant";
 
 let followerData=[
    { 

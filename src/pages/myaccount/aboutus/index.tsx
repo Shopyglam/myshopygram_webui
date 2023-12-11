@@ -1,7 +1,7 @@
 import React from 'react';
 import aboutUsData from '../../../data/aboutus.json';
 import SubHeader from '../../../component/subheader';
-import { about_us } from '../../../data/pageTitles';
+import { about_us } from '../../../core/constant';
 
 type DataItem = {
   id: number;

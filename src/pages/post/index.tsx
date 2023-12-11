@@ -9,7 +9,7 @@ import {
   validateRequiredField,
 } from "../../helpers/formValidation";
 import router from "next/router";
-import { newPost } from "../../data/pageTitles";
+import { newPost } from "../../core/constant";
 
 interface FormData {
   caption: string;

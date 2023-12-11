@@ -15,7 +15,7 @@ import Button from "@mui/material/Button";
 import SendIcon from "@mui/icons-material/Send";
 import Inputs from '../../../component/input';
 import SubHeader from '../../../component/subheader';
-import { contact_us } from '../../../data/pageTitles';
+import { contact_us } from '../../../core/constant';
 
 
 const YourComponent = () => {
@@ -68,7 +68,7 @@ const YourComponent = () => {
     setPhoneNumber(event.target.value);
     setPhoneNumberTouched(true);
     const inputValue = event.target.value;
-    const phoneError = validateNumberLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
+    const phoneError = validateCharactersLimit(inputValue, limit) || validateRequiredField(phonenumber) || validateOnlyNumbers(phonenumber);
     setErrors((prevErrors) => ({
       ...prevErrors,
       phonenumber: phoneError
@@ -111,6 +111,7 @@ const YourComponent = () => {
         <form onSubmit={handleFormSubmit} className={styles.dashboard}>
           <Inputs
             type="text"
+            placeholder='Name'
             label="Name"
             onChange={(e: ChangeEvent<HTMLInputElement>) => handleNameChange(e, 10)}
             className={styles.input}
@@ -120,6 +121,7 @@ const YourComponent = () => {
           <br /><br />
           <Inputs
             label="Phone Number"
+            placeholder='Phone Number'
             onChange={(e: ChangeEvent<HTMLInputElement>) => handlePhoneNumberChange(e, 10)}
             required
             className={styles.input}
@@ -128,6 +130,7 @@ const YourComponent = () => {
           <br /><br />
           <Inputs
             type="email"
+            placeholder='Email'
             label="Email"
             onChange={handleEmailChange}
             required
@@ -137,6 +140,7 @@ const YourComponent = () => {
           <br /><br />
           <Inputs
             label="Message"
+            placeholder='Messege'
             className={styles.input}
           />
           <br /><br />
