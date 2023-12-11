@@ -170,7 +170,7 @@ const Home2: React.FC = () => {
         {postTypesList.map((type) => (
           <Grid item xs={4} key={type}>
             <MSButton
-              className={postType === type ? styles.active : styles.inactive}
+              className={`${postType === type ? styles.active : styles.inactive} msBlackColor`}
               color="msSecondaryBgColor"
               text={type}
               onClick={() => handlePostTypeChange(type)}
