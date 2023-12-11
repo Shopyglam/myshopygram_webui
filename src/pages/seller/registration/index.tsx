@@ -192,6 +192,15 @@ export default function SellerRegistration() {
           )}
           <br />
           <Inputs
+            label="City*"
+            onChange={(e) => handleInputChange("city", e.target.value)}
+            required
+          />
+          {userNameTouched && formErrors.city && (
+            <p className="msRedColor">{formErrors.city}</p>
+          )}
+          <br />
+          <Inputs
             label="State*"
             onChange={(e) => handleInputChange("state", e.target.value)}
           />
@@ -199,13 +208,7 @@ export default function SellerRegistration() {
             <p className="msRedColor">{formErrors.state}</p>
           )}
           <br />
-          <Inputs
-            label="city*"
-            onChange={(e) => handleInputChange("city", e.target.value)}
-          />
-          {userNameTouched && formErrors.city && (
-            <p className="msRedColor">{formErrors.city}</p>
-          )}
+        
         </FormControl>
         <MSButton
           className={`${styles.subButton} w-full mt-5 rounded-full`}

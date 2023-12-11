@@ -111,21 +111,21 @@ export default function PickAddress() {
           )}
           <br />
           <Inputs
+            label="Phone Number*"
+            onChange={(e) => handleInputChange("number", e.target.value, 10)}
+            type="number"
+          />
+          {userNameTouched && formErrors.number && (
+            <p className="msRedColor">{formErrors.number}</p>
+          )}
+          <br />
+          <Inputs
             label="Pincode*"
             onChange={(e) => handleInputChange("Pincode", e.target.value, 10)}
             type="number"
           />
           {userNameTouched && formErrors.Pincode && (
             <p className="msRedColor">{formErrors.Pincode}</p>
-          )}
-          <br />
-          <Inputs
-            label="State*"
-            onChange={(e) => handleInputChange("State", e.target.value)}
-            readonly={true}
-          />
-          {userNameTouched && formErrors.State && (
-            <p className="msRedColor">{formErrors.State}</p>
           )}
           <br />
           <Inputs
@@ -138,12 +138,12 @@ export default function PickAddress() {
           )}
           <br />
           <Inputs
-            label="Phone Number*"
-            onChange={(e) => handleInputChange("number", e.target.value, 10)}
-            type="number"
+            label="State*"
+            onChange={(e) => handleInputChange("State", e.target.value)}
+            readonly={true}
           />
-          {userNameTouched && formErrors.number && (
-            <p className="msRedColor">{formErrors.number}</p>
+          {userNameTouched && formErrors.State && (
+            <p className="msRedColor">{formErrors.State}</p>
           )}
           <br />
         </FormControl>
