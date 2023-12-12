@@ -5,27 +5,30 @@ import SubHeader from "../../../../component/subheader";
 import { validateRequiredField } from "../../../../helpers/formValidation";
 
 const ConversionPage = () => {
-    const orderId = "9999-111111-9999";
-    const [reasonTouched, setReasonTouched] = useState(false);
-    const [formData, setFormData] = useState({ reason: "", });
-    const [formErrors, setFormErrors] = useState({ reason: "", });
-    const handleInputChange = (key: string, value: any) => {
-        setReasonTouched(true);
-        setFormData((prevData) => ({ ...prevData, [key]: value }));
-        let errorMessage = "";
+  const orderId = "9999-111111-9999";
+  const [reasonTouched, setReasonTouched] = useState(false);
+  const [formData, setFormData] = useState({ reason: "" });
+  const [formErrors, setFormErrors] = useState({ reason: "" });
+  const handleInputChange = (key: string, value: any) => {
+    setReasonTouched(true);
+    setFormData((prevData) => ({ ...prevData, [key]: value }));
+    let errorMessage = "";
 
-        if (key === "reason") {
-            errorMessage = validateRequiredField(value);
-        }
-        setFormErrors((prevErrors) => ({ ...prevErrors, [key]: errorMessage }));
-    };
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (formData.reason && !formErrors.reason) {
-            console.log(formData);
-        }
-    };
-    return (
+    if (key === "reason") {
+      errorMessage = validateRequiredField(value);
+    }
+    setFormErrors((prevErrors) => ({ ...prevErrors, [key]: errorMessage }));
+  };
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formData.reason && !formErrors.reason) {
+      console.log(formData);
+    }
+  };
+  return (
+    <div>
+      <div className="flex items-center">
+        <SubHeader title={orderId} />
         <div>
             <div className="flex items-center">
                 <SubHeader title={orderId} />
@@ -64,7 +67,12 @@ const ConversionPage = () => {
                     </h2>
             </div>
         </div>
-    );
+      </div>
+      <div>
+        <h2>CHAT DATA</h2>
+      </div>
+    </div>
+  );
 };
 
 export default ConversionPage;

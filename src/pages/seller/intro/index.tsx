@@ -1,6 +1,6 @@
 import React from "react";
 import SubHeader from "../../../component/subheader";
-import IntroSvg from '../../../public/icons/seller-graphic.svg'
+import IntroSvg from "../../../public/icons/seller-graphic.svg";
 import { BottomNavigation, Container } from "@mui/material";
 import { MSButton } from "../../../component/button";
 import { regSeller } from "../../../core/constant";
@@ -18,6 +18,6 @@ export default function sellerIntro(){
       >
   <MSButton text ="Register as a Seller" color="msSecondaryBgColor" className="position-absolute bottom-16 px-5 rounded-full"/>
       </BottomNavigation>
-        </>
-    )
+    </>
+  );
 }

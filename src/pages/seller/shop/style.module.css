@@ -1,0 +1,79 @@
+.avatar {
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  margin: 0px 20px;
+}
+.userName {
+  padding-left: 16px;
+  margin: 15px 0px;
+}
+.avatar {
+  margin: 15px auto;
+  width: 135px;
+  height: 130px;
+}
+.tabs-container {
+  width: 100%;
+}
+
+.backbutton {
+  margin: -20px;
+}
+.floating-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.floating-button:hover {
+  opacity: 0.8;
+}
+
+.cardContainer {
+  display: grid;
+  padding: 5px;
+  grid-gap: 5px;
+}
+
+@media (min-width: 250px) and (max-width: 320px) {
+  .avatar {
+    border-radius: 50%;
+    width: 58px;
+    height: 57px;
+    margin-top: 60px;
+  }
+  .mediaq {
+    font-size: small;
+  }
+}
+
+@media (min-width: 320px) and (max-width: 450px) {
+  .avatar {
+    border-radius: 50%;
+    width: 83px;
+    height: 80px;
+    margin-top: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .cardContainer {
+    grid-template-columns: repeat(2, 2fr) !important;
+  }
+}
+@media (min-width: 601px) and (max-width: 810px) {
+  .cardContainer {
+    grid-template-columns: repeat(3, 2fr) !important;
+  }
+}
+@media (min-width: 811px) {
+  .cardContainer {
+    grid-template-columns: repeat(4, 2fr) !important;
+  }
+}
