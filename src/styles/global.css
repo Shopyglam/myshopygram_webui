@@ -8,7 +8,7 @@
   --ms-red: red;
   --ms-black: black;
   --ms-white: white;
-  --ms-orange:#ff3d00;
+  --ms-orange: #ff3d00;
 }
 
 .msPrimaryBgColor {
@@ -18,9 +18,11 @@
 .msSecondaryBgColor {
   background-color: var(--ms-secondary);
 }
+
 .msSecondaryColor {
   color: var(--ms-secondary);
 }
+
 .msRedColor {
   color: var(--ms-red);
 }
@@ -28,15 +30,22 @@
 .msGrayColor {
   color: #666666;
 }
+
+.msCardBgColor {
+  background-color: #FFFCFC;
+}
+
 .msBlackColor {
   color: var(--ms-black);
 }
+
 .msWhiteColor {
- color: var(--ms-white);
+  color: var(--ms-white);
 }
+
 .msOrangebgColor {
   background-color: var(--ms-orange);
- }
+}
 
 .fs-12 {
   font-size: 12px;
@@ -57,6 +66,7 @@
 .fs-16 {
   font-size: 16px;
 }
+
 .fs-32 {
   font-size: 32px;
 }
@@ -94,6 +104,7 @@
 .css-11b3ww9-MuiPaper-root-MuiAppBar-root {
   position: relative !important;
 }
+
 .iconColor {
   color: black;
 }
