@@ -3,7 +3,7 @@ import SubHeader from "../../component/subheader";
 import Inputs from "../../component/input";
 import { MSButton } from "../../component/button";
 import { Chip, FormControl } from "@mui/material";
-import styles from "../../pages/sample.module.scss";
+import styles from "../.././pages/sample.module.scss";
 import {
   validateCharactersAllowed,
   validateRequiredField,
@@ -78,7 +78,7 @@ const AddPost: React.FC = () => {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (formData) {
-      // Handle form submission logic here
+      // logic 
       console.log(formData);
       
     }
@@ -124,7 +124,7 @@ const AddPost: React.FC = () => {
                 label="Fashion"
                 variant="outlined"
                 onDelete={handleDelete(tag)}
-                className={styles.chip} // Add your chip styles
+                className={styles.chip} 
               />
             ))}
           </div>

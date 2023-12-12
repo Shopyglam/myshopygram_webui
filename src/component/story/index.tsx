@@ -21,6 +21,7 @@ const StoryList: React.FC<StoryListProps> = ({ storydata=storyListData }) => {
   return (
     <div className={Styles.storyList}>
         <>
+          <p className="userNames">Creator You Follow</p>
           {/* <p className="ion-margin-start userNames">Creator You Follow</p> */}
           <div className={Styles.scrollhorizontal}>
             {storydata.map((itemdata, index) => (
