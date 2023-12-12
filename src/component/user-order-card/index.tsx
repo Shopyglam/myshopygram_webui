@@ -50,7 +50,7 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
 ) => {
     return (
         <>
-            <Card className="fs-14">
+            <Card className="fs-14 msCardBgColor">
                 <div>
                     <Box sx={{ padding: '8px' }}>
                         <Stepper activeStep={orderStatus} >
