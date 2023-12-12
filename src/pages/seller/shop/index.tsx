@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import style from "./style.module.css";
+import MasonryImageList from "../../../component/post-cards";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import { Box, Button, DialogProps, Grid, IconButton } from "@mui/material";
@@ -23,6 +24,106 @@ const ManageProductCard = dynamic(
 );
 
 const Shoppage: React.FC = () => {
+
+  const itemData = [
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 1,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 2,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 3,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 4,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 5,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 6,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 7,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 8,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 9,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Storage",
+      id: 10,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Candle",
+      id: 11,
+    },
+    {
+      img: [
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      ],
+      title: "Coffee table",
+      id: 12,
+    },
+  ];
   const [open, setOpen] = React.useState(false);
   const [scroll, setScroll] = React.useState<DialogProps["scroll"]>("paper");
 
@@ -35,6 +136,9 @@ const Shoppage: React.FC = () => {
   const gotToFollowers = () => {};
   const handleDelete = () => {};
   const goBack = () => {};
+  const productPage = () => {
+    console.log("clicked");
+  };
 
   const postTypesList = ["Product", "Post"];
   const [postType, setPostType] = useState("Product");
@@ -42,12 +146,13 @@ const Shoppage: React.FC = () => {
   const handlePostTypeChange = (newValue: string) => {
     setPostType(newValue);
   };
-
-  const buttontab = ["Follow", "Message"];
   const [buttonType, setButtonType] = useState("Follow");
 
-  const handleButtonTypeChange = (newValue: string) => {
-    setButtonType(newValue);
+  const handleButtonTypeChange = () => {
+    // Toggle between "Follow" and "Unfollow"
+    setButtonType((prevType) =>
+      prevType === "Follow" ? "Unfollow" : "Follow"
+    );
   };
 
   // Floating button
@@ -71,6 +176,7 @@ const Shoppage: React.FC = () => {
       console.log("Button clicked!");
       //  logic fr handleclick
     };
+   
 
     return (
       isVisible && (
@@ -84,75 +190,109 @@ const Shoppage: React.FC = () => {
 
   return (
     <>
-      <div className="m-2">
-        <Box sx={{ flexGrow: 2 }}>
-          <Grid container>
-            <Grid item xs={0.25}>
-              <IconButton
-                className={style.backbutton}
-                color="inherit"
-                onClick={goBack}
-              >
-                <ChevronLeftIcon />
-              </IconButton>
-            </Grid>
-            <Grid item xs={3}>
-              <Avatar className={style.avatar} src="/broken-image.jpg">
-                <CameraAltIcon />
-              </Avatar>
-            </Grid>
-            <Grid item xs={8.75}>
-              <Grid container spacing={1}>
-                <Grid item xs={4}>
+      <div className="bg-blue-100">
+        <div className="m-2">
+          <Box sx={{ flexGrow: 1 }}>
+            <Grid container spacing={2}>
+              <Grid item xs={0.5}>
+                <IconButton
+                  className={style.backbutton}
+                  color="inherit"
+                  onClick={goBack}
+                >
+                  <ChevronLeftIcon />
+                </IconButton>
+              </Grid>
+              <Grid item xs={2}>
+                <Avatar className={style.avatar} src="/broken-image.jpg">
+                  <CameraAltIcon />
+                </Avatar>
+              </Grid>
+
+              <Grid item xs={2.5} className={style.avaheadertar}>
+                <Grid>
                   <strong className="m-auto">{"Muzammil Darbar"}</strong>
                 </Grid>
-                {buttontab.map((type) => (
-                  <Grid item xs={4} key={type}>
-                    <MSButton
-                      className={
-                        buttonType === type ? styles.active : styles.inactive
-                      }
-                      color="msSecondaryBgColor"
-                      text={type}
-                      onClick={() => handleButtonTypeChange(type)}
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-              <div className={style.mediaq}>
-                <Grid container>
-                  <Grid item xs={4} onClick={gotToProductList}>
-                    {"105"} <br />
-                    <strong>Products</strong>
-                  </Grid>
-                  <Grid item xs={4} onClick={gotToPostList}>
-                    {"102"} <br />
-                    <strong>Post</strong>
-                  </Grid>
-                  <Grid item xs={4} onClick={gotToFollowers}>
-                    {"98"} <br />
-                    <strong>Followers</strong>
-                  </Grid>
+                <Grid>
+                  <strong>@</strong>Khuzaima_Darbar
                 </Grid>
-              </div>
-              <Grid>@Khuzaima_Darbar</Grid>
-              <Grid>ee</Grid>
-              <Grid>
-                Followed by: <strong>@Adidas</strong> and 4 more
+              </Grid>
+              <Grid item xs={2}>
+                <MSButton
+                  className={
+                    buttonType === "Follow" ? styles.active : styles.inactive
+                  }
+                  color="msSecondaryBgColor"
+                  text={buttonType}
+                  onClick={handleButtonTypeChange}
+                />
               </Grid>
             </Grid>
-          </Grid>
-        </Box>
+          </Box>
+
+          <div>
+            Fashionshop is a jeans manufacturer based in Mumbai allowing
+            distribution chennel in pan india
+          </div>
+
+          <div className={style.mediaq}>
+            <Grid container>
+              <Grid item xs={2} onClick={gotToProductList}>
+                {"105"} <br />
+                <strong>Products</strong>
+              </Grid>
+              <Grid item xs={2} onClick={gotToPostList}>
+                {"102"} <br />
+                <strong>Post</strong>
+              </Grid>
+              <Grid item xs={1} onClick={gotToFollowers}>
+                {"98"} <br />
+                <strong>Followers</strong>
+              </Grid>
+            </Grid>
+          </div>
+          <br />
+          <span>
+            Followed by: <strong>@Adidas</strong> and 4 more
+          </span>
+        </div>
+        <br />
+        <div>
+          <Stack direction="row" spacing={1}>
+            {/* <Button onClick={handleClickOpen('paper')}> */}
+            <Chip
+              label="+ New Group"
+              variant="outlined"
+              onDelete={handleDelete}
+            />
+            <ScrollDialogg buttonLabel="+ New Group" />
+            {/* </Button> */}
+          </Stack>
+        </div>
+        <br />
       </div>
-      <br />
-      <Stack direction="row" spacing={1}>
-        {/* <Button onClick={handleClickOpen('paper')}> */}
-        <Chip label="+ New Group" variant="outlined" onDelete={handleDelete} />
-        <ScrollDialogg buttonLabel="+ New Group" />
-        {/* </Button> */}
-      </Stack>
-      <br />
-      <div className="w-full">
+      <div className="font-bold">
+        <span>My Product</span>
+        <span className="float-right" onClick={productPage}>
+          See all
+        </span>
+      </div>
+
+      <div className={style.cardContainer}>
+        <ResellerCard />
+        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
+        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
+        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
+        <FloatingButton /> 
+      </div>
+      <div>
+        <span className="font-bold">My Post</span>
+        <div >
+        <MasonryImageList imagesList={itemData} />
+        </div>
+      </div>
+
+      {/* <div className="w-full">
         <Grid container spacing={1}>
           {postTypesList.map((type) => (
             <Grid item xs={6} key={type}>
@@ -165,13 +305,12 @@ const Shoppage: React.FC = () => {
             </Grid>
           ))}
         </Grid>
-      </div>
-
+      </div> */}
       <br />
 
-      {postType === "Product" && (
+      {/* {postType === "Product" && (
         <div className={style.cardContainer}>
-          <ResellerCard  />
+          <ResellerCard />
           <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
           <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
           <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
@@ -180,14 +319,30 @@ const Shoppage: React.FC = () => {
       )}
       {postType === "Post" && (
         <div className={style.cardContainer}>
-          <ResellerCard  />
-          <ResellerCard reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"isProductHandle="Add to my Shop" postButton="Post" />
-          <ResellerCard reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"isProductHandle="Add to my Shop" postButton="Post" />
-          <ResellerCard reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"isProductHandle="Add to my Shop" postButton="Post" />
-          <ResellerCard reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"isProductHandle="Add to my Shop" postButton="Post" />
+          <ResellerCard />
+          <ResellerCard
+            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
+            isProductHandle="Add to my Shop"
+            postButton="Post"
+          />
+          <ResellerCard
+            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
+            isProductHandle="Add to my Shop"
+            postButton="Post"
+          />
+          <ResellerCard
+            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
+            isProductHandle="Add to my Shop"
+            postButton="Post"
+          />
+          <ResellerCard
+            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
+            isProductHandle="Add to my Shop"
+            postButton="Post"
+          />
         </div>
       )}
-      <FloatingButton />
+      <FloatingButton /> */}
     </>
   );
 };
