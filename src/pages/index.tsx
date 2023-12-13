@@ -96,7 +96,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
         <div>{children}</div>
       </div>
       <div>
-        {showSidebars && <RightNavigation />}
+        {showSidebars &&  currentPath=='/home'? <RightNavigation />:''}
       </div>
     </div>
     <ButtomBar iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
