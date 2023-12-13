@@ -5,7 +5,6 @@ import { MSButton } from "../component/button";
 import { Grid } from "@mui/material";
 import styles from '../pages/home.module.css';
 import CategoryList from "../component/category"
-import styles from "../pages/home.module.css";
 import Searchs from "../component/search";
 import ShopygramLogo from "../public/icons/Shopygram logo (1).svg";
 import LeftNavigations from "../shared/LeftNavigations.module.css";
@@ -202,12 +201,29 @@ const Home2: React.FC = () => {
   };
   return (
     <>
+     <div
+        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} rounded-md p-2 bg-blue-100`}
+      >
+        <Grid container spacing={2}>
+          <Grid item xs={2}>
+            <img src={ShopygramLogo.src} alt=""  className="w-full h-full"/>
+          </Grid>
+          <Grid item xs={10}>
+            <Searchs
+              text="Search..."
+              size="large"
+              className="w-full rounded-full bg-white"
+            />
+          </Grid>
+        </Grid>
+      </div>
+     
       <CategoryList categorydata={datas}  />
     <Grid container spacing={2} >
     {postTypesList.map((type) => (
       <Grid item xs={4} key={type}>
         <MSButton
-          className={postType === type ? styles.active : styles.inactive}
+         className={`${postType === type ? styles.active : styles.inactive} msBlackColor`}
           color="msSecondaryBgColor"
           text={type}
           onClick={() => handlePostTypeChange(type)}
@@ -222,3 +238,7 @@ const Home2: React.FC = () => {
 };
 
 export default Home2;
+
+
+
+
