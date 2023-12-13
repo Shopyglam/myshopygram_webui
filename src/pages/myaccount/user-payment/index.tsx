@@ -10,6 +10,8 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { accountPayments } from '../../../core/constant';
+import OrderDetailsCard from '../../../component/order-details-card';
+import DeliveryAddress from '../../../component/delivery-address';
 
 const goToOrderDetail = () => {
 }
@@ -92,6 +94,8 @@ const UserPayment = () => {
                     </TableBody>
                 </Table>
             </TableContainer>
+                <DeliveryAddress/>
+            <OrderDetailsCard/>
         </>
     );
 };

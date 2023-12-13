@@ -10,6 +10,7 @@ import {WISHLIST,NOTIFICATION} from '../../core/routes'
 interface HeaderProps {
   logo: string;
   headerData: HeaderData[];
+  className?: string;
 }
 interface HeaderData {
   value: string;

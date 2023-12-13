@@ -7,6 +7,7 @@ import { HOME, SELLER, MYACCOUNT, WISHLIST, EXPRLORE, BAG } from '../../core/rou
 
 interface ButtombarData {
   tabButton: string;
+  className?: string;
   tabData?: any;
   footerMain: string;
   iconSize?: string

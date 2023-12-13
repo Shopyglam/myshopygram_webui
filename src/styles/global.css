@@ -9,10 +9,14 @@
   --ms-black: black;
   --ms-white: white;
   --ms-orange: #ff3d00;
+  --ms-lightBlue:#D0E7EC;
 }
 
 .msPrimaryBgColor {
   background-color: var(--ms-primary);
+}
+.mslightBlueBgColor {
+  background-color: var(--ms-lightBlue);
 }
 
 .msSecondaryBgColor {
@@ -75,18 +79,11 @@
   justify-content: space-between;
 }
 
-.center {
-  /* max-width: 900px; */
-  width: 70%;
-  margin: auto;
-  padding-right: 100px;
-  padding-left: 25px;
-}
-
 @media (max-width: 1200px) {
   .center {
     width: 100% !important;
-    padding: 10px;
+    padding: 10px !important;
+    padding-left: 0px !important;
   }
 
   .fabStyle {
