@@ -7,9 +7,9 @@ import { MSLOGO } from '../core/constant';
 import LeftNavigation from '../shared/LeftNavigation';
 import RightNavigation from '../shared/RightNavigation';
 import { useRouter } from 'next/router';
-import shape1 from '../public/icons/shape (1).svg' 
-import shape2 from '../public/icons/shape (2).svg' 
-import nitification2 from '../public/icons/shape (3).svg' 
+import shape1 from '../public/icons/shape (1).svg'
+import shape2 from '../public/icons/shape (2).svg'
+import nitification2 from '../public/icons/shape (3).svg'
 import shape4 from '../public/icons/shape (4).svg'
 import vecter from '../public/icons/Vector (2).svg'
 import nitification from '../public/icons/Notification Vector (2).svg'
@@ -30,36 +30,52 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   const router = useRouter();
   const currentPath = router.pathname;
+
+  let centerStyles;
+  if (currentPath === '/home') {
+    centerStyles = {
+      width: '70%', 
+      margin: 'auto',
+      paddingRight: '100px', 
+      paddingLeft: '25px', 
+    };
+  } else {
+    centerStyles = {
+      width: '75%',
+      margin: 'auto',
+      paddingLeft: '180px',
+    };
+  }
   const tabData = [
     {
       value: 'Home',
       selectedIcon: home2.src,
       unselectedIcon: home.src,
-      path:'/home'
+      path: '/home'
     },
     {
       value: 'Explore',
       selectedIcon: Search2.src,
       unselectedIcon: Search.src,
-      path:'/search-explore'
+      path: '/search-explore'
     },
     {
       value: 'Seller',
       selectedIcon: shape1.src,
       unselectedIcon: shape1.src,
-      path:'/seller'
+      path: '/seller'
     },
     {
       value: 'Bag',
       selectedIcon: bag1.src,
       unselectedIcon: vecter.src,
-      path:'/bag'
+      path: '/bag'
     },
     {
       value: 'Profile',
       selectedIcon: profile.src,
       unselectedIcon: shape4.src,
-      path:'/myaccount'
+      path: '/myaccount'
     },
   ];
   let headerData = [
@@ -67,41 +83,40 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       value: 'Notification',
       selectedIcon: nitification.src,
       unselectedIcon: nitification2.src,
-      path:'/notification'
+      path: '/notification'
     },
     {
       value: 'Wishlist',
       unselectedIcon: shape2.src,
       selectedIcon: wishlistv.src,
-      path:'/myaccount/wishlist'
+      path: '/myaccount/wishlist'
     },
     {
       value: 'Categrory',
       selectedIcon: grid2.src,
       unselectedIcon: grid.src,
-      path:'/categrory'
-      
+      path: '/categrory'
+
     }
   ]
   return (
     <>
-    {
-      currentPath=='/home'? <Header headerData={headerData} logo={MSLOGO} /> :''
-    }
-    <div className='flex'>
-      <div>
-        {showSidebars && <LeftNavigation iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
+      {currentPath === '/home' ? <Header headerData={headerData} logo={MSLOGO} /> : ''}
+      <div className='flex'>
+        <div>
+          {showSidebars && <LeftNavigation iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} headerData={headerData} logo={MSLOGO} />}
+        </div>
+        <div className='center' style={centerStyles}>
+          <div>{children}</div>
+        </div>
+        <div>
+          {showSidebars && currentPath === '/home' ? <RightNavigation /> : ''}
+        </div>
       </div>
-      <div className='center'>
-        <div>{children}</div>
-      </div>
-      <div>
-        {showSidebars &&  currentPath=='/home'? <RightNavigation />:''}
-      </div>
-    </div>
-    <ButtomBar iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain}/>
+      <ButtomBar iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} />
     </>
   );
+
 };
 
 export default Layout;
