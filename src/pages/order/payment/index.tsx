@@ -18,7 +18,7 @@ export default function PaymentType() {
           <PaymentCard text="Wallet" />
           <PaymentCard text="Cash on Delivery" className="w-full"/>
         </Grid>
-        <Grid xs={5} className="float-right ml-32"  style={{marginRight:'-200px'}}>
+        <Grid xs={5} className="float-right ml-32">
           <DeliveryAddress/>
           <OrderDetailsCard/>
         </Grid>
