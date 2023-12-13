@@ -21,7 +21,7 @@ const UserPayment = () => {
         <>
             <SubHeader title={accountPayments}/>
             <Box sx={{ flexGrow: 1 }}>
-                <Grid container className='p-3' >
+                <Grid container className='p-3 bg-[#EAEAEA]' >
                     <Grid item xs={8} >
                         <strong>10</strong>
                         <p className='fs-14'>Total Orders</p>
@@ -31,7 +31,7 @@ const UserPayment = () => {
                         <p className='fs-14'>Total Spent</p>
                     </Grid>
                 </Grid>
-                <hr className='mx-1' />
+                {/* <hr className='mx-1' /> */}
                 {/* <Grid container className='px-1.5 py-3 hover:bg-gray-100' onClick={goToOrderDetail}>
                     <Grid item xs={8} className='fs-14'>
                         <p>11 Jan 2022</p>
@@ -45,9 +45,9 @@ const UserPayment = () => {
                         </strong>
                     </Grid>
                 </Grid> */}
-                <hr className='mx-1' />
+                {/* <hr className='mx-1' /> */}
             </Box>
-            <TableContainer component={Paper}>
+            <TableContainer component={Paper} className='msCardBgColor mt-2'>
                 <Table aria-label="simple table">
                     <TableHead>
                         <TableRow>

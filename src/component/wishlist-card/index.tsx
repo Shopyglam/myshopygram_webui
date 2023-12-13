@@ -38,7 +38,7 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
     }) => {
     return (
         <>
-            <Card>
+            <div>
                 <CardActionArea onClick={wishlistNavigate}>
                     <CardMedia
                         className={style.imageAlignment}
@@ -71,19 +71,19 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
                 <div className="pt-0 m-1">
                     <Box sx={{ flexGrow: 1 }}>
                         <Grid container >
-                            <Grid item xs={2} className="rounded border border-gray-300 h-9 text-center hover:bg-[#0d6efd]">
+                            <Grid item xs={2} className="rounded border border-gray-300 h-8 text-center hover:bg-[#0d6efd]">
                                 <button
-                                    className="mt-0.5"
+                                    className="mt-0.5 "
                                     onClick={removeToWishlist}
                                 >
-                                    {<DeleteIcon />}
+                                    {<DeleteIcon  className={style.iconLayout}/>}
                                 </button>
                             </Grid>
-                            <Grid item xs={9.5} className="ml-1">
+                            <Grid item xs={10} className="ml-1 pl-2">
                                 <MSButton
                                     onClick={moveToBag}
                                     size="medium"
-                                    className="w-full min-w-max p-0 h-9"
+                                    className="w-full min-w-max p-0 h-8"
                                     color="msSecondaryBgColor"
                                     text={buttonName}
                                 />
@@ -91,7 +91,7 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
                         </Grid>
                     </Box>
                 </div>
-            </Card>
+            </div>
         </>
     );
 }
