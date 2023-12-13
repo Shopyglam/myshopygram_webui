@@ -23,7 +23,8 @@ interface DynamicUserOrderProps {
     soldName?: string;
     deliveryDate?: string;
     manageOrder?: string;
-    onClick?: () => void;
+    onCardClick?: () => void;
+    onTrackOrderClick?: () => void;
 }
 
 const steps = ['Accepted', 'Shipped', 'Delivered'];
@@ -45,7 +46,8 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
         soldName = 'Shopygram',
         deliveryDate = '01 jan 2024',
         manageOrder = 'Track Order',
-        onClick = () => { },
+        onCardClick = () => { },
+        onTrackOrderClick = () => { },
     }
 ) => {
     return (
@@ -63,7 +65,7 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
                     </Box>
                 </div>
 
-                <div className="p-3">
+                <div className="p-3" onClick={onCardClick}>
                     <Box sx={{ flexGrow: 1 }}>
                         <Grid container spacing={2}>
                             <Grid item xs={2} className={styles.imgBox}>
@@ -123,7 +125,7 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
                                     Estimated Delivery by : {deliveryDate}
                                 </p>
                             </Grid>
-                            <Grid item xs={4.5} className="p-0" >
+                            <Grid item xs={4.5} className="p-0" onClick={onTrackOrderClick}>
                                 <p className={styles.subEventsLayout}>
                                     {manageOrder}
                                 </p>
