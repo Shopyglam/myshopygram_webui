@@ -15,7 +15,13 @@ import {
   validateRequiredField,
 } from "../../../helpers/formValidation";
 import { useState } from "react";
-import { FormControl } from "@mui/material";
+import {
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup,
+} from "@mui/material";
 import { MSButton } from "../../../component/button";
 import { accountProfile } from "../../../core/constant";
 
@@ -65,7 +71,7 @@ export default function UserProfile() {
     }
     if (key === "number") {
       errorMessage =
-      validateCharactersLimit(value, limit || 10) ||
+        validateCharactersLimit(value, limit || 10) ||
         validateRequiredField(value) ||
         validateOnlyNumbers(value);
     }
@@ -77,7 +83,6 @@ export default function UserProfile() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData) {
-      // console.log("Form", formData);
     }
   };
   const handleImageChange = (
@@ -168,13 +173,35 @@ export default function UserProfile() {
           )}
           <br />
           <Inputs
-          placeholder="Birth Date"
+            placeholder="Birth Date"
             label="Date Of Birth YYYY-MM-DD"
             onChange={(e) => handleInputChange("DateOfBirth", e.target.value)}
           />
           {userNameTouched && formErrors.DateOfBirth && (
             <p className="msRedColor">{formErrors.DateOfBirth}</p>
           )}
+          <div>
+            <FormLabel
+              id="demo-controlled-radio-buttons-group"
+              className="m-2 "
+            >
+              Gender :
+            </FormLabel>
+            <RadioGroup
+              aria-labelledby="demo-controlled-radio-buttons-group"
+              name="controlled-radio-buttons-group"
+              className="contents"
+              // value={value}
+              onChange={(e) => handleInputChange("gender", e.target.value)}
+            >
+              <FormControlLabel
+                value="female"
+                control={<Radio />}
+                label="Female"
+              />
+              <FormControlLabel value="male" control={<Radio />} label="Male" />
+            </RadioGroup>
+          </div>
         </FormControl>
         <MSButton
           className={`${styles.subButton} w-full mt-5 rounded-full`}
