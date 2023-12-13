@@ -17,6 +17,8 @@ import { DynamicFabButton } from "../../../component/fabButton";
 import { ScrollDialogg } from "../../../component/group-dialog";
 import { ResellerCard } from "../../../component/reseller-card";
 import cardStyle from "../../myaccount/wishlist/style.module.css";
+import Searchs from "../../../component/search";
+import CategoryList from "../../../component/category";
 
 const ManageProductCard = dynamic(
   () => import("../../../component/manageProductCard"),
@@ -24,6 +26,56 @@ const ManageProductCard = dynamic(
 );
 
 const Shoppage: React.FC = () => {
+  let datas = [
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "collection1",
+      count: 1,
+    },
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "collection2",
+      count: 2,
+    },
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "collection3",
+      count: 3,
+    },
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "Legging",
+      count: 4,
+    },
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "Maternity",
+      count: 5,
+    },
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "Sarees",
+      count: 6,
+    },
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "Winter Wear",
+      count: 7,
+    },
+    {
+      sellerImageUrl:
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      sellerName: "Anarkali set",
+      count: 8,
+    },
+  ];
 
   const itemData = [
     {
@@ -176,7 +228,6 @@ const Shoppage: React.FC = () => {
       console.log("Button clicked!");
       //  logic fr handleclick
     };
-   
 
     return (
       isVisible && (
@@ -190,7 +241,7 @@ const Shoppage: React.FC = () => {
 
   return (
     <>
-      <div className="bg-blue-100">
+      <div className="bg-blue-100 rounded-md p-2">
         <div className="m-2">
           <Box sx={{ flexGrow: 1 }}>
             <Grid container spacing={2}>
@@ -209,7 +260,7 @@ const Shoppage: React.FC = () => {
                 </Avatar>
               </Grid>
 
-              <Grid item xs={2.5} className={style.avaheadertar}>
+              <Grid item xs={4.5} className="m-4">
                 <Grid>
                   <strong className="m-auto">{"Muzammil Darbar"}</strong>
                 </Grid>
@@ -217,7 +268,7 @@ const Shoppage: React.FC = () => {
                   <strong>@</strong>Khuzaima_Darbar
                 </Grid>
               </Grid>
-              <Grid item xs={2}>
+              <Grid item xs={2} className="m-4">
                 <MSButton
                   className={
                     buttonType === "Follow" ? styles.active : styles.inactive
@@ -229,28 +280,35 @@ const Shoppage: React.FC = () => {
               </Grid>
             </Grid>
           </Box>
-
-          <div>
+          <Grid container spacing={2}>
+            <Grid item xs={6}>
+            <span>
             Fashionshop is a jeans manufacturer based in Mumbai allowing
             distribution chennel in pan india
-          </div>
-
-          <div className={style.mediaq}>
+          </span>
+            </Grid>
+            <Grid item xs={6}>
+            <div className={style.mediaq}>
             <Grid container>
-              <Grid item xs={2} onClick={gotToProductList}>
+              <Grid item xs={4} onClick={gotToProductList}>
                 {"105"} <br />
                 <strong>Products</strong>
               </Grid>
-              <Grid item xs={2} onClick={gotToPostList}>
+              <Grid item xs={4} onClick={gotToPostList}>
                 {"102"} <br />
                 <strong>Post</strong>
               </Grid>
-              <Grid item xs={1} onClick={gotToFollowers}>
+              <Grid item xs={2} onClick={gotToFollowers}>
                 {"98"} <br />
                 <strong>Followers</strong>
               </Grid>
             </Grid>
           </div>
+            </Grid>
+          </Grid>
+        
+
+      
           <br />
           <span>
             Followed by: <strong>@Adidas</strong> and 4 more
@@ -271,11 +329,30 @@ const Shoppage: React.FC = () => {
         </div>
         <br />
       </div>
-      <div className="font-bold">
-        <span>My Product</span>
-        <span className="float-right" onClick={productPage}>
-          See all
-        </span>
+      <div>
+        <CategoryList categorydata={datas} />
+      </div>
+      <div className=" rounded-md p-2 h-16 m-1 bg-gray-200">
+        <Grid container spacing={2}>
+          <Grid item xs={2}>
+            <span className="font-bold">My Product</span>
+          </Grid>
+          <Grid item xs={8}>
+            <Searchs
+              text="Search..."
+              size="large"
+              className="w-full rounded-full bg-white"
+            />
+          </Grid>
+          <Grid item xs={2}>
+            <span
+              className="float-right font-bold text-blue-500"
+              onClick={productPage}
+            >
+              See all
+            </span>
+          </Grid>
+        </Grid>
       </div>
 
       <div className={style.cardContainer}>
@@ -283,12 +360,12 @@ const Shoppage: React.FC = () => {
         <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
         <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
         <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        <FloatingButton /> 
+        <FloatingButton />
       </div>
       <div>
         <span className="font-bold">My Post</span>
-        <div >
-        <MasonryImageList imagesList={itemData} />
+        <div>
+          <MasonryImageList imagesList={itemData} />
         </div>
       </div>
 
