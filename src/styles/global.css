@@ -9,10 +9,14 @@
   --ms-black: black;
   --ms-white: white;
   --ms-orange: #ff3d00;
+  --ms-lightBlue:#D0E7EC;
 }
 
 .msPrimaryBgColor {
   background-color: var(--ms-primary);
+}
+.mslightBlueBgColor {
+  background-color: var(--ms-lightBlue);
 }
 
 .msSecondaryBgColor {
@@ -78,7 +82,7 @@
 @media (max-width: 1200px) {
   .center {
     width: 100% !important;
-    /* padding: 10px; */
+    padding: 10px;
     padding-left: 0px;
   }
 
