@@ -19,6 +19,7 @@ import { ResellerCard } from "../../../component/reseller-card";
 import cardStyle from "../../myaccount/wishlist/style.module.css";
 import Searchs from "../../../component/search";
 import CategoryList from "../../../component/category";
+import FilterPage from "./filter";
 
 const ManageProductCard = dynamic(
   () => import("../../../component/manageProductCard"),
@@ -241,6 +242,9 @@ const Shoppage: React.FC = () => {
 
   return (
     <>
+    <Grid container  spacing={2}>
+      <Grid item xs={9}>
+
       <div className="bg-blue-100 rounded-md p-2">
         <div className="m-2">
           <Box sx={{ flexGrow: 1 }}>
@@ -255,7 +259,7 @@ const Shoppage: React.FC = () => {
                 </IconButton>
               </Grid>
               <Grid item xs={2}>
-                <Avatar className={style.avatar} src="/broken-image.jpg">
+                <Avatar className={style.avatar} src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/29_16959067555671_shopygram_image.jpeg">
                   <CameraAltIcon />
                 </Avatar>
               </Grid>
@@ -332,21 +336,21 @@ const Shoppage: React.FC = () => {
       <div>
         <CategoryList categorydata={datas} />
       </div>
-      <div className=" rounded-md p-2 h-16 m-1 bg-gray-200">
+      <div className=" rounded-md p-2 mt-2 m-1 bg-gray-200">
         <Grid container spacing={2}>
           <Grid item xs={2}>
-            <span className="font-bold">My Product</span>
+            <span className="font-bold mt-4">My Product</span>
           </Grid>
           <Grid item xs={8}>
             <Searchs
               text="Search..."
-              size="large"
+              size="small"
               className="w-full rounded-full bg-white"
             />
           </Grid>
           <Grid item xs={2}>
             <span
-              className="float-right font-bold text-blue-500"
+              className="float-right font-bold text-blue-500 mt-2"
               onClick={productPage}
             >
               See all
@@ -360,7 +364,7 @@ const Shoppage: React.FC = () => {
         <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
         <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
         <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        <FloatingButton />
+        {/* <FloatingButton /> */}
       </div>
       <div>
         <span className="font-bold">My Post</span>
@@ -420,6 +424,14 @@ const Shoppage: React.FC = () => {
         </div>
       )}
       <FloatingButton /> */}
+      </Grid>
+      <Grid item xs={3}>
+        <FilterPage />
+      </Grid>
+
+
+    </Grid>
+      
     </>
   );
 };
