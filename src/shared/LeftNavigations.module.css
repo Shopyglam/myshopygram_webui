@@ -3,6 +3,7 @@
       display: none;
     }
   }
+
   .followButton{
     height: 30px;
     width: 30px;
@@ -12,9 +13,12 @@
     display: inline-flex;
   }
   .userProfileCard{
-    background-color: #D0E7EC;
-    border-radius: 15px;
-    margin:5px 0px;
+    background-color: #EAEAEA;
+    border-radius: 12px;
+    margin:5px 0px 10px 0px;
+    height: 240px;
+    width: 180px;
+    box-shadow: 4px 4px 4px 0px rgba(0, 0, 0, 0.25);
   }
 
   .scrollContainer {
@@ -29,12 +33,22 @@
     margin-right: 10px; /* Add some space between items */
   }
   .user_profile{
-    width: 50px;
-    height: 50px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
     text-align: center;
     align-items: center;
     margin: 0px auto;
+    position: relative;
+    top: 10px;
+    bottom: 10px;
+  }
+  .card_list{
+    background-color: #EAEAEA;
+    border-radius: 12px;
+    padding: 2px;
+    margin-top:10px;
+    width: 180px;
   }
   
   
