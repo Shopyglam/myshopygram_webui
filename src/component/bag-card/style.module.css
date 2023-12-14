@@ -1,0 +1,30 @@
+.orderImage {
+  border-radius: 10px;
+  max-height: 100%;
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 1/1.5;
+}
+
+.imgBox {
+  max-height: 100%;
+  object-fit: cover !important;
+  aspect-ratio: 1/1.5 !important;
+}
+
+.subEvents {
+  padding: 10px;
+  text-align: center;
+  border-top: 2px solid #c6c6c6;
+}
+
+.iconLayout {
+  font-size: fs-14;
+  color: msGrayColor;
+}
+.card_footer {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}

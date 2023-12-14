@@ -39,7 +39,15 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       paddingRight: '100px', 
       paddingLeft: '25px', 
     };
-  } else {
+  } 
+  else if (currentPath ==='/login') {
+    centerStyles = {
+      width: '75%', 
+      margin: 'auto',
+      paddingLeft: '0px', 
+    };
+  }
+  else {
     centerStyles = {
       width: '75%',
       margin: 'auto',
