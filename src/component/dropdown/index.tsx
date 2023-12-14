@@ -21,7 +21,7 @@ export default function Dropdowns({
   options = ["ABCD", "1234", "A1B2C3"],
   onOptionChange,
   labelId = "demo-simple-select-label",
-  size = "medium",
+  size = "small",
   className = "",
   label = "Dropdown",
   selectedOption,
