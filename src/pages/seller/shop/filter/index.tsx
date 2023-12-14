@@ -1,7 +1,7 @@
 import Dropdown from "../../../../component/dropdown";
 import { MSButton } from "../../../../component/button";
 
-export default function Filter() {
+export default function FilterPage() {
 
   const applyFilter=()=>{
     console.log("clicked");
@@ -10,8 +10,8 @@ export default function Filter() {
 
   return (
     <>
-      <div className="bg-gray-200  ">
-        <h3 className="font-bold mt-4 mb-2">Product Filter</h3>
+      <div className="bg-gray-200 mt-2 ">
+        <h3 className="font-bold m-2">Product Filter</h3>
         <div className="p-2">
           <Dropdown className="mb-3 bg-white " options = {["mens", "women", "kids"]} labelName="Category" />
           <Dropdown className="mb-3 bg-white"  options = {["HnM", "ZARA", "Fendi"]} labelName="Brand" />
