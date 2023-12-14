@@ -22,6 +22,9 @@
 .msSecondaryBgColor {
   background-color: var(--ms-secondary);
 }
+.msSecondaryTextColor {
+ color: var(--ms-secondary);
+}
 
 .msSecondaryColor {
   color: var(--ms-secondary);
@@ -51,6 +54,9 @@
   background-color: var(--ms-orange);
 }
 
+.fs-11 {
+  font-size: 11px;
+}
 .fs-12 {
   font-size: 12px;
 }

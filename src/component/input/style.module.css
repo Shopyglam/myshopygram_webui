@@ -2,6 +2,10 @@
     border-radius: 50px !important;
     height: 50px !important;
   }
+  .searchTextField{
+    border-radius: 50px !important;
+    height: 35px !important;
+  }
 
   .errorBorder {
     border: 1px;
@@ -10,5 +14,4 @@
   .avatar{
     margin: 15px auto;
     width: 100px;
-    height: 100px;
   }

@@ -158,33 +158,6 @@ let datas=[
   },
 
 ]
-
-// let storydata = [
-//   {
-//     sellerImageUrl:
-//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-//     sellerName: "Name1",
-//     count: 1,
-//   },
-//   {
-//     sellerImageUrl:
-//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-//     sellerName: "Name2",
-//     count: 2,
-//   },
-//   {
-//     sellerImageUrl:
-//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-//     sellerName: "Name3",
-//     count: 3,
-//   },
-//   {
-//     sellerImageUrl:
-//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-//     sellerName: "Name4",
-//     count: 4,
-//   },
-// ];
 const Home2: React.FC = () => {
   const postTypesList = ["Following", "Trending", "For You"];
   const [postType, setPostType] = useState("Trending");
@@ -202,7 +175,7 @@ const Home2: React.FC = () => {
   return (
     <>
      <div
-        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} rounded-md p-2 bg-blue-100`}
+        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} rounded-md p-2 bg-blue-100 mt-2`}
       >
         <Grid container spacing={2}>
           <Grid item xs={2}>
@@ -212,7 +185,7 @@ const Home2: React.FC = () => {
             <Searchs
               text="Search..."
               size="large"
-              className="w-full rounded-full bg-white"
+              className="w-full rounded-full bg-white mt-2"
             />
           </Grid>
         </Grid>
@@ -221,7 +194,7 @@ const Home2: React.FC = () => {
       <CategoryList categorydata={datas}  />
     <Grid container spacing={2} >
     {postTypesList.map((type) => (
-      <Grid item xs={4} key={type}>
+      <Grid item xs={2} key={type}>
         <MSButton
          className={`${postType === type ? styles.active : styles.inactive} msBlackColor`}
           color="msSecondaryBgColor"

@@ -38,7 +38,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   useEffect(() => {
     setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
-  const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 3) : 3;
+  const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 4) : 4;
   let datad=[
    { 
     name:'Hide Post',

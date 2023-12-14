@@ -5,15 +5,11 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
-  Typography,
 } from "@mui/material";
 import styles from "../shared/LeftNavigations.module.css";
 import { useRouter } from "next/navigation";
-import Card from "@material-ui/core/Card";
-import Avatar from "@material-ui/core/Avatar";
 import appStore from "../public/icons/Googal play.png";
 import appleStore from "../public/icons/apple.png";
-import { feedSettingPage } from "../core/navigationConstants";
 
 import Grid from "@material-ui/core/Grid";
 
@@ -61,18 +57,18 @@ export default function LeftNavigation(prop: LeftNavigationData) {
         variant="permanent"
         anchor="left"
       >
-        <Grid>
+        <Grid style={{ marginLeft: "25px" }}>
           <Grid xs={4}>
             <div className={`${styles.userProfileCard}`}>
-              <div className="mx-auto text-center mt-2">
+              <div className="mx-auto text-center mt-2 text-slate-400">
                 <img
                   src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812634956_shopygram_image.webp"
                   alt=""
                   className={`${styles.user_profile}`}
                 />
                 <h5 className="mt-4 font-bold">abdul hashim</h5>
-                <p className="pt-1">abdul@gmail.com</p>
-                <p className="pt-1">7028695046</p>
+                <p className="pt-1 fs-14">abdul@gmail.com</p>
+                <p className="pt-1 fs-14">7028695046</p>
               </div>
               <Grid container className="text-center mt-2">
                 <Grid xs className="cursor-pointer">
@@ -92,7 +88,7 @@ export default function LeftNavigation(prop: LeftNavigationData) {
             <List className={styles.card_list}>
               {prop?.tabData?.map((tab: TabData) => (
                 <ListItem
-                  className="pb-3"
+                  className="py-3"
                   key={tab.value}
                   button
                   selected={value === tab.value}

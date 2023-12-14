@@ -34,9 +34,9 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   let centerStyles;
   if (currentPath === '/home') {
     centerStyles = {
-      width: '70%', 
+      width: '65%', 
       margin: 'auto',
-      paddingRight: '100px', 
+      paddingRight: '125px', 
       paddingLeft: '25px', 
     };
   } 
