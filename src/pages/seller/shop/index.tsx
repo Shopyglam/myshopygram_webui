@@ -29,49 +29,50 @@ const Shoppage: React.FC = () => {
   let datas = [
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       ],
       sellerName: "collection1",
       count: 1,
     },
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp"],
       sellerName: "collection2",
       count: 2,
     },
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp"],
       sellerName: "collection3",
       count: 3,
     },
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp"],
       sellerName: "Legging",
       count: 4,
     },
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp"],
       sellerName: "Maternity",
       count: 5,
     },
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp"],
       sellerName: "Sarees",
       count: 6,
     },
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp"],
       sellerName: "Winter Wear",
       count: 7,
     },
     {
       sellerImageUrl:
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+       [ "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp"],
       sellerName: "Anarkali set",
       count: 8,
     },
