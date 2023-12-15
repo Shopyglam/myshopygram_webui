@@ -8,7 +8,7 @@ interface DynamicCardProps {
   text?: string;
   onChange?: () => void;
   color?: "inherit" | "primary" | "secondary";
-  size?: "small" | "medium" | "large";
+  size?: "small" | "medium" | "large"|"xs";
   className?: string;
   position?: "start" | 'end';
 }

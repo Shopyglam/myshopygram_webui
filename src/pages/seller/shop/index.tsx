@@ -10,16 +10,15 @@ import { Box, Button, DialogProps, Grid, IconButton } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { MSButton } from "../../../component/button";
 import dynamic from "next/dynamic";
-import { WishlistCard } from "../../../component/wishlist-card";
 import styles from "../../home.module.css";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { DynamicFabButton } from "../../../component/fabButton";
-import { ScrollDialogg } from "../../../component/group-dialog";
 import { ResellerCard } from "../../../component/reseller-card";
 import cardStyle from "../../myaccount/wishlist/style.module.css";
 import Searchs from "../../../component/search";
 import CategoryList from "../../../component/category";
 import FilterPage from "./filter";
+import CollectionList from "../../../component/collection";
 
 const ManageProductCard = dynamic(
   () => import("../../../component/manageProductCard"),
@@ -193,12 +192,6 @@ const Shoppage: React.FC = () => {
     console.log("clicked");
   };
 
-  const postTypesList = ["Product", "Post"];
-  const [postType, setPostType] = useState("Product");
-
-  const handlePostTypeChange = (newValue: string) => {
-    setPostType(newValue);
-  };
   const [buttonType, setButtonType] = useState("Follow");
 
   const handleButtonTypeChange = () => {
@@ -242,138 +235,157 @@ const Shoppage: React.FC = () => {
 
   return (
     <>
-    <Grid container  spacing={2}>
-      <Grid item xs={9}>
+      <Grid container spacing={2}>
+        <Grid item xs={9}>
+          <div className="bg-blue-100 p-1 mt-1">
+            <div >
+              <Box sx={{ flexGrow: 1 }}>
+                <Grid container spacing={2}>
+                  <Grid item xs={0.5}>
+                    <IconButton
+                      className={style.backbutton}
+                      color="inherit"
+                      onClick={goBack}
+                    >
+                      <ChevronLeftIcon />
+                    </IconButton>
+                  </Grid>
+                  <Grid item xs={2}>
+                    <Avatar
+                      className={style.avatar}
+                      src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/29_16959067555671_shopygram_image.jpeg"
+                    >
+                      <CameraAltIcon />
+                    </Avatar>
+                  </Grid>
 
-      <div className="bg-blue-100 rounded-md p-2">
-        <div className="m-2">
-          <Box sx={{ flexGrow: 1 }}>
-            <Grid container spacing={2}>
-              <Grid item xs={0.5}>
-                <IconButton
-                  className={style.backbutton}
-                  color="inherit"
-                  onClick={goBack}
-                >
-                  <ChevronLeftIcon />
-                </IconButton>
-              </Grid>
-              <Grid item xs={2}>
-                <Avatar className={style.avatar} src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/29_16959067555671_shopygram_image.jpeg">
-                  <CameraAltIcon />
-                </Avatar>
+                  <Grid item xs={3.5} className="m-4">
+                    <Grid>
+                      <strong className="m-auto">{"Muzammil Darbar"}</strong>
+                    </Grid>
+                    <Grid>
+                      <strong>@</strong>Khuzaima_Darbar
+                    </Grid>
+                  </Grid>
+                  <Grid item xs={3} className="m-4">
+                    <MSButton
+                      className={
+                        buttonType === "Follow"
+                          ? styles.active
+                          : styles.inactive
+                      }
+                      color="msSecondaryBgColor"
+                      text={buttonType}
+                      onClick={handleButtonTypeChange}
+                    />
+                  </Grid>
+                </Grid>
+              </Box>
+              <Grid container spacing={1}>
+                <Grid item xs={6.5}>
+                  <p className="text-sm">
+                    Fashionshop is a jeans manufacturer based in Mumbai allowing
+                    distribution chennel in pan india
+                  </p>
+                </Grid>
+                <Grid item xs={5.5}>
+                  <div >
+                    <Grid container>
+                      <Grid item xs={4} onClick={gotToProductList}>
+                        {"105"} <br />
+                        <strong>Products</strong>
+                      </Grid>
+                      <Grid item xs={3} onClick={gotToPostList}>
+                        {"102"} <br />
+                        <strong>Post</strong>
+                      </Grid>
+                      <Grid item xs={3} onClick={gotToFollowers}>
+                        {"98"} <br />
+                        <strong>Followers</strong>
+                      </Grid>
+                    </Grid>
+                  </div>
+                </Grid>
               </Grid>
 
-              <Grid item xs={4.5} className="m-4">
-                <Grid>
-                  <strong className="m-auto">{"Muzammil Darbar"}</strong>
-                </Grid>
-                <Grid>
-                  <strong>@</strong>Khuzaima_Darbar
-                </Grid>
-              </Grid>
-              <Grid item xs={2} className="m-4">
-                <MSButton
-                  className={
-                    buttonType === "Follow" ? styles.active : styles.inactive
-                  }
-                  color="msSecondaryBgColor"
-                  text={buttonType}
-                  onClick={handleButtonTypeChange}
-                />
-              </Grid>
-            </Grid>
-          </Box>
-          <Grid container spacing={2}>
-            <Grid item xs={6}>
-            <span>
-            Fashionshop is a jeans manufacturer based in Mumbai allowing
-            distribution chennel in pan india
-          </span>
-            </Grid>
-            <Grid item xs={6}>
-            <div className={style.mediaq}>
-            <Grid container>
-              <Grid item xs={4} onClick={gotToProductList}>
-                {"105"} <br />
-                <strong>Products</strong>
-              </Grid>
-              <Grid item xs={4} onClick={gotToPostList}>
-                {"102"} <br />
-                <strong>Post</strong>
-              </Grid>
-              <Grid item xs={2} onClick={gotToFollowers}>
-                {"98"} <br />
-                <strong>Followers</strong>
-              </Grid>
-            </Grid>
+              <p className="text-sm">
+                Followed by: <strong>@Adidas</strong> and <strong>4 more</strong>
+              </p>
+            </div>
           </div>
-            </Grid>
-          </Grid>
-        
 
-      
-          <br />
-          <span>
-            Followed by: <strong>@Adidas</strong> and 4 more
-          </span>
-        </div>
-        <br />
-        <div>
+            {/* <div>
           <Stack direction="row" spacing={1}>
-            {/* <Button onClick={handleClickOpen('paper')}> */}
             <Chip
               label="+ New Group"
               variant="outlined"
               onDelete={handleDelete}
             />
             <ScrollDialogg buttonLabel="+ New Group" />
-            {/* </Button> */}
           </Stack>
-        </div>
-        <br />
-      </div>
-      <div>
-        <CategoryList categorydata={datas} />
-      </div>
-      <div className=" rounded-md p-2 mt-2 m-1 bg-gray-200">
-        <Grid container spacing={2}>
-          <Grid item xs={2}>
-            <span className="font-bold mt-4">My Product</span>
-          </Grid>
-          <Grid item xs={8}>
-            <Searchs
-              text="Search..."
-              size="small"
-              className="w-full rounded-full bg-white"
-            />
-          </Grid>
-          <Grid item xs={2}>
-            <span
-              className="float-right font-bold text-blue-500 mt-2"
-              onClick={productPage}
-            >
-              See all
-            </span>
-          </Grid>
-        </Grid>
-      </div>
+        </div> */}
+          <div>
+            <CollectionList collectiondata={datas} />
+          </div>
+          <div className="  p-1 m-1  bg-gray-200">
+            <Grid container spacing={2}>
+              <Grid item xs={2}>
+                <p className="font-bold mt-2">My Product</p>
+              </Grid>
+              <Grid item xs={8.5}>
+                <Searchs
+                  text="Search..."
+                  size="xs"
+                  className="w-full rounded-full bg-white "
+                />
+              </Grid>
+              <Grid item xs={1.5}>
+                <p
+                  className="float-right font-bold text-blue-500 mt-2"
+                  onClick={productPage}
+                >
+                  See all
+                </p>
+              </Grid>
+            </Grid>
+          </div>
 
-      <div className={style.cardContainer}>
-        <ResellerCard />
-        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        {/* <FloatingButton /> */}
-      </div>
-      <div>
-        <span className="font-bold">My Post</span>
-        <div>
-          <MasonryImageList imagesList={itemData} />
-        </div>
-      </div>
+          <div className={style.cardContainer}>
+            <ResellerCard isProductHandle="Add " postButton="Post" />
+            <ResellerCard isProductHandle="Add " postButton="Post" />
+            <ResellerCard isProductHandle="Add" postButton="Post" />
+            <ResellerCard isProductHandle="Add" postButton="Post" />
+            {/* <FloatingButton /> */}
+          </div>
+          <div>
+          <div className="  p-1 mt-2  bg-gray-200">
+            <Grid container spacing={2}>
+              <Grid item xs={2}>
+                <p className="font-bold mt-2">My Post</p>
+              </Grid>
+              <Grid item xs={8.5}>
+                <Searchs
+                  text="Search..."
+                  size="xs"
+                  className="w-full rounded-full bg-white "
+                />
+              </Grid>
+              <Grid item xs={1.5}>
+                <p
+                  className="float-right font-bold text-blue-500 mt-2"
+                  onClick={productPage}
+                >
+                  See all
+                </p>
+              </Grid>
+            </Grid>
+          </div>
+            <div>
+              <MasonryImageList imagesList={itemData} />
+            </div>
+          </div>
 
-      {/* <div className="w-full">
+          {/* <div className="w-full">
         <Grid container spacing={1}>
           {postTypesList.map((type) => (
             <Grid item xs={6} key={type}>
@@ -387,9 +399,9 @@ const Shoppage: React.FC = () => {
           ))}
         </Grid>
       </div> */}
-      <br />
+          <br />
 
-      {/* {postType === "Product" && (
+          {/* {postType === "Product" && (
         <div className={style.cardContainer}>
           <ResellerCard />
           <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
@@ -424,14 +436,11 @@ const Shoppage: React.FC = () => {
         </div>
       )}
       <FloatingButton /> */}
+        </Grid>
+        <Grid item xs={3}>
+          <FilterPage />
+        </Grid>
       </Grid>
-      <Grid item xs={3}>
-        <FilterPage />
-      </Grid>
-
-
-    </Grid>
-      
     </>
   );
 };
