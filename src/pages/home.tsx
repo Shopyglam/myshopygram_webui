@@ -192,7 +192,7 @@ const Home2: React.FC = () => {
       </div>
      
       <CategoryList categorydata={datas}  />
-    <Grid container spacing={2} >
+    <Grid container spacing={2} className="mb-2">
     {postTypesList.map((type) => (
       <Grid item xs={2} key={type}>
         <MSButton

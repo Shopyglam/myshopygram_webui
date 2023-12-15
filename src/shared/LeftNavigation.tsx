@@ -51,9 +51,9 @@ export default function LeftNavigation(prop: LeftNavigationData) {
     });
   };
   return (
-    <div className="overflow-visible!important">
+    <div >
       <Drawer
-        className={`${styles.mobileDrawer} overflow-visible!important`}
+        className={`${styles.mobileDrawer} css-bzv0vy-MuiPaper-root-MuiDrawer-paper`}
         variant="permanent"
         anchor="left"
       >
@@ -66,7 +66,7 @@ export default function LeftNavigation(prop: LeftNavigationData) {
                   alt=""
                   className={`${styles.user_profile}`}
                 />
-                <h5 className="mt-4 font-bold">abdul hashim</h5>
+                <h5 className="mt-4 font-bold fs-20">abdul hashim</h5>
                 <p className="pt-1 fs-14">abdul@gmail.com</p>
                 <p className="pt-1 fs-14">7028695046</p>
               </div>

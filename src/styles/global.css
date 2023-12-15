@@ -76,6 +76,9 @@
 .fs-16 {
   font-size: 16px;
 }
+.fs-20 {
+  font-size: 20px;
+}
 
 .fs-32 {
   font-size: 32px;
@@ -110,4 +113,8 @@
 
 .iconColor {
   color: black;
+}
+
+.css-bzv0vy-MuiPaper-root-MuiDrawer-paper{
+  position: relative;
 }

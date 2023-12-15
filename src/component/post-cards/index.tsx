@@ -65,23 +65,22 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
           <div className='p-0'>
           {currentPath!='/search-explore'?  
             <Card className={`${styles.profileCard} shadow-none`} >
-              <CardHeader
-                className={styles.profileCard}
-                avatar={
-                  <Avatar className={`${styles.avt_profile}`}>
-                    <img src={`${item?.img[0]}`} alt="profile" />
-                  </Avatar>
-                }
-                action={
-                  <IconButton aria-label="settings" className='mr-0'>
+              <div className={styles.profileCard}>
+                  {/* <Avatar > */}
+                  {/* </Avatar> */}
+                    <div>
+                      
+                    </div>
+                    <img src={`${item?.img[0]}`} alt="profile" className={`${styles.avt_profile} inline-flex rounded-full`} />
+                  <span className='ml-3 fs-14'>abdul</span>
+                  <IconButton aria-label="settings" className='mr-0 float-right p-0'>
                     <BottomDrawer 
                      buttonName={<MoreVertOutlinedIcon />} 
                      tabsAndPathData={datad}
                      showIcon={false}
                      />
                   </IconButton>
-                }
-              />
+             </div>
             </Card>
             :''} 
           </div>
