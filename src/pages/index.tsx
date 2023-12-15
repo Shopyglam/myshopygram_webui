@@ -52,9 +52,10 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   }
   else {
     centerStyles = {
-      width: '75%',
-      margin: 'auto',
-      paddingLeft: '180px',
+      width: '80%',
+      // margin: 'auto',
+      paddingLeft: '50px', 
+      paddingRight: '50px',
     };
   }
   const tabData = [

@@ -88,18 +88,19 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
             {item?.img?.map((y: string) => (
               <SwiperSlide >
                 <img
-                  style={{ borderRadius: '12px' }}
+                  style={{ borderRadius: '12px'}}
                   srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
                   src={`${y}?w=248&fit=crop&auto=format`}
                   alt={item.title}
                   loading="lazy"
+                  
                 />
                 <FavoriteBorderOutlinedIcon className='position-absolute bottom-4 right-4 text-white text-3xl'/>
               </SwiperSlide>
             ))}
           </Swiper>
           {currentPath!='/search-explore'?
-          <p>
+          <p className='fs-11 mt-2 ml-2'>
             {item.title}
           </p>:''}
         </ImageListItem>
