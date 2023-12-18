@@ -1,15 +1,16 @@
+import * as React from 'react';
 import styles from './style.module.css'
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import { styled } from '@mui/system';
-import StarBorderOutlinedIcon from '@mui/icons-material/StarBorderOutlined';
 import ThumbUpOutlinedIcon from '@mui/icons-material/ThumbUpOutlined';
 import ThumbDownOffAltOutlinedIcon from '@mui/icons-material/ThumbDownOffAltOutlined';
 import avatarIcon from '../../public/icons/favicon.png'
+import Rating from '@mui/material/Rating';
 
 interface DynamicProps {
     rating?: string;
+    starRating?: number;
     verifyRating?: string;
     userImg?: string;
     userName?: string;
@@ -17,13 +18,12 @@ interface DynamicProps {
     commentData?: string;
     onClick?: () => void;
 }
-const ColoredStarIcon = styled(StarBorderOutlinedIcon)({
-    color: '#ffcc00',
-});
+
 const productPost = () => { };
 export const RatingAndReview: React.FC<DynamicProps> = (
     {
         rating = '4.5',
+        starRating = 3,
         verifyRating = '1000',
         userImg = 'avatarIcon',
         userName = 'Shopygram',
@@ -31,6 +31,7 @@ export const RatingAndReview: React.FC<DynamicProps> = (
         commentData = '06/12/23',
         onClick = () => { },
     }) => {
+
     return (
         <>
             <div>
@@ -74,11 +75,17 @@ export const RatingAndReview: React.FC<DynamicProps> = (
                             </Grid>
                             <Grid item xs={8}>
                                 <strong className='fs-12'>{comment}</strong>
-                                <br />
-                                <span><ColoredStarIcon className='fs-18' /></span>
-                                <span><ColoredStarIcon className='fs-18' /></span>
-                                <span><ColoredStarIcon className='fs-18' /></span>
-                                <br />
+                                <Box
+                                    sx={{ '& > legend': { mt: 2 }, }}
+                                >
+                                    <Rating 
+                                        name="read-only" 
+                                        value={starRating} 
+                                        readOnly 
+                                        size="small" 
+                                        sx={{ color: '#385f69' }} 
+                                    />
+                                </Box>
                                 <span><ThumbUpOutlinedIcon className='fs-18' /></span>
                                 <span className='ml-3'><ThumbDownOffAltOutlinedIcon className='fs-18' /></span>
                             </Grid>
