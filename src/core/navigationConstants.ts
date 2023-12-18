@@ -5,6 +5,7 @@ import {
     SUPPORT, RETURN_REFUND_POLICY, SHIPPING_AND_DELIVERY,
 } from './routes'
 import { NavigateTabData, SettingTabs } from './interface/navigation'
+import { FooterTabs } from './interface/footer'
 
 // Seller Page
 
@@ -73,3 +74,19 @@ export const feedSettingPage: SettingTabs[] = [
     { id: '6', name: 'Shipping-and-delivery' },
     { id: '7', name: 'Log-out' },
 ];
+
+// Footer Page
+
+export const learnMore: FooterTabs[] = [
+    { id: 1, title: 'About Us' },
+    { id: 2, title: 'Become a seller' },
+    { id: 3, title: 'Help Center' },
+    { id: 4, title: 'Contact Us' },
+    { id: 5, title: 'FAQ' },
+]
+export const legal: FooterTabs[] = [
+    { id: 1, title: 'Terms of Condition' },
+    { id: 2, title: 'Privacy Policy' },
+    { id: 3, title: 'Shipping & Delivery' },
+    { id: 4, title: 'Returns & Refund Policy' },
+]

@@ -57,10 +57,10 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   ]
   return (
     <>
-    <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
+      <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
 
-      {imagesList.map((item: imagesListdata) => (
-        <ImageListItem key={item?.id} >
+        {imagesList.map((item: imagesListdata) => (
+          <ImageListItem key={item.id} >
 
           <div className='p-0'>
           {currentPath!='/search-explore'?  
