@@ -55,6 +55,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
    id:'4'
   }
   ]
+
   return (
     <>
     <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
@@ -64,24 +65,19 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
 
           <div className='p-0'>
           {currentPath!='/search-explore'?  
-            <Card className={`${styles.profileCard} shadow-none`} >
-              <div className={styles.profileCard}>
-                  {/* <Avatar > */}
-                  {/* </Avatar> */}
-                    <div>
-                      
-                    </div>
-                    <img src={`${item?.img[0]}`} alt="profile" className={`${styles.avt_profile} inline-flex rounded-full`} />
-                  <span className='ml-3 fs-14'>abdul</span>
-                  <IconButton aria-label="settings" className='mr-0 float-right p-0'>
-                    <BottomDrawer 
-                     buttonName={<MoreVertOutlinedIcon />} 
-                     tabsAndPathData={datad}
-                     showIcon={false}
-                     />
-                  </IconButton>
+             <Card className={`${styles.profileCard} shadow-none`} >
+             <div className={`${styles.profileCard} flex items-center`}>
+               <img src={`${item?.img[0]}`} alt="profile" className={`${styles.avt_profile} inline-flex rounded-full`} />
+               <span className='ml-3 fs-14 oneLine'>abdul</span>
+               <IconButton aria-label="settings" className='mr-0 float-right p-0'>
+                 <BottomDrawer 
+                   buttonName={<MoreVertOutlinedIcon />} 
+                   tabsAndPathData={datad}
+                   showIcon={false}
+                 />
+               </IconButton>
              </div>
-            </Card>
+           </Card>
             :''} 
           </div>
           <Swiper className='z-0'>
@@ -100,7 +96,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
             ))}
           </Swiper>
           {currentPath!='/search-explore'?
-          <p className='fs-11 mt-2 ml-2'>
+          <p className={`fs-11 mt-2 ml-2 pr-3 oneLine`}>
             {item.title}
           </p>:''}
         </ImageListItem>

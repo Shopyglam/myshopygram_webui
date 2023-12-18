@@ -66,9 +66,9 @@ export default function LeftNavigation(prop: LeftNavigationData) {
                   alt=""
                   className={`${styles.user_profile}`}
                 />
-                <h5 className="mt-4 font-bold fs-20">abdul hashim</h5>
-                <p className="pt-1 fs-14">abdul@gmail.com</p>
-                <p className="pt-1 fs-14">7028695046</p>
+                <h5 className="mt-4 font-bold fs-20 oneLine">abdul hashim</h5>
+                <p className="pt-1 fs-14 oneLine">abdul@gmail.com</p>
+                <p className="pt-1 fs-14 oneLine">7028695046</p>
               </div>
               <Grid container className="text-center mt-2">
                 <Grid xs className="cursor-pointer">
@@ -103,6 +103,7 @@ export default function LeftNavigation(prop: LeftNavigationData) {
                       }
                       alt=""
                       width="25px"
+                      style={{height:'25px'}}
                     />
                     {/* {value === tab.value ? tab.selectedIcon : tab.unselectedIcon} */}
                   </ListItemIcon>
@@ -126,6 +127,7 @@ export default function LeftNavigation(prop: LeftNavigationData) {
                       }
                       alt=""
                       width="25px"
+                      style={{height:'25px'}}
                     />
                   </ListItemIcon>
                   <ListItemText primary={tab.value} />
