@@ -257,8 +257,7 @@ function ResponsiveAppBar() {
                     </ImageList>
                 ))}
             </div>
-            <hr />
-            <div className='mt-3 px-9'>
+            <div>
                 <FooterPage />
             </div>
         </div>

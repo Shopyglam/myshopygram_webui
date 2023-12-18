@@ -1,4 +1,5 @@
 import React from 'react';
+import  styles  from './style.module.css'
 
 interface SizeCircleProps {
     size: string;
@@ -7,13 +8,12 @@ interface SizeCircleProps {
 const SizePicker: React.FC<SizeCircleProps> = ({ size }) => (
     <div
         style={{
-            width: '24px',
-            height: '24px',
             display: 'inline-block',
             marginRight: '15px',
         }}
     >
-        <p className='text-center leading-6 m-0 bg-gray-300 fs-12 font-medium'>
+        <p 
+        className={`text-center  m-0 bg-gray-300 fs-12 font-medium border-r rounded-full w-8 h-8 ${styles.sizeAlign}`}>
             {size}
         </p>
     </div>
