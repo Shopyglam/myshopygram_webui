@@ -11,7 +11,7 @@ interface ShareData {
   linkMetaDesc?: string;
 }
 export default function Share({
-  shareButtons = {},
+  shareButtons=<button>Share this product</button>,
   path = "",
   textToShare = "Check out this awesome content!",
   linkTitle = "Awesome Content",

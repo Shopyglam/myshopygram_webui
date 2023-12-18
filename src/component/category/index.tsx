@@ -24,7 +24,7 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata }) => {
   return (
     <div className={Styles.storyList}>
         <>
-          <p className="ion-margin-start userNames">Categories</p>
+          {/* <p className="ion-margin-start userNames">Categories</p> */}
           <div className={Styles.scrollhorizontal}>
       {categorydata.map((itemdata, index) => (
         <div
@@ -51,7 +51,7 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata }) => {
               )}
             </div>
           </div>
-          <div className={Styles.itemLabel}>{itemdata.sellerName}</div>
+          <div className={`${Styles.itemLabel} fs-14`}>{itemdata.sellerName}</div>
           {hoveredIndex === index && (
             <div className={Styles.categoryList}>
               {/*  example: */}
