@@ -38,7 +38,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       // margin: 'auto',
       // paddingRight: '100px', 
       // paddingLeft: '26px', 
-      width: '80%',
+      width: '81%',
       margin: 'auto',
       paddingRight: '295px',
     };

@@ -37,6 +37,9 @@
 .msGrayColor {
   color: #666666;
 }
+.lightGray{
+  color: #7A7A7A;
+}
 
 .msCardBgColor {
   background-color: #FFFCFC;
@@ -115,6 +118,7 @@
 
 .css-11b3ww9-MuiPaper-root-MuiAppBar-root {
   position: relative !important;
+  border: none;
 }
 
 .iconColor {
@@ -123,4 +127,5 @@
 
 .css-bzv0vy-MuiPaper-root-MuiDrawer-paper{
   position: relative;
+  border: none;
 }
