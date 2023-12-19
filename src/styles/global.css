@@ -22,6 +22,9 @@
 .msSecondaryBgColor {
   background-color: var(--ms-secondary);
 }
+.msSecondaryTextColor {
+ color: var(--ms-secondary);
+}
 
 .msSecondaryColor {
   color: var(--ms-secondary);
@@ -51,6 +54,9 @@
   background-color: var(--ms-orange);
 }
 
+.fs-11 {
+  font-size: 11px;
+}
 .fs-12 {
   font-size: 12px;
 }
@@ -69,6 +75,15 @@
 
 .fs-16 {
   font-size: 16px;
+}
+.fs-20 {
+  font-size: 20px;
+}
+.fs-18 {
+  font-size: 18px;
+}
+.fs-24 {
+  font-size: 24px;
 }
 
 .fs-32 {
@@ -104,4 +119,8 @@
 
 .iconColor {
   color: black;
+}
+
+.css-bzv0vy-MuiPaper-root-MuiDrawer-paper{
+  position: relative;
 }

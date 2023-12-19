@@ -1,11 +1,11 @@
 .profileCard{
-    padding: 5px 0px 0px 0px;
+    /* padding: 5px 0px 0px 0px; */
     box-shadow: none;
     margin: 2px !important;
 }
 
 .avt_profile{
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
     margin: 0px;
 }

@@ -34,10 +34,13 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   let centerStyles;
   if (currentPath === '/home') {
     centerStyles = {
-      width: '70%', 
+      // width: '65%', 
+      // margin: 'auto',
+      // paddingRight: '100px', 
+      // paddingLeft: '26px', 
+      width: '80%',
       margin: 'auto',
-      paddingRight: '100px', 
-      paddingLeft: '25px', 
+      paddingRight: '295px',
     };
   } 
   else if (currentPath ==='/login') {
@@ -49,9 +52,10 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
   }
   else {
     centerStyles = {
-      width: '75%',
-      margin: 'auto',
-      paddingLeft: '180px',
+      width: '80%',
+      // margin: 'auto',
+      paddingLeft: '50px', 
+      paddingRight: '50px',
     };
   }
   const tabData = [
@@ -108,7 +112,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
     }
   ]
   return (
-    <>
+    <div style={{ height: '100vh', overflow: 'auto' }}>
       {currentPath === '/home' ? <Header headerData={headerData} logo={MSLOGO} /> : ''}
       <div className='flex'>
         <div>
@@ -122,9 +126,8 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
         </div>
       </div>
       <ButtomBar iconSize='fs-32 iconColor' tabButton={styles.tabButton} tabData={tabData} footerMain={styles.footerMain} />
-    </>
+    </div>
   );
-
 };
 
 export default Layout;

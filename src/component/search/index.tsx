@@ -19,12 +19,12 @@ export default function Searchs ({ text = '', onChange = () => {}, position='sta
         placeholder={text}
         onChange={onChange}
         InputProps={{
-          startAdornment: (
+        endAdornment: (
             <InputAdornment position={position}>
               <SearchIcon />
             </InputAdornment>
           ),
-          className: styles.textFieldStyles
+          className: styles.searchTextField
         }}
         className={className}
       />

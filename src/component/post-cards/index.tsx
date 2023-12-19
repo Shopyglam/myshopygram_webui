@@ -38,7 +38,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   useEffect(() => {
     setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
-  const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 3) : 3;
+  const columns = viewportWidth ? (viewportWidth < 768 ? 2 : 4) : 4;
   let datad=[
    { 
     name:'Hide Post',
@@ -57,31 +57,30 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   ]
   return (
     <>
-    <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
+      <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
 
-      {imagesList.map((item: imagesListdata) => (
-        <ImageListItem key={item?.id} >
+        {imagesList.map((item: imagesListdata) => (
+          <ImageListItem key={item.id} >
 
           <div className='p-0'>
           {currentPath!='/search-explore'?  
             <Card className={`${styles.profileCard} shadow-none`} >
-              <CardHeader
-                className={styles.profileCard}
-                avatar={
-                  <Avatar className={`${styles.avt_profile}`}>
-                    <img src={`${item?.img[0]}`} alt="profile" />
-                  </Avatar>
-                }
-                action={
-                  <IconButton aria-label="settings" className='mr-0'>
+              <div className={styles.profileCard}>
+                  {/* <Avatar > */}
+                  {/* </Avatar> */}
+                    <div>
+                      
+                    </div>
+                    <img src={`${item?.img[0]}`} alt="profile" className={`${styles.avt_profile} inline-flex rounded-full`} />
+                  <span className='ml-3 fs-14'>abdul</span>
+                  <IconButton aria-label="settings" className='mr-0 float-right p-0'>
                     <BottomDrawer 
                      buttonName={<MoreVertOutlinedIcon />} 
                      tabsAndPathData={datad}
                      showIcon={false}
                      />
                   </IconButton>
-                }
-              />
+             </div>
             </Card>
             :''} 
           </div>
@@ -89,18 +88,19 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
             {item?.img?.map((y: string) => (
               <SwiperSlide >
                 <img
-                  style={{ borderRadius: '12px' }}
+                  style={{ borderRadius: '12px'}}
                   srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
                   src={`${y}?w=248&fit=crop&auto=format`}
                   alt={item.title}
                   loading="lazy"
+                  
                 />
                 <FavoriteBorderOutlinedIcon className='position-absolute bottom-4 right-4 text-white text-3xl'/>
               </SwiperSlide>
             ))}
           </Swiper>
           {currentPath!='/search-explore'?
-          <p>
+          <p className='fs-11 mt-2 ml-2'>
             {item.title}
           </p>:''}
         </ImageListItem>

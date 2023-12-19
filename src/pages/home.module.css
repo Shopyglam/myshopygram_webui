@@ -3,7 +3,7 @@
   margin: 5px;
   height: 40px;
   width: 100%;
-  background: #385f69 !important;
+  background: #D0E7EC !important;
 }
 .inactive {
   border-radius: 30px;
@@ -11,4 +11,8 @@
   height: 40px;
   width: 100%;
   background: #cdcdcd !important;
+}
+
+.feedHeader{
+  height: 70px;
 }

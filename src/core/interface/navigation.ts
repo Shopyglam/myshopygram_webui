@@ -7,4 +7,4 @@ export interface NavigateTabData {
 export interface SettingTabs {
     id: string;
     name: string;
-  }
+}

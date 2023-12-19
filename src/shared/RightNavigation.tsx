@@ -18,63 +18,76 @@ export default function RightNavigation() {
         variant="permanent"
         anchor="right"
       >
-        <div className={`m-2 ${styles.inlineFlex}`}>
-          Follow us on:
-          <div className={`pl-2 ${styles.inlineFlex}`}>
-            <img src={instagramIcon.src} width="25px" className="mx-2" alt="" />
-            <img src={facbookIcon.src} width="25px" className="mx-2" alt="" />
-            <img src={facbookIcon1.src} width="25px" className="mx-2" alt="" />
+        <div className="pl-3">
+          <div className={`m-2 ${styles.inlineFlex}`}>
+            <strong className="fs-15 ">Follow us on:</strong>
+            <div className={`pl-2 ${styles.inlineFlex}`}>
+              <img
+                src={instagramIcon.src}
+                width="25px"
+                className="mx-1"
+                alt=""
+              />
+              <img src={facbookIcon.src} width="25px" className="mx-1" alt="" />
+              <img
+                src={facbookIcon1.src}
+                width="25px"
+                className="mx-1"
+                alt=""
+              />
+            </div>
           </div>
+          <Box>
+            <strong className="ml-2 fs-15">Trending Creaters</strong>
+            <List
+              aria-labelledby="ellipsis-list-demo"
+              sx={{ "--ListItemDecorator-size": "56px" }}
+            >
+              <ListItem>
+                <Avatar src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp" />
+                <ListItemText className="m-2">
+                  <Grid container spacing={2}>
+                    <Grid item xs={6} style={{padding:' 8px 8px 0px 8px'}}>
+                      <strong className="fs-14">Abdul</strong>{" "}
+                    </Grid>
+                    <Grid item xs={6} style={{padding:' 8px 8px 0px 8px'}}>
+                      <span>
+                        <MSButton
+                          className={`float-lg-end rounded-full ${styles.followButton} fs-14`}
+                          text="Follow"
+                          color="msSecondaryBgColor"
+                        />
+                      </span>
+                    </Grid>
+                  </Grid>
+                  <p className="fs-11"> abdulhashim85</p>
+                </ListItemText>
+              </ListItem>
+              <ListItem>
+                <Avatar src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp" />
+                <ListItemText className="m-2">
+                  <Grid container spacing={2}>
+                    <Grid item xs={6} style={{padding:' 8px 8px 0px 8px'}}>
+                      <strong className="fs-14 ">kashinat@123</strong>{" "}
+                    </Grid>
+                    <Grid item xs={6} style={{padding:' 8px 8px 0px 8px'}}>
+                      <span>
+                        <MSButton
+                          className={`float-lg-end rounded-full ${styles.followButton} fs-14`}
+                          text="Following"
+                          color="msSecondaryBgColor"
+                        />
+                      </span>
+                    </Grid>
+                  </Grid>
+                   <p className="fs-11">Khashinath</p>
+                </ListItemText>
+                
+              </ListItem>
+              <p className="mr-2 float-right msSecondaryTextColor">See all</p>
+            </List>
+          </Box>
         </div>
-
-        <Box>
-          <Typography className="ml-2">Creaters You Follow</Typography>
-          <List
-            aria-labelledby="ellipsis-list-demo"
-            sx={{ "--ListItemDecorator-size": "56px" }}
-          >
-            <ListItem>
-              <Avatar src="/static/images/avatar/1.jpg" />
-              <ListItemText className="m-2">
-                <Grid container spacing={2}>
-                  <Grid item xs={6}>
-                    <span>Abdul</span>{" "}
-                  </Grid>
-                  <Grid item xs={6}>
-                    <span>
-                      <MSButton
-                        className={`float-lg-end rounded-full ${styles.followButton}`}
-                        text="Follow"
-                        color="msSecondaryBgColor"
-                      />
-                    </span>
-                  </Grid>
-                </Grid>
-                <h5> abdulhashim85</h5>
-              </ListItemText>
-            </ListItem>
-            <ListItem>
-              <Avatar src="/static/images/avatar/2.jpg" />
-              <ListItemText className="m-2">
-                <Grid container spacing={2}>
-                  <Grid item xs={6}>
-                    <span>kashinat@123</span>{" "}
-                  </Grid>
-                  <Grid item xs={6}>
-                    <span>
-                      <MSButton
-                        className={`float-lg-end rounded-full ${styles.followButton}`}
-                        text="Follow"
-                        color="msSecondaryBgColor"
-                      />
-                    </span>
-                  </Grid>
-                </Grid>
-                <h5>Khashinath</h5>
-              </ListItemText>
-            </ListItem>
-          </List>
-        </Box>
       </Drawer>
     </div>
   );
