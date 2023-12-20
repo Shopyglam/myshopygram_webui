@@ -78,15 +78,15 @@ export const feedSettingPage: SettingTabs[] = [
 // Footer Page
 
 export const learnMore: FooterTabs[] = [
-    { id: 1, title: 'About Us' },
-    { id: 2, title: 'Become a seller' },
-    { id: 3, title: 'Help Center' },
-    { id: 4, title: 'Contact Us' },
-    { id: 5, title: 'FAQ' },
+    { id: 1, title: 'About Us',path: ABOUT_US },
+    { id: 2, title: 'Become a seller', path: '' },
+    { id: 3, title: 'Help Center', path: SUPPORT },
+    { id: 4, title: 'Contact Us',  path: CONTACT_US },
+    { id: 5, title: 'FAQ', path: FAQS },
 ]
 export const legal: FooterTabs[] = [
-    { id: 1, title: 'Terms of Condition' },
-    { id: 2, title: 'Privacy Policy' },
-    { id: 3, title: 'Shipping & Delivery' },
-    { id: 4, title: 'Returns & Refund Policy' },
+    { id: 1, title: 'Terms of Condition', path: TERMS_AND_CONDITION },
+    { id: 2, title: 'Privacy Policy', path: PRIVACY_POLICY},
+    { id: 3, title: 'Shipping & Delivery', path: SHIPPING_AND_DELIVERY },
+    { id: 4, title: 'Returns & Refund Policy', path: RETURN_REFUND_POLICY },
 ]
