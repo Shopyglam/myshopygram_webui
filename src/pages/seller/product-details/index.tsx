@@ -1,35 +1,35 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-import ColorPicker from '../../../component/color-picker';
+import { ColorPicker } from '../../../component/color-picker';
 import SizePicker from '../../../component/size-picker';
 import { MSButton } from '../../../component/button';
 import styles from './style.module.css'
 import { RatingAndReview } from '../../../component/Rating-and-review';
-import React, { useState } from 'react';
 import { IconButton } from '@mui/material';
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import { Avatar, List, ListItem, ListItemAvatar, ListItemText ,Typography } from '@mui/material';
+import { Avatar } from '@mui/material';
 import avatarIcon from '../../../public/icons/favicon.png'
 import shareIcon from '../../../public/icons/share.svg'
+import React, { useRef, useState } from 'react';
 
 const imageURLs = [
     "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
-    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
+    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971924661039_shopygram_image.webp",
+    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196852261_shopygram_image.jpg",
+    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895548877_shopygram_image.webp",
+    "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895552148_shopygram_image.webp",
 ];
 
 const ProductDetail = () => {
+  const [selectedColor, setSelectedColor] = useState<string>('');
+  const [count, setCount] = useState(0);
+  const [selectedImage, setSelectedImage] = useState(imageURLs[0]);
 
-    const [count, setCount] = useState(0);
+
+    const handleColorSelection = (color: string) => {
+        setSelectedColor(color);
+    };
+
     const handleIncrement = () => {
         setCount((prevCount) => prevCount + 1);
     };
@@ -39,28 +39,30 @@ const ProductDetail = () => {
             setCount((prevCount) => prevCount - 1);
         }
     };
+    const handleThumbnailClick = (image: string) => {
+        setSelectedImage(image);
+    };
+
     return (
         <div>
             <div className={`h-16 mslightBlueBgColor mb-2.5 pl-10 ${styles.header}`}>
                 <IconButton edge="start" color="inherit">
                     <ChevronLeftIcon className='text-3xl' />
                 </IconButton>
-                <List className='p-0'>
-                    <ListItem className='p-0'>
-                        <ListItemAvatar>
-                            <Avatar src={avatarIcon.src} />
-                        </ListItemAvatar>
-                        <ListItemText
-                            primary={<Typography  className={`fs-14 font-medium`}>{'The Fancy Label'}</Typography >}
-                            secondary={<Typography  className='fs-12'>@{'Kashi Jeure'}</Typography    >}
-                        />
-                    </ListItem>
-                </List>
+                <div className='flex'>
+                    <div className='mr-1'>
+                        <Avatar src={avatarIcon.src} />
+                    </div>
+                    <div className='m-auto'>
+                        <p className={`fs-13 font-medium`}>{'The Fancy Label'}</p>
+                        <p className='fs-12 msGrayColor leading-none'>@{'Kashi Jeure'}</p>
+                    </div>
+                </div>
                 <MSButton
                     size='small'
                     color='msSecondaryBgColor'
                     text='Following'
-                    className='ml-5 rounded-2xl px-3.5 h-7'
+                    className='ml-5 rounded-2xl px-3.5 h-7 fs-12'
                 />
                 <img
                     src={shareIcon.src}
@@ -72,28 +74,23 @@ const ProductDetail = () => {
                 <Box sx={{ flexGrow: 1 }}>
                     <Grid container spacing={2}>
                         <Grid item xs={5}>
-                            <div className='w-8/12'>
+                            <div className='w-4/5'>
                                 <img
-                                    src='https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg'
+                                    src={selectedImage}
                                     alt="Shopygram"
                                     className={styles.productImg}
                                 />
                                 <div className='mt-2'>
                                     <div className='w-1/5 flex justify-between'>
-
-                                        <img src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg"
-                                            className={styles.productSubImg}
-                                            alt="shopygram" />
-                                        <img src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg"
-                                            className={styles.productSubImg}
-                                            alt="shopygram" />
-                                        <img src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg"
-                                            className={styles.productSubImg}
-                                            alt="shopygram" />
-                                        <img src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg"
-                                            className={styles.productSubImg}
-                                            alt="shopygram" />
-
+                                        {imageURLs.map((image, index) => (
+                                            <img
+                                                key={index}
+                                                src={image}
+                                                className={styles.productSubImg}
+                                                alt={`shopygram-${index}`}
+                                                onClick={() => handleThumbnailClick(image)}
+                                            />
+                                        ))}
                                     </div>
                                 </div>
                             </div>
@@ -123,10 +120,13 @@ const ProductDetail = () => {
                                 <div>
                                     <p className='font-medium'>Color :</p>
                                     <div className='my-2'>
-                                        <ColorPicker color='Black' />
-                                        <ColorPicker color='Gold' />
-                                        <ColorPicker color='Green' />
-                                        <ColorPicker color='Gray' />
+                                        <div>
+                                            <ColorPicker color="red" onSelectColor={handleColorSelection} selectedColor={selectedColor} />
+                                            <ColorPicker color="Yellow" onSelectColor={handleColorSelection} selectedColor={selectedColor} />
+                                            <ColorPicker color="Gray" onSelectColor={handleColorSelection} selectedColor={selectedColor} />
+                                            <ColorPicker color="Black" onSelectColor={handleColorSelection} selectedColor={selectedColor} />
+                                            <ColorPicker color="green" onSelectColor={handleColorSelection} selectedColor={selectedColor} />
+                                        </div>
                                     </div>
                                 </div>
                                 <div>

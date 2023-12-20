@@ -9,7 +9,8 @@ import styles from './style.module.css';
 export const FooterPage = () => {
     return (
         <>
-            <div className={styles.footer}>
+            <hr />
+            <div className='px-9'>
                 <div className=' mt-3'>
                     <div className='flex'>
                         <div className='fs-14 leading-8'>
