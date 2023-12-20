@@ -124,3 +124,10 @@
 .css-bzv0vy-MuiPaper-root-MuiDrawer-paper{
   position: relative;
 }
+
+.oneLine {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}

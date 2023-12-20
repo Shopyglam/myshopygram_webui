@@ -58,6 +58,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
       id: '4'
     }
   ]
+
   return (
     <>
       <ImageList variant="masonry" cols={columns} gap={10} className={styles.feedCard}>
