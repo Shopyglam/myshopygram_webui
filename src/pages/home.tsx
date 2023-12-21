@@ -3,11 +3,12 @@ import StoryList from "../component/story";
 import React, { useState } from "react";
 import { MSButton } from "../component/button";
 import { Grid } from "@mui/material";
-import styles from '../pages/home.module.css';
-import CategoryList from "../component/category"
+import styles from "../pages/home.module.css";
+import CategoryList from "../component/category";
 import Searchs from "../component/search";
 import ShopygramLogo from "../public/icons/Shopygram logo (1).svg";
 import LeftNavigations from "../shared/LeftNavigations.module.css";
+import { FooterPage } from "../component/footer-page";
 
 const itemData = [
   {
@@ -108,7 +109,7 @@ const itemData = [
     id: 12,
   },
 ];
-let datas=[
+let datas = [
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
@@ -132,7 +133,8 @@ let datas=[
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Legging",
     count: 4,
-  },{
+  },
+  {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Maternity",
@@ -156,8 +158,7 @@ let datas=[
     sellerName: "Anarkali set",
     count: 8,
   },
-
-]
+];
 const Home2: React.FC = () => {
   const postTypesList = ["Following", "Trending", "For You"];
   const [postType, setPostType] = useState("Trending");
@@ -174,12 +175,12 @@ const Home2: React.FC = () => {
   };
   return (
     <>
-     <div
+      <div
         className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} rounded-md p-2 bg-blue-100 mt-2`}
       >
         <Grid container spacing={2}>
           <Grid item xs={2}>
-            <img src={ShopygramLogo.src} alt=""  className="w-full h-full"/>
+            <img src={ShopygramLogo.src} alt="" className="w-full h-full" />
           </Grid>
           <Grid item xs={10}>
             <Searchs
@@ -190,28 +191,28 @@ const Home2: React.FC = () => {
           </Grid>
         </Grid>
       </div>
-     
-      <CategoryList categorydata={datas}  />
-    <Grid container spacing={2} className="my-2">
-    {postTypesList.map((type) => (
-      <Grid item xs={2} key={type}>
-        <MSButton
-         className={`${postType === type ? styles.active : styles.inactive} msBlackColor`}
-          color="msSecondaryBgColor"
-          text={type}
-          onClick={() => handlePostTypeChange(type)}
-        />
+
+      <CategoryList categorydata={datas} />
+      <Grid container spacing={2} className="my-2 ml-2">
+        {postTypesList.map((type) => (
+          <Grid item xs={2} key={type}>
+            <MSButton
+              className={`${
+                postType === type ? styles.active : styles.inactive
+              } msBlackColor `}
+              color="msSecondaryBgColor"
+              text={type}
+              onClick={() => handlePostTypeChange(type)}
+            />
+          </Grid>
+        ))}
       </Grid>
-    ))}
-  </Grid>
-      {/* <StoryList storydata={storydata} /> */}
       <MasonryImageList imagesList={itemData} />
+      <div className="p-9">
+        <FooterPage />
+      </div>
     </>
   );
 };
 
 export default Home2;
-
-
-
-
