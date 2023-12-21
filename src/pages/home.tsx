@@ -9,6 +9,7 @@ import Searchs from "../component/search";
 import ShopygramLogo from "../public/icons/Shopygram logo (1).svg";
 import LeftNavigations from "../shared/LeftNavigations.module.css";
 import { FooterPage } from "../component/footer-page";
+import ContentHeader from "../component/content-header";
 
 const itemData = [
   {
@@ -175,23 +176,7 @@ const Home2: React.FC = () => {
   };
   return (
     <>
-      <div
-        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} rounded-md p-2 bg-blue-100 mt-2`}
-      >
-        <Grid container spacing={2}>
-          <Grid item xs={2}>
-            <img src={ShopygramLogo.src} alt="" className="w-full h-full" />
-          </Grid>
-          <Grid item xs={10}>
-            <Searchs
-              text="Search..."
-              size="large"
-              className="w-full rounded-full bg-white mt-2"
-            />
-          </Grid>
-        </Grid>
-      </div>
-
+      <ContentHeader />
       <CategoryList categorydata={datas} />
       <Grid container spacing={2} className="my-2 ml-2">
         {postTypesList.map((type) => (

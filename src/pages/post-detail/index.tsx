@@ -18,6 +18,14 @@ import commentIcon from "../../public/icons/icons comment.svg";
 import shareIcon from "../../public/icons/icons share.svg";
 import Share from "../../component/share";
 import { POST_DETAIL } from "../../core/routes";
+import ContentHeader from "../../component/content-header";
+import nitification2 from '../../public/icons/shape (3).svg'
+import nitification from '../../public/icons/Fill notification.svg'
+import grid from '../../public/icons/grid-4.svg'
+import grid2 from '../../public/icons/Category vector (1).svg'
+import wishlist2 from '../../public/icons/Fill Wishlist (1).svg'
+import wishlist from '../../public/icons/Wishlist (1).svg'
+import setting from '../../public/icons/Settings (1).svg'
 
 export default function PostDetail() {
   let datad = [
@@ -74,12 +82,41 @@ export default function PostDetail() {
       id: 1,
     },
   ];
+
+  let headerData = [
+    {
+      value: 'Notification',
+      selectedIcon: nitification.src,
+      unselectedIcon: nitification2.src,
+      path: '/notification'
+    },
+    {
+      value: 'Wishlist',
+      unselectedIcon: wishlist.src,
+      selectedIcon: wishlist2.src,
+      path: '/myaccount/wishlist'
+    },
+    {
+      value: 'Categrory',
+      selectedIcon: grid2.src,
+      unselectedIcon: grid.src,
+      path: '/categrory'
+
+    },
+    {
+      value: 'Setting',
+      selectedIcon: setting.src,
+      unselectedIcon: setting.src,
+      path: ''
+    },
+  ]
   const setCommentModalOpen = () => {
     console.log("Open Modal");
   };
 
   return (
     <div className="mb-10">
+      <ContentHeader  headerData={headerData}/>
       {/* <Card className="shadow-none">
         <Grid container spacing={1}>
           <Grid item xs={1}>
