@@ -1,6 +1,6 @@
 .centerContainer img {
   border-radius: 50%;
-  height: 50px;
+  height: 80px;
 }
 .container {
   text-align: center;
@@ -25,12 +25,21 @@
 }
 
 .bottomtoplefts {
-  position: absolute;
+  position: fixed;
   bottom: 25px;
-  right: 9px;
+  right: 1009px;
   display: flex;
   justify-content: space-around;
   align-items: center;
   display: inline-block;
   cursor: pointer;
+}
+.header {
+  /* height: 70px; */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+}
+.btn_wid{
+  width: 342px;
 }
