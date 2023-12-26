@@ -48,7 +48,7 @@ export default function RightNavigation() {
                 <ListItemText className="m-2">
                   <Grid container spacing={2}>
                     <Grid item xs={6} style={{padding:' 8px 8px 0px 8px'}}>
-                      <strong className="fs-14">Abdul</strong>{" "}
+                      <strong className="fs-14 oneLine">Abdul</strong>{" "}
                     </Grid>
                     <Grid item xs={6} style={{padding:' 8px 8px 0px 8px'}}>
                       <span>
@@ -60,7 +60,7 @@ export default function RightNavigation() {
                       </span>
                     </Grid>
                   </Grid>
-                  <p className="fs-11"> abdulhashim85</p>
+                  <p className="fs-11 oneLine"> abdulhashim85</p>
                 </ListItemText>
               </ListItem>
               <ListItem>

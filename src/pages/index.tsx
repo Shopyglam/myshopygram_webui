@@ -8,20 +8,21 @@ import LeftNavigation from '../shared/LeftNavigation';
 import RightNavigation from '../shared/RightNavigation';
 import { useRouter } from 'next/router';
 import shape1 from '../public/icons/shape (1).svg'
-import shape2 from '../public/icons/shape (2).svg'
 import nitification2 from '../public/icons/shape (3).svg'
 import shape4 from '../public/icons/shape (4).svg'
 import vecter from '../public/icons/Vector (2).svg'
-import nitification from '../public/icons/Notification Vector (2).svg'
+import nitification from '../public/icons/Fill notification.svg'
 import grid from '../public/icons/grid-4.svg'
 import grid2 from '../public/icons/Category vector (1).svg'
 import Search from '../public/icons/Search.svg'
 import Search2 from '../public/icons/Search.svg'
 import home from '../public/icons/home-1.svg'
 import home2 from '../public/icons/Home Vector (2).svg'
-import wishlistv from '../public/icons/Wishlist vector (1).svg'
+import wishlist2 from '../public/icons/Fill Wishlist (1).svg'
+import wishlist from '../public/icons/Wishlist (1).svg'
 import bag1 from '../public/icons/bag vector (3).svg'
 import profile from '../public/icons/Profile.svg'
+import setting from '../public/icons/Settings (1).svg'
 interface LayoutProps {
   children: React.ReactNode;
   showSidebars?: boolean;
@@ -38,7 +39,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       // margin: 'auto',
       // paddingRight: '100px', 
       // paddingLeft: '26px', 
-      width: '80%',
+      width: '81%',
       margin: 'auto',
       paddingRight: '295px',
     };
@@ -89,6 +90,7 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       unselectedIcon: shape4.src,
       path: '/myaccount'
     },
+    
   ];
   let headerData = [
     {
@@ -99,8 +101,8 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
     },
     {
       value: 'Wishlist',
-      unselectedIcon: shape2.src,
-      selectedIcon: wishlistv.src,
+      unselectedIcon: wishlist.src,
+      selectedIcon: wishlist2.src,
       path: '/myaccount/wishlist'
     },
     {
@@ -109,7 +111,13 @@ const Layout: React.FC<LayoutProps> = ({ showSidebars = true, children }) => {
       unselectedIcon: grid.src,
       path: '/categrory'
 
-    }
+    },
+    {
+      value: 'Setting',
+      selectedIcon: setting.src,
+      unselectedIcon: setting.src,
+      path: ''
+    },
   ]
   return (
     <div style={{ height: '100vh', overflow: 'auto' }}>

@@ -18,6 +18,14 @@ import commentIcon from "../../public/icons/icons comment.svg";
 import shareIcon from "../../public/icons/icons share.svg";
 import Share from "../../component/share";
 import { POST_DETAIL } from "../../core/routes";
+import ContentHeader from "../../component/content-header";
+import nitification2 from '../../public/icons/shape (3).svg'
+import nitification from '../../public/icons/Fill notification.svg'
+import grid from '../../public/icons/grid-4.svg'
+import grid2 from '../../public/icons/Category vector (1).svg'
+import wishlist2 from '../../public/icons/Fill Wishlist (1).svg'
+import wishlist from '../../public/icons/Wishlist (1).svg'
+import setting from '../../public/icons/Settings (1).svg'
 
 export default function PostDetail() {
   let datad = [
@@ -74,13 +82,42 @@ export default function PostDetail() {
       id: 1,
     },
   ];
+
+  let headerData = [
+    {
+      value: 'Notification',
+      selectedIcon: nitification.src,
+      unselectedIcon: nitification2.src,
+      path: '/notification'
+    },
+    {
+      value: 'Wishlist',
+      unselectedIcon: wishlist.src,
+      selectedIcon: wishlist2.src,
+      path: '/myaccount/wishlist'
+    },
+    {
+      value: 'Categrory',
+      selectedIcon: grid2.src,
+      unselectedIcon: grid.src,
+      path: '/categrory'
+
+    },
+    {
+      value: 'Setting',
+      selectedIcon: setting.src,
+      unselectedIcon: setting.src,
+      path: ''
+    },
+  ]
   const setCommentModalOpen = () => {
     console.log("Open Modal");
   };
 
   return (
     <div className="mb-10">
-      <Card className="shadow-none">
+      <ContentHeader  headerData={headerData}/>
+      {/* <Card className="shadow-none">
         <Grid container spacing={1}>
           <Grid item xs={1}>
             <IconButtons
@@ -119,56 +156,101 @@ export default function PostDetail() {
             />
           </Grid>
         </Grid>
-      </Card>
-      <Grid
-        container
-        spacing={1}
-        className="mb-4 object-cover aspect-auto w-full h-full"
-      >
-        <Grid item xs={6} className="position-relative ">
-          <div>
-            <img src={itemData[0].img[0]} alt="" className=" rounded-lg" />
-            <div className={`${styles.bottomtoplefts}`}>
-              <FavoriteBorderOutlinedIcon className=" text-white mb-2 text-3xl" />
-              <img
-                src={commentIcon.src}
-                alt="comment"
-                width="30px"
-                onClick={() => setCommentModalOpen()}
-              />
-              <Share
-                path={POST_DETAIL}
-                shareButtons={
-                  <img
-                    src={shareIcon.src}
-                    alt="share"
-                    width="30px"
-                    className="mt-2"
-                  />
-                }
-              />
-            </div>
+      </Card> */}
+      {/*  */}
+      <Card className={`h-16 mb-2.5 pl-3 ${styles.header}`}>
+        <IconButton edge="start" color="inherit">
+          <ChevronLeftIcon className="text-3xl" />
+        </IconButton>
+        <div className="flex">
+          <div className="mr-1">
+            <Avatar src={itemData[0].img[0]} />
           </div>
+          <div className="m-auto">
+            <p className={`fs-13 font-medium`}>{"The Fancy Label"}</p>
+          </div>
+        </div>
+        <MSButton
+          size="small"
+          color="msSecondaryBgColor"
+          text="Following"
+          className="ml-5 rounded-2xl px-3.5 h-7 fs-12"
+        />
+        <IconButton aria-label="settings" className="h-7 ml-3">
+          <BottomDrawer
+            buttonName={<MoreVertOutlinedIcon />}
+            tabsAndPathData={datad}
+            showIcon={false}
+          />
+        </IconButton>
+      </Card>
+
+      {/*  */}
+      <div>
+        <Grid container spacing={0.5} className="mb-2">
+          <Grid item xs={12} md={4}>
+            <div>
+              <img
+                src={itemData[0].img[0]}
+                alt=""
+                className="rounded-lg"
+                style={{ width: "345px", height: "543px", maxWidth: "100%" }}
+              />
+              {/* <div className={`${styles.bottomtoplefts}`}>
+                <FavoriteBorderOutlinedIcon className="text-white mb-2 text-3xl" />
+                <img
+                  src={commentIcon.src}
+                  alt="comment"
+                  width="30px"
+                  onClick={() => setCommentModalOpen()}
+                />
+                <Share
+                  path={POST_DETAIL}
+                  shareButtons={
+                    <img
+                      src={shareIcon.src}
+                      alt="share"
+                      width="30px"
+                      className="mt-2"
+                    />
+                  }
+                />
+              </div> */}
+            </div>
+          </Grid>
+          <Grid
+            item
+            xs={12}
+            md={8}
+            container
+            justifyContent="flex-start"
+            spacing={1}
+          >
+            {itemData[0].img.map((x) => (
+              <Grid item xs={4} key={x}>
+                <img
+                  src={x}
+                  alt=""
+                  className="rounded-lg"
+                  style={{ width: "225px", height: "268px", maxWidth: "100%" }}
+                />
+              </Grid>
+            ))}
+          </Grid>
         </Grid>
-        <Grid item xs={6} container justifyContent="flex-start">
-          {itemData[0].img.map((x) => (
-            <Grid item xs={6} className="px-0.5" key={x}>
-              <img src={x} alt="" className=" rounded-lg" />
-            </Grid>
-          ))}
-        </Grid>
-      </Grid>
-      <MSButton
-        color="msSecondaryBgColor"
-        text="Shop Now"
-        className="w-full rounded-full"
-      />
+        <p className="ml-3 mb-2">{itemData[0].title}</p>
+        <MSButton
+          color="msSecondaryBgColor"
+          text="Shop Now"
+          className={`rounded-full h-9 ${styles.btn_wid}`}
+        />
+      </div>
       <div>
         <div className={`${styles.centerContainer}`}>
           <img
             src={itemData[0].img[0]}
             alt="Profile-picture"
-            width="50px"
+            width="80px"
             className="rounded-3xl mt-2 mx-auto"
           />
         </div>
