@@ -8,7 +8,7 @@ export default function FilterPage() {
 
   return (
     <>
-      <div className="bg-gray-200 mt-2 shadow-md h-1/4">
+      <div className="bg-gray-200 mt-2 shadow-md h-2/4">
         <div className="p-2">
           <h3 className="font-bold m-4 ml-1">Product Filter</h3>
           <Dropdown

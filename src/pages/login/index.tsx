@@ -85,7 +85,7 @@ export default function Logins() {
         />
         {otpValue === true ? <Otps open={otpValue} onClose={closeModal} /> : ""}
         <p className={styles.textContain}>
-          By entering your number your're agreeing to our <br />
+          By entering your number you're agreeing to our <br />
           <a id={styles.link} href="/">
             &nbsp;Terms of Service&nbsp;
           </a>

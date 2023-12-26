@@ -12,6 +12,11 @@ import { FONT_FAMILY, FONT_COLOR } from '../core/constant';
 import { Provider } from "react-redux";
 import { store } from "../redux/store";
 
+// export  function generateMetadata(){
+//   return {
+//       title: 'Title'
+//   }
+// }
 function App({ Component, pageProps, router }: AppProps) {
   const isLoginPage = router.pathname === '/login';
   const showSidebars = !isLoginPage;
@@ -22,9 +27,18 @@ function App({ Component, pageProps, router }: AppProps) {
       router.replace(HOME);
     }
   }, [router.pathname]);
+  
 
   return (
     <>
+       {/* <AuthProvider>
+      <Router>
+        <Switch>
+          <Route path="/login" exact component={Login} />
+          <Route path="/home" exact component={Home} />
+        </Switch>
+      </Router>
+    </AuthProvider> */}
       <Head>
         <title>{APP_TITLE}</title>
         <link
