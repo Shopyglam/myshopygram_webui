@@ -223,6 +223,7 @@ const Shoppage: React.FC = () => {
       console.log("Button clicked!");
       //  logic fr handleclick
     };
+   
 
     return (
       isVisible && (
