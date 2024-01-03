@@ -1,0 +1,11 @@
+.field {
+    width: 100%;
+    margin: auto;
+    margin-top: 10px;
+}
+
+.avatar{
+    margin: 15px auto;
+    width: 100px;
+    height: 100px;
+  }

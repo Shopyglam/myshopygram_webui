@@ -1,0 +1,68 @@
+@media (max-width: 1200px) {
+    .mobileDrawer {
+      display: none;
+    }
+  }
+
+  .mobileDrawer {
+    border: none;
+  }
+
+  .followButton{
+    height: 30px;
+    width: 90px;
+  }
+
+  .inlineFlex{
+    display: inline-flex;
+  }
+  .userProfileCard{
+    background-color: #EAEAEA;
+    border-radius: 12px;
+    margin:5px 0px 10px 0px;
+    height: 240px;
+    width: 190px;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    padding-left: 10px;
+  }
+
+  .scrollContainer {
+    width: 100%; /* Set the width of your container */
+    overflow-x: auto; /* Enable horizontal scrolling if content overflows */
+    white-space: nowrap; /* Prevent line breaks for inline content */
+  }
+  
+  .scrollcontent {
+    display: inline-block; /* Make sure each item is on a single line */
+    /* Add additional styling for each content item */
+    margin-right: 10px; /* Add some space between items */
+  }
+  .user_profile{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    text-align: center;
+    align-items: center;
+    margin: 0px auto;
+    position: relative;
+    top: 10px;
+    bottom: 10px;
+  }
+  .card_list{
+    background-color: #EAEAEA;
+    border-radius: 12px;
+    padding: 2px;
+    margin-top:10px;
+    width: 190px;
+  }
+
+  /* .editIcon {
+    position: absolute;
+    top: 20;
+    right: 2;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  } */
+   
+  

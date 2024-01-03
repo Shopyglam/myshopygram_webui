@@ -1,0 +1,45 @@
+.centerContainer img {
+  border-radius: 50%;
+  height: 80px;
+}
+.container {
+  text-align: center;
+}
+
+.hrLines {
+  display: flex;
+  flex-direction: row;
+}
+
+.hrLines::before,
+.hrLines::after {
+  content: "";
+  flex: 1 1;
+  border-bottom: 1px solid #d7d9d9;
+  margin: auto;
+}
+
+.text {
+  margin: 5px 18px 3px 18px;
+  font-weight: 500;
+}
+
+.bottomtoplefts {
+  position: fixed;
+  bottom: 25px;
+  right: 1009px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  display: inline-block;
+  cursor: pointer;
+}
+.header {
+  /* height: 70px; */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+}
+.btn_wid{
+  width: 342px;
+}

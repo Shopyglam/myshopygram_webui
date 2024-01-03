@@ -1,0 +1,9 @@
+.tabsLayout {
+    text-transform: none;
+    font-weight: bold;
+    border-right: 1px solid gray;
+}
+
+.tabsLayout:hover {
+    background-color: rgb(248, 250, 250);
+}

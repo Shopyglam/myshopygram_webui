@@ -1,0 +1,49 @@
+/* Updated CSS */
+.cardLayout {
+    cursor: pointer;
+    padding: 20px;
+    border-bottom: 1px solid #c6c6c6;
+}
+
+.orderImage {
+    border-radius: 5px;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.subEvents {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #c6c6c6;
+}
+
+.subEventsLayout {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.iconLayout {
+    font-size: 14px;
+    color:msGrayColor;
+}
+
+.iconValue {
+    font-weight: bold;
+    color: msGrayColor;
+}
+
+@media (max-width: 600px) {
+    .cardData {
+        margin-top: 0px;
+    }
+}
+
+@media (min-width: 601px) {
+    .cardData {
+        margin-top: 25px;
+    }
+}
+.cards {
+    padding: 0px !important;
+}

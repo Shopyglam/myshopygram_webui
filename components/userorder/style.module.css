@@ -1,0 +1,10 @@
+.orderImage {
+    border-radius: 5px;
+    height: 100%;
+    width: 100%;
+    aspect-ratio: 1 / 1.25;
+}
+.orderStatus {
+    font-weight: 600;
+    text-transform: uppercase;
+  }

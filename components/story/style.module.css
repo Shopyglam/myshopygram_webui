@@ -1,0 +1,48 @@
+.storyList {
+  padding: 10px 0px 8px 8px;
+  margin-top: 16px;
+
+  .scrollhorizontal {
+    display: flex;
+    overflow: auto;
+  }
+  .scrollitem {
+    text-align: center;
+    margin-right: 16px;
+  }
+  .itemLabel {
+    margin-top: 8px;
+    margin-left: 8px;
+    width: 60px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+}
+.newstyle {
+  width: 75px !important;
+  height: 75px !important;
+  border-radius: 35%;
+}
+@media only screen and (min-width: 250px) and (max-width: 300px) {
+  .newstyle {
+    width: 65px !important;
+    height: 65px !important;
+  }
+}
+.storycount {
+    margin-left: 57px;
+    margin-top: -15px;
+    background-color: #ff3d00;
+    color: white;
+    border-radius: 50%;
+    width: 17px;
+    height: 22px;
+    position: relative;
+  }
+.imgWidth{
+    border-radius: 50%;
+    height: 100%;
+    width: 100%;
+  }

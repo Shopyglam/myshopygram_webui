@@ -1,0 +1,81 @@
+[
+    {
+        "points": "General Enquiries",
+        "allQuestion": [
+            {
+                "question": "What is Shopygram and who operates it?",
+                "ans": "Shopygram is an application which provides an online marketplace ('Application') where registered suppliers ('Suppliers') can offer to sell their products to registered users of Application including to resellers ('Resellers') and other Users."
+            },
+            {
+                "question": "How can I place an order on Shopygyam?",
+                "ans": "You can place an order on Shopygyam by selecting your desired items, adding them to your cart, and proceeding to checkout."
+            },
+            {
+                "question": "What is the minimum listing quantity to sell on myshopygram.com?",
+                "ans": "To sell online on Shopygyam.com, all you require is at least 1 product to be listed. However, we recommend you to go for more than 1 product as Shopygram encompasses over thousands of customers across 27000+ pin codes and the trust of thousands of sellers."
+            },
+            {
+                "question": "What products can I sell on myshopygram.com?",
+                "ans": "myshopygram.com has more than 3000+ categories that you can opt from and sell online across 27000+ pin codes of India. Some of the popular categories are Clothes, Sarees, Electronics, Shoes, Jewelry, T-Shirts, Furniture, Art, Books, Watch, Mobiles, Camera, Bed, Groceries, Beauty Products, Plants, Kitchenware, and many more. However, certain categories require prior quality approval from the internal committee before going live."
+            }
+        ]
+    },
+    {
+        "points": "Buyer and Seller Related",
+        "allQuestion": [
+            {
+                "question": "Will I get charged for listing products on myshopygram.com?",
+                "ans": "Absolutely not. myshopygram.com doesn’t charge anything for listing the products on its platform. the commision is only on the goods that sell/sold"
+            },
+            {
+                "question": "What payment methods do you accept?",
+                "ans": "We accept various payment methods including credit cards, debit cards, PayPal,razorpay and other secure online payment options."
+            },
+            {
+                "question": "Is it safe to enter my credit card information on your website?",
+                "ans": "Yes, it is safe to enter your credit card information on our website. We use secure encryption methods to protect your sensitive data."
+            },
+            {
+                "question": "How long does it take to process and ship an order?",
+                "ans": "We typically process and ship orders within 1-2 business days. Delivery times may vary depending on your location and chosen shipping method."
+            },
+            {
+                "question": "Can I track my order once it's been shipped?",
+                "ans": "Yes, once your order has been shipped, you will receive a tracking number via email. You can use this tracking number to monitor the progress of your shipment."
+            },
+            {
+                "question": "What is your return and exchange policy?",
+                "ans": "Shopygram return and exchange policy allows you to return or exchange items within the given days of purchase,i.e every category have different return days policy provided they are in their original condition and packaging. Please refer to our returns policy for more details."
+            },
+            {
+                "question": "Are there any additional fees or taxes on my order?",
+                "ans": "The final price you see during checkout includes all applicable taxes and fees. There are no hidden charges."
+            },
+            {
+                "question": "How can I contact your customer support team?",
+                "ans": "You can contact our customer support team by visiting our 'Contact Us' page on the website or by sending an email to our support email address. We strive to respond promptly to all inquiries."
+            }
+        ]
+    },
+    {
+        "points": "KYC Related",
+        "allQuestion": [
+            {
+                "question": "Why do I need to complete the KYC process?",
+                "ans": "The KYC process helps us verify the identity of our customers, ensuring a secure shopping environment and preventing fraudulent activities."
+            },
+            {
+                "question": "What documents are required for KYC verification?",
+                "ans": "Typically, we require a government-issued ID proof for the KYC verification process."
+            },
+            {
+                "question": "How can I submit my KYC documents?",
+                "ans": "You can upload your KYC documents securely through your account dashboard. Follow the instructions provided to complete the KYC submission process."
+            },
+            {
+                "question": "Is it mandatory to register for GST if my monthly sales are below 7 lakhs as per government guidelines?",
+                "ans": "As per the current government guidelines, businesses with an annual turnover below the threshold limit (currently 40 lakhs for most states in India) are not required to register for GST. However, please note that the threshold limit may vary based on your state or the nature of your business. It is advisable to check the latest guidelines and consult with a tax professional to determine your specific GST registration requirements."
+            }
+        ]
+    }
+]
