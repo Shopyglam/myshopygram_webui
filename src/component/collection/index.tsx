@@ -25,10 +25,16 @@ let collectionListData = [
 
 const CollectionList: React.FC<CollectionListProps> = ({
   collectiondata = collectionListData,
+ 
 }) => {
+  function openGroup(){console.log("worked");
+};
   return (
     <div className={style.storyList}>
       <div className={style.scrollhorizontal}>
+        <div className="p-4 mr-4 h-24 w-20 border border-black text-center text-xs" onClick={openGroup}> 
+          +New Group
+        </div>
         {collectiondata.map((itemdata: any, index: any) => (
           <div className={style.scrollitem} key={index}>
             <div className="item-avatar">
