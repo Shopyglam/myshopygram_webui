@@ -1,6 +1,6 @@
+"use client"
 import { ChangeEvent, useState } from 'react';
 import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers,validateOnlyCharacters, validateCharactersLimit } from '../../../helpers/formValidation';
-import styles from "./style.module.css"
 import router from 'next/router';
 import { MYACCOUNT } from '../../../core/routes';
 import Grid from "@mui/material/Grid";
@@ -8,7 +8,7 @@ import LocationOnSharpIcon from "@mui/icons-material/LocationOnSharp";
 import PhoneIcon from "@mui/icons-material/Phone";
 import EmailIcon from "@mui/icons-material/Email";
 import TwitterIcon from "@mui/icons-material/Twitter";
-import style from "./style.module.css";
+import styles from "./style.module.css";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import HelpSharpIcon from "@mui/icons-material/HelpSharp";
 import Button from "@mui/material/Button";
@@ -147,7 +147,7 @@ const YourComponent = () => {
           <Button
             variant="contained"
             type="submit"
-            className={`${style.subButton} darkBgColor`}
+            className={`${styles.subButton} darkBgColor`}
             endIcon={<SendIcon />}
           >
             Submit
@@ -178,22 +178,22 @@ const YourComponent = () => {
             </Grid>
           </Grid>
         </div>
-        <div className={style.details}>
+        <div className={styles.details}>
           <a
             href="https://twitter.com/shopygram"
             target="_blank"
-            className={style.socialMediaIconContainer}
+            className={styles.socialMediaIconContainer}
           >
             <TwitterIcon fontSize="large" />
           </a>
           <a
             href="https://instagram.com/myshopygram"
             target="_blank"
-            className={style.socialMediaIconContainer}
+            className={styles.socialMediaIconContainer}
           >
             <InstagramIcon fontSize="large" />
           </a>
-          <a href="/" target="_blank" className={style.socialMediaIconContainer}>
+          <a href="/" target="_blank" className={styles.socialMediaIconContainer}>
             <HelpSharpIcon fontSize="large" />
           </a>
         </div>

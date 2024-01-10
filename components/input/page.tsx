@@ -1,6 +1,6 @@
 import React from 'react';
 import TextField from '@mui/material/TextField';
-import styles from '../../component/input/style.module.css';
+import styles from './style.module.css';
 import InputAdornment from '@mui/material/InputAdornment';
 
 interface DynamicInputProps {

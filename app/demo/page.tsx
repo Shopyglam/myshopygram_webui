@@ -1,38 +1,14 @@
-// "use client"
-import { Component } from "react";
-import dynamic from "next/dynamic";
+import React from 'react';
+import FormContainer from '@/components/demo-component/FormContainer';
 
-const DynamicCheckbox = dynamic(() => import("../../components/checkbox/page"), {
-  loading: () => <p>Loading...</p>,
-  ssr: false,
-});
+const Index: React.FC = () => {
+  return (
+    <div>
+      <h1>Welcome to Next.js</h1>
+      <FormContainer />
+    </div>
+  );
+};
 
-class ParentComponent extends Component<{}, { isChecked: boolean }> {
-  state = {
-    isChecked: false,
-  };
-
-  handleCheckboxChange = (checked: boolean) => {
-    this.setState({ isChecked: checked });
-  };
-
-  render() {
-    const { isChecked } = this.state;
-
-    return (
-      <div>
-        <h1>Parent Component</h1>
-        <DynamicCheckbox
-          label="My Checkbox"
-          size="medium"
-          checked={isChecked}
-          onChange={this.handleCheckboxChange}
-        />
-        <p>Checkbox is checked: {isChecked ? "Yes" : "No"}</p>
-      </div>
-    );
-  }
-}
-
-export default ParentComponent;
+export default Index;
 
