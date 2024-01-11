@@ -1,3 +1,4 @@
+'use client';
 import SearchIcon from "@mui/icons-material/Search";
 import React, { useState } from "react";
 import TextField from "@mui/material/TextField";

@@ -1,3 +1,4 @@
+'use client';
 import React, { useState } from 'react';
 import Styles from '../story/style.module.css'
 import Avatar from '@mui/material/Avatar';

@@ -1,3 +1,4 @@
+'use client';
 import { Card, CardContent, Grid } from "@mui/material";
 import React from "react";
 import { MSButton } from "../button/page";

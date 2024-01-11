@@ -1,3 +1,4 @@
+'use client';
 import { Card, CardContent, CardHeader } from "@mui/material";
 import React from "react";
 import Dropdowns from "../dropdown/page";

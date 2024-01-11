@@ -1,3 +1,4 @@
+'use client';
 import React, { useState } from "react";
 import { Drawer, List,ListItem, ListItemIcon, ListItemText,} from "@mui/material";
 import styles from "../../components/left-navigation/LeftNavigation.module.css";

@@ -1,4 +1,4 @@
-// 'use client';
+'use client';
 import { Box, Grid } from "@mui/material";
 import React, { useState } from "react";
 import Searchs from "../search/page";

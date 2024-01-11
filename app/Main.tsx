@@ -8,7 +8,7 @@ import { Badge } from '@mui/material';
 import { MSLOGO } from '../core/constant';
 import LeftNavigation from '../components/left-navigation/page';
 import RightNavigation from '../components/right-navigation/page';
-import { usePathname  } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import shape1 from '../public/icons/shape (1).svg'
 import nitification2 from '../public/icons/shape (3).svg'
 import shape4 from '../public/icons/shape (4).svg'
@@ -26,12 +26,12 @@ import bag1 from '../public/icons/bag vector (3).svg'
 import profile from '../public/icons/Profile.svg'
 import setting from '../public/icons/Settings (1).svg'
 
-import Home  from './home'
+import Home from './home'
 interface MainProps {
   showSidebars?: boolean;
 }
 
-const MainPage: React.FC<MainProps> = ({ showSidebars = true}) => {
+const MainPage: React.FC<MainProps> = ({ showSidebars = true }) => {
   const currentPath = usePathname();
 
   let centerStyles;
@@ -45,19 +45,19 @@ const MainPage: React.FC<MainProps> = ({ showSidebars = true}) => {
       margin: 'auto',
       paddingRight: '295px',
     };
-  } 
-  else if (currentPath ==='/login') {
+  }
+  else if (currentPath === '/login') {
     centerStyles = {
-      width: '75%', 
+      width: '75%',
       margin: 'auto',
-      paddingLeft: '0px', 
+      paddingLeft: '0px',
     };
   }
   else {
     centerStyles = {
       width: '80%',
       // margin: 'auto',
-      paddingLeft: '50px', 
+      paddingLeft: '50px',
       paddingRight: '50px',
     };
   }
@@ -92,7 +92,7 @@ const MainPage: React.FC<MainProps> = ({ showSidebars = true}) => {
       unselectedIcon: shape4.src,
       path: '/myaccount'
     },
-    
+
   ];
   let headerData = [
     {
@@ -130,8 +130,8 @@ const MainPage: React.FC<MainProps> = ({ showSidebars = true}) => {
         </div>
         <div className='center' style={centerStyles}>
           <div>
-             <Home/>
-            </div>
+            <Home />
+          </div>
         </div>
         <div>
           {showSidebars && currentPath === '/' ? <RightNavigation /> : ''}

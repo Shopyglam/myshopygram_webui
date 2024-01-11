@@ -1,3 +1,4 @@
+'use client';
 import * as React from 'react';
 import styles from './style.module.css'
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';

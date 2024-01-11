@@ -1,4 +1,4 @@
-// ModalProduct.js
+'use client';
 import React from "react";
 import Button from "@mui/material/Button";
 import Dialog, { DialogProps } from "@mui/material/Dialog";

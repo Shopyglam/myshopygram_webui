@@ -24,7 +24,7 @@
 //   return <Checkbox checked={checked} onChange={handleChange} size={size}/>;
 // };
 // export default DynamicCheckbox;
-
+'use client';
 import React from "react";
 import Checkbox from "@mui/material/Checkbox";
 import { SvgIconProps } from "@mui/material/SvgIcon";

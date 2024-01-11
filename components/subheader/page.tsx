@@ -1,4 +1,4 @@
-// 'use client';
+'use client';
 import React from 'react';
 import { Toolbar, IconButton, Typography } from '@mui/material';
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";

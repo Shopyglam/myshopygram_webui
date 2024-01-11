@@ -1,3 +1,4 @@
+'use client'
 import React, { useState, SyntheticEvent, ReactNode } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';

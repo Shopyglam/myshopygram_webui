@@ -1,3 +1,4 @@
+'use client';
 import React from "react";
 const TabsButton = dynamic(() => import("../../components/tabs/page"), { ssr: false });
 import SubHeader from "../../components/subheader/page";

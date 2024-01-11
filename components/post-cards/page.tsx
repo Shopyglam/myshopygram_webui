@@ -1,4 +1,4 @@
-// 'use client';
+'use client';
 import React, { useEffect, useState } from 'react';
 import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
