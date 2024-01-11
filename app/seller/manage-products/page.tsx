@@ -1,31 +1,14 @@
-import dynamic from 'next/dynamic';
-import styles from './style.module.css'
-import { DynamicFabButton } from '../../../components/fabButton/page';
-import { manageProduct } from '../../../core/constant';
-import {PlusIcon} from '../../../components/MUI-icons/page';
+import { ManageProducts } from '@/components/seller/manage-products/page'
+import { Metadata } from 'next'
+import React from 'react'
 
-const ManageProductCard = dynamic(() => import("../../../components/manageProductCard/page"), { ssr: false });
-const TabsButton = dynamic(() => import("../../../components/tabs/page"), { ssr: false });
-const SubHeader = dynamic(() => import("../../../components/subheader/page"), { ssr: false });
-
-export const ManageProducts = () => {
-  const goToAddProduct = ()=>{}
-  return (
-    <div>
-      <div>
-        <SubHeader title={manageProduct} />
-        <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[<ManageProductCard editOrUpdate='Edit' />]} />
-      </div>
-      <div>
-        <DynamicFabButton
-          iconName={<PlusIcon />}
-          color="msSecondaryBgColor"
-          className="fabStyle"
-          onClick={goToAddProduct} />
-      </div>
-    </div>
-
-  );
+export const metadata: Metadata = {
+  title: 'Manage Products page',
+  description: 'This is User Order Page',
 }
-
-export default ManageProducts;
+export default function page() {
+  return (
+    <div><ManageProducts/>
+    </div>
+  )
+}

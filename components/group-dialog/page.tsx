@@ -15,7 +15,7 @@ import { useState } from "react";
 import  ModalProduct  from "../Group-modal/page";
 import { MSButton } from "../button/page";
 import { ResellerCard } from "../reseller-card/page";
-import style from "../../pages/seller/shop/style.module.css"
+import style from '../../app/seller/shop/style.module.css'
 
 interface DynamicDialogProps {
     handleSave?: (e: React.FormEvent) => void;
