@@ -4,7 +4,7 @@ import Grid from '@mui/material/Grid';
 import { ColorPicker } from '../../../components/color-picker/page';
 import SizePicker from '../../../components/size-picker/page';
 import { MSButton } from '../../../components/button/page';
-import styles from '../../../app/seller/product-details/style.module.css'
+import styles from './style.module.css'
 import { RatingAndReview } from '../../../components/Rating-and-review/page';
 import { IconButton } from '@mui/material';
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";

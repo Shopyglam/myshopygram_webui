@@ -7,7 +7,13 @@ import { CardActionArea } from '@mui/material';
 import SubHeader from '../../../components/subheader/page';
 import { MSButton } from '../../../components/button/page';
 import Tick from '../../../public/icons/108f022c0c40a33f17ef0f008672f648.gif'
+import { Metadata } from 'next';
 // import { orderConfirmation } from '../../../core/constant';
+
+export const metadata: Metadata = {
+  title: 'Confirmation',
+  description: 'Description',
+}
 
 export default function Confirmation({headPoint="Congratulations",decription="Your Order has been placed Succesfully",headerText="Order Confirmation"}) {
     return (

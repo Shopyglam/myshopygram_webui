@@ -6,6 +6,12 @@ import  Card  from "@mui/material/Card";
 const TabsButton = dynamic(() => import("../../components/tabs/page"), { ssr: false });
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Search Explore page',
+  description: 'This is Search Explore Page',
+}
 
 export default function Explore() {
   const itemData = [

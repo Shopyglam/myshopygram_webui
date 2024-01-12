@@ -10,7 +10,13 @@ import {
 } from "../../helpers/formValidation";
 import router from "next/router";
 import { newPost } from "../../core/constant";
+import { Metadata } from "next";
 
+
+export const metadata: Metadata = {
+  title: 'Post',
+  description: 'Description',
+}
 interface FormData {
   caption: string;
   tags: string;

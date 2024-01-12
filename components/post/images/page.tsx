@@ -4,7 +4,7 @@ import SubHeader from "../../../components/subheader/page";
 import { MSButton } from "../../../components/button/page";
 import IconButtons from "../../../components/icon-button/page";
 import CancelIcon from "@mui/icons-material/Cancel";
-import styles from "../../../app/post/image/style.module.css"
+import styles from './style.module.css'
 import { selectPostMedia } from "../../../core/constant";
 
 export default function PostImage() {

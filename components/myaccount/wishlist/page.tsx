@@ -7,7 +7,6 @@ import { wishlistPage } from '../../../core/constant'
 const Wishlist = () => {
   return (
     <>
-    <h1>Hii</h1>
       <SubHeader title={wishlistPage} />
       <div className={styles.cardContainer}>
         <WishlistCard

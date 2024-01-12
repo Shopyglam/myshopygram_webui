@@ -8,7 +8,7 @@ import LocationOnSharpIcon from "@mui/icons-material/LocationOnSharp";
 import PhoneIcon from "@mui/icons-material/Phone";
 import EmailIcon from "@mui/icons-material/Email";
 import TwitterIcon from "@mui/icons-material/Twitter";
-import styles from "../../../app/myaccount/contactus/style.module.css"
+import styles from "./style.module.css"
 import InstagramIcon from "@mui/icons-material/Instagram";
 import HelpSharpIcon from "@mui/icons-material/HelpSharp";
 import Button from "@mui/material/Button";

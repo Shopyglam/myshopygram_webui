@@ -100,7 +100,7 @@ const Home: React.FC = () => {
       id: 12,
     },
   ]
-  console.log(data)
+  console.log("Data",data)
   return (
     <main>
       <h1>A List of Blog Posts</h1>
@@ -121,14 +121,7 @@ const Home: React.FC = () => {
 }
 export default Home;
 
-
-
-
-
-
-
 //API
-
 
 // import React from "react";
 // async function get() {

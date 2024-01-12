@@ -5,6 +5,12 @@ import { Grid } from "@mui/material";
 import { AddressListCard } from "../../../components/address-list-card/page";
 import DeliveryAddress from "../../../components/delivery-address/page";
 import OrderDetailsCard from "../../../components/order-details-card/page";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Bag page',
+  description: 'Description',
+}
 
 export default function PaymentType() {
   return (

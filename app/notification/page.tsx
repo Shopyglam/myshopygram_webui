@@ -9,6 +9,12 @@ import ListItemAvatar from "@mui/material/ListItemAvatar";
 import ListItemText from "@mui/material/ListItemText";
 import Avatar from "@mui/material/Avatar";
 import { notification } from "../../core/constant";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Notification page',
+  description: 'Description',
+}
 
 let notificationData = [
   {
