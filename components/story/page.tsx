@@ -22,7 +22,7 @@ const StoryList: React.FC<StoryListProps> = ({ storydata=storyListData }) => {
   return (
     <div className={Styles.storyList}>
         <>
-          <p className="userNames">Creator You Follow</p>
+          <p className="userNames mb-4 fs-20">Trending Creaters</p>
           {/* <p className="ion-margin-start userNames">Creator You Follow</p> */}
           <div className={Styles.scrollhorizontal}>
             {storydata.map((itemdata, index) => (
@@ -39,7 +39,7 @@ const StoryList: React.FC<StoryListProps> = ({ storydata=storyListData }) => {
                     <p className={`${Styles.storycount} msWhiteColor msOrangebgColor`}>{itemdata.count}</p>
                   </div>
                 </div>
-                <div className={`${Styles.itemLabel} fs-14`}>{itemdata.sellerName}</div>
+                <div className={`${Styles.itemLabel} fs-16`}>{itemdata.sellerName}</div>
               </div>
             ))}
           </div>

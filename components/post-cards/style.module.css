@@ -5,10 +5,14 @@
 }
 
 .avt_profile{
-    width: 26px;
-    height: 26px;
+    width: 35px;
+    height: 35px;
     margin: 0px;
 }
 .feedCard{
     overflow: hidden;
+}
+
+.moreVertOut{
+height: 30px
 }

@@ -3,6 +3,13 @@ import './globals.css'
 import { ThemeProvider } from '@mui/material/styles';
 import theme from '../styles/theme';
 import  { siteMetadata }  from '@/data/siteMetadata'
+import ContentHeader from '@/components/content-header/page';
+import grid from '../public/icons/grid-4.svg'
+import grid2 from '../public/icons/Category vector (1).svg'
+import wishlist from '../public/icons/Whislist.svg'
+import vecter from "../public/icons/Vector (2).svg";
+import HeartLike from '../public/icons/like.svg'
+import { FooterPage } from '@/components/footer-page/page';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -44,6 +51,35 @@ export const metadata: Metadata = {
   },
 }
 
+
+let headerData = [
+  {
+    value: 'Categrory',
+    selectedIcon: grid2.src,
+    unselectedIcon: grid.src,
+    path: '/categrory'
+  },
+  {
+    value: 'Like',
+    selectedIcon:  HeartLike.src,
+    unselectedIcon:  HeartLike.src,
+    path: '/like'
+  },
+  {
+    value: 'Wishlist',
+    unselectedIcon: wishlist.src,
+    selectedIcon: wishlist.src,
+    path: '/myaccount/wishlist'
+  },
+  {
+    value: "Bag",
+    selectedIcon:vecter.src,
+    unselectedIcon:vecter.src,
+    path: "/bag",
+  },
+
+]
+
 export default function RootLayout({
   children,
 }: {
@@ -53,7 +89,11 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ThemeProvider theme={theme}>
+          <ContentHeader headerData={headerData}/>
           <main>{children}</main>
+          <div className="p-9 px-36">
+           <FooterPage />
+          </div>
         </ThemeProvider>
       </body>
     </html>

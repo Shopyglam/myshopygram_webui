@@ -1,4 +1,12 @@
 .feedHeader{
-    height: 63px;
-  }
-  
+  height: 95px;
+}
+.user_profile{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  /* border-bottom: 53px; */
+  position: relative;
+  top: -8px;
+  margin-left: 15px;
+}

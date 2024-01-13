@@ -22,15 +22,9 @@
   }
 }
 .newstyle {
-  width: 75px !important;
-  height: 75px !important;
-  border-radius: 35%;
-}
-@media only screen and (min-width: 250px) and (max-width: 300px) {
-  .newstyle {
-    width: 65px !important;
-    height: 65px !important;
-  }
+  width: 106px !important;
+  height: 106px !important;
+  border-radius: 35% !important;
 }
 .imgWidth {
   border-radius: 50%;

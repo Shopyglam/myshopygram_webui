@@ -1,14 +1,15 @@
 .active {
-  border-radius: 30px;
-  margin: 5px 20px 5px 20px;
-  height: 40px;
-  width: 100%;
   background: #D0E7EC !important;
 }
 .inactive {
-  border-radius: 30px;
-  margin: 5px 20px 5px 20px;
-  height: 40px;
-  width: 100%;
-  background: #cdcdcd !important;
+  background: #EAEAEA !important;
+}
+
+.feedTabsBtn{
+  box-shadow: none !important;
+  border-radius: 30px !important;
+  margin: 5px 20px 5px 0px !important;
+  height: 55px !important;
+  width: 100% !important;
+  color: black;
 }

@@ -35,13 +35,13 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata }) => {
           onMouseLeave={handleMouseLeave}
         >
           <div className="item-avatar">
-            <div className={Styles.newstyle}>
+            <div style={{height:'106px' ,width:'106px'}}>
               {itemdata.sellerImageUrl ? (
-                <Avatar
+                <img
                   alt="Remy Sharp"
                   src={itemdata.sellerImageUrl}
                   className={Styles.imgWidth}
-                  sx={{ width: 75, height: 75 }}
+                  
                 />
               ) : (
                 <img
@@ -52,15 +52,9 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata }) => {
               )}
             </div>
           </div>
-          <div className={`${Styles.itemLabel} fs-14`}>{itemdata.sellerName}</div>
+          <div className={`${Styles.itemLabel} fs-16`}>{itemdata.sellerName}</div>
           {hoveredIndex === index && (
             <div className={Styles.categoryList}>
-              {/*  example: */}
-              <ul>
-                <li>Category 1</li>
-                <li>Category 2</li>
-                {/*here category should be comming dynamic */}
-              </ul>
             </div>
           )}
         </div>

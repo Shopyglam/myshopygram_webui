@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import TextField from "@mui/material/TextField";
 import { InputAdornment } from "@mui/material";
 import styles from '../input/style.module.css'
+import searchIcon from '../../public/icons/Search Icon.svg'
 
 interface DynamicCardProps {
   text?: string;
@@ -22,7 +23,7 @@ export default function Searchs ({ text = '', onChange = () => {}, position='sta
         InputProps={{
         endAdornment: (
             <InputAdornment position={position}>
-              <SearchIcon />
+             <img src={searchIcon.src} alt="" />
             </InputAdornment>
           ),
           className: styles.searchTextField

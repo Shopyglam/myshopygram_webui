@@ -67,7 +67,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
         {imagesList.map((item: imagesListdata) => (
           <ImageListItem key={item.id} >
 
-            <div className='p-0'>
+            <div className='py-2'>
               {currentPath !== '/search-explore' && currentPath !== '/introduction' ?
                 <Card className={`${styles.profileCard} shadow-none`} >
                   <div className={styles.profileCard}>
@@ -77,8 +77,8 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
 
                     </div>
                     <img src={`${item?.img[0]}`} alt="profile" className={`${styles.avt_profile} inline-flex rounded-full`} />
-                    <span className='ml-3 fs-14'>abdul</span>
-                    <IconButton aria-label="settings" className='mr-0 float-right p-0'>
+                    <span className='ml-3 fs-18'>abdul</span>
+                    <IconButton aria-label="settings" className={`mr-0 float-right p-0 ${styles.moreVertOut}`}>
                       <BottomDrawer
                         buttonName={<MoreVertOutlinedIcon />}
                         tabsAndPathData={datad}
@@ -100,14 +100,14 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                     loading="lazy"
 
                   />
-                  {currentPath !== '/introduction' && (
+                  {/* {currentPath !== '/introduction' && (
                     <FavoriteBorderOutlinedIcon className='position-absolute bottom-4 right-4 text-white text-3xl' />
-                  )}
+                  )} */}
                 </SwiperSlide>
               ))}
             </Swiper>
             {currentPath != '/search-explore' ?
-              <p className='fs-11 mt-2 ml-2'>
+              <p className='fs-16 mt-2 ml-2'>
                 {item.title}
               </p> : ''}
           </ImageListItem>
