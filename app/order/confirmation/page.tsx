@@ -8,11 +8,18 @@ import SubHeader from '../../../components/subheader/page';
 import { MSButton } from '../../../components/button/page';
 import Tick from '../../../public/icons/108f022c0c40a33f17ef0f008672f648.gif'
 import { Metadata } from 'next';
+import { siteMetadata } from '@/data/siteMetadata';
 // import { orderConfirmation } from '../../../core/constant';
 
+  
+const pageTitle = 'Order Confirm';
+
 export const metadata: Metadata = {
-  title: 'Confirmation',
-  description: 'Description',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 export default function Confirmation({headPoint="Congratulations",decription="Your Order has been placed Succesfully",headerText="Order Confirmation"}) {

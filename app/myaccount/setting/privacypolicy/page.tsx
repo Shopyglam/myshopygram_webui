@@ -3,11 +3,17 @@ import SubHeader from '../../../../components/subheader/page';
 import styles from './style.module.css';
 import { privacy_Policy } from '../../../../core/constant';
 import { Metadata } from 'next';
+import { siteMetadata } from '@/data/siteMetadata';
 const privacyPolicyData: DataItem[] = require('../../../../data/privacyPolicy.json');
 
+const pageTitle = 'Privacy policy';
+
 export const metadata: Metadata = {
-    title: 'Privacy policy page',
-    description: 'This is privacy policy Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 type DataItem = {

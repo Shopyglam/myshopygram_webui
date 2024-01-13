@@ -1,11 +1,16 @@
 import { ManageProducts } from '@/components/seller/dispute/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
-export const metadata: Metadata = {
-  title: 'Conversion page',
-  description: 'This is User Order Page',
-}
+const pageTitle = 'Dispute Page';
 
+export const metadata: Metadata = {
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
+}
 export default function page() {
   return (
     <div>

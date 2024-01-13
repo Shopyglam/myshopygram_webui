@@ -3,10 +3,16 @@ import shippingAndDelivery from '../../../../data/shippingAndDelivery.json';
 import SubHeader from '../../../../components/subheader/page';
 import { shippingDelivery } from '../../../../core/constant';
 import { Metadata } from 'next';
+import { siteMetadata } from '@/data/siteMetadata';
+
+const pageTitle = 'Shipping-and-delivery';
 
 export const metadata: Metadata = {
-    title: 'Shipping-and-delivery',
-    description: 'This is Shipping-and-delivery Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 type DataItem = {

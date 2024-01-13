@@ -6,12 +6,18 @@ import { AddressListCard } from "../../../components/address-list-card/page";
 import DeliveryAddress from "../../../components/delivery-address/page";
 import OrderDetailsCard from "../../../components/order-details-card/page";
 import { Metadata } from "next";
+import { siteMetadata } from "@/data/siteMetadata";
+
+  
+const pageTitle = 'Payment';
 
 export const metadata: Metadata = {
-  title: 'Bag page',
-  description: 'Description',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
-
 export default function PaymentType() {
   return (
     <>

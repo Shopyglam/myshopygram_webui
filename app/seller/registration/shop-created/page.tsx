@@ -1,11 +1,18 @@
 import ShopCreated from '@/components/seller/registration/shop-created/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
 
+const pageTitle = 'Shop Created';
+
 export const metadata: Metadata = {
-  title: 'Shop Created page',
-  description: 'This is User Order Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
+
 export default function page() {
   return (
     <div>

@@ -1,10 +1,18 @@
 import AffiliatedProduct from '@/components/seller/affilliated-product/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
+
+const pageTitle = 'Affiliated';
+
 export const metadata: Metadata = {
-    title: 'Affilliated Product page',
-    description: 'This is User Order Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
+
 export default function page() {
   return (
     <div>

@@ -2,12 +2,17 @@ import React from "react";
 import MasonryImageList from "../../../components/post-cards/page";
 import SubHeader from "../../../components/subheader/page";
 import { likesPage } from '../../../core/constant'
-
 import { Metadata } from "next";
+import { siteMetadata } from "@/data/siteMetadata";
+
+const pageTitle = 'Like page';
 
 export const metadata: Metadata = {
-  title: 'Like page',
-  description: 'This is Like Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 export default function LikesPage(){

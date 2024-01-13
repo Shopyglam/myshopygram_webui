@@ -3,10 +3,16 @@ import termsConditionData from '../../../../data/termsAndCondition.json';
 import SubHeader from '../../../../components/subheader/page';
 import { termsAndCondition } from '../../../../core/constant';
 import { Metadata } from 'next';
+import { siteMetadata } from '@/data/siteMetadata';
+
+const pageTitle = 'Terms and Conditions';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions',
-  description: 'This is Terms and Conditions Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 type SuperPoint = {

@@ -3,10 +3,15 @@ import aboutUsData from '../../../data/aboutus.json';
 import SubHeader from '../../../components/subheader/page';
 import { about_us } from '../../../core/constant';
 import { Metadata } from 'next';
+import { siteMetadata } from '@/data/siteMetadata';
+
+const pageTitle = 'About-us';
 
 export const metadata: Metadata = {
-  title: 'About page',
-  description: 'This is About Page',
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s`,
+    },
 }
 
 type DataItem = {
