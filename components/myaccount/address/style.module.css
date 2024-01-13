@@ -1,0 +1,19 @@
+.field {
+    width: 100%;
+    margin: auto;
+}
+.inputs{
+    padding-top: 25px !important;
+}
+.homeButton{
+    width: 28%;
+    border-radius:20px;
+}
+.workButton {
+    width: 28%;
+    border-radius:20px;
+}
+.otherButton {
+    width: 28%;
+    border-radius:20px;
+}

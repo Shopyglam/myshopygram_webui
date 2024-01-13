@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../components/input/page";
 import { MSButton } from "../../../components/button/page";
-import styles from "../../../app/seller/registration/style.module.css"
+import styles from "./style.module.css"
 import {
   validateCharactersAllowed,
   validateCharactersLimit,
@@ -14,6 +14,7 @@ import {
 } from "../../../helpers/formValidation";
 import SubHeader from "../../../components/subheader/page";
 import { accountAddress } from "../../../core/constant";
+import Box from '@mui/material/Box';
 
 export default function Address() {
   const [myData, setMyData] = useState(false);
@@ -88,7 +89,7 @@ export default function Address() {
   }
   return (
     <>
-      <SubHeader title={accountAddress}/>
+      <SubHeader title={accountAddress} />
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs
@@ -103,16 +104,6 @@ export default function Address() {
           )}
           <br />
           <Inputs
-            placeholder="Phone Number"
-            label="Phone Number*"
-            onChange={(e) => handleInputChange("number", e.target.value, 10)}
-            type="number"
-          />
-          {userNameTouched && formErrors.number && (
-            <p className="msRedColor">{formErrors.number}</p>
-          )}
-          <br />
-          <Inputs
             placeholder="Address"
             label="Address*"
             className={styles.field}
@@ -123,61 +114,86 @@ export default function Address() {
             <p className="msRedColor">{formErrors.Address}</p>
           )}
           <br />
-          <Inputs
-            placeholder="Road"
-            label="Road*"
-            className={styles.field}
-            onChange={(e) => handleInputChange("Road", e.target.value)}
-            variant="outlined"
-          />
-          {userNameTouched && formErrors.Road && (
-            <p className="msRedColor">{formErrors.Road}</p>
-          )}
-          <br />
-          <Inputs
-            placeholder="Area"
-            label="Area*"
-            onChange={(e) => handleInputChange("Area", e.target.value)}
-          />
-          {userNameTouched && formErrors.Area && (
-            <p className="msRedColor">{formErrors.Area}</p>
-          )}
-          <br />
-          <Inputs
-            placeholder="Pincode"
-            label="Pincode*"
-            onChange={(e) => handleInputChange("Pincode", e.target.value, 10)}
-            type="number"
-          />
-          {userNameTouched && formErrors.Pincode && (
-            <p className="msRedColor">{formErrors.Pincode}</p>
-          )}
-          <br />
-          <Inputs
-            placeholder="City"
-            label="City*"
-            onChange={(e) => handleInputChange("City", e.target.value)}
-            readonly={true}
-          />
-          {userNameTouched && formErrors.City && (
-            <p className="msRedColor">{formErrors.City}</p>
-          )}
-          <br />
-          <Inputs
-            placeholder="State"
-            label="State*"
-            onChange={(e) => handleInputChange("State", e.target.value)}
-            readonly={true}
-          />
-          {userNameTouched && formErrors.State && (
-            <p className="msRedColor">{formErrors.State}</p>
-          )}
-          <br />
-          
+          <Box sx={{ flexGrow: 1 }}>
+            <Grid container spacing={4} className="pt-3">
+              <Grid item xs={6} className={styles.inputs}>
+                <Inputs
+                  className={styles.field}
+                  placeholder="Area"
+                  label="Area*"
+                  onChange={(e) => handleInputChange("Area", e.target.value)}
+                />
+                {userNameTouched && formErrors.Area && (
+                  <p className="msRedColor">{formErrors.Area}</p>
+                )}
+              </Grid>
+              <Grid item xs={6} className={styles.inputs}>
+                <Inputs
+                  placeholder="Road"
+                  label="Road*"
+                  className={styles.field}
+                  onChange={(e) => handleInputChange("Road", e.target.value)}
+                  variant="outlined"
+                />
+                {userNameTouched && formErrors.Road && (
+                  <p className="msRedColor">{formErrors.Road}</p>
+                )}
+              </Grid>
+              <Grid item xs={6} className={styles.inputs}>
+                <Inputs
+                  className={styles.field}
+                  placeholder="Phone Number"
+                  label="Phone Number*"
+                  onChange={(e) => handleInputChange("number", e.target.value, 10)}
+                  type="number"
+                />
+                {userNameTouched && formErrors.number && (
+                  <p className="msRedColor">{formErrors.number}</p>
+                )}
+              </Grid>
+              <Grid item xs={6} className={styles.inputs}>
+                <Inputs
+                  className={styles.field}
+                  placeholder="Pincode"
+                  label="Pincode*"
+                  onChange={(e) => handleInputChange("Pincode", e.target.value, 10)}
+                  type="number"
+                />
+                {userNameTouched && formErrors.Pincode && (
+                  <p className="msRedColor">{formErrors.Pincode}</p>
+                )}
+              </Grid>
+              <Grid item xs={6} className={styles.inputs}>
+                <Inputs
+                  className={styles.field}
+                  placeholder="State"
+                  label="State*"
+                  onChange={(e) => handleInputChange("State", e.target.value)}
+                  readonly={true}
+                />
+                {userNameTouched && formErrors.State && (
+                  <p className="msRedColor">{formErrors.State}</p>
+                )}
+              </Grid>
+              <Grid item xs={6} className={styles.inputs}>
+                <Inputs
+                  className={styles.field}
+                  placeholder="City"
+                  label="City*"
+                  onChange={(e) => handleInputChange("City", e.target.value)}
+                  readonly={true}
+                />
+                {userNameTouched && formErrors.City && (
+                  <p className="msRedColor">{formErrors.City}</p>
+                )}
+              </Grid>
+            </Grid>
+          </Box>
 
           {myData ? (
             <>
               <Inputs
+                className='w-full m-auto mt-6'
                 placeholder="Other Address Type"
                 label="Other Address Type*"
                 onChange={(e) =>
@@ -191,53 +207,42 @@ export default function Address() {
           ) : (
             ""
           )}
-          <br />
-          <Grid container spacing={2}>
-            <Grid className="ml-2">
-              <MSButton
-                variant="outlined"
-                size="large"
-                className="w-full rounded-full left-5"
-                color="msSecondaryBgColor"
-                text="Home"
-                onClick={() => toggleOtherAddress(false)}
-              />
-            </Grid>
-            <Grid className="ml-2">
-              <MSButton
-                variant="outlined"
-                size="large"
-                className="w-full rounded-full left-5"
-                color="msSecondaryBgColor"
-                text="Work"
-                onClick={() => toggleOtherAddress(false)}
-              />
-            </Grid>
-            <Grid className="ml-2">
-              <MSButton
-                variant="outlined"
-                size="large"
-                className="w-full rounded-full left-5"
-                color="msSecondaryBgColor"
-                text="Others"
-                onClick={() => toggleOtherAddress(true)}
-              />
-            </Grid>
-          </Grid>
+
+          <p className="m-4 msGrayColor">
+            Save Address As
+          </p>
+          <div className="flex">
+            <MSButton
+              size="large"
+              className={`${styles.homeButton} msBgLightGrayColor msBlackColor`}
+              text="Home"
+              onClick={() => toggleOtherAddress(false)}
+            />
+            <MSButton
+              size="large"
+              className={`${styles.workButton} msBgLightGrayColor msBlackColor`}
+              text="Work"
+              onClick={() => toggleOtherAddress(false)}
+            />
+            <MSButton
+              size="large"
+              className={`${styles.otherButton} msBgLightGrayColor msBlackColor`}
+              text="Others"
+              onClick={() => toggleOtherAddress(true)}
+            />
+          </div>
         </FormControl>
         <MSButton
-          className={`${styles.subButton} w-full mt-5 rounded-full`}
+          className={`${styles.subButton} w-full mt-7`}
           text="Save"
           color="msSecondaryBgColor"
-        //   disabled={
-        //     Object.values(formData).some((value) => value.trim() === "") ||
-        //     !!Object.values(formErrors).find((error) => error)
-        //   }
+          //   disabled={
+          //     Object.values(formData).some((value) => value.trim() === "") ||
+          //     !!Object.values(formErrors).find((error) => error)
+          //   }
           type="submit"
         />
       </form>
-      <br />
-      <br />
     </>
   );
 }
