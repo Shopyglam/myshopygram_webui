@@ -5,9 +5,16 @@ import { BottomNavigation, Container } from "@mui/material";
 import { MSButton } from "../../../components/button/page";
 import { regSeller } from "../../../core/constant";
 import { Metadata } from "next";
+import { siteMetadata } from "@/data/siteMetadata";
+
+const pageTitle = 'Intro Page';
+
 export const metadata: Metadata = {
-  title: 'Intro page',
-  description: 'This is User Order Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 export default function sellerIntro() {

@@ -1,10 +1,16 @@
 import { ManageProducts } from '@/components/seller/manage-products/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
 
+const pageTitle = 'Manage PRoducts';
+
 export const metadata: Metadata = {
-  title: 'Manage Products page',
-  description: 'This is User Order Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 export default function page() {
   return (

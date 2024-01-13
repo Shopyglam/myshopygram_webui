@@ -3,10 +3,16 @@ import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@
 import SubHeader from '../../../components/subheader/page';
 import styles from '../user/following.module.css';
 import {followingPage} from '../../../core/constant'
+import { siteMetadata } from '@/data/siteMetadata';
+
+const pageTitle = 'Following page';
 
 export const metadata: Metadata = {
-    title: 'Following page',
-    description: 'Following Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 export default function Following() {

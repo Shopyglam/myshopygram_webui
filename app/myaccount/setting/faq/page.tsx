@@ -7,10 +7,16 @@ import { MSLOGO } from '../../../../core/constant';
 import styles from './style.module.css'
 import { Faqs } from '../../../../core/constant';
 import { Metadata } from 'next';
+import { siteMetadata } from '@/data/siteMetadata';
+
+const pageTitle = 'FAQ page';
 
 export const metadata: Metadata = {
-    title: 'FAQ page',
-    description: 'This is faq Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 type DataItem = {

@@ -10,10 +10,16 @@ import TableRow from '@mui/material/TableRow';
 import styles from './style.module.css'
 import { returnRefund } from '../../../../core/constant';
 import { Metadata } from 'next';
+import { siteMetadata } from '@/data/siteMetadata';
+
+const pageTitle = 'Return, Refunds And Replacement Policy';
 
 export const metadata: Metadata = {
-    title: 'Return, Refunds And Replacement Policy',
-    description: 'This is Return, Refunds And Replacement Policy Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 type DataItem = {

@@ -1,10 +1,16 @@
 import Contactus from '@/components/myaccount/contactus/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
 
+const pageTitle = 'Contact-us';
+
 export const metadata: Metadata = {
-  title: 'Contact us Page',
-  description: 'This address page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 function page() {

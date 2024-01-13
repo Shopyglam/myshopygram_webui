@@ -1,10 +1,16 @@
 import UserOrders from '@/components/myaccount/user-order/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
 
+const pageTitle = 'User order page';
+
 export const metadata: Metadata = {
-    title: 'User Order page',
-    description: 'This is User Order Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 function page() {

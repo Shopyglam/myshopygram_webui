@@ -1,9 +1,16 @@
 import UserPayment from '@/components/myaccount/user-payment/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
+
+const pageTitle = 'User payment';
+
 export const metadata: Metadata = {
-    title: 'User Payment page',
-    description: 'This is User Order Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 export default function page() {
   return (

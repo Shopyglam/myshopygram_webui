@@ -1,10 +1,16 @@
 import Support from '@/components/myaccount/setting/support/page'
+import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
 
+const pageTitle = 'Support';
+
 export const metadata: Metadata = {
-  title: 'Support page',
-  description: 'This is support Page',
+    metadataBase: new URL(siteMetadata.siteUrl),
+    title: {
+      default: `${pageTitle}` ,
+      template: `%s | ${siteMetadata.title}`,
+    },
 }
 
 function page() {
