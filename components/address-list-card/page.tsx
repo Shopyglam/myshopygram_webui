@@ -54,33 +54,29 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
   return (
     <>
       {content ? content.map((data: contentData) => (
-        <Card
-          className={`${className} mt-2 mb-5 rounded-lg`}
+        <div
+          className={`${className} my-8 border-2 border-solid border-gray-300`}
           color={color}
           key={data?.address?.postalCode}
         >
-          <CardActionArea>
-            <CardContent>
-              {!action ? <strong className="mt-2">Aproved</strong> : ''}
-              {!action ? <strong className="mt-2 float-right text-blue-500">Edit</strong> : ''}
-              <Typography variant={variant}>
-                {FlatNo} :{data?.address?.street}
-              </Typography>
-              <Typography>
-                {data?.address?.city},{data?.address?.state},{data?.address?.country},
+          <div>
+            <div className="m-4">
+              {/* {!action ? <strong className="mt-2">Approved</strong> : ''} */}
+              {/* {!action ? <strong className="mt-2 float-right text-blue-500">Edit</strong> : ''} */}
+              <div className="flex">
+              <p className="font-bold fs-18 mt-1 mb-4">Delivery Address</p> 
+                <p className="float-right fs-18 cursor-pointer"> {action}</p>
+              </div>
+              <Typography variant={variant} className="fs-16">
+                {data?.address?.street}{data?.address?.city},{data?.address?.state},{data?.address?.country},
                 {data?.address?.postalCode}
               </Typography>
-              <Typography className="my-3">
-                <span className="font-bold"> {Contact}</span>:
-                {data?.address?.Contact}
+              <Typography>
+                <span> {Contact}</span> : {data?.address?.Contact}
               </Typography>
-              {action ? <hr /> : ''}
-              <Typography className="text-center align-middle mt-2">
-                {action}
-              </Typography>
-            </CardContent>
-          </CardActionArea>
-        </Card>
+            </div>
+          </div>
+        </div>
       )) : ''}
     </>
   );

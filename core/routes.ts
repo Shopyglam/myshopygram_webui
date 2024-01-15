@@ -12,6 +12,7 @@ export const USER_PROFILE = '/myaccount/profile';
 export const USER_ORDER = '/myaccount/user-orders';
 export const USER_ORDER_DETAILS = '/myaccount/user-orders/order-details';
 export const USER_ADDRESS = '/myaccount/address/list';
+export const USER_ADDRESS_ADD = '/myaccount/address';
 export const USER_PAYMENT = '/myaccount/user-payment';
 export const ABOUT_US = '/myaccount/aboutus';
 export const CONTACT_US = '/myaccount/contactus';
