@@ -142,7 +142,7 @@ export default function BagCard({
             </div>
           </Card>
         </Grid>
-        <Grid xs={5} className="float-right ml-32">
+        <Grid xs={3} className="float-right ml-32">
           <DeliveryAddress />
           <OrderDetailsCard />
         </Grid>

@@ -32,17 +32,14 @@
   }
 }
 .storycount {
-    margin-left: 71px;
-    margin-top: -15px;
-    background-color: #ff3d00;
-    color: white;
-    border-radius: 50%;
-    width: 17px;
-    height: 22px;
-    position: relative;
-  }
-.imgWidth{
-    border-radius: 50%;
-    height: 100%;
-    width: 100%;
-  }
+  margin-left: 76px;
+  margin-top: -36px;
+  width: 26.61px;
+  height: 26.61px;
+  position: relative;
+}
+.imgWidth {
+  border-radius: 50%;
+  height: 100%;
+  width: 100%;
+}

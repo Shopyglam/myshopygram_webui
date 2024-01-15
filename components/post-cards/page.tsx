@@ -77,7 +77,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
 
                     </div>
                     <img src={`${item?.img[0]}`} alt="profile" className={`${styles.avt_profile} inline-flex rounded-full`} />
-                    <span className='ml-3 fs-18'>abdul</span>
+                    <span className='ml-3 fs-18 font-bold'>abdul</span>
                     <IconButton aria-label="settings" className={`mr-0 float-right p-0 ${styles.moreVertOut}`}>
                       <BottomDrawer
                         buttonName={<MoreVertOutlinedIcon />}
