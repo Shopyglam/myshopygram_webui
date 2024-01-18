@@ -1,10 +1,13 @@
 'use client';
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import appleLogo from '../../public/icons/apple_360.png';
-import googlePlay from '../../public/icons/googal_play_360.png';
+import appleLogo from '@/public/icons/apple_360.png';
+import googlePlay from '@/public/icons/googal_play_360.png';
+import facebook from '@/public/icons/Facebook.svg';
+import linkedIn from '@/public/icons/in icon.svg';
+import instagram from '@/public/icons/instagram.svg';
 import styles from './style.module.css';
-import { learnMore, legal } from '../../core/navigationConstants';
+import { learnMore, legal } from '@/core/navigationConstants';
 
 export const FooterPage = () => {
   const router = useRouter(); 
@@ -36,10 +39,15 @@ export const FooterPage = () => {
               ))}
             </div>
             <div className='fs-14'>
-              <p className='fs-15 font-bold'>Download</p>
+              <p className='fs-15 font-bold mb-2'>Download</p>
               <img src={googlePlay.src} className={styles.iconsApp} alt='play Store' />
               <img src={appleLogo.src} className={`mt-2 ${styles.iconsApp}`} alt='apple Store' />
               <p className='fs-15 font-bold mt-2'>Follow us on:</p>
+               <div className='flex mt-2'>
+               <img src={facebook.src} className='cursor-pointer' alt='facebook' />
+               <img src={instagram.src} className='cursor-pointer' alt='instagram' />
+               <img src={linkedIn.src} className='cursor-pointer' alt='linkedIn' />
+               </div>
             </div>
           </div>
         </div>

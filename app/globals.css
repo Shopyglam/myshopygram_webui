@@ -10,6 +10,7 @@
   --ms-white: white;
   --ms-orange: #ff3d00;
   --ms-lightBlue:#D0E7EC;
+  --ms-blueColor:#32B5FF;
 }
 
 .msPrimaryBgColor {
@@ -38,6 +39,10 @@
   color: #666666;
 }
 
+.msBlueColor {
+  color: var(--ms-blueColor);
+}
+
 .msCardBgColor {
   background-color: #FFFCFC;
 }
@@ -48,6 +53,10 @@
 
 .msBgLightGrayColor {
   background-color: #D0E7EC;
+}
+
+.msLightGrayColor {
+  border: 0.5px solid #B5B0B0;
 }
 
 .msBlackColor {

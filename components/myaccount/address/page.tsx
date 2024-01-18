@@ -246,7 +246,7 @@ export default function Address() {
           />
         </form>
       </div>
-      <div className="mt-20">
+      <div className="mt-20 w-11/12 m-auto">
         <FooterPage />
       </div>
     </>
