@@ -4,15 +4,15 @@
 
 .productImg {
     border-radius: 10px;
-    max-height: 96%;
-    width: 95%;
+    max-height: 100%;
+    width: 100%;
     object-fit: cover;
     aspect-ratio: 1/1.5;
     margin: 5px 0px;
 }
 
 .productSubImg {
-    border-radius: 3px;
+    border-radius: 5px;
     max-height: 100%;
     width: 100%;
     object-fit: cover;
@@ -31,7 +31,7 @@
 .productSubData {
     padding: 0px !important;
     height: 80%;
-    width: 60%;
+    width: 75%;
     object-fit: cover;
     aspect-ratio: 1/1.5;
     cursor: pointer;
@@ -70,4 +70,14 @@
 } */
 .hoveredBorder {
     border: 2px solid var(--ms-blueColor);
+}
+.productImages{
+    padding-left: 0px !important;
+}
+.productImageContainer {
+    display: flex;
+    flex-direction: column;
+  }
+  .productImageContainer > * {
+    flex-grow: 1;
 }

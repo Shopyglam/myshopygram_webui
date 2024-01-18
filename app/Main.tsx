@@ -163,7 +163,7 @@ const MainPage: React.FC = () => {
     setPostType(newValue);
   }
   return (
-    <main style={{margin:'auto 10%'}}>
+    <main >
       <CategoryList categorydata={storyData} />
       <StoryList storydata={storyData}/>
       <Grid container spacing={2} style={{margin:'10px auto'}}>

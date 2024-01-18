@@ -26,7 +26,7 @@ const ProductDetail = () => {
 
     const handleThumbnailHover = (image: string) => {
         setSelectedImage(image);
-        setHoveredImage(image); 
+        setHoveredImage(image);
     };
 
     const handleColorSelection = (color: string) => {
@@ -47,22 +47,24 @@ const ProductDetail = () => {
     };
 
     return (
-        <div className='w-4/5 m-auto'>
+        <div>
             <div>
                 <Box sx={{ flexGrow: 1 }}>
                     <Grid container >
-                        <Grid item xs={5}>
+                        <Grid item xs={5.5}>
                             <Box sx={{ flexGrow: 1 }}>
-                                <Grid container spacing={3}>
-                                    <Grid item xs={9}>
+                                <Grid container >
+                                    <Grid item xs={9} className={styles.productImageContainer}>
                                         <img
                                             src={selectedImage}
                                             alt="Shopygram"
                                             className={styles.productImg}
                                         />
                                     </Grid>
-                                    <Grid item xs={3}>
-                                    <div className={styles.productSubData}>
+                                    <Grid item xs={0.5} className={styles.productImages}>
+                                    </Grid>
+                                    <Grid item xs={2.4} className={`${styles.productImages} ${styles.productImageContainer}`}>
+                                        <div className={styles.productSubData}>
                                             {imageURLs.map((image, index) => (
                                                 <img
                                                     key={index}
@@ -77,9 +79,9 @@ const ProductDetail = () => {
                                 </Grid>
                             </Box>
                         </Grid>
-                        <Grid item xs={7} className='pl-6'>
+                        <Grid item xs={6.5}>
                             <div className={`msBgGrayColor ${styles.header}`}>
-                                <div className='flex pl-4'>
+                                <div className='flex pl-7'>
                                     <div className='mr-1'>
                                         <Avatar alt="Remy Sharp" src={avatarIcon.src} sx={{ width: 30, height: 30 }} />
                                     </div>
@@ -96,12 +98,12 @@ const ProductDetail = () => {
                                 <img
                                     src={shareIcon.src}
                                     aria-label='share'
-                                    className='h-7 ml-3'
+                                    className='h-7 pr-3'
                                 />
                             </div>
                             <div className='mt-4 msBgGrayColor'>
-                                <div className='px-4 py-2'>
-                                    <div className='pl-1.5 '>
+                                <div className='pr-4 pl-7 py-2'>
+                                    <div>
                                         <p>
                                             <span className="">
                                                 <span className='fs-20'>
@@ -120,9 +122,9 @@ const ProductDetail = () => {
                                         <p className='fs-13'>
                                             {'black Mat with Boosted sound black Mat with Boosted sound'}
                                         </p>
-                                    <hr className='my-3 msLightGrayColor' />
+                                        <hr className='my-3 msLightGrayColor' />
                                     </div>
-                                    <div className='pl-1.5'>
+                                    <div>
                                         <div>
                                             <p className='font-medium'>Colors : &nbsp;
                                                 <span className='fs-14'>No color</span>
@@ -130,7 +132,7 @@ const ProductDetail = () => {
                                             <div className={`my-2 ${styles.colorsData}`}>
                                                 {imageURLs.map((image, index) => (
                                                     <Avatar variant="rounded"
-                                                        sx={{ width:55, height:80 }}
+                                                        sx={{ width: 55, height: 80 }}
                                                         key={index}
                                                         src={image}
                                                         className={styles.colorsImag}
@@ -193,16 +195,18 @@ const ProductDetail = () => {
                                         </div>
                                     </div>
                                     <hr className='my-4 msLightGrayColor' />
-                                    <div>
+                                    <div className='w-4/5'>
                                         <p className='font-semibold fs-14'>Product Description</p>
-                                        <p className='fs-12 font-medium'>
-                                            {'Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops'}
+                                        <p className='fs-12 font-medium text-justify'>
+                                            {'Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops'}
                                         </p>
                                     </div>
                                     <hr className='my-3 msLightGrayColor' />
-                                    <div>
+                                    <div className='w-4/5'>
                                         <p className='font-semibold fs-14'>Returns and Exchange</p>
-                                        <p className='fs-12 font-medium'>
+                                        <p className='fs-12 font-medium text-justify'>
+                                            Easy 30 days return and exchange. Return Policies may vary based on products and promotions.
+                                            For full details on our Returns Policies, please
                                             Easy 30 days return and exchange. Return Policies may vary based on products and promotions.
                                             For full details on our Returns Policies, please
                                             &nbsp;
@@ -238,7 +242,7 @@ const ProductDetail = () => {
                             </div>
                         </div>
                     </div>
-                     <br/>
+                    <br />
                     <div className={`msBgGrayColor mb-4 ${styles.ratingAlign}`}>
                         <RatingAndReview />
                         <RatingAndReview />

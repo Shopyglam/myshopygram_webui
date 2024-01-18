@@ -18,7 +18,7 @@ export const FooterPage = () => {
 
   return (
     <>
-      <hr />
+      <hr className='msLightGrayColor'/>
       <div className='px-9'>
         <div className=' mt-3'>
           <div className='flex'>
