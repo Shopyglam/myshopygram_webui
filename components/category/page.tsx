@@ -52,7 +52,7 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata }) => {
               )}
             </div>
           </div>
-          <div className={`${Styles.itemLabel} fs-16 font-bold`}>{itemdata.sellerName}</div>
+          <div className={`${Styles.itemLabel} fs-16 font-medium`}>{itemdata.sellerName}</div>
           {hoveredIndex === index && (
             <div className={Styles.categoryList}>
             </div>

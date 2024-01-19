@@ -132,7 +132,7 @@ export default function ContentHeader(props: any) {
                   className={styles.user_profile}
                 />
                 <div style={{ display: "block" }} className="ml-2">
-                  <h5 className="font-bold">abdulhashim</h5>
+                  <h5 className="font-medium">abdulhashim</h5>
                   {/* <span className="fs-11 text-center mb-2">ssss@gmail.com</span> */}
                 </div>
                 <div className="relative bottom-2 ml-10">

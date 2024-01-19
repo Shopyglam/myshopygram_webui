@@ -1,0 +1,64 @@
+.centerContainer img {
+  border-radius: 50%;
+  height: 106px;
+}
+.container {
+  text-align: center;
+}
+
+.hrLines {
+  display: flex;
+  flex-direction: row;
+}
+
+.hrLines::before,
+.hrLines::after {
+  content: "";
+  flex: 1 1;
+  border-bottom: 1px solid #d7d9d9;
+  margin: auto;
+}
+
+.text {
+  margin: 5px 18px 3px 18px;
+  font-weight: normal;
+}
+
+.bottomtoplefts {
+  position: fixed;
+  bottom: 195px;
+  /* right: 0px; */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  display: inline-block;
+  cursor: pointer;
+}
+.header {
+  /* height: 70px; */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  min-height: 60px;
+  background-color: #EBEBEB;
+}
+.btn_wid{
+  width: 100%;
+  margin-top: 20px;
+}
+.descriptionContain{
+  padding: 10px;
+  background-color: #EBEBEB;
+  /* border-radius: 10px; */
+}
+.seller_profile{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  text-align: center;
+  align-items: center;
+  display: flex;
+}
+.subtitle{
+  font-size: 50px;
+}
