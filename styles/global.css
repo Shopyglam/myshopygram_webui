@@ -41,6 +41,9 @@
 .msCardBgColor {
   background-color: #FFFCFC;
 }
+.msBagCardBgColor {
+  background-color: #EBEBEB;
+}
 
 .msBlackColor {
   color: var(--ms-black);

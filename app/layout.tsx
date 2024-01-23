@@ -90,7 +90,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider theme={theme}>
           <ContentHeader headerData={headerData}/>
-          <main>{children}</main>
+          <main className='min-h-screen w-4/5 m-auto'>{children}</main>
           <div className="p-9 px-36">
            <FooterPage />
           </div>

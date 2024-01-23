@@ -6,7 +6,7 @@ import { MSButton } from "../button/page";
 export default function OrderDetailsCard() {
   return (
     <>
-      <Card className="mslightBlueBgColor ">
+      <Card className="msCardGrayColor">
         <CardContent>
           <h1 className="font-bold mb-2">Order Details</h1>
           <Grid container>
