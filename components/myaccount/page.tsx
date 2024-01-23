@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import { following, likes, wishlist, accountPage } from '../../core/navigationConstants';
 import { settingPage } from '../../core/navigationConstants';
 import { myAccountPage } from '../../core/navigationConstants';
-import style from "../../app/home.module.css"
+import style from "./style.module.css"
 import { styled } from '@mui/material/styles';
 import MuiAccordion, { AccordionProps } from '@mui/material/Accordion';
 import { useRouter } from 'next/navigation';
@@ -89,7 +89,6 @@ export default function MyAccount() {
             <BottomDrawer tabsAndPathData={settingPage} buttonName='Setting'/>
             </div>
             <hr className='text-gray-400' />
-
         </div>
     );
 }

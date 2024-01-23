@@ -75,7 +75,7 @@ export default function ContentHeader(props: any) {
   return (
     <>
       <div
-        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} rounded-md p-2 bg-blue-100`}
+        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} mb-4 rounded-md p-2 bg-blue-100`}
       >
         <Grid container spacing={1} className="pt-4 px-36">
           <Grid xs={5}>

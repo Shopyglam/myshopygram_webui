@@ -15,7 +15,6 @@ import {
 import SubHeader from "../../../components/subheader/page";
 import { accountAddress } from "../../../core/constant";
 import Box from '@mui/material/Box';
-import { FooterPage } from "@/components/footer-page/page";
 
 export default function Address() {
   const [myData, setMyData] = useState(false);
@@ -90,7 +89,7 @@ export default function Address() {
   }
   return (
     <>
-      <div className="w-2/3 m-auto">
+      <div className="w-2/4 m-auto">
         <SubHeader title={accountAddress} />
         <form onSubmit={handleSubmit} className="mt-4 w-full ">
           <FormControl className="w-full">
@@ -245,9 +244,6 @@ export default function Address() {
             type="submit"
           />
         </form>
-      </div>
-      <div className="mt-20">
-        <FooterPage />
       </div>
     </>
   );
