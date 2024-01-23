@@ -1,5 +1,5 @@
-import Main from './Main'
+import HomePage from "./home";
 
 export default async function Page() {
-  return <Main/>
+  return <HomePage/>
 }
