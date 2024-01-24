@@ -6,6 +6,8 @@ import Grid from "@mui/material/Grid";
 import React, { useState } from "react";
 import styles from "../app/home.module.css";
 import StoryList from "@/components/story/page";
+import FollowingIcon from "../public/icons/Following.svg";
+import PlusIcon from "../public/icons/Plus.svg";
 
 const data = [
   {
@@ -111,49 +113,49 @@ let storyData = [
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "kurta set",
-    count: 1,
+    count: PlusIcon.src,
   },
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Kurtis",
-    count: 2,
+    count: FollowingIcon.src,
   },
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Tops & Tunics",
-    count: 3,
+    count: PlusIcon.src,
   },
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Legging",
-    count: 4,
+    count: FollowingIcon.src,
   },
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Maternity",
-    count: 5,
+    count: PlusIcon.src,
   },
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Sarees",
-    count: 6,
+    count: FollowingIcon.src,
   },
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Winter Wear",
-    count: 7,
+    count: FollowingIcon.src,
   },
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Anarkali set",
-    count: 8,
+    count: PlusIcon.src,
   },
 ];
 const MainPage: React.FC = () => {
@@ -165,12 +167,12 @@ const MainPage: React.FC = () => {
   return (
     <main >
       <CategoryList categorydata={storyData} />
-      <StoryList storydata={storyData}/>
-      <Grid container spacing={2} style={{margin:'10px auto'}}>
-        {postTypesList.map((type) => (
-          <Grid item xs={2} key={type}>
+      <StoryList storydata={storyData} />
+      <Grid container style={{ margin: "50px auto" }}>
+        {postTypesList.map((type, index) => (
+          <Grid item xs={1.9} key={type} style={{ margin: "0 12px" }}>
             <MSButton
-              className={`${styles.feedTabsBtn} ${
+              className={`fs-18 ${styles.feedTabsBtn} ${
                 postType === type ? styles.active : styles.inactive
               } msBlackColor `}
               color="msSecondaryBgColor"
@@ -180,6 +182,7 @@ const MainPage: React.FC = () => {
           </Grid>
         ))}
       </Grid>
+
       <PostCard imagesList={data} />
     </main>
   );

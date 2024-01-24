@@ -3,7 +3,7 @@ import React from "react";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
-import styles from "./style.module.css";
+import styles from "../../components/bag-card/style.module.css";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import wishlisticon from "../../public/icons/shape (2).svg";
 import locationicon from "../../public/icons/Address vector.png";
@@ -39,8 +39,8 @@ export default function BagCard({
   description = "The Good Product",
   size = "XL",
   quantity = "10",
-  MRP = "0000",
-  sellingPrice = "0000",
+  MRP = "1896",
+  sellingPrice = "1896",
   discount = "00",
   saveValue = "0000",
   soldName = "Shopygram",
@@ -53,7 +53,7 @@ export default function BagCard({
 }) {
   return (
     <>
-      <Grid className="inline-flex w-full">
+      <Grid className="inline-flex w-full mt-4">
         <Grid xs={7}>
           <Card className="fs-14 msCardBgColor">
             <div className="p-3" onClick={onCardClick}>
@@ -72,12 +72,7 @@ export default function BagCard({
                         <p className="my-1">
                           <span className="float-right">{deleteIcon}</span>
                         </p>
-                        <p className="my-1 font-bold">{brandName}</p>
-                        <p className="my-1">{description}</p>
-                        <p className="my-1">
-                          <span>Size {size} <KeyboardArrowDownIcon/> </span>
-                          <span>Qty {quantity} <KeyboardArrowDownIcon/></span>
-                        </p>
+                        {/* <p className="my-1 font-bold">{brandName}</p> */}
                         <p className="my-1">
                           <span className="text-xs">
                             <span>
@@ -94,6 +89,27 @@ export default function BagCard({
                             </span>
                           </span>
                         </p>
+                        <p className="my-1 font-medium">{description}</p>
+                        <p className="my-1">
+                          <span className="SizeBorder" style={{border:'0.5px solid gray',padding:'3px'}}>Size {size} <KeyboardArrowDownIcon/> </span>
+                          <span className="SizeBorder ml-2 " style={{border:'0.5px solid gray',padding:'3px'}}>Qty {quantity} <KeyboardArrowDownIcon/></span>
+                        </p>
+                        {/* <p className="my-1">
+                          <span className="text-xs">
+                            <span>
+                              <strong>&#8377;{MRP}</strong>
+                            </span>
+                            &nbsp;&nbsp;&nbsp;
+                            <span>
+                              <s>&#8377;{sellingPrice}</s>
+                            </span>
+                            &nbsp;&nbsp;&nbsp;
+                            <span className="text-[#FF0000]">
+                              &#8377;{discount}
+                              <span>&#37; off</span>
+                            </span>
+                          </span>
+                        </p> */}
                         <p className="my-1 fs-12">You save Rs {saveValue}</p>
                         <p className="my-1 fs-12">sold by : {soldName}</p>
                       </Grid>
@@ -142,8 +158,8 @@ export default function BagCard({
             </div>
           </Card>
         </Grid>
-        <Grid xs={5} className="float-right ml-32">
-          <DeliveryAddress />
+        <Grid xs={3} className="float-right ml-32">
+          {/* <DeliveryAddress /> */}
           <OrderDetailsCard />
         </Grid>
       </Grid>

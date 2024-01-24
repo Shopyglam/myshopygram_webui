@@ -5,7 +5,7 @@ import Avatar from '@mui/material/Avatar';
 interface CategoryData {
   sellerImageUrl: string;
   sellerName: string;
-  count: number;
+  count: any;
 }
 
 interface CategoryListProps {
@@ -52,7 +52,7 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata }) => {
               )}
             </div>
           </div>
-          <div className={`${Styles.itemLabel} fs-16`}>{itemdata.sellerName}</div>
+          <div className={`${Styles.itemLabel} fs-16 font-medium`}>{itemdata.sellerName}</div>
           {hoveredIndex === index && (
             <div className={Styles.categoryList}>
             </div>
