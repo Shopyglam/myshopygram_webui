@@ -84,6 +84,10 @@ export const storyData = [
         sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018403747921_shopygram_image.webp",
         sellerName: "Kids & toys",
     },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018403747921_shopygram_image.webp",
+        sellerName: "Kids & toys",
+    },
 ]
 
 export const tradeImg = [

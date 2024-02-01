@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { ThemeProvider } from '@mui/material/styles';
 import theme from '../styles/theme';
-import  { siteMetadata }  from '@/data/siteMetadata'
+import { siteMetadata } from '@/data/siteMetadata'
 import ContentHeader from '@/components/content-header/page';
 import grid from '../public/icons/grid-4.svg'
 import grid2 from '../public/icons/Category vector (1).svg'
@@ -10,11 +10,13 @@ import wishlist from '../public/icons/Whislist.svg'
 import vecter from "../public/icons/Vector (2).svg";
 import HeartLike from '../public/icons/like.svg'
 import { FooterPage } from '@/components/footer-page/page';
+import { FONT_COLOR, FONT_FAMILY } from '@/core/constant';
+import Head from 'next/head';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    default: `${siteMetadata.title}` ,
+    default: `${siteMetadata.title}`,
     template: `%s | ${siteMetadata.title}`,
   },
   description: siteMetadata.description,
@@ -51,7 +53,6 @@ export const metadata: Metadata = {
   },
 }
 
-
 let headerData = [
   {
     value: 'Categrory',
@@ -61,8 +62,8 @@ let headerData = [
   },
   {
     value: 'Like',
-    selectedIcon:  HeartLike.src,
-    unselectedIcon:  HeartLike.src,
+    selectedIcon: HeartLike.src,
+    unselectedIcon: HeartLike.src,
     path: '/like'
   },
   {
@@ -73,8 +74,8 @@ let headerData = [
   },
   {
     value: "Bag",
-    selectedIcon:vecter.src,
-    unselectedIcon:vecter.src,
+    selectedIcon: vecter.src,
+    unselectedIcon: vecter.src,
     path: "/bag",
   },
 
@@ -87,12 +88,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <Head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" />
+      </Head>
+      <body style={{ fontFamily: FONT_FAMILY, color: FONT_COLOR }}>
         <ThemeProvider theme={theme}>
-          <ContentHeader headerData={headerData}/>
+          <div>
+            <ContentHeader headerData={headerData} />
+          </div>
           <main className='min-h-screen w-4/5 m-auto'>{children}</main>
           <div className="p-9 px-36">
-           <FooterPage />
+            <FooterPage />
           </div>
         </ThemeProvider>
       </body>

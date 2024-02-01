@@ -1,0 +1,54 @@
+.discData {
+    height: auto;
+    background-color: #D0E7EC;
+ }
+ 
+ .imgCenter {
+    display: flex;
+    justify-content: center !important;
+ }
+ 
+ .iconsApp {
+    max-width: 80px;
+ }
+ 
+ .learnMoreImg {
+    width: 91%;
+    height: 100%;
+    display: flex;
+    border-radius: 12px;
+ }
+ 
+ .storyAlign {
+    display: flex;
+    justify-content: space-evenly !important;
+    padding: 0px 40px 0px 40px;
+ }
+ 
+ .storyImg {
+    border-radius: 50%;
+    height: 100%;
+    width: 100%;
+    border: 1px solid rgb(229, 228, 228);
+ }
+ 
+ .tradeDiv {
+    width: 40%;
+ }
+ 
+ .tradeImg {
+    margin: 0px 20px 0px 20px;
+    display: flex;
+    width: 60%;
+ }
+ 
+ .recentPost {
+    width: 100%;
+    display: flex;
+ }
+ 
+ .recentPostImg {
+    width: 85%;
+    height: 85%;
+    display: flex;
+ }

@@ -258,9 +258,6 @@ function ResponsiveAppBar() {
                     </ImageList>
                 ))}
             </div>
-            <div>
-                <FooterPage />
-            </div>
         </div>
     );
 }
