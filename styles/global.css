@@ -15,6 +15,9 @@
 .msPrimaryBgColor {
   background-color: var(--ms-primary);
 }
+.msPrimarytextColor {
+  color: var(--ms-primary);
+}
 .mslightBlueBgColor {
   background-color: var(--ms-lightBlue);
 }

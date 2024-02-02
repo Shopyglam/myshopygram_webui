@@ -1,0 +1,32 @@
+.myGridItem {
+    margin-top: 18px;
+  }
+
+  .msCardGrayColor{
+background-color: #EBEBEB;
+  }
+  .borderLine{
+    border-top: 1px solid #121111 !important;
+  }
+
+  /* In yourStyles.module.css */
+.centeredButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px auto;
+  width: 257px;
+  height: 38px;
+}
+.imageStyle{
+  width: 15px !important;
+  height: 15px !important;
+}
+
+.subEvents {
+  /* padding: 10px; */
+  text-align: center;
+  border-top: 2px solid #c6c6c6;
+  margin: 15px 0px;
+  width: 100%;
+}
