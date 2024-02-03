@@ -1,34 +1,67 @@
-.categoryList {
-  padding: 10px 0px 8px 8px;
+.storyList {
+  padding: 10px 0px 8px 0px;
   margin-top: 16px;
 
   .scrollhorizontal {
-    display: contents;
-    overflow: auto;
+    display: flex;
+    overflow: hidden;
   }
   .scrollitem {
     text-align: center;
     margin-right: 16px;
   }
   .itemLabel {
-    font-size: 14px;
     margin-top: 8px;
-    margin-left: 8px;
+    margin-left: 15px;
     width: 60px;
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
-    color: black;
   }
 }
 .newstyle {
   width: 106px !important;
   height: 106px !important;
-  border-radius: 35% !important;
+  border-radius: 35%;
+}
+@media only screen and (min-width: 250px) and (max-width: 300px) {
+  .newstyle {
+    width: 65px !important;
+    height: 65px !important;
+  }
+}
+.storycount {
+  margin-left: 76px;
+  margin-top: -36px;
+  width: 26.61px;
+  height: 26.61px;
+  position: relative;
 }
 .imgWidth {
   border-radius: 50%;
   height: 100%;
   width: 100%;
+}
+/* In your CSS module (style.module.css) */
+
+.scrollButtons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px; /* Adjust as needed */
+}
+
+/* Style for the buttons */
+.scrollButtons button {
+  background-color: #3498db; /* Example background color */
+  color: #fff; /* Example text color */
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.scrollButtons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

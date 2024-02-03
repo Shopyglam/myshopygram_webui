@@ -7,6 +7,10 @@ import DeliveryAddress from "../../../components/delivery-address/page";
 import OrderDetailsCard from "../../../components/order-details-card/page";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
+import gpayIcon from "../../../public/icons/gpay 1.svg"
+import debitCardIcon from "../../../public/icons/credit-card.svg"
+import cashIcon from "../../../public/icons/banknotes 1.svg"
+import Filter from "@/components/shop-filter/page";
 
   
 const pageTitle = 'Payment';
@@ -21,20 +25,15 @@ export const metadata: Metadata = {
 export default function PaymentType() {
   return (
     <>
-      <SubHeader title="Payment Type" />
-      <Grid className="inline-flex w-full" >
-        <Grid xs={7} padding={'0px'}>
-          <PaymentCard text="Credit / Debit Card" />
-          <PaymentCard text="UPI" />
-          <PaymentCard text="Net Banking" />
-          <PaymentCard text="Wallet" />
-          <PaymentCard text="Cash on Delivery" className="w-full"/>
-        </Grid>
-        <Grid xs={5} className="float-right ml-32">
-          <DeliveryAddress/>
-          <OrderDetailsCard/>
-        </Grid>
-      </Grid>
+      <SubHeader title={pageTitle} />
+          <PaymentCard text="Google Pay" icon={gpayIcon.src}/>
+          <PaymentCard text="Credit / Debit Card" icon={debitCardIcon.src}/>
+          {/* <PaymentCard text="UPI" icon=""/>
+          <PaymentCard text="Net Banking" icon=""/>
+          <PaymentCard text="Wallet" icon=""/> */}
+          <PaymentCard text="Cash on Delivery" className="w-full" icon={cashIcon.src}/>
+          <Filter/>
+      
     </>
   );
 }

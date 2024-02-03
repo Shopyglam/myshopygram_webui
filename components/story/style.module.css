@@ -4,7 +4,7 @@
 
   .scrollhorizontal {
     display: flex;
-    overflow: auto;
+    overflow: hidden;
   }
   .scrollitem {
     text-align: center;
@@ -12,7 +12,7 @@
   }
   .itemLabel {
     margin-top: 8px;
-    margin-left: 8px;
+    margin-left: 15px;
     width: 60px;
     overflow: hidden;
     display: -webkit-box;
@@ -42,4 +42,7 @@
   border-radius: 50%;
   height: 100%;
   width: 100%;
+}
+ .slider{
+height: 50px;
 }

@@ -23,7 +23,7 @@ interface DynamicInputProps {
 
 export default function Inputs({
   className = '',
-  label = 'label',
+  label = '',
   placeholder = 'Type here...',
   type = 'text',
   InputProps = {},

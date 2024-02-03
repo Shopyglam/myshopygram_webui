@@ -1,6 +1,10 @@
 "use client";
-import React from "react";
+import React, { useRef } from "react";
 import Styles from "../story/style.module.css";
+import { Grid } from "@mui/material";
+import leftIcon from '../../public/icons/arrow-left-circle-fill.svg'
+import RightIcon from '../../public/icons/arrow-right-circle-fill.svg'
+import GroupIcon from '../../public/icons/Group 34437.svg'
 
 interface StoryData {
   sellerImageUrl: string;
@@ -11,21 +15,38 @@ interface StoryData {
 interface StoryListProps {
   storydata: StoryData[];
 }
-let storyListData = [
-  {
-    sellerImageUrl:
-      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-    sellerName: "Name1",
-    count: 1,
-  },
-];
-const StoryList: React.FC<StoryListProps> = ({ storydata = storyListData }) => {
+
+const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) => {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const handleScroll = (direction: "left" | "right") => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 300; // Adjust the scroll amount as needed
+      const scrollContainer = scrollContainerRef.current;
+
+      if (direction === "left") {
+        scrollContainer.scrollLeft -= scrollAmount;
+      } else {
+        scrollContainer.scrollLeft += scrollAmount;
+      }
+    }
+  };
+
   return (
     <div className={Styles.storyList}>
       <>
-        <p className="userNames mb-8 fs-20 font-bold">Trending Creaters</p>
-        {/* <p className="ion-margin-start userNames">Creator You Follow</p> */}
-        <div className={Styles.scrollhorizontal}>
+      <p className="userNames mb-8 fs-20 font-bold">Trending Creaters</p>
+      <Grid  container >
+        <Grid item xs={0.2}>
+        <button
+          onClick={() => handleScroll("left")}
+          style={{marginTop:'35px'}}
+        >
+          <img src={leftIcon.src} alt="left" width="50px" height="50px"/>
+        </button>
+        </Grid>
+        <Grid item xs={11.6}>
+        <div className={Styles.scrollhorizontal} ref={scrollContainerRef}>
           {storydata.map((itemdata, index) => (
             <div className={Styles.scrollitem} key={index}>
               <div className="item-avatar">
@@ -43,11 +64,8 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = storyListData }) => {
                       className={Styles.imgWidth}
                     />
                   )}
-                  {/* <p className={`${Styles.storycount} msWhiteColor msOrangebgColor`}>
-
-                    </p> */}
                   <div className={`${Styles.storycount}`}>
-                    <img src={itemdata.count} alt="" />
+                    <img src={GroupIcon.src} alt="" />
                   </div>
                 </div>
               </div>
@@ -57,6 +75,16 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = storyListData }) => {
             </div>
           ))}
         </div>
+        </Grid>
+        <Grid item xs={0.2}>
+        <button
+            onClick={() => handleScroll("right")}
+            style={{marginTop:'35px'}}
+          >
+            <img src={RightIcon.src} alt="right" width="50px" height="50px" />
+          </button>
+        </Grid>
+      </Grid>
       </>
     </div>
   );
