@@ -1,5 +1,5 @@
 .storyList {
-  padding: 10px 0px 8px 0px;
+  padding: 30px 0px 8px 0px;
   margin-top: 16px;
 
   .scrollhorizontal {
@@ -11,8 +11,8 @@
     margin-right: 16px;
   }
   .itemLabel {
-    margin-top: 8px;
-    margin-left: 15px;
+    margin-top: 12px;
+    margin-left: 16px;
     width: 60px;
     overflow: hidden;
     display: -webkit-box;
