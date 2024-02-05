@@ -1,6 +1,7 @@
 'use client';
 import TextField from "@mui/material/TextField";
 import { ChangeEvent } from "react";
+import style from './style.module.css'
 
 interface TextareasData {
   label?: string;
