@@ -21,10 +21,12 @@ export const metadata: Metadata = {
   title: "Post Detail page page",
   description: "This is post detail Page",
 };
+
 interface settingDatas {
   name: string;
   id: string;
 }
+
 interface postDatas {
   img: any;
   id: string;
@@ -44,8 +46,8 @@ export default function PostDetailCard({
       <div className="mt-4">
         <Grid container spacing={2} className="mb-2">
           {/* Left Section */}
-          <Grid item xs={7.5} spacing={2} className="flex">
-            <Grid item xs={6} className="pr-6">
+          <Grid item xs={12} sm={7.5} md={7.5} lg={7.5} xl={7.5} className="flex">
+            <Grid item xs={12} sm={6} md={6} lg={6} xl={6} className="pr-4">
               {/* Image with icons */}
               <div style={{ position: "relative" }}>
                 {/* Main image */}
@@ -53,11 +55,11 @@ export default function PostDetailCard({
                   src={itemData[0].img[0]}
                   alt=""
                   className="rounded-lg"
-                  style={{ width: "400px", height: "590px", maxWidth: "100%" }}
+                  style={{ width: "100%", height: "600px", maxWidth: "100%" }}
                 />
                 <div
                   className={`${styles.bottomtoplefts}`}
-                  style={{ position: "absolute", bottom: "33px", left: "85%" }}
+                  style={{ position: "absolute", bottom: "2%", left: "85%" }}
                 >
                   <FavoriteBorderOutlinedIcon className="text-white mb-2 text-3xl" />
                   <img
@@ -81,15 +83,15 @@ export default function PostDetailCard({
               </div>
             </Grid>
             {/* Additional images */}
-            <Grid item xs={8} container justifyContent="flex-start" spacing={1}>
-              {itemData[0].img.map((x: any) => (
-                <Grid item xs={6} key={x} justifyContent="flex-start">
+            <Grid item xs={12} sm={6} md={6} lg={6} xl={6} container justifyContent="flex-start" spacing={2}>
+              {itemData[0].img.map((x: any, index: number) => (
+                <Grid item xs={6} key={index} justifyContent="flex-start">
                   <img
                     src={x}
                     alt=""
                     className="rounded-lg"
                     style={{
-                      width: "200px",
+                      width: "100%",
                       height: "290px",
                     }}
                   />
@@ -99,7 +101,7 @@ export default function PostDetailCard({
           </Grid>
 
           {/* Right Section */}
-          <Grid item xs={4.5} className="px-4">
+          <Grid item xs={12} sm={4.5} md={4.5} lg={4.5} xl={4.5} className="px-4">
             {/* Card with header */}
             <Card className={`mb-2.5 pl-3 ${styles.header} relative`}>
               <IconButton edge="start" color="inherit">
@@ -114,22 +116,22 @@ export default function PostDetailCard({
                 </div>
               </div>
               <div className=" absolute right-2">
-              <MSButton
-                size="small"
-                color="msSecondaryBgColor"
-                text="Following"
-                className="rounded-2xl px-3.5 h-7 fs-12 "
-              />
-              <IconButton
-                aria-label="settings"
-                className="h-7"
-              >
-                <BottomDrawer
-                  buttonName={<MoreVertOutlinedIcon />}
-                  tabsAndPathData={settingdatad}
-                  showIcon={false}
+                <MSButton
+                  size="small"
+                  color="msSecondaryBgColor"
+                  text="Following"
+                  className="rounded-2xl px-3.5 h-7 fs-12 "
                 />
-              </IconButton>
+                <IconButton
+                  aria-label="settings"
+                  className="h-7"
+                >
+                  <BottomDrawer
+                    buttonName={<MoreVertOutlinedIcon />}
+                    tabsAndPathData={settingdatad}
+                    showIcon={false}
+                  />
+                </IconButton>
               </div>
             </Card>
 
@@ -162,17 +164,17 @@ export default function PostDetailCard({
           <img
             src={itemData[0].img[0]}
             alt="Profile-picture"
-            width="80px"
+            width="106px"
             className="rounded-3xl mt-2 mx-auto"
           />
         </div>
         <div className={styles.container}>
           <div className={styles.hrLines}>
             <h4 className={`${styles.hrLines}`}>
-              <p className={`${styles.text} fs-18`}>More From</p>
+              <p className={`${styles.text}`}>More From</p>
             </h4>
           </div>
-          <p className={`${styles.subtitle}`}>{"abcde"}</p>
+          <p className={`${styles.subtitle}`}>{"abdul"}</p>
         </div>
       </div>
       <PostCard imagesList={itemData} />
@@ -181,7 +183,7 @@ export default function PostDetailCard({
           className={`text-center ${styles.hrLines}`}
           style={{ marginBottom: "0px !important" }}
         >
-          <p className={`${styles.text} fs-18`}>Similer</p>
+          <p className={`${styles.text}`}>Similar</p>
         </h4>
       </div>
       <PostCard imagesList={itemData} />

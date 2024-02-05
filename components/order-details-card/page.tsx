@@ -1,13 +1,67 @@
 "use client";
-import { Card, CardContent, Grid } from "@mui/material";
+import { Card, CardContent, Grid, Typography } from "@mui/material";
 import React from "react";
 import { MSButton } from "../button/page";
 import styles from "../order-details-card/style.module.css";
+import IconButtons from "../icon-button/page";
+import AddIcon from "@mui/icons-material/Add";
 
-export default function OrderDetailsCard() {
+let listOfAddress = [
+  {
+    address: {
+      street: "123 Main Street",
+      city: "Cityville",
+      state: "Stateville",
+      postalCode: "12345",
+      country: "Countryland",
+      Contact: "999999999",
+    },
+  },
+];
+interface contentData {
+  address: {
+    street: string;
+    city: string;
+    state: string;
+    country: string;
+    postalCode: string;
+    Contact: string;
+  };
+}
+
+export default function OrderDetailsCard({
+  onClick = () => {},
+  color = "primary",
+  className = "",
+  content = listOfAddress,
+  action = "",
+}) {
   return (
     <>
       <Card className={`${styles.msCardGrayColor}`}>
+        <div>
+          {content.map((data: contentData) => (
+            <CardContent className="mx-5">
+            <div className="mt-2 float-right">Change</div>
+            <div className="my-6">
+              <strong>Delivery Address</strong>
+            </div>
+            <p className="font-medium">
+              {data?.address?.street}, {data?.address?.city},{" "}
+              {data?.address?.state}, {data?.address?.country},{" "}
+              {data?.address?.postalCode}
+            </p>
+            <Typography className="my-2">
+              <span> Contact </span> :{data?.address?.Contact}
+            </Typography>
+            <IconButtons
+              iconLabel="Add New Address"
+              className={`${styles.add_address_button} msSecondaryBgColor msWhiteColor fs-16 mt-2`}
+              iconName={<AddIcon style={{ fontSize: 20 }} />}
+            />
+          </CardContent>
+          ))}
+        </div>
         <CardContent>
           <h1 className="font-bold mb-2 px-5">Order Details</h1>
           <Grid container className="px-5">
@@ -26,8 +80,12 @@ export default function OrderDetailsCard() {
             <Grid item xs={6} className={`${styles.myGridItem}`}>
               Delivery
             </Grid>
-            <Grid item xs={6} className={`text-right ${styles.myGridItem} msPrimarytextColor`}>
-              free
+            <Grid
+              item
+              xs={6}
+              className={`text-right ${styles.myGridItem} msPrimarytextColor`}
+            >
+              Free
             </Grid>
             <div className={`${styles.subEvents}`}></div>
             <div className="font-bold w-full inline-flex mb-3">
@@ -41,7 +99,7 @@ export default function OrderDetailsCard() {
           </Grid>
           <div>
             <MSButton
-              text="Process To Pay"
+              text="Proceed To Pay"
               color="msSecondaryBgColor"
               className={`${styles.centeredButton}`}
             />

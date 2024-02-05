@@ -8,7 +8,8 @@ interface DynamicIconButton {
   size?: "small" | "medium" | "large";
   ariaLabel?: string;
   iconName?: React.ReactNode;
-  className?: string
+  iconLabel?: string;  // New prop for icon label
+  className?: string;
 }
 
 const IconButtons: React.FC<DynamicIconButton> = ({
@@ -16,11 +17,13 @@ const IconButtons: React.FC<DynamicIconButton> = ({
   size = "medium",
   ariaLabel = "iconName",
   iconName = <InsertEmoticonIcon />,
+  iconLabel = '',
   className = ''
 }) => {
   return (
     <IconButton aria-label={ariaLabel} onClick={onClick} size={size} className={className}>
       {iconName}
+       <span>{iconLabel}</span>
     </IconButton>
   );
 };

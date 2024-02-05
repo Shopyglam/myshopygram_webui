@@ -1,24 +1,25 @@
 .myGridItem {
-    margin-top: 18px;
-  }
+  margin-top: 18px;
+}
 
-  .msCardGrayColor{
-background-color: #EBEBEB;
-  }
-  .borderLine{
-    border-top: 1px solid #121111 !important;
-  }
+.msCardGrayColor {
+  border-radius: 19px;
+  background-color: #ebebeb;
+}
+.borderLine {
+  border-top: 1px solid #121111 !important;
+}
 
-  /* In yourStyles.module.css */
+/* In yourStyles.module.css */
 .centeredButton {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 10px auto;
+  float: right;
   width: 257px;
   height: 38px;
+  border-radius: 27.95px;
+  margin-bottom: 25px;
 }
-.imageStyle{
+.imageStyle {
   width: 15px !important;
   height: 15px !important;
 }
@@ -29,4 +30,9 @@ background-color: #EBEBEB;
   border-top: 2px solid #c6c6c6;
   margin: 15px 0px;
   width: 100%;
+}
+.add_address_button {
+  width: 100%;
+  height: 38px;
+  border-radius: 27.95px;
 }

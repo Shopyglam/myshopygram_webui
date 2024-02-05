@@ -46,7 +46,7 @@ export default function BagCard({
   saveValue = "0000",
   soldName = "Shopygram",
   deliveryDate = "01 jan 2024",
-  manageOrder = "Wishlist",
+  manageOrder = "Move to Wishlist",
   onCardClick = () => {},
   onTrackOrderClick = () => {},
   wishlistIcon = wishlisticon.src,
@@ -57,7 +57,7 @@ export default function BagCard({
     <>
       <Grid className="inline-flex w-full mt-4"  >
         <Grid xs={9} >
-          <Card className={`fs-14 msCardBgColor ${styles.SizeBorder}`} >
+          <Card className={`fs-14 msCardBgColor ${styles.CardBorder}`} >
             <div className="p-3" onClick={onCardClick}>
               <Box sx={{ flexGrow: 1 }}>
                 <Grid container spacing={2}>
@@ -161,7 +161,6 @@ export default function BagCard({
           </Card>
         </Grid>
         <Grid xs={3} className="float-right ml-10">
-          {/* <DeliveryAddress /> */}
           <OrderDetailsCard />
         </Grid>
       </Grid>
