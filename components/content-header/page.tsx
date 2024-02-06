@@ -78,16 +78,16 @@ export default function ContentHeader(props: any) {
         className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} mb-4 rounded-md p-2 bg-blue-100`}
       >
         <Grid container spacing={1} className="pt-4 px-36">
-          <Grid xs={5}>
+          <Grid xs={5.5}>
             <Grid container spacing={2}>
-              <Grid item xs={5}>
+              <Grid item xs={4.5}>
                 <img
                   src={ShopygramLogo.src}
                   alt=""
                   className={`w-full h-full mx-2 ${styles.logo}`}
                 />
               </Grid>
-              <Grid item xs={7}>
+              <Grid item xs={7.5}>
                 <Searchs
                   text="Search..."
                   size="large"
@@ -96,7 +96,7 @@ export default function ContentHeader(props: any) {
               </Grid>
             </Grid>
           </Grid>
-          <Grid xs={7} className="mt-4">
+          <Grid xs={6.5} className="mt-4">
             <div className="absolute right-2 " style={{ display: "contents" }}>
               <Box
                 sx={{
