@@ -8,20 +8,90 @@ import IconButton from "@mui/material/IconButton";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import Typography from "@mui/material/Typography";
 import { MSButton } from "../../components/button/page";
-
+import {
+  Verify_Otp_MUTATION,
+  User_REGISTER_MUTATION,
+} from "../../services/api";
+import { useMutation } from "@apollo/client";
+import { useRouter } from "next/navigation";
+import client from "../../appolloClient";
 interface otpDynamicData {
   open?: boolean;
   onClose?: () => void;
+  phoneNumber?: string;
 }
 export default function Otps(props: otpDynamicData) {
+  const router = useRouter();
   const rootRef = React.useRef<HTMLDivElement>(null);
   const [otp, setOtp] = useState("");
+  const [isOtpValid, setIsOtpValid] = useState(false);
+
   const handleOtpChange = (otp: string) => {
     setOtp(otp);
+    setIsOtpValid(otp.length === 5);
   };
-  const handleSubmit = () => {
-    console.log("Entered OTP:", otp);
+
+  const [sendOtpMutation] = useMutation(Verify_Otp_MUTATION);
+
+  const [registerFirstUserMutation] = useMutation(User_REGISTER_MUTATION, {
+    client,
+  });
+
+  const handleSubmit = async () => {
+    sendOtpsss();
   };
+  const sendOtpsss = async () => {
+    // router.push('/myaccount/profile');
+    try {
+      const result = await sendOtpMutation({
+        variables: {
+          verifyOtp: {
+            phoneNo: props.phoneNumber,
+            otp: Number(otp),
+          },
+        },
+      });
+
+      let checkUser: any = localStorage.getItem("presentOrNot");
+      console.log(checkUser);
+      if (checkUser == false) {
+        console.log("kkkk");
+      }
+
+      console.log(result.errors);
+    } catch (error) {
+      userReg();
+      let checkUser: any = localStorage.getItem("presentOrNot");
+      if (checkUser == "false") {
+        console.log("kkkk");
+      }
+      console.log(error);
+    }
+  };
+
+  async function userReg() {
+    const result = await registerFirstUserMutation({
+      variables: {
+        registration: {
+          phoneNo: props.phoneNumber,
+          userName: "",
+          firstName: "",
+          lastName: "",
+          dateofBirth: "",
+          email: "",
+          userImage: "",
+          gender: 1,
+        },
+      },
+    });
+    let checkUser: any = localStorage.getItem("presentOrNot");
+    console.log(checkUser);
+    if (checkUser == false) {
+      console.log("kkkk");
+    }
+
+    console.log(result.errors);
+  }
 
   const [time, setTime] = useState(30);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
@@ -93,7 +163,7 @@ export default function Otps(props: otpDynamicData) {
             <strong>Enter the 5-digit code</strong>
           </h3>
           <div className="mb-2">
-            <span>Sent to +91-{"7028695046"}</span>
+            <span>Sent to +91-{props.phoneNumber}</span>
             &nbsp;
             <a
               className={`${styles.customAnchor} msSecondaryColor`}
@@ -142,6 +212,8 @@ export default function Otps(props: otpDynamicData) {
             color="msSecondaryBgColor"
             className={`${styles.customBtn} w-96 rounded-full ml-3`}
             text="Verify number"
+            onClick={handleSubmit}
+            disabled={!isOtpValid}
           />
         </Box>
       </Modal>
