@@ -4,12 +4,13 @@ import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import styles from "../../components/bag-card/style.module.css";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-import wishlisticon from "../../public/icons/shape (2).svg";
+import trashIcons from "../../public/icons/trash-2.png";
+import wishlisticon from "../../public/icons/Whislist_1.png";
 import locationicon from "../../public/icons/Address vector.png";
 import DeliveryAddress from "../delivery-address/page";
 import OrderDetailsCard from "../order-details-card/page";
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { useRouter } from "next/navigation";
 
 interface DynamicUserOrderProps {
   orderStatus?: number;
@@ -34,7 +35,7 @@ interface DynamicUserOrderProps {
 
 export default function BagCard({
   orderImg = "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812647514_shopygram_image.webp",
-  deleteIcon = <DeleteOutlineIcon />,
+  deleteIcon = trashIcons.src,
   brandName = "Order",
   description = "The Good Product",
   size = "XL",
@@ -51,11 +52,12 @@ export default function BagCard({
   wishlistIcon = wishlisticon.src,
   locationIcon = locationicon.src,
 }) {
+  const router = useRouter();
   return (
     <>
-      <Grid className="inline-flex w-full mt-4">
-        <Grid xs={7}>
-          <Card className="fs-14 msCardBgColor">
+      <Grid className="inline-flex w-full mt-4"  >
+        <Grid xs={9} >
+          <Card className={`fs-14 msCardBgColor ${styles.SizeBorder}`} >
             <div className="p-3" onClick={onCardClick}>
               <Box sx={{ flexGrow: 1 }}>
                 <Grid container spacing={2}>
@@ -69,14 +71,16 @@ export default function BagCard({
                   <Grid item xs={10}>
                     <div>
                       <Grid item xs>
-                        <p className="my-1">
-                          <span className="float-right">{deleteIcon}</span>
+                        <p className="my-2 cursor-pointer">
+                          <span className="float-right">
+                            <img src={deleteIcon} alt="delete" width='25px' height='25px'/>
+                          </span>
                         </p>
                         {/* <p className="my-1 font-bold">{brandName}</p> */}
-                        <p className="my-1">
+                        <p className="my-2">
                           <span className="text-xs">
                             <span>
-                              <strong>&#8377;{MRP}</strong>
+                              <span className="fs-18 font-medium">&#8377;{MRP}</span>
                             </span>
                             &nbsp;&nbsp;&nbsp;
                             <span>
@@ -89,10 +93,10 @@ export default function BagCard({
                             </span>
                           </span>
                         </p>
-                        <p className="my-1 font-medium">{description}</p>
-                        <p className="my-1">
-                          <span className="SizeBorder" style={{border:'0.5px solid gray',padding:'3px'}}>Size {size} <KeyboardArrowDownIcon/> </span>
-                          <span className="SizeBorder ml-2 " style={{border:'0.5px solid gray',padding:'3px'}}>Qty {quantity} <KeyboardArrowDownIcon/></span>
+                        <p className="my-2 font-medium">{description}</p>
+                        <p className="my-2">
+                          <span className={`${styles.SizeBorder} cursor-pointer`}  >Size {size} <KeyboardArrowDownIcon/> </span>
+                          <span className={`${styles.SizeBorder} ml-2 cursor-pointer`}  >Qty {quantity} <KeyboardArrowDownIcon/></span>
                         </p>
                         {/* <p className="my-1">
                           <span className="text-xs">
@@ -110,29 +114,28 @@ export default function BagCard({
                             </span>
                           </span>
                         </p> */}
-                        <p className="my-1 fs-12">You save Rs {saveValue}</p>
-                        <p className="my-1 fs-12">sold by : {soldName}</p>
+                        <p className="my-2 fs-12">You save <span className="text-red-500"> {saveValue}</span> </p>
+                        <p className="my-2 fs-12"><span className="font-semibold">Sold by </span>: {soldName}</p>
                       </Grid>
                     </div>
                   </Grid>
                 </Grid>
               </Box>
             </div>
-            <div className={styles.subEvents}>
+            <div className={`${styles.subEvents} cursor-pointer`}>
               <Box sx={{ flexGrow: 1 }}>
-                <Grid container spacing={2} className="m-auto">
-                  <Grid item xs={7.5} className="p-0 border-r-2 border-black">
+                <Grid container  className="m-auto">
+                  <Grid item xs={7.5} className="p-0 border-r-2 border-gray-400">
                     {/* <p className="cursor-pointer">
                   Estimated Delivery by : {deliveryDate}
                 </p> */}
-                    <div className={styles.card_footer}>
+                    <div className={styles.card_footer} onClick={()=>{ router.push('myaccount/address/list') }}>
                       <img
                         src={locationIcon}
                         alt=""
-                        width="15px"
-                        height="15px"
+                        className={`${styles.imageStyle}`}
                       />
-                      <span>Select Delivery Address</span>
+                      <span className="ml-2">Select Delivery Address</span>
                     </div>
                   </Grid>
                   <Grid
@@ -145,10 +148,9 @@ export default function BagCard({
                       <img
                         src={wishlistIcon}
                         alt=""
-                        width="15px"
-                        height="15px"
+                        className={`${styles.imageStyle}`}
                       />
-                      <span className={styles.subEventsLayout}>
+                      <span className={`${styles.subEventsLayout} ml-2`}>
                         {manageOrder}
                       </span>
                     </div>
@@ -158,7 +160,7 @@ export default function BagCard({
             </div>
           </Card>
         </Grid>
-        <Grid xs={3} className="float-right ml-32">
+        <Grid xs={3} className="float-right ml-10">
           {/* <DeliveryAddress /> */}
           <OrderDetailsCard />
         </Grid>
