@@ -40,7 +40,6 @@ export default function PostDetailCard({
   const setCommentModalOpen = () => {
     console.log("Open Modal");
   };
-
   return (
     <div className="mb-10">
       <div className="mt-4">
@@ -55,7 +54,7 @@ export default function PostDetailCard({
                   src={itemData[0].img[0]}
                   alt=""
                   className="rounded-lg"
-                  style={{ width: "100%", height: "600px", maxWidth: "100%" }}
+                  style={{ width: "100%", height: "585px", maxWidth: "100%" }}
                 />
                 <div
                   className={`${styles.bottomtoplefts}`}
@@ -76,14 +75,14 @@ export default function PostDetailCard({
                         alt="share"
                         width="30px"
                         className="mt-2"
-                      />
+                                              />
                     }
                   />
                 </div>
               </div>
             </Grid>
             {/* Additional images */}
-            <Grid item xs={12} sm={6} md={6} lg={6} xl={6} container justifyContent="flex-start" spacing={2}>
+            <Grid item xs={12} sm={6} md={6} lg={6} xl={6} container justifyContent="flex-start" spacing={1}>
               {itemData[0].img.map((x: any, index: number) => (
                 <Grid item xs={6} key={index} justifyContent="flex-start">
                   <img
@@ -109,7 +108,7 @@ export default function PostDetailCard({
               </IconButton>
               <div className="flex">
                 <div className="mr-1">
-                  <Avatar src={itemData[0].img[0]} />
+                  <Avatar src={itemData[0].img[0]} className={`${styles.userProfileImg}`} />
                 </div>
                 <div className="m-auto">
                   <p className={`fs-18 font-medium oneLine`}>{"The Fancy Label"}</p>
@@ -147,14 +146,14 @@ export default function PostDetailCard({
                 occasions
               </p>
               {/* Price */}
-              <h3 className="font-normal mt-3 fs-32">Price: ₹709</h3>
+              <h3 className={`font-normal mt-3 fs-32 ${styles.productPrice}` }>Price: ₹709</h3>
             </div>
 
             {/* Shop Now button */}
             <MSButton
               color="msSecondaryBgColor"
               text="Shop Now"
-              className={`rounded-full h-9 ${styles.btn_wid}`}
+              className={`rounded-full  ${styles.btn_wid} fs-18`}
             />
           </Grid>
         </Grid>

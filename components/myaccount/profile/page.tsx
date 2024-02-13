@@ -185,28 +185,29 @@ export default function UserProfile() {
             <p className="msRedColor">{formErrors.username}</p>
           )}
           <br />
+          <div className="flex">
           <Inputs
             label="First Name*"
             placeholder="First Name"
-            // className={styles.field}
+            className="w-full mr-8"
             onChange={(e) => handleInputChange("firstname", e.target.value)}
             variant="outlined"
           />
           {userNameTouched && formErrors.firstname && (
             <p className="msRedColor">{formErrors.firstname}</p>
           )}
-          <br />
           <Inputs
             label="Last Name*"
             placeholder="Last Name"
-            // className={styles.field}
+            className="w-full"
             onChange={(e) => handleInputChange("lastname", e.target.value)}
             variant="outlined"
           />
           {userNameTouched && formErrors.lastname && (
             <p className="msRedColor">{formErrors.lastname}</p>
           )}
-          <br />
+          </div><br />
+
           <Inputs
             label="Email*"
             placeholder="Email"
@@ -235,13 +236,14 @@ export default function UserProfile() {
           {userNameTouched && formErrors.DateOfBirth && (
             <p className="msRedColor">{formErrors.DateOfBirth}</p>
           )}
+          <br />
           <div>
             <FormLabel
               id="demo-controlled-radio-buttons-group"
               className="m-2 "
             >
               Gender :
-            </FormLabel>
+            </FormLabel> <br />
             <RadioGroup
               aria-labelledby="demo-controlled-radio-buttons-group"
               name="controlled-radio-buttons-group"
@@ -254,6 +256,7 @@ export default function UserProfile() {
                 control={<Radio />}
                 label="Female"
               />
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
               <FormControlLabel value="male" control={<Radio />} label="Male" />
             </RadioGroup>
           </div>

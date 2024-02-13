@@ -5,6 +5,10 @@ import { MSButton } from "../button/page";
 import styles from "../order-details-card/style.module.css";
 import IconButtons from "../icon-button/page";
 import AddIcon from "@mui/icons-material/Add";
+import PaymentCard from "../payment-card/page";
+import gpayIcon from "../../public/icons/gpay 1.svg"
+import debitCardIcon from "../../public/icons/credit-card.svg"
+import cashIcon from "../../public/icons/banknotes 1.svg"
 
 let listOfAddress = [
   {
@@ -42,24 +46,24 @@ export default function OrderDetailsCard({
         <div>
           {content.map((data: contentData) => (
             <CardContent className="mx-5">
-            <div className="mt-2 float-right">Change</div>
-            <div className="my-6">
-              <strong>Delivery Address</strong>
-            </div>
-            <p className="font-medium">
-              {data?.address?.street}, {data?.address?.city},{" "}
-              {data?.address?.state}, {data?.address?.country},{" "}
-              {data?.address?.postalCode}
-            </p>
-            <Typography className="my-2">
-              <span> Contact </span> :{data?.address?.Contact}
-            </Typography>
-            <IconButtons
-              iconLabel="Add New Address"
-              className={`${styles.add_address_button} msSecondaryBgColor msWhiteColor fs-16 mt-2`}
-              iconName={<AddIcon style={{ fontSize: 20 }} />}
-            />
-          </CardContent>
+              <div className="mt-2 float-right">Change</div>
+              <div className="my-6">
+                <strong>Delivery Address</strong>
+              </div>
+              <p className="font-medium">
+                {data?.address?.street}, {data?.address?.city},{" "}
+                {data?.address?.state}, {data?.address?.country},{" "}
+                {data?.address?.postalCode}
+              </p>
+              <Typography className="my-2">
+                <span> Contact </span> :{data?.address?.Contact}
+              </Typography>
+              <IconButtons
+                iconLabel="Add New Address"
+                className={`${styles.add_address_button} msSecondaryBgColor msWhiteColor fs-16 mt-2`}
+                iconName={<AddIcon style={{ fontSize: 20 }} />}
+              />
+            </CardContent>
           ))}
         </div>
         <CardContent>
@@ -98,10 +102,16 @@ export default function OrderDetailsCard({
             </div>
           </Grid>
           <div>
+            <h1 className="px-6 font-bold">Payment</h1>
+          <PaymentCard text="Google Pay" icon={gpayIcon.src} className={styles.msPaymentCardGrayColor}/>
+          <PaymentCard text="Credit / Debit Card" icon={debitCardIcon.src} className={styles.msPaymentCardGrayColor}/>
+          <PaymentCard text="Cash on Delivery"  icon={cashIcon.src} className={styles.msPaymentCardGrayColor}/>
+          </div>
+          <div>
             <MSButton
               text="Proceed To Pay"
               color="msSecondaryBgColor"
-              className={`${styles.centeredButton}`}
+              className={`${styles.centeredButton} mt-6`}
             />
           </div>
         </CardContent>

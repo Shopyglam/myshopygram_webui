@@ -1,6 +1,7 @@
 'use client';
 import TextField from "@mui/material/TextField";
 import { ChangeEvent } from "react";
+import styles from '../../components/input/style.module.css';
 
 interface TextareasData {
   label?: string;
@@ -30,6 +31,9 @@ export default function Textareas({
         className={className}
         onChange={onChange}
         placeholder={placeholder}
+        InputProps={{
+          className: styles.textFieldDescStyles,
+        }}
       />
     </>
   );

@@ -66,7 +66,7 @@ export default function Logins() {
   });
   const sendOtp = async () => {
     console.log("Sending OTP for phone number:", phonenumber);
-    
+    setModalOpen(true);
     try {
       const result = await registerUserMutation({
         variables: { 
