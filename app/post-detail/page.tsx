@@ -65,7 +65,7 @@ export default function PostDetail() {
 
 
   return (
-    <div style={{margin:'auto 10%'}}>
+    <div>
       <PostDetailCard itemData={itemData} settingdatad={datad} />
     </div>
   );

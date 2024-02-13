@@ -35,7 +35,7 @@ export default function CommentModal() {
                 allowSuggestionsAboveCursor={true}
                 forceSuggestionsAboveCursor={true}
                 allowSpaceInQuery={true}
-                onChange={(e) => setValue(e.target.value)}
+                onChange={(e:any) => setValue(e.target.value)}
                 placeholder='     Type comment here...'
                 className='border-gray-800 border-1 rounded-xl h-11 my-4'
               >

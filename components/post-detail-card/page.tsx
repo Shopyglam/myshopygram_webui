@@ -162,14 +162,14 @@ export default function PostDetailCard({
           <img
             src={itemData[0].img[0]}
             alt="Profile-picture"
-            width="106px"
+            width="80px"
             className="rounded-3xl mt-2 mx-auto"
           />
         </div>
         <div className={styles.container}>
           <div className={styles.hrLines}>
             <h4 className={`${styles.hrLines}`}>
-              <p className={`${styles.text} fs-32`}>More From</p>
+              <p className={`${styles.text} fs-18`}>More From</p>
             </h4>
           </div>
           <p className={`${styles.subtitle}`}>{"abcde"}</p>
@@ -181,7 +181,7 @@ export default function PostDetailCard({
           className={`text-center ${styles.hrLines}`}
           style={{ marginBottom: "0px !important" }}
         >
-          <p className={`${styles.text} fs-32`}>Similer</p>
+          <p className={`${styles.text} fs-18`}>Similer</p>
         </h4>
       </div>
       <PostCard imagesList={itemData} />

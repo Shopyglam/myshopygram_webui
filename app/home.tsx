@@ -146,6 +146,12 @@ let storyData = [
   {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Sarees",
+    count: 6,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Winter Wear",
     count: 7,
   },
@@ -154,6 +160,42 @@ let storyData = [
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Anarkali set",
     count: 8,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Jeans",
+    count: 6,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Shirt",
+    count: 6,
+  },
+    {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Winter Wear",
+    count: 7,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Anarkali set",
+    count: 8,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Jeans",
+    count: 6,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Shirt",
+    count: 6,
   },
 ];
 const HomePage: React.FC = () => {
