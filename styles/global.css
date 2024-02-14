@@ -12,8 +12,14 @@
   --ms-lightBlue:#D0E7EC;
 }
 
+.msgrayBgColor {
+  background-color: #C9C9C9;
+}
 .msPrimaryBgColor {
   background-color: var(--ms-primary);
+}
+.msPrimarytextColor {
+  color: var(--ms-primary);
 }
 .mslightBlueBgColor {
   background-color: var(--ms-lightBlue);

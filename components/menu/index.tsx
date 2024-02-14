@@ -4,7 +4,8 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import Menu_bar from "../../public/icons/menu-bar 1.svg";
-import Divider from '@mui/material/Divider';
+import Divider from "@mui/material/Divider";
+import { useRouter } from "next/navigation";
 
 export default function AccountMenu(props: any) {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -12,8 +13,32 @@ export default function AccountMenu(props: any) {
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
-  const handleClose = () => {
+  const router = useRouter();
+  const handleClose = (x?: any) => {
     setAnchorEl(null);
+    switch (x?.target?.innerText) {
+      case "Orders":
+        router.push("/myaccount/user-orders");
+        break;
+      case "Address":
+        router.push("/myaccount/address/list");
+        break;
+      case "Payments":
+        router.push("/myaccount/user-payment");
+        break;
+      case "Notification":
+        router.push("/notification");
+        break;
+      case "Seller Login":
+        router.push("/notification");
+        break;
+      case "Settings":
+        router.push("/Settings");
+        break;
+      // Add more cases for other menu items as needed
+      default:
+        break;
+    }
   };
   return (
     <React.Fragment>
@@ -64,13 +89,11 @@ export default function AccountMenu(props: any) {
       >
         {props.settingDatas.map((x: any) => (
           <div className="w-52">
- <MenuItem onClick={handleClose} className="m-2">
-            {x.value}
-          </MenuItem>
-          <Divider />
+            <MenuItem onClick={() => handleClose(x.path)} className="m-2">
+              {x.value}
+            </MenuItem>
+            <Divider />
           </div>
-         
-          
         ))}
       </Menu>
     </React.Fragment>

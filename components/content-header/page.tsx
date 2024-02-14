@@ -28,17 +28,17 @@ let settingData = [
   {
     value: "Orders",
     selectedIcon: Adrress.src,
-    path: "/Orders",
+    path: "/myaccount/user-orders",
   },
   {
     value: "Address",
     selectedIcon: Adrress.src,
-    path: "/Address",
+    path: "/myaccount/address/list",
   },
   {
     value: "Payments",
     selectedIcon: Adrress.src,
-    path: "/Payments",
+    path: "/myaccount/user-payment",
   },
   {
     value: "Notification",
