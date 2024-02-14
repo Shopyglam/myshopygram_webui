@@ -59,6 +59,9 @@
   border: 0.5px solid #B5B0B0;
 }
 
+.msOrderHeaderBgColor {
+  background-color: #F8F8F8;
+}
 .msBlackColor {
   color: var(--ms-black);
 }

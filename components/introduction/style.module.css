@@ -52,3 +52,6 @@
     height: 85%;
     display: flex;
  }
+ .scrollitem{
+   margin: 0px 10px;
+ }

@@ -3,73 +3,88 @@ import React from 'react';
 import SubHeader from '../../../../components/subheader/page';
 import { accountOrder } from '../../../../core/constant';
 import { UserOrderCard } from '../../../../components/user-order-card/page';
-import Card from "@mui/material/Card";
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
-
+import { CardContent, CardHeader } from '@mui/material';
+import style from './style.module.css'
 
 const OrderDetails = () => {
     return (
         <>
             <SubHeader title={accountOrder} />
-            <UserOrderCard />
-            <Card className='msCardBgColor my-3 fs-13'>
-                <div className='py-2.5 px-14 leading-6'>
-                    <strong>Sold By : </strong> <span>{'Shopygram'}</span>
-                    <strong className='float-right border-1 border-black px-2'>Visit Shop</strong>
-                </div>
-            </Card>
-            <Card className='msCardBgColor'>
-                <div className='py-2.5 px-14'>
-                    <strong>Address</strong> <span>{'(Home)'}</span>
-                    <p className='w-1/2'>{'12, Level 2, Dewan Center, Jogeshwari West, Mumbai 400102, Maharashtra'}</p>
-                    <p className='mt-2'><strong >Contact :</strong> <span>+919999999999</span></p>
-                </div>
-            </Card>
-            <Card className='msCardBgColor my-3'>
-                <div className='py-2.5 px-14'>
-                    <strong>Order Details</strong>
-
-                    <Box sx={{ flexGrow: 1, marginTop: '10px' }}>
+            <div className=' my-5 px-4'>
+                <p>Order #4844458/Track/Cancel</p>
+            </div>
+            <div className={style.orderOutSide}>
+                <div className='p-4'>
+                    <Box sx={{ flexGrow: 1 }}>
                         <Grid container spacing={2}>
-                            <Grid item md={4}>
-                                Bag Total
+                            <Grid item xs={8.5}>
+                                <UserOrderCard />
+                                <div className="msOrderHeaderBgColor py-2 px-6 my-3 fs-15">
+                                    <h3 className="font-semibold">Address for Pick-up</h3>
+                                    <p className='my-4'>12, Level 2, Dewan Center, Jogeshwari West, Mumbai 400102, Maharashtra </p>
+                                    <span className="font-semibold">Contact</span> : <span>9768103825</span>
+                                </div>
+                                <div className="msOrderHeaderBgColor py-2 px-6 my-3 fs-14">
+                                    <p >Estimated Delivery by</p>
+                                    <p>22 Mar 2024</p>
+                                </div>
                             </Grid>
-                            <Grid item  md={8}>
-                                &#8377; {'0000'}
-                            </Grid>
-                        </Grid>
-                        <Grid container spacing={2}>
-                            <Grid item md={4}>
-                                Bag Saving
-                            </Grid>
-                            <Grid item  md={8}>
-                                &#8377;{'0000'}
-                            </Grid>
-                        </Grid>
-                        <Grid container spacing={2}>
-                            <Grid item  md={4}>
-                                Delivery
-                            </Grid>
-                            <Grid item  md={8} >
-                                &#8377; {'0000'}
+                            <Grid item xs={3.5}>
+                                <div className="w-full msBgGrayColor leading-9 rounded-lg">
+                                    <CardContent className='py-4 px-8'>
+                                        <h2 className="font-semibold">Order Details</h2>
+                                        <div className="mb-4">
+                                            <div className="flex justify-between">
+                                                <p>Total MRP</p>
+                                                <p>&#8377; 5,996</p>
+                                            </div>
+                                            <div className="flex justify-between">
+                                                <p>Discount MRP</p>
+                                                <p>&#8377; 3,188</p>
+                                            </div>
+                                            <div className="flex justify-between">
+                                                <p>Delivery</p>
+                                                <p>Free</p>
+                                            </div>
+                                        </div>
+                                        <hr className='msLightGrayColor' />
+                                        <div className="pt-4 mb-6">
+                                            <div className="flex justify-between font-semibold">
+                                                <p>Total Amount</p>
+                                                <p>&#8377;2,808</p>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h3 className="font-semibold mb-4">Payment details</h3>
+                                            <div className="flex justify-between mb-2">
+                                                <p>Payment Method</p>
+                                                <p>COD</p>
+                                            </div>
+                                            <div className="flex justify-between mb-2">
+                                                <p>Subtotal</p>
+                                                <p>&#8377; 5,996</p>
+                                            </div>
+                                            <div className="flex justify-between mb-2">
+                                                <p>Discount</p>
+                                                <p>&#8377; 3188</p>
+                                            </div>
+                                            <hr className='msLightGrayColor' />
+                                            <div className="pt-4">
+                                                <div className="flex justify-between font-semibold">
+                                                    <p>Total</p>
+                                                    <p>&#8377; 2808</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </CardContent>
+                                </div>
                             </Grid>
                         </Grid>
                     </Box>
-                    <hr className='my-2'/>
-                    <Box sx={{ flexGrow: 1, marginTop: '10px' }}>
-                        <Grid container spacing={2}>
-                            <Grid item md={4}>
-                               <strong>Total Amount</strong>
-                            </Grid>
-                            <Grid item md={8}>
-                               <strong>&#8377;</strong> {'0000'}
-                            </Grid>
-                        </Grid>
-                    </Box>
                 </div>
-
-            </Card>
+            </div>
         </>
     )
 }

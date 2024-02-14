@@ -32,21 +32,6 @@ const UserPayment = () => {
                         <p className='fs-14'>Total Spent</p>
                     </Grid>
                 </Grid>
-                {/* <hr className='mx-1' /> */}
-                {/* <Grid container className='px-1.5 py-3 hover:bg-gray-100' onClick={goToOrderDetail}>
-                    <Grid item xs={8} className='fs-14'>
-                        <p>11 Jan 2022</p>
-                        <p>Payment for Order# <span>7123-588178-8017</span></p>
-                        <p>Method - <span className='fs-15 text-[#2dd36f] font-bold'>COD</span></p>
-                    </Grid>
-                    <Grid item xs={4} className='text-center'>
-                        <strong>
-                            <p className='text-red-600 text-lg'>&#215;</p>
-                            <p className='text-[#2dd36f]'>&#10004;</p>
-                        </strong>
-                    </Grid>
-                </Grid> */}
-                {/* <hr className='mx-1' /> */}
             </Box>
             <TableContainer component={Paper} className='msCardBgColor mt-2'>
                 <Table aria-label="simple table">
@@ -95,8 +80,6 @@ const UserPayment = () => {
                     </TableBody>
                 </Table>
             </TableContainer>
-                <DeliveryAddress/>
-            <OrderDetailsCard/>
         </>
     );
 };
