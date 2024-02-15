@@ -23,10 +23,10 @@ export default function Searchs ({ text = '', onChange = () => {}, position='sta
         InputProps={{
         endAdornment: (
             <InputAdornment position={position}>
-             <img src={searchIcon.src} alt="" />
+             <img src={searchIcon.src} alt="" width="20px" height="20px"/>
             </InputAdornment>
           ),
-          className: styles.searchTextField
+          className: styles.textFieldDescStyles
         }}
         className={className}
       />

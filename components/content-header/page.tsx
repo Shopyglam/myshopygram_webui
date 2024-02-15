@@ -75,9 +75,9 @@ export default function ContentHeader(props: any) {
   return (
     <>
       <div
-        className={`${LeftNavigations.mobileDrawer} ${styles.feedHeader} mb-4 rounded-md p-2 bg-blue-100`}
+        className={` ${styles.feedHeader} mb-4 rounded-md p-2 bg-blue-100`}
       >
-        <Grid container spacing={1} className="pt-4 px-36">
+        <Grid container spacing={1} className="pt-1.5 px-36">
           <Grid xs={5.5}>
             <Grid container spacing={2}>
               <Grid item xs={4.5}>
@@ -87,11 +87,11 @@ export default function ContentHeader(props: any) {
                   className={`w-full h-full mx-2 ${styles.logo}`}
                 />
               </Grid>
-              <Grid item xs={7.5}>
+              <Grid item xs={7.5} className={`${styles.my_element}`}>
                 <Searchs
                   text="Search..."
                   size="large"
-                  className= {`w-full rounded-full bg-white mt-2 ml-3 ${styles.searchInput}`}
+                  className= {`w-full rounded-full bg-white mt-3 ml-3 ${styles.searchInput}`}
                 />
               </Grid>
             </Grid>
@@ -116,8 +116,8 @@ export default function ContentHeader(props: any) {
                             : x.unselectedIcon
                         }
                         alt=""
-                        width="29px"
-                        style={{ height: "30px" }}
+                        width="24px"
+                        style={{ height: "23px" }}
                         className="mx-7"
                         onClick={() => handleIconChange(x.value)}
                       />
@@ -132,7 +132,7 @@ export default function ContentHeader(props: any) {
                   className={styles.user_profile}
                 />
                 <div style={{ display: "block" }} className="ml-2">
-                  <h5 className="font-medium" style={{lineHeight: '10px'}}>abdulhashim</h5>
+                  <h5 className="font-medium fs-16" style={{lineHeight: '10px'}}>abdulhashim</h5>
                   <span className="fs-11 text-center mb-2 ml-1">ssss@gmail.com</span>
                 </div>
                 <div className="relative bottom-1 ml-10">

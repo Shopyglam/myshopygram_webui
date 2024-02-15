@@ -40,3 +40,33 @@
   }
 
 
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.item1 {
+    width: 60%; /* Initially set each item to take up 50% of the container width */
+    box-sizing: border-box;
+    padding: 10px;
+    /* Add any other styling you want for the items */
+}
+.item2 {
+  width: 40%; /* Initially set each item to take up 50% of the container width */
+  box-sizing: border-box;
+  padding: 10px;
+  /* Add any other styling you want for the items */
+}
+
+/* Media query for mobile devices */
+@media (max-width: 767px) {
+    .item1 {
+        width: 100%; /* On mobile, set each item to take up 100% of the container width */
+    }
+    .item2 {
+      width: 100%; /* On mobile, set each item to take up 100% of the container width */
+  }
+}
+
+

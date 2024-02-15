@@ -45,6 +45,14 @@
   background-color: #EBEBEB;
 }
 
+.Mobileheader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  min-height: 50px;
+  /* background-color: #EBEBEB; */
+}
+
 .btn_wid {
   width: 100%;
   margin-top: 20px;

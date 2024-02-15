@@ -78,7 +78,7 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata = [] }) => {
                     )}
                   </div>
                 </div>
-                <div className={`${Styles.itemLabel} fs-16`}>
+                <div className={`${Styles.itemLabel} fs-14`}>
                   {itemdata.sellerName}
                 </div>
               </div>

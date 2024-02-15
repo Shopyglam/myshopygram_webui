@@ -21,8 +21,8 @@
   }
 }
 .newstyle {
-  width: 106px !important;
-  height: 106px !important;
+  width: 80px !important;
+  height: 80px !important;
   border-radius: 35%;
 }
 @media only screen and (min-width: 250px) and (max-width: 300px) {

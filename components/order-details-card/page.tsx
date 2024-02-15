@@ -101,7 +101,7 @@ export default function OrderDetailsCard({
               </Grid>
             </div>
           </Grid>
-          <div>
+          <div className={`${styles.paymentCard}`}>
             <h1 className="px-6 font-bold">Payment</h1>
           <PaymentCard text="Google Pay" icon={gpayIcon.src} className={styles.msPaymentCardGrayColor}/>
           <PaymentCard text="Credit / Debit Card" icon={debitCardIcon.src} className={styles.msPaymentCardGrayColor}/>

@@ -39,3 +39,15 @@
   height: 38px;
   border-radius: 27.95px;
 }
+
+@media (max-width: 767px) {
+  .paymentCard {
+    display: none; /* Hide on smaller screens, adjust max-width as needed */
+  }
+  .centeredButton{
+    width: 100%;
+  }
+  .msCardGrayColor {
+    background-color: #FFFCFC;
+  }
+}
