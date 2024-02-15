@@ -1,4 +1,4 @@
-'use client'
+"use client"
 import React, { useCallback } from 'react';
 import SubHeader from '../../../components/subheader/page';
 import { accountOrder } from '../../../core/constant';
@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import style from './style.module.css';
 import { Avatar, Badge, Button, Table, TableBody, TableHead, TableCell, TableRow } from '@mui/material';
 import { MSButton } from '@/components/button/page';
+import { useMediaQuery } from '@mui/material';
 
 interface Order {
   id: number;
@@ -23,9 +24,9 @@ interface Order {
 const UserOrders = () => {
   const router = useRouter();
 
-  const goToProductDetail = () => {
-    router.push(USER_ORDER_DETAILS);
-};
+  const goToProductDetail = (orderId: string) => {
+    router.push(`${USER_ORDER_DETAILS}`);
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -43,7 +44,7 @@ const UserOrders = () => {
   const orders: Order[] = [
     {
       id: 1,
-      orderId: 'Order #4844458',
+      orderId: '4844458',
       productImg: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895544988_shopygram_image.webp',
       product: 'Black Mat With Boosted Sound',
       price: '702',
@@ -54,7 +55,7 @@ const UserOrders = () => {
     },
     {
       id: 2,
-      orderId: 'Order #4844459',
+      orderId: '4844459',
       productImg: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541791_shopygram_image.webp',
       product: 'White Mat With Boosted Sound',
       price: '802',
@@ -65,7 +66,29 @@ const UserOrders = () => {
     },
     {
       id: 3,
-      orderId: 'Order #4844460',
+      orderId: '4844460',
+      productImg: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg',
+      product: 'Blue Mat With Boosted Sound',
+      price: '902',
+      size: 32,
+      quantity: 4,
+      subtotal: '902',
+      status: 'Cancelled'
+    },
+    {
+      id: 3,
+      orderId: '4844460',
+      productImg: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg',
+      product: 'Blue Mat With Boosted Sound',
+      price: '902',
+      size: 32,
+      quantity: 4,
+      subtotal: '902',
+      status: 'Cancelled'
+    },
+    {
+      id: 3,
+      orderId: '4844460',
       productImg: 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg',
       product: 'Blue Mat With Boosted Sound',
       price: '902',
@@ -76,61 +99,109 @@ const UserOrders = () => {
     },
   ];
 
+  const isMobile = useMediaQuery('(max-width:767px)');
+
   return (
     <>
-      <SubHeader title={accountOrder} />
-
-      <div className="flex flex-col items-center my-8">
-        <div className="overflow-x-auto w-full">
-          <Table>
-            <TableHead className='border msOrderHeaderBgColor'>
-              <TableRow>
-                <TableCell className={style.tableHeader}>Sr.No</TableCell>
-                <TableCell className={style.tableHeader}>Order ID</TableCell>
-                <TableCell className={style.tableHeader}>Product</TableCell>
-                <TableCell className={style.tableHeader}>Price</TableCell>
-                <TableCell className={style.tableHeader}>Size</TableCell>
-                <TableCell className={style.tableHeader}>QTY</TableCell>
-                <TableCell className={style.tableHeader}>Sub-Total</TableCell>
-                <TableCell className={style.tableHeader}>Status</TableCell>
-                <TableCell className={style.tableHeader}></TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody className='border'>
+      {isMobile ? (
+        <div className={`mx-auto msBgGrayColor`}>
+          <div className={style.fixedHeader}>
+            <SubHeader title={accountOrder} />
+          </div>
+          <div className='m-4 py-4 mt-14'>
+            <ul className="space-y-4">
               {orders.map((order, index) => (
-                <TableRow key={index} className={style.rowHeight}>
-                  <TableCell>{index + 1}</TableCell>
-                  <TableCell className={style.tableHeader}>{order.orderId}</TableCell>
-                  <TableCell style={{ width: '25%' }}>
-                    <div className={`${style.orderData}`}>
-                      <img
-                        alt="Product"
-                        className={style.orderImgAlign}
-                        src={order.productImg}
-                      />
-                      <span>{order.product}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell >&#8377; {order.price}</TableCell>
-                  <TableCell >{order.size}</TableCell>
-                  <TableCell >{order.quantity}</TableCell>
-                  <TableCell >&#8377; {order.subtotal}</TableCell>
-                  <TableCell>
-                    <Badge style={{ color: getStatusColor(order.status) }}>{order.status}</Badge>
-                  </TableCell>
-                  <TableCell >
-                    <MSButton
-                     text="View Details"
-                     onClick={() => goToProductDetail()}
-                     color='msSecondaryBgColor'
+                <li key={index} className="bg-white rounded-lg shadow-md p-4" onClick={() => goToProductDetail(order.orderId)}>
+                  <div className="flex justify-normal space-x-4">
+                    <img
+                      alt="Product"
+                      className="rounded-lg"
+                      height="100"
+                      src={order.productImg}
+                      style={{
+                        aspectRatio: "100/100",
+                        objectFit: "cover",
+                      }}
+                      width="100"
                     />
-                  </TableCell>
-                </TableRow>
+                    <div className="flex flex-col justify-between">
+                      <div>
+                        <p className="text-sm font-bold">Feb 13, 2024</p>
+                        <h2 className="font-bold">{order.product}</h2>
+                        <p className="text-sm">{order.product}</p>
+                        <div className='flex justify-between'>
+                          <p className="text-sm">{`Size: ${order.size}`}</p>
+                          <p className="text-sm">{`Qty: ${order.quantity}`}</p>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <p className="text-sm font-semibold" style={{ color: getStatusColor(order.status) }}>{order.status}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
               ))}
-            </TableBody>
-          </Table>
+            </ul>
+          </div>
         </div>
-      </div>
+      ) : (
+        <>
+          <SubHeader title={accountOrder} />
+          <div className="flex flex-col items-center my-8">
+            <div className="overflow-x-auto w-full">
+              <Table>
+                <TableHead className='border msOrderHeaderBgColor'>
+                  <TableRow>
+                    <TableCell className={style.tableHeader}>Sr.No</TableCell>
+                    <TableCell className={style.tableHeader}>Order ID</TableCell>
+                    <TableCell className={style.tableHeader}>Product</TableCell>
+                    <TableCell className={style.tableHeader}>Price</TableCell>
+                    <TableCell className={style.tableHeader}>Size</TableCell>
+                    <TableCell className={style.tableHeader}>QTY</TableCell>
+                    <TableCell className={style.tableHeader}>Sub-Total</TableCell>
+                    <TableCell className={style.tableHeader}>Status</TableCell>
+                    <TableCell className={style.tableHeader}></TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody className='border'>
+                  {orders.map((order, index) => (
+                    <TableRow key={index} className={style.rowHeight}>
+                      <TableCell>{index + 1}</TableCell>
+                      <TableCell className={style.tableHeader}>{order.orderId}</TableCell>
+                      <TableCell style={{ width: '25%' }}>
+                        <div className={`${style.orderData}`}>
+                          <img
+                            alt="Product"
+                            className={style.orderImgAlign}
+                            src={order.productImg}
+                          />
+                          <span>{order.product}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell >&#8377; {order.price}</TableCell>
+                      <TableCell >{order.size}</TableCell>
+                      <TableCell >{order.quantity}</TableCell>
+                      <TableCell >&#8377; {order.subtotal}</TableCell>
+                      <TableCell>
+                        <Badge style={{ color: getStatusColor(order.status) }}>{order.status}</Badge>
+                      </TableCell>
+                      <TableCell >
+                        <MSButton
+                          text="View Details"
+                          onClick={() => goToProductDetail(order.orderId)}
+                          color='msSecondaryBgColor'
+                        />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
 }

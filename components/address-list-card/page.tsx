@@ -63,7 +63,7 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
             <div className="m-4">
               {/* {!action ? <strong className="mt-2">Approved</strong> : ''} */}
               {/* {!action ? <strong className="mt-2 float-right text-blue-500">Edit</strong> : ''} */}
-              <div className="flex">
+              <div className="flex justify-between">
               <p className="font-bold fs-18 mt-1 mb-4">Delivery Address</p> 
                 <p className="float-right fs-18 cursor-pointer"> {action}</p>
               </div>
