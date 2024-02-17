@@ -55,8 +55,9 @@ export default function BagCard({
   const router = useRouter();
   return (
     <>
-      <Grid className="inline-flex w-full mt-4"  >
-        <Grid xs={9} >
+      {/* <Grid className="inline-flex w-full mt-4"  > */}
+      <div className={`${styles.container}`}>
+        <div  className={`${styles.item1}`}>
           <Card className={`fs-14 msCardBgColor ${styles.CardBorder}`} >
             <div className="p-3" onClick={onCardClick}>
               <Box sx={{ flexGrow: 1 }}>
@@ -159,11 +160,12 @@ export default function BagCard({
               </Box>
             </div>
           </Card>
-        </Grid>
-        <Grid xs={3} className="float-right ml-10">
+        </div>
+        <div className={`${styles.item2}`} >
           <OrderDetailsCard />
-        </Grid>
-      </Grid>
+        </div>
+        </div>
+      {/* </Grid> */}
     </>
   );
 }

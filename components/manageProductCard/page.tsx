@@ -69,30 +69,30 @@ const ManageProductCard: React.FC<DynamicUserOrderProps> = ({
                                     className={styles.orderImage}
                                 />
                             </Grid>
-                            <Grid item xs={8.5}>
-                                <div>
-                                    <Grid item xs>
+                            <Grid item xs={8.5} >
+                                <div >
+                                    <Grid item xs >
                                         <strong>{productName}</strong>
                                         <br />
                                         <p className="text-[#666666] mt-1.5">
                                             <span className={styles.cardData}>{description}</span>
                                         </p>
                                         <Grid container spacing={5}>
-                                            <Grid item xs={6} className={styles.cardData}>
+                                            <Grid item xs={6} className={`${styles.cardData} oneLine`}>
                                                 <span className="text-[#666666]"> Style.No : </span>
                                                 <strong> {styleNo}</strong>
                                             </Grid>
-                                            <Grid item xs={6} className={styles.cardData}>
+                                            <Grid item xs={6} className={`${styles.cardData} oneLine`}>
                                                 <span className="text-[#666666]"> TotalQty : </span>
                                                 <strong> {totalQuantity} </strong>
                                             </Grid>
                                         </Grid>
                                         <Grid container spacing={5}>
-                                            <Grid item xs={6} className={styles.cardData}>
+                                            <Grid item xs={6} className={`${styles.cardData} oneLine`}>
                                                 <span className="text-[#666666]"> Sizes : </span>
                                                 <strong> {sizes}</strong>
                                             </Grid>
-                                            <Grid item xs={6} className={styles.cardData}>
+                                            <Grid item xs={6} className={`${styles.cardData} oneLine`}>
                                                 <span className="text-[#666666]"> Colors : </span>
                                                 <strong> {colors} </strong>
                                             </Grid>
@@ -106,7 +106,7 @@ const ManageProductCard: React.FC<DynamicUserOrderProps> = ({
                 <div className={styles.subEvents}>
                     <Box sx={{ flexGrow: 1 }}>
                         <Grid container spacing={2} className="m-auto">
-                            <Grid item xs={3.5} className="p-0 border-r-2" onClick={isPromoteHandle}>
+                            <Grid item xs={3.5} className="p-0 border-r-2 " onClick={isPromoteHandle}>
                                 <p className={styles.subEventsLayout}>
                                     {promotedStatus}
                                 </p>

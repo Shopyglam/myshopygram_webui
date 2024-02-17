@@ -17,7 +17,7 @@ export default function PaymentCard({
 }: PaymentCardData) {
   return (
     <>
-<Card onClick={onClick} className={`${className} mt-4`} >
+<Card onClick={onClick} className={`${className} mt-2`} >
   <CardContent style={{ display: 'flex', alignItems: 'center' }} className="cursor-pointer">
     <img src={icon} alt="payment-Icon" className="mr-4" />
     <div className="inline-flex">{text}</div>

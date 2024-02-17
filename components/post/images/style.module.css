@@ -5,9 +5,9 @@
 }
 .processButton {
   position: fixed;
-  bottom: 10%;
+  bottom: 5%;
   width: 100%;
-  padding-right: 20px;
+  padding: 5px;
 }
 @media (min-width: 1200px) {
   .processButton {

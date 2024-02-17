@@ -18,11 +18,13 @@
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
+    font-family: inter_semi_bold,fallback-inter_semi_bold,Arial,sans-serif;
+    
   }
 }
 .newstyle {
-  width: 106px !important;
-  height: 106px !important;
+  width: 80px !important;
+  height: 80px !important;
   border-radius: 35%;
 }
 @media only screen and (min-width: 250px) and (max-width: 300px) {
@@ -32,10 +34,10 @@
   }
 }
 .storycount {
-  margin-left: 76px;
-  margin-top: -36px;
-  width: 26.61px;
-  height: 26.61px;
+  margin-left: 62px;
+  margin-top: -29px;
+  width: 20.12px;
+  height: 20.12px;
   position: relative;
 }
 .imgWidth {

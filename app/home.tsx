@@ -173,7 +173,7 @@ let storyData = [
     sellerName: "Shirt",
     count: 6,
   },
-    {
+  {
     sellerImageUrl:
       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
     sellerName: "Winter Wear",
@@ -205,12 +205,12 @@ const HomePage: React.FC = () => {
     setPostType(newValue);
   }
   return (
-    <main >
+    <main className="px-1">
       <CategoryList categorydata={storyData} />
-      <StoryList storydata={storyData}/>
-      <Grid container spacing={2} style={{margin:'10px auto'}}>
+      <StoryList storydata={storyData} />
+      <Grid container spacing={1}>
         {postTypesList.map((type) => (
-          <Grid item xs={2} key={type}>
+          <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
             <MSButton
               className={`${styles.feedTabsBtn} ${
                 postType === type ? styles.active : styles.inactive
@@ -222,6 +222,7 @@ const HomePage: React.FC = () => {
           </Grid>
         ))}
       </Grid>
+
       <PostCard imagesList={data} />
     </main>
   );

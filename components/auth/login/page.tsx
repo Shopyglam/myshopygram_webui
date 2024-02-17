@@ -1,20 +1,23 @@
+// Import necessary libraries and components
 'use client'
 import { InputAdornment } from "@mui/material";
-import styles from '../../../app/login/style.module.css'
+import styles from '../../../app/login/style.module.css';
 import Otps from "@/app/login/otp";
 import React, { ChangeEvent, useState } from "react";
 import { MSButton } from "@/components/button/page";
 import Inputs from "@/components/input/page";
-import indiaFlag from "../../../public/icons/indiaFlag.png"
-import ShopygramIcon from "../../../public/icons/shopygram 1.png"
+import indiaFlag from "../../../public/icons/indiaFlag.png";
+import ShopygramIcon from "../../../public/icons/shopygram 1.png";
 import {
   validateCharactersLimit,
-  validateNumberLimit,
-  validateOnlyNumbers,
   validateRequiredField,
+  validateOnlyNumbers,
 } from "../../../helpers/formValidation";
+import { useMutation, gql } from '@apollo/client';
+import client from '../../../appolloClient';
+import {REGISTER_USER_MUTATION,SEND_OTP_MUTATION} from '../../../services/api';
 
-let phoneError: string;
+
 export default function Logins() {
   const [otpValue, setModalOpen] = useState(false);
   const [phonenumber, setPhoneNumber] = useState("");
@@ -29,7 +32,7 @@ export default function Logins() {
     setPhoneNumber(e.target.value);
     setPhoneNumberTouched(true);
     const inputValue = e.target.value;
-    phoneError =
+    const phoneError =
       validateCharactersLimit(inputValue, limit) ||
       validateRequiredField(inputValue) ||
       validateOnlyNumbers(inputValue);
@@ -38,11 +41,47 @@ export default function Logins() {
       phonenumber: phoneError,
     }));
   };
-  function sendOtp() {
-    if (!phoneError && phonenumber) {
-      setModalOpen(true);
+
+  /// send otp
+
+  const [sendOtpMutation] = useMutation(SEND_OTP_MUTATION);
+  const sendOtpsss = async () => {
+    try {
+      const result = await sendOtpMutation({
+        variables: {
+          sendOtp: {
+            phoneNo: phonenumber,
+          },
+        },
+      });
     }
-  }
+    catch(error){
+      console.log(error);
+    }
+    }
+
+ // prasent or not
+  const [registerUserMutation] = useMutation(REGISTER_USER_MUTATION, {
+    client,
+  });
+  const sendOtp = async () => {
+    console.log("Sending OTP for phone number:", phonenumber);
+    setModalOpen(true);
+    try {
+      const result = await registerUserMutation({
+        variables: { 
+            phoneNo: phonenumber
+         },
+      });
+      if (result.data) sendOtpsss();
+      localStorage.setItem('presentOrNot', JSON.stringify(result.data.userexistOrNot));
+      console.log("GraphQL Mutation Result:", result.data);
+      setModalOpen(true);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <>
       <div className={styles.loginContainer}>
@@ -84,9 +123,9 @@ export default function Logins() {
             phonenumber === "" || !!Object.values(errors).find((error) => error)
           }
         />
-        {otpValue === true ? <Otps open={otpValue} onClose={closeModal} /> : ""}
+        {otpValue === true ? <Otps open={otpValue} onClose={closeModal}  phoneNumber={phonenumber}/> : ""}
         <p className={styles.textContain}>
-          By entering your number your're agreeing to our <br />
+          By entering your number you're agreeing to our <br />
           <a id={styles.link} href="/">
             &nbsp;Terms of Service&nbsp;
           </a>

@@ -36,7 +36,7 @@ export default function PostImage() {
   return (
     <>
       <div>
-        <SubHeader title={selectPostMedia} />
+        {/* <SubHeader title={selectPostMedia} /> */}
         <div>
           {imageList.map((x: any) => (
             <div>
@@ -60,21 +60,23 @@ export default function PostImage() {
           style={{ display: "none" }}
           multiple
         />
-        <div className={`${styles.imageUpload}`}>
-          <MSButton
+      <div  className={`${styles.processButton}`}>
+      <div className="flex flex-col space-y-4">
+      <MSButton
             color="msSecondaryBgColor"
             className="rounded-full float-end"
             text="Click to upload media"
             onClick={handleAttachButtonClick}
           />
-        </div>
       </div>
-      <div className={`${styles.processButton}`}>
-        <MSButton
+      <div className="mt-6">
+      <MSButton
           color="msSecondaryBgColor"
           className="rounded-full w-full"
           text="Save & Proces"
         />
+      </div>
+      </div>
       </div>
     </>
   );

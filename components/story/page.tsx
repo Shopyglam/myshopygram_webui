@@ -50,7 +50,7 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) => {
 
   return (
     <div className={Styles.storyList}>
-      <p className="userNames mb-8 fs-20 font-bold">Trending Creators</p>
+      <p className="userNames mb-8 fs-15 font-bold ml-5">Trending Creators</p>
       <Grid container>
         <Grid item xs={0.2}>
           {showLeftButton && (
@@ -83,7 +83,7 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) => {
                     </div>
                   </div>
                 </div>
-                <div className={`${Styles.itemLabel} fs-16`}>
+                <div className={`${Styles.itemLabel} fs-14`}>
                   {itemdata.sellerName}
                 </div>
               </div>

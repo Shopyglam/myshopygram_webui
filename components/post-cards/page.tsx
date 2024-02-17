@@ -75,15 +75,13 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
               currentPath !== "/introduction" ? (
                 <Card className={`${styles.profileCard} shadow-none`}>
                   <div className={styles.profileCard}>
-                    {/* <Avatar > */}
-                    {/* </Avatar> */}
                     <div></div>
                     <img
                       src={`${item?.img[0]}`}
                       alt="profile"
                       className={`${styles.avt_profile} inline-flex rounded-full`}
                     />
-                    <span className="ml-3 fs-18 font-medium oneLine">
+                    <span className="ml-3 fs-14 font-medium oneLine">
                       abdul
                     </span>
                     <IconButton
@@ -102,7 +100,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                 ""
               )}
             </div>
-            <Swiper className="z-0">
+            <Swiper className="z-0 px-4">
               {item?.img?.map((y: string) => (
                 <SwiperSlide key={y}>
                   <div
@@ -135,14 +133,13 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                         borderRadius: "12px",
                       }}
                     />
-                    {/* Your favorite icon here */}
                   </div>
                 </SwiperSlide>
               ))}
             </Swiper>
 
             {currentPath != "/search-explore" ? (
-              <p className="fs-16 mt-2 ml-2 oneLine">{item.title}</p>
+              <p className="fs-11 mt-2 ml-2 oneLine">{item.title}</p>
             ) : (
               ""
             )}

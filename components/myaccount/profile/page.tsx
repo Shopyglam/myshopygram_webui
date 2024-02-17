@@ -1,9 +1,10 @@
-'use client'
+"use client";
 import React, { ChangeEvent, useRef } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
 // import styles from "../../../pages/seller/registration/style.module.css";
+import styles from "../../../app/seller/registration/style.module.css";
 import Header from "../../header/page";
 import Inputs from "../../input/page";
 import {
@@ -25,6 +26,12 @@ import {
 } from "@mui/material";
 import { MSButton } from "../../button/page";
 import { accountProfile } from "../../../core/constant";
+import {
+  File_Upload_MUTATION,
+  Update_User_MUTATION,
+} from "../../../services/api";
+import { useMutation } from "@apollo/client";
+import client from "../../../appolloClient";
 
 export default function UserProfile() {
   const [userNameTouched, setUserNameTouched] = useState(false);
@@ -82,7 +89,7 @@ export default function UserProfile() {
     e.preventDefault();
     if (formData) {
     }
-    console.warn('Data', formData)
+    console.warn("Data", formData);
   };
   const handleImageChange = (
     e: ChangeEvent<HTMLInputElement>,
@@ -99,6 +106,54 @@ export default function UserProfile() {
       fileInputRef.current.click();
     }
   };
+  // call api
+  const [registerUserMutation] = useMutation(File_Upload_MUTATION, {
+    client,
+  });
+  const [userEditMutation] = useMutation(Update_User_MUTATION, {
+    client,
+  });
+
+  const Submit = async () => {
+    UserUpdate();
+    console.log(fileInputRef1);
+
+    try {
+      console.log(userImage);
+      const result = await registerUserMutation({
+        variables: { file: userImage, purpose: 1 },
+      });
+
+      console.log("GraphQL Mutation Result:", result.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  async function UserUpdate() {
+    const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzZWN1cml0eUlkIjoiNCIsIm5hbWUiOiIgIiwiaWQiOjQsInBob25lTm8iOiI3MDI4Njk1MDQ2IiwiaWF0IjoxNzA3Mzk0OTQxLCJleHAiOjE3MDc0ODEzNDF9.H6OKHIInNB5H_yQOUlg21M0UjojSf28wo6k5-6rKv7A";
+    const result = await userEditMutation({
+      variables: {
+        updateUserInput: {
+          userName: formData.username,
+          email: formData.email,
+          firstName: formData.firstname,
+          lastName: formData.lastname,
+          dateOfBirth: formData.DateOfBirth,
+          userImage: "",
+          gender: 2,
+        },
+      },
+      context: {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    });
+
+    // console.log("GraphQL Mutation Result:", result.data);
+  }
+
   return (
     <>
       <Header logo={""} headerData={[]} />
@@ -110,7 +165,7 @@ export default function UserProfile() {
         style={{ display: "none" }}
       />
       <Avatar
-        // className={`${styles.avatar}`}
+        className={`${styles.avatar}`}
         src={userImage ? URL.createObjectURL(userImage) : "/broken-image.jpg"}
         onClick={() => handleAttachButtonClick("userImage")}
       >
@@ -130,28 +185,29 @@ export default function UserProfile() {
             <p className="msRedColor">{formErrors.username}</p>
           )}
           <br />
+          <div className="flex">
           <Inputs
             label="First Name*"
             placeholder="First Name"
-            // className={styles.field}
+            className="w-full mr-8"
             onChange={(e) => handleInputChange("firstname", e.target.value)}
             variant="outlined"
           />
           {userNameTouched && formErrors.firstname && (
             <p className="msRedColor">{formErrors.firstname}</p>
           )}
-          <br />
           <Inputs
             label="Last Name*"
             placeholder="Last Name"
-            // className={styles.field}
+            className="w-full"
             onChange={(e) => handleInputChange("lastname", e.target.value)}
             variant="outlined"
           />
           {userNameTouched && formErrors.lastname && (
             <p className="msRedColor">{formErrors.lastname}</p>
           )}
-          <br />
+          </div><br />
+
           <Inputs
             label="Email*"
             placeholder="Email"
@@ -180,13 +236,14 @@ export default function UserProfile() {
           {userNameTouched && formErrors.DateOfBirth && (
             <p className="msRedColor">{formErrors.DateOfBirth}</p>
           )}
+          <br />
           <div>
             <FormLabel
               id="demo-controlled-radio-buttons-group"
               className="m-2 "
             >
               Gender :
-            </FormLabel>
+            </FormLabel> <br />
             <RadioGroup
               aria-labelledby="demo-controlled-radio-buttons-group"
               name="controlled-radio-buttons-group"
@@ -199,6 +256,7 @@ export default function UserProfile() {
                 control={<Radio />}
                 label="Female"
               />
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
               <FormControlLabel value="male" control={<Radio />} label="Male" />
             </RadioGroup>
           </div>
@@ -212,6 +270,7 @@ export default function UserProfile() {
           //   Object.values(formData).some((value) => value.trim() === "") ||
           //   !!Object.values(formErrors).find((error) => error)
           // }
+          onClick={Submit}
           type="submit"
         />
       </form>

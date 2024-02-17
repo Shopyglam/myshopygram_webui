@@ -25,6 +25,10 @@
   background-color: var(--ms-lightBlue);
 }
 
+.msWhiteTextColor {
+  color: var(--ms-white);
+}
+
 .msSecondaryBgColor {
   background-color: var(--ms-secondary);
 }
@@ -105,9 +109,9 @@
   font-size: 50px !important;
 }
 
-.flex {
+/* .flex {
   justify-content: space-between;
-}
+} */
 
 @media (max-width: 1200px) {
   .center {

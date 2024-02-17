@@ -1,9 +1,9 @@
 .feedHeader{
-  height: 95px;
+  height: 70px;
 }
 .user_profile{
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 55%;
   /* border-bottom: 53px; */
   position: relative;
@@ -12,6 +12,19 @@
 }
 
 .logo{
-  width: 200px !important;
-  height: 46.56px !important; 
+  width: 100%!important;
+  height: 34.55px !important; 
+  margin-top: 10px;
+}
+
+.searchInput {
+  display: block; /* or any other default style */
+  width: 100% !important;
+}
+
+/* Media query for screens with a maximum width of 767px (typical for mobile devices) */
+@media only screen and (max-width: 767px) {
+  .searchInput {
+    display: none; /* hide the element on mobile devices */
+  }
 }

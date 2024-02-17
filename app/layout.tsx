@@ -1,17 +1,20 @@
-import type { Metadata } from 'next'
-import './globals.css'
-import { ThemeProvider } from '@mui/material/styles';
-import theme from '../styles/theme';
-import { siteMetadata } from '@/data/siteMetadata'
-import ContentHeader from '@/components/content-header/page';
-import grid from '../public/icons/grid-4.svg'
-import grid2 from '../public/icons/Category vector (1).svg'
-import wishlist from '../public/icons/Whislist.svg'
+'use client'
+import type { Metadata } from "next";
+import "./globals.css";
+import { ThemeProvider } from "@mui/material/styles";
+import theme from "../styles/theme";
+import { siteMetadata } from "@/data/siteMetadata";
+import ContentHeader from "@/components/content-header/page";
+import grid from "../public/icons/grid-4.svg";
+import grid2 from "../public/icons/Category vector (1).svg";
+import wishlist from "../public/icons/Whislist.svg";
 import vecter from "../public/icons/Vector (2).svg";
-import HeartLike from '../public/icons/like.svg'
-import { FooterPage } from '@/components/footer-page/page';
-import { FONT_COLOR, FONT_FAMILY } from '@/core/constant';
-import Head from 'next/head';
+import HeartLike from "../public/icons/like.svg";
+import { FooterPage } from "@/components/footer-page/page";
+import { FONT_COLOR, FONT_FAMILY } from "@/core/constant";
+import Head from "next/head";
+import { ApolloProvider } from "@apollo/client";
+import client from "../appolloClient";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -23,16 +26,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
-    url: './',
+    url: "./",
     siteName: siteMetadata.title,
     images: [siteMetadata.socialBanner],
-    locale: 'en_US',
-    type: 'website',
+    locale: "en_US",
+    type: "website",
   },
   alternates: {
-    canonical: './',
+    canonical: "./",
     types: {
-      'application/rss+xml': `${siteMetadata.siteUrl}/feed.xml`,
+      "application/rss+xml": `${siteMetadata.siteUrl}/feed.xml`,
     },
   },
   robots: {
@@ -41,36 +44,36 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   twitter: {
     title: siteMetadata.title,
-    card: 'summary_large_image',
+    card: "summary_large_image",
     images: [siteMetadata.socialBanner],
   },
-}
+};
 
 let headerData = [
   {
-    value: 'Categrory',
+    value: "Categrory",
     selectedIcon: grid2.src,
     unselectedIcon: grid.src,
-    path: '/categrory'
+    path: "/categrory",
   },
   {
-    value: 'Like',
+    value: "Like",
     selectedIcon: HeartLike.src,
     unselectedIcon: HeartLike.src,
-    path: '/like'
+    path: "/like",
   },
   {
-    value: 'Wishlist',
+    value: "Wishlist",
     unselectedIcon: wishlist.src,
     selectedIcon: wishlist.src,
-    path: '/myaccount/wishlist'
+    path: "/myaccount/wishlist",
   },
   {
     value: "Bag",
@@ -78,30 +81,34 @@ let headerData = [
     unselectedIcon: vecter.src,
     path: "/bag",
   },
-
-]
+];
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en">
       <Head>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap"
+        />
       </Head>
       <body style={{ fontFamily: FONT_FAMILY, color: FONT_COLOR }}>
         <ThemeProvider theme={theme}>
-          <div className="header">
+          {/* <div>
             <ContentHeader headerData={headerData} />
-          </div>
-          <main className='mainContent min-h-screen w-4/5 m-auto'>{children}</main>
-          <div className="p-9 px-36 footer">
+          </div> */}
+          <ApolloProvider client={client}>
+            <main>{children}</main>
+          </ApolloProvider>
+          {/* <div >
             <FooterPage />
-          </div>
+          </div> */}
         </ThemeProvider>
       </body>
     </html>
-  )
+  );
 }
