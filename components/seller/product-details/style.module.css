@@ -1,7 +1,3 @@
-.wishlistBGColor {
-    background-color: rgb(209 213 219) !important;
-}
-
 .productImg {
     border-radius: 10px;
     max-height: 100%;
@@ -41,43 +37,46 @@
     margin-right: 20px;
 }
 
-.colorsData{
+.colorsData {
     cursor: pointer;
     display: flex;
 }
 
-.productSubImg{
+.productSubImg {
     margin: 5px 0px;
 }
 
 .reviewData {
     display: flex;
-    align-items: center; 
+    align-items: center;
     justify-content: center;
     justify-content: flex-start;
 }
+
 .reviewScore {
     display: flex;
     align-items: center;
     margin-top: 5px;
 }
-.ratingAlign{
+
+.ratingAlign {
     padding: 16px;
     overflow: auto;
 }
-/* .productSubImg:hover {
-    border: 2px solid rgb(80, 80, 80);
-} */
+
 .hoveredBorder {
     border: 2px solid var(--ms-blueColor);
 }
-.productImages{
+
+.productImages {
     padding-left: 0px !important;
 }
+
 .productImageContainer {
     display: flex;
     flex-direction: column;
-  }
-  .productImageContainer > * {
+}
+
+.productImageContainer>* {
     flex-grow: 1;
 }

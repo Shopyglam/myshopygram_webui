@@ -9,6 +9,7 @@ import { Avatar } from '@mui/material';
 import avatarIcon from '../../../public/icons/favicon.png'
 import shareIcon from '../../../public/icons/share.svg'
 import React, { useState } from 'react';
+import wishlist from './../../../public/icons/Whislist.svg'
 
 const imageURLs = [
     "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg",
@@ -176,18 +177,26 @@ const ProductDetail = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className='pt-4 flex gap-9'>
-                                            <div className='w-1/2 px-3'>
+                                        <div className='pt-4 flex gap-10 '>
+                                            <div className='ml-5 flex justify-center'>
+                                                <img
+                                                    src={wishlist.src}
+                                                    className="w-full "
+                                                />
+                                            </div>
+
+                                            <div className='w-1/2 px-3 '>
                                                 <MSButton
-                                                    className={`text-black w-full h-9 ${styles.wishlistBGColor}`}
-                                                    text='Wishlist'
+                                                    className={`w-full h-9 rounded-3xl`}
+                                                    text='Add To Cart'
                                                     size='small'
+                                                    color='msSecondaryBgColor'
                                                 />
                                             </div>
                                             <div className='w-1/2 px-3'>
                                                 <MSButton
-                                                    className='w-full h-9 '
-                                                    text='Add to Cart'
+                                                    className='w-full h-9 rounded-3xl'
+                                                    text='Buy Now'
                                                     size='small'
                                                     color='msSecondaryBgColor'
                                                 />
@@ -236,7 +245,7 @@ const ProductDetail = () => {
                                     <MSButton
                                         text='Write Review'
                                         color='msSecondaryBgColor'
-                                        className='h-7 px-2 fs-13'
+                                        className='h-7 px-2 fs-13 rounded-3xl'
                                     />
                                 </div>
                             </div>
