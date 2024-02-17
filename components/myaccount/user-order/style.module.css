@@ -1,0 +1,25 @@
+.orderData {
+  display: flex;
+  align-items: center;
+}
+
+.orderImgAlign {
+  width: 13%;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.rowHeight {
+  height: 96px !important;
+}
+
+.tableHeader {
+  font-weight: 600;
+}
+
+.fixedHeader {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
