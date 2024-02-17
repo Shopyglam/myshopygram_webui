@@ -48,8 +48,8 @@ export default function AccountMenu(props: any) {
           alt=""
           className={`ml-4`}
           onClick={handleClick}
-          height="50px"
-          width="50px"
+          height="40px"
+          width="40px"
         />
       </Box>
       <Menu

@@ -78,16 +78,16 @@ export default function ContentHeader(props: any) {
         className={`${styles.feedHeader} mb-4 rounded-md p-2 bg-blue-100`}
       >
         <Grid container spacing={1} className="pt-4 px-36">
-          <Grid xs={5}>
+          <Grid xs={5.5}>
             <Grid container spacing={2}>
-              <Grid item xs={4}>
+              <Grid item xs={4.5}>
                 <img
                   src={ShopygramLogo.src}
                   alt=""
-                  className="w-full h-full mx-2"
+                  className={`w-full h-full mx-2 ${styles.logo}`}
                 />
               </Grid>
-              <Grid item xs={8}>
+              <Grid item xs={7.5}>
                 <Searchs
                   text="Search..."
                   size="large"
@@ -96,7 +96,7 @@ export default function ContentHeader(props: any) {
               </Grid>
             </Grid>
           </Grid>
-          <Grid xs={7} className="mt-4">
+          <Grid xs={6.5} className="mt-4">
             <div className="absolute right-2 " style={{ display: "contents" }}>
               <Box
                 sx={{
@@ -118,7 +118,7 @@ export default function ContentHeader(props: any) {
                         alt=""
                         width="29px"
                         style={{ height: "30px" }}
-                        className="mx-8"
+                        className="mx-7"
                         onClick={() => handleIconChange(x.value)}
                       />
                     ) : (
@@ -132,10 +132,10 @@ export default function ContentHeader(props: any) {
                   className={styles.user_profile}
                 />
                 <div style={{ display: "block" }} className="ml-2">
-                  <h5 className="font-medium">abdulhashim</h5>
-                  {/* <span className="fs-11 text-center mb-2">ssss@gmail.com</span> */}
+                  <h5 className="font-medium" style={{lineHeight: '10px'}}>abdulhashim</h5>
+                  <span className="fs-11 text-center mb-2 ml-1">ssss@gmail.com</span>
                 </div>
-                <div className="relative bottom-2 ml-10">
+                <div className="relative bottom-1 ml-10">
                   <Menu settingDatas={settingData} />
                 </div>
               </Box>

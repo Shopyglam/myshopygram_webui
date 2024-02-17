@@ -1,0 +1,9 @@
+.noBorder {
+    border: none;
+  }
+  
+  /* Optionally, you can add a bottom border for a visual effect */
+  .noBorderWithBottom {
+    border: none;
+    border-bottom: 0px solid #ccc; /* Adjust color as needed */
+  }

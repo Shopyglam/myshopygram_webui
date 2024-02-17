@@ -30,8 +30,13 @@
 }
 
 .SizeBorder{
+/* border-radius: 19px; */
   border: 0.5px solid #8F8F8F !important;
   padding: 4px;
 }
+.CardBorder{
+  border-radius: 19px;
+    padding: 4px;
+  }
 
 
