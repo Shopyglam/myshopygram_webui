@@ -40,6 +40,12 @@
 .colorsData {
     cursor: pointer;
     display: flex;
+    overflow-x: auto;
+    overflow-y: hidden; 
+    white-space: nowrap;
+}
+.colorsData::-webkit-scrollbar {
+    display: none; 
 }
 
 .productSubImg {
@@ -80,3 +86,22 @@
 .productImageContainer>* {
     flex-grow: 1;
 }
+
+  .container {
+    text-align: center;
+    font-size: 30px;
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    background-color: #EBEBEB;
+  }
+  
+  .mobileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    min-height: 50px;
+  }

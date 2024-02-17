@@ -1,34 +1,40 @@
-.imageAlignment{
+.imageAlignment {
     height: 100%;
     width: 100%;
     object-fit: cover;
     aspect-ratio: 1/1.5;
     border-radius: 12px;
 }
+
 .cardContainer {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
     padding: 5px;
-    grid-gap: 5px;
+    margin: 0 auto;
+}
+
+@media (min-width: 600px) {
+    .cardContainer {
+        justify-content: flex-start;
+    }
 }
 
 @media (max-width: 600px) {
-    .cardContainer {
-        grid-template-columns: repeat(2, 2fr) !important;
+    .wishlistCard {
+        width: 100%;
     }
 }
 
 @media (min-width: 601px) and (max-width: 810px) {
     .cardContainer {
-        grid-template-columns: repeat(3, 2fr) !important;
+        justify-content: space-between;
     }
 }
 
-@media (min-width: 811px) {
-    .cardContainer {
-        grid-template-columns: repeat(4, 2fr) !important;
-    }
-}
 .iconLayout {
     font-size: 18px;
-    color:msGrayColor;
+    color: msGrayColor;
+    margin-left: 12px;
+    margin-right: 12px;
 }

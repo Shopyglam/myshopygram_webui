@@ -150,7 +150,7 @@
   white-space: nowrap;
   width: 100%;
 }
-@media (max-width: 800px) {
+@media (max-width: 767px) {
   .header {
     display: none;
   }
