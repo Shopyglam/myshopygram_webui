@@ -35,7 +35,7 @@ interface DynamicCardProps {
   content?: contentData[] | null;
   action?: string;
   FlatNo?: string;
-  Contact?: string
+  Contact?: string;
 }
 
 

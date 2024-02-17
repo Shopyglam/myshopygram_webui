@@ -86,7 +86,7 @@ export default function MyAccount() {
             </div>
             <ListItems tabsAndPathData={myAccountPage} />
             <div className={style.bottomDrawer}>
-            <BottomDrawer tabsAndPathData={settingPage} buttonName='Setting'/>
+            <BottomDrawer tabsAndPathData={settingPage} buttonName='Settings'/>
             </div>
             <hr className='text-gray-400' />
         </div>
