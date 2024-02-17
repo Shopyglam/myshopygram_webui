@@ -1,5 +1,5 @@
 import SellerPayment from '@/components/seller/payment/page'
-import SalesReport from '@/components/seller/sales-report/page';
+import ResellerCommission from '@/components/seller/reseller-commission/page';
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
@@ -17,7 +17,7 @@ export default function page() {
   return (
     <div>
         <SellerPayment/>
-        <SalesReport/>
+        <ResellerCommission/>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import PostImage from '@/components/post/images/page'
+import UploadPost from '@/components/post/upload-post/page';
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next';
 import React from 'react'
@@ -18,6 +19,7 @@ export default function page() {
   return (
     <div>
       <PostImage/>
+      <UploadPost/>
     </div>
   )
 }

@@ -98,15 +98,15 @@ export default function RootLayout({
       </Head>
       <body style={{ fontFamily: FONT_FAMILY, color: FONT_COLOR }}>
         <ThemeProvider theme={theme}>
-          <div>
+          {/* <div>
             <ContentHeader headerData={headerData} />
-          </div>
+          </div> */}
           <ApolloProvider client={client}>
-            <main className="min-h-screen w-4/5 m-auto">{children}</main>
+            <main>{children}</main>
           </ApolloProvider>
-          <div className="p-9 px-36">
+          {/* <div >
             <FooterPage />
-          </div>
+          </div> */}
         </ThemeProvider>
       </body>
     </html>
