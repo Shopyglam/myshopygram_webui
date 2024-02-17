@@ -22,3 +22,8 @@
     font-size: fs-14;
     color: msGrayColor;
 }
+.orderImgAlign {
+    width: 12%;
+    border-radius: 4px;
+    margin-right: 10px; 
+  }

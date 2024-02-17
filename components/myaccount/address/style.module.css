@@ -17,3 +17,12 @@
     width: 28%;
     border-radius:20px;
 }
+.addressData {
+    box-shadow: 0 0 3px 3px rgba(214, 214, 214, 0.5);
+}
+.submitButton{
+    width:30%;
+}
+.addressText{
+    border-radius: 15px !important;
+}

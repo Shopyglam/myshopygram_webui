@@ -2,6 +2,7 @@
 import TextField from "@mui/material/TextField";
 import { ChangeEvent } from "react";
 import styles from '../../components/input/style.module.css';
+import style from './style.module.css'
 
 interface TextareasData {
   label?: string;

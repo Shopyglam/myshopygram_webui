@@ -21,7 +21,7 @@ export const FooterPage = () => {
       <hr className='msLightGrayColor'/>
       <div className='px-9'>
         <div className=' mt-3'>
-          <div className='flex'>
+          <div className='flex justify-between'>
             <div className='fs-14 leading-8'>
               <p className='fs-15 font-bold'>Learn More</p>
               {learnMore.map((links, index) => (

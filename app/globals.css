@@ -59,6 +59,9 @@
   border: 0.5px solid #B5B0B0;
 }
 
+.msOrderHeaderBgColor {
+  background-color: #F8F8F8;
+}
 .msBlackColor {
   color: var(--ms-black);
 }
@@ -110,10 +113,6 @@
   font-size: 32px;
 }
 
-.flex {
-  justify-content: space-between;
-}
-
 @media (max-width: 1200px) {
   .center {
     width: 100% !important;
@@ -150,4 +149,17 @@
   overflow: hidden;
   white-space: nowrap;
   width: 100%;
+}
+@media (max-width: 800px) {
+  .header {
+    display: none;
+  }
+  
+  .footer {
+    display: none;
+  }
+
+  .mainContent{
+    width: 100%;
+  }
 }

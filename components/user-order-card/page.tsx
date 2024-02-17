@@ -53,9 +53,9 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
 ) => {
     return (
         <>
-            <Card className="fs-14 msCardBgColor">
-                <div>
-                    <Box sx={{ padding: '8px' }}>
+            <div>
+                <div className='mb-3'>
+                    <Box>
                         <Stepper activeStep={orderStatus} >
                             {steps.map((label) => (
                                 <Step key={label}>
@@ -66,75 +66,46 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
                     </Box>
                 </div>
 
-                <div className="p-3" onClick={onCardClick}>
+                <div className="py-4 fs-14 msOrderHeaderBgColor" onClick={onCardClick}>
                     <Box sx={{ flexGrow: 1 }}>
-                        <Grid container spacing={2}>
-                            <Grid item xs={2} className={styles.imgBox}>
-                                <img
-                                    src={orderImg}
-                                    alt="Shopygram"
-                                    className={styles.orderImage}
-                                />
+                        <Grid container className='px-6'>
+                            <Grid item xs={3}>
+                                    <p className="font-semibold">Order ID</p>
                             </Grid>
-                            <Grid item xs={10}>
-                                <div>
-                                    <Grid item xs>
-                                        <p className='my-1'>
-                                            <span>Order# {orderID}</span>
-                                            <span className='float-right'>Date : {date}</span>
-                                        </p>
-                                        <p className='my-1'>{brandName}</p>
-                                        <p className='my-1'>{description}</p>
-                                        <p className='my-1'>
-                                            <span>Size {size} </span>
-                                            <span>Qty {quantity}</span>
-                                        </p>
-                                        <p className='my-1'>
-                                            <span className="text-xs">
-                                                <span>
-                                                    <strong>
-                                                        &#8377;{MRP}
-                                                    </strong>
-                                                </span>
-                                                &nbsp;&nbsp;&nbsp;
-                                                <span>
-                                                    <s>&#8377;{sellingPrice}</s>
-                                                </span>
-                                                &nbsp;&nbsp;&nbsp;
-                                                <span className="text-[#FF0000]">
-                                                    &#8377;{discount}<span>&#37; off</span>
-                                                </span>
-                                            </span>
-                                        </p>
-                                        <p className='my-1 fs-12'>
-                                            You save Rs {saveValue}
-                                        </p>
-                                        <p className='my-1 fs-12'>
-                                            sold by : {soldName}
-                                        </p>
-                                    </Grid>
+                            <Grid item xs={6}>
+                            </Grid>
+                            <Grid item xs={3}>
+                                <div className="flex flex-col items-end">
+                                    <p className="font-semibold">Total Price</p>
+                                </div>
+                            </Grid>
+                        </Grid>
+                    </Box>
+                    <Box sx={{ flexGrow: 1 }}>
+                        <Grid container className='px-6'>
+                            <Grid item xs={3} className='m-auto'>
+                                    <p className="font-bold">Order #4844458</p>
+                            </Grid>
+                            <Grid item xs={6}>
+                                <div className='flex'>
+                                <img
+                                        alt="Product"
+                                        className={styles.orderImgAlign}
+                                        src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg"
+                                    />
+                                      <span>black Mat with Boosted sound black Mat with Boosted sound</span>
+                                </div>
+                            </Grid>
+                            <Grid item xs={3} className=' m-auto'>
+                                <div className="flex flex-col items-end pr-4">
+                                    <p className="font-bold">&#8377; 702</p>
                                 </div>
                             </Grid>
                         </Grid>
                     </Box>
                 </div>
-                <div className={styles.subEvents}>
-                    <Box sx={{ flexGrow: 1 }}>
-                        <Grid container spacing={2} className="m-auto">
-                            <Grid item xs={7.5} className="p-0 border-r-2 border-black" >
-                                <p className='cursor-pointer'>
-                                    Estimated Delivery by : {deliveryDate}
-                                </p>
-                            </Grid>
-                            <Grid item xs={4.5} className="p-0" onClick={onTrackOrderClick}>
-                                <p className={styles.subEventsLayout}>
-                                    {manageOrder}
-                                </p>
-                            </Grid>
-                        </Grid>
-                    </Box>
-                </div>
-            </Card>
+            </div>
+
         </>
     );
 };
