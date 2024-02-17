@@ -1,4 +1,4 @@
-'use client'
+// 'use client'
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@mui/material/styles";
@@ -98,15 +98,15 @@ export default function RootLayout({
       </Head>
       <body style={{ fontFamily: FONT_FAMILY, color: FONT_COLOR }}>
         <ThemeProvider theme={theme}>
-          {/* <div>
+          <div className="header">
             <ContentHeader headerData={headerData} />
-          </div> */}
-          <ApolloProvider client={client}>
-            <main>{children}</main>
-          </ApolloProvider>
-          {/* <div >
+          </div>
+          {/* <ApolloProvider client={client}> */}
+          <main className='mainContent min-h-screen w-4/5 m-auto'>{children}</main>
+          {/* </ApolloProvider> */}
+          <div  className="p-9 px-36 footer">
             <FooterPage />
-          </div> */}
+          </div>
         </ThemeProvider>
       </body>
     </html>
