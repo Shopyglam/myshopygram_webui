@@ -14,7 +14,7 @@ import { FONT_COLOR, FONT_FAMILY } from "@/core/constant";
 import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
 import client from "../appolloClient";
-import BottomBar from "@/components/bottombar/page";
+import BottomBar from "@/components/Shared/bottombar/page";
 import shape1 from "../public/icons/shape (1).svg";
 import nitification2 from "../public/icons/shape (3).svg";
 import shape4 from "../public/icons/shape (4).svg";
@@ -32,7 +32,7 @@ import bag1 from "../public/icons/bag vector (3).svg";
 import profile from "../public/icons/Profile.svg";
 import setting from "../public/icons/Settings (1).svg";
 import styles from "../components/Shared/bottombar/style.module.css"
-import { FooterPage } from "@/components/pages/footer-page/page";
+import { FooterPage } from "@/components/Pages/footer-page/page";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
