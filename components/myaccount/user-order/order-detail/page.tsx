@@ -69,7 +69,7 @@ const OrderDetails = () => {
                         <div className='p-4'>
                             <Box sx={{ flexGrow: 1 }}>
                                 <Grid container spacing={2}>
-                                    <Grid item xs={8.5}>
+                                    <Grid item xs={8.3}>
                                         <UserOrderCard />
                                         <div className="msOrderHeaderBgColor py-2 px-6 my-3 fs-15">
                                             <h3 className="font-semibold">Address for Pick-up</h3>
@@ -81,9 +81,9 @@ const OrderDetails = () => {
                                             <p>22 Mar 2024</p>
                                         </div>
                                     </Grid>
-                                    <Grid item xs={3.5}>
+                                    <Grid item xs={3.7}>
                                         <div className="w-full msBgGrayColor leading-9 rounded-lg">
-                                            <CardContent className='py-4 px-8'>
+                                            <CardContent className='py-4 px-5'>
                                                 <h2 className="font-semibold">Order Details</h2>
                                                 <div className="mb-4">
                                                     <div className="flex justify-between">

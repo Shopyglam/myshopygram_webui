@@ -22,7 +22,7 @@ export default function AddressList() {
                 "city": "Cityville",
                 "state": "Stateville",
                 "postalCode": "12345",
-                "country": "Countryland",
+                "country": "Country",
                 "Contact": "7028695046"
             }
         },

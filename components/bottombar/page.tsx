@@ -7,7 +7,7 @@ import React, { useState } from 'react';
 import { HOME, SELLER, MYACCOUNT, WISHLIST, EXPRLORE, BAG } from '../../core/routes'
 import styles from "../bottombar/style.module.css";
 
-interface ButtombarData {
+interface BottomBarData {
   tabButton?: string;
   className?: string;
   tabData?: any;
@@ -20,7 +20,7 @@ interface TabData {
   unselectedIcon?: string;
   path: string
 }
-export default function ButtomBar(props: ButtombarData) {
+export default function BottomBar(props: BottomBarData) {
   const router = useRouter();
   const [value, setValue] = useState('recents');
   const handleChange = (event: React.SyntheticEvent<Element, Event>, newValue: string) => {

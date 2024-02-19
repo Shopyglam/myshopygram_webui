@@ -1,8 +1,5 @@
 'use client';
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
-import { CardActionArea } from "@mui/material";
 
 let listOfAddress = [
   {
@@ -60,17 +57,18 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
           key={data?.address?.postalCode}
         >
           <div>
-            <div className="m-4">
+            <div className="m-4 overflow-hidden break-words">
               {/* {!action ? <strong className="mt-2">Approved</strong> : ''} */}
               {/* {!action ? <strong className="mt-2 float-right text-blue-500">Edit</strong> : ''} */}
               <div className="flex justify-between">
               <p className="font-bold fs-18 mt-1 mb-4">Delivery Address</p> 
                 <p className="float-right fs-18 cursor-pointer"> {action}</p>
               </div>
-              <Typography variant={variant} className="fs-16">
-                {data?.address?.street}{data?.address?.city},{data?.address?.state},{data?.address?.country},
-                {data?.address?.postalCode}
-              </Typography>
+              <p className="fs-16 overflow-auto">
+                 {data?.address?.street}{data?.address?.city},
+                 {data?.address?.state},{data?.address?.country},
+                 {data?.address?.postalCode}
+              </p>
               <Typography>
                 <span> {Contact}</span> : {data?.address?.Contact}
               </Typography>

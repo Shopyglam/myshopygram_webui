@@ -15,7 +15,7 @@ import { FONT_COLOR, FONT_FAMILY } from "@/core/constant";
 import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
 import client from "../appolloClient";
-import ButtomBar from "@/components/bottombar/page";
+import BottomBar from "@/components/bottombar/page";
 import shape1 from "../public/icons/shape (1).svg";
 import nitification2 from "../public/icons/shape (3).svg";
 import shape4 from "../public/icons/shape (4).svg";
@@ -155,16 +155,15 @@ export default function RootLayout({
           {/* <ApolloProvider client={client}> */}
           <main className='mainContent min-h-screen w-4/5 m-auto'>{children}</main>
           {/* </ApolloProvider> */}
-          <div  className="p-9 px-36 footer">
+          <div className="p-9 px-36 footer">
             <FooterPage />
-           
           </div>
-          <ButtomBar
-        iconSize="fs-32 iconColor"
-        tabButton={styles.tabButton}
-        tabData={tabData}
-        footerMain={styles.footerMain}
-      />
+          <BottomBar
+            iconSize="fs-32 iconColor"
+            tabButton={styles.tabButton}
+            tabData={tabData}
+            footerMain={styles.footerMain}
+          />
         </ThemeProvider>
       </body>
     </html>
