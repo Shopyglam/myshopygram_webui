@@ -1,4 +1,4 @@
-import SellerRegistration from '@/components/seller/registration/page'
+import SellerRegistration from '@/components/Pages/seller/registration/page';
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

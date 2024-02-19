@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Avatar, Divider, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
-import { MSButton } from '../../components/button/page';
+import { MSButton } from '../../components/Shared/button/page';
 import { MentionsInput, Mention } from 'react-mentions';
-import { DialogBox } from '../../components/dialog/page';
+import { DialogBox } from '../../components/Shared/dialog/page';
 
 
 export default function CommentModal() {

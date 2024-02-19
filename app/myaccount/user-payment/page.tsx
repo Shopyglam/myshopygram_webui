@@ -1,4 +1,4 @@
-import UserPayment from '@/components/myaccount/user-payment/page'
+import UserPayment from '@/components/Pages/myaccount/user-payment/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

@@ -1,4 +1,4 @@
-import Dashboardseller from '@/components/seller/page'
+import Dashboardseller from '@/components/Pages/seller/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

@@ -1,5 +1,5 @@
-import SellerPayment from '@/components/seller/payment/page'
-import ResellerCommission from '@/components/seller/reseller-commission/page';
+import SellerPayment from '@/components/Pages/seller/payment/page'
+import ResellerCommission from '@/components/Pages/seller/reseller-commission/page';
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

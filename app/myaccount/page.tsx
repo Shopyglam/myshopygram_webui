@@ -1,5 +1,5 @@
 
-import MyAccount from '@/components/myaccount/page';
+import MyAccount from '@/components/Pages/myaccount/page';
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next';
 import React from 'react'

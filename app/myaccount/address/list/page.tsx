@@ -1,4 +1,4 @@
-import AddressList from '@/components/myaccount/address/list/page'
+import AddressList from '@/components/Pages/myaccount/address/list/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

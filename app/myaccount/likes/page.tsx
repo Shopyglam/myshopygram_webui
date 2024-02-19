@@ -1,6 +1,6 @@
 import React from "react";
-import MasonryImageList from "../../../components/post-cards/page";
-import SubHeader from "../../../components/subheader/page";
+import MasonryImageList from "../../../components/Pages/post-cards/page";
+import SubHeader from "../../../components/Shared/subheader/page";
 import { likesPage } from '../../../core/constant'
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";

@@ -1,4 +1,4 @@
-import BackDetails from '@/components/seller/registration/bank-detail/page'
+import BackDetails from '@/components/Pages/seller/registration/bank-detail/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

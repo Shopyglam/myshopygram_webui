@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
-import SubHeader from '../../../components/subheader/page';
+import SubHeader from '../../../components/Shared/subheader/page';
 import styles from '../user/following.module.css';
 import {followingPage} from '../../../core/constant'
 import { siteMetadata } from '@/data/siteMetadata';

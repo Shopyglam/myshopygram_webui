@@ -1,4 +1,4 @@
-import ResellerProduct from '@/components/seller/reseller-products/page'
+import ResellerProduct from '@/components/Pages/seller/reseller-products/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

@@ -1,6 +1,6 @@
 import React from "react";
 import { Divider, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@mui/material';
-import SubHeader from '../../../components/subheader/page';
+import SubHeader from '../../../components/Shared/subheader/page';
 import { followersPage } from "../../../core/constant";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";

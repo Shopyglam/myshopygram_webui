@@ -1,6 +1,6 @@
 import React from 'react';
 import returnRefundsData from '../../../../data/returnRefundsPolicy.json';
-import SubHeader from '../../../../components/subheader/page';
+import SubHeader from '../../../../components/Shared/subheader/page';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';

@@ -1,5 +1,4 @@
-import PostImage from '@/components/post/images/page'
-import UploadPost from '@/components/post/upload-post/page';
+import PostImage from '@/components/Pages/post/images/page';
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next';
 import React from 'react'

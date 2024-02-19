@@ -1,4 +1,4 @@
-import FilterPage from '@/components/seller/shop/filter/page'
+import FilterPage from '@/components/Pages/seller/shop/filter/page'
 import { Metadata } from 'next'
 import React from 'react'
 // export const metadata: Metadata = {

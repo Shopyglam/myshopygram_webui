@@ -1,16 +1,15 @@
 import React from "react";
-import SubHeader from "../../../components/subheader/page";
-import PaymentCard from "../../../components/payment-card/page";
+import SubHeader from "../../../components/Shared/subheader/page";
+import PaymentCard from "../../../components/Pages/payment-card/page";
 import { Grid } from "@mui/material";
-import { AddressListCard } from "../../../components/address-list-card/page";
-import DeliveryAddress from "../../../components/delivery-address/page";
-import OrderDetailsCard from "../../../components/order-details-card/page";
+import { AddressListCard } from "../../../components/Pages/address-list-card/page";
+import OrderDetailsCard from "../../../components/Pages/order-details-card/page";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
 import gpayIcon from "../../../public/icons/gpay 1.svg"
 import debitCardIcon from "../../../public/icons/credit-card.svg"
 import cashIcon from "../../../public/icons/banknotes 1.svg"
-import Filter from "@/components/shop-filter/page";
+import Filter from "@/components/Shared/shop-filter/page";
 
   
 const pageTitle = 'Payment';

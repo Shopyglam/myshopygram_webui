@@ -1,4 +1,4 @@
-import AffiliatedProduct from '@/components/seller/affilliated-product/page'
+import AffiliatedProduct from '@/components/Pages/seller/affilliated-product/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

@@ -1,4 +1,4 @@
-import ConversionPage from '@/components/seller/dispute/conversion/page'
+import ConversionPage from '@/components/Pages/seller/dispute/conversion/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

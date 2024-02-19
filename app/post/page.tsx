@@ -1,7 +1,7 @@
 import React, { useState, ChangeEvent, FormEvent } from "react";
-import SubHeader from "../../components/subheader/page";
-import Inputs from "../../components/input/page";
-import { MSButton } from "../../components/button/page";
+import SubHeader from "../../components/Shared/subheader/page";
+import Inputs from "../../components/Shared/input/page";
+import { MSButton } from "../../components/Shared/button/page";
 import { Chip, FormControl } from "@mui/material";
 import styles from "../.././pages/sample.module.scss";
 import {

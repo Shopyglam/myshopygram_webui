@@ -1,6 +1,6 @@
 import React from 'react';
 import aboutUsData from '../../../data/aboutus.json';
-import SubHeader from '../../../components/subheader/page';
+import SubHeader from '../../../components/Shared/subheader/page';
 import { about_us } from '../../../core/constant';
 import { Metadata } from 'next';
 import { siteMetadata } from '@/data/siteMetadata';

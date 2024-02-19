@@ -4,18 +4,17 @@ import "./globals.css";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "../styles/theme";
 import { siteMetadata } from "@/data/siteMetadata";
-import ContentHeader from "@/components/content-header/page";
+import ContentHeader from "@/components/Shared/content-header/page";
 import grid from "../public/icons/grid-4.svg";
 import grid2 from "../public/icons/Category vector (1).svg";
 import wishlist from "../public/icons/Whislist.svg";
 import vecter from "../public/icons/Vector (2).svg";
 import HeartLike from "../public/icons/like.svg";
-import { FooterPage } from "@/components/footer-page/page";
 import { FONT_COLOR, FONT_FAMILY } from "@/core/constant";
 import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
 import client from "../appolloClient";
-import ButtomBar from "@/components/bottombar/page";
+import ButtomBar from "@/components/Shared/bottombar/page";
 import shape1 from "../public/icons/shape (1).svg";
 import nitification2 from "../public/icons/shape (3).svg";
 import shape4 from "../public/icons/shape (4).svg";
@@ -32,7 +31,8 @@ import wishlist2 from "../public/icons/Fill Wishlist (1).svg";
 import bag1 from "../public/icons/bag vector (3).svg";
 import profile from "../public/icons/Profile.svg";
 import setting from "../public/icons/Settings (1).svg";
-import styles from "../components/bottombar/style.module.css";
+import styles from "../components/Shared/bottombar/style.module.css"
+import { FooterPage } from "@/components/pages/footer-page/page";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),

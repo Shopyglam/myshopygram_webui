@@ -221,7 +221,7 @@
 // }
 
 
-import UserProfile from '@/components/myaccount/profile/page'
+import UserProfile from '@/components/Pages/myaccount/profile/page'
 import React from 'react'
 export const metadata = {
   title: 'Profile Meta',
