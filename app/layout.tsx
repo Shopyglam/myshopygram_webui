@@ -17,23 +17,20 @@ import client from "../appolloClient";
 import shape1 from "../public/icons/shape (1).svg";
 import nitification2 from "../public/icons/shape (3).svg";
 import shape4 from "../public/icons/shape (4).svg";
-// import vecter from "../public/icons/Vector (2).svg";
 import nitification from "../public/icons/Fill notification.svg";
-// import grid from "../public/icons/grid-4.svg";
-// import grid2 from "../public/icons/Category vector (1).svg";
 import Search from "../public/icons/Search.svg";
 import Search2 from "../public/icons/Search.svg";
 import home from "../public/icons/home-1.svg";
 import home2 from "../public/icons/Home Vector (2).svg";
 import wishlist2 from "../public/icons/Fill Wishlist (1).svg";
-// import wishlist from "../public/icons/Wishlist (1).svg";
 import bag1 from "../public/icons/bag vector (3).svg";
 import profile from "../public/icons/Profile.svg";
 import setting from "../public/icons/Settings (1).svg";
 import styles from "../components/Shared/bottombar/style.module.css"
 import { FooterPage } from "@/components/Pages/footer-page/page";
 import BottomBar from "@/components/Shared/bottombar/page";
-
+import Header from "@/components/Shared/header/page";
+import { MSLOGO } from "../core/constant";
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
@@ -152,8 +149,11 @@ export default function RootLayout({
           <div className="header">
             <ContentHeader headerData={headerData} />
           </div>
+          <Header headerData={headerData} logo={MSLOGO} />
           {/* <ApolloProvider client={client}> */}
-          <main className='mainContent min-h-screen w-4/5 m-auto'>{children}</main>
+          <main className="mainContent min-h-screen w-4/5 m-auto" style={{padding:'10% 0px 12% 0px'}}>
+            {children}
+          </main>
           {/* </ApolloProvider> */}
           <div className="p-9 px-36 footer">
             <FooterPage />

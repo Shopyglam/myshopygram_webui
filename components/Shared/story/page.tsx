@@ -45,7 +45,6 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) =>  {
 
   useEffect(() => {
     updateScrollButtonsVisibility();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [storydata]); // Update visibility when the content changes
 
   return (
