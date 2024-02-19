@@ -3,7 +3,7 @@ import React, { ChangeEvent, useRef } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
-import styles from "../../../../app/seller/registration/style.module.css";
+import styles from '../style.module.css'
 import Header from "../../../Shared/header/page";
 import Inputs from "../../../Shared/input/page";
 import {
@@ -30,8 +30,9 @@ import {
   Update_User_MUTATION,
 } from "../../../../services/api";
 import { useMutation } from "@apollo/client";
-import client from "../../../appolloClient";
-import SubHeader from "@/components/subheader/page";
+import client from "@/appolloClient";
+import SubHeader from "@/components/Shared/subheader/page";
+
 
 export default function UserProfile() {
   const [userNameTouched, setUserNameTouched] = useState(false);

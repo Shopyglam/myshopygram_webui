@@ -2,9 +2,9 @@
 import React, { useRef, useState, useEffect } from "react";
 import Styles from "../story/style.module.css";
 import { Grid } from "@mui/material";
-import leftIcon from '../../public/icons/arrow-left-circle-fill.svg';
-import RightIcon from '../../public/icons/arrow-right-circle-fill.svg';
-import GroupIcon from '../../public/icons/Group 34437.svg';
+import leftIcon from '../../../public/icons/arrow-left-circle-fill.svg';
+import RightIcon from '../../../public/icons/arrow-right-circle-fill.svg';
+import GroupIcon from '../../../public/icons/Group 34437.svg';
 
 interface StoryData {
   sellerImageUrl: string;
