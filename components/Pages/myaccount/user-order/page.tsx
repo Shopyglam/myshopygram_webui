@@ -167,9 +167,9 @@ const UserOrders = () => {
                 <TableBody className='border'>
                   {orders.map((order, index) => (
                     <TableRow key={index} className={style.rowHeight}>
-                      <TableCell>{index + 1}</TableCell>
+                      <TableCell className={`text-center ${style.tableHeader}`}>{index + 1}</TableCell>
                       <TableCell className={style.tableHeader}>{order.orderId}</TableCell>
-                      <TableCell style={{ width: '25%' }}>
+                      <TableCell style={{ width: '25%' }} className={style.tableHeader}>
                         <div className={`${style.orderData}`}>
                           <img
                             alt="Product"
@@ -179,14 +179,14 @@ const UserOrders = () => {
                           <span>{order.product}</span>
                         </div>
                       </TableCell>
-                      <TableCell >&#8377; {order.price}</TableCell>
-                      <TableCell >{order.size}</TableCell>
-                      <TableCell >{order.quantity}</TableCell>
-                      <TableCell >&#8377; {order.subtotal}</TableCell>
-                      <TableCell>
+                      <TableCell className={style.tableHeader}>&#8377; {order.price}</TableCell>
+                      <TableCell className={style.tableHeader}>{order.size}</TableCell>
+                      <TableCell className={style.tableHeader}>{order.quantity}</TableCell>
+                      <TableCell className={style.tableHeader}>&#8377; {order.subtotal}</TableCell>
+                      <TableCell className={style.tableHeader}>
                         <Badge style={{ color: getStatusColor(order.status) }}>{order.status}</Badge>
                       </TableCell>
-                      <TableCell >
+                      <TableCell className={style.tableHeader}>
                         <MSButton
                           text="View Details"
                           onClick={() => goToProductDetail(order.orderId)}

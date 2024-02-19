@@ -2,9 +2,9 @@
 import React, { useRef, useState, useEffect } from "react";
 import Styles from "../story/style.module.css";
 import { Grid } from "@mui/material";
-import leftIcon from '../../public/icons/arrow-left-circle-fill.svg';
-import RightIcon from '../../public/icons/arrow-right-circle-fill.svg';
-import GroupIcon from '../../public/icons/Group 34437.svg';
+import leftIcon from '../../../public/icons/arrow-left-circle-fill.svg';
+import RightIcon from '../../../public/icons/arrow-right-circle-fill.svg';
+import GroupIcon from '../../../public/icons/Group 34437.svg';
 
 interface StoryData {
   sellerImageUrl: string;
@@ -16,7 +16,7 @@ interface StoryListProps {
   storydata: StoryData[];
 }
 
-const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) => {
+const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) =>  {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [showLeftButton, setShowLeftButton] = useState(false);
   const [showRightButton, setShowRightButton] = useState(false);
@@ -45,7 +45,6 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) => {
 
   useEffect(() => {
     updateScrollButtonsVisibility();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [storydata]); // Update visibility when the content changes
 
   return (
