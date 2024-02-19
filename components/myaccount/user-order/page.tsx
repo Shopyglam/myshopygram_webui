@@ -1,13 +1,12 @@
 "use client"
 import React, { useCallback } from 'react';
 import SubHeader from '../../../components/subheader/page';
-import { accountOrder } from '../../../core/constant';
+import { accountOrder, useIsMobile } from '../../../core/constant';
 import { USER_ORDER_DETAILS } from '../../../core/routes';
 import { useRouter } from "next/navigation";
 import style from './style.module.css';
-import { Avatar, Badge, Button, Table, TableBody, TableHead, TableCell, TableRow } from '@mui/material';
+import { Avatar, Badge, Table, TableBody, TableHead, TableCell, TableRow } from '@mui/material';
 import { MSButton } from '@/components/button/page';
-import { useMediaQuery } from '@mui/material';
 
 interface Order {
   id: number;
@@ -99,7 +98,7 @@ const UserOrders = () => {
     },
   ];
 
-  const isMobile = useMediaQuery('(max-width:767px)');
+  const isMobile = useIsMobile();
 
   return (
     <>

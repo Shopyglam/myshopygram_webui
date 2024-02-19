@@ -20,7 +20,7 @@ import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlin
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/swiper-bundle.css";
-import { useMediaQuery } from '@mui/material';
+import { useIsMobile } from "@/core/constant";
 
 export const metadata: Metadata = {
   title: "Post Detail page page",
@@ -43,8 +43,8 @@ export default function PostDetailCard({
   itemData = [],
   settingdatad = [],
 }: any) {
-  // const isMobile = useMediaQuery({ "query": "(max-width: 767px)" });
-  const isMobile = useMediaQuery('(max-width:767px)');
+  
+  const isMobile = useIsMobile();
 
   const setCommentModalOpen = () => {
     console.log("Open Modal");

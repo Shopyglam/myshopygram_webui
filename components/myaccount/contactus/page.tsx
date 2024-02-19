@@ -9,9 +9,9 @@ import styles from "./style.module.css"
 import InstagramIcon from "@mui/icons-material/Instagram";
 import Inputs from '../../../components/input/page';
 import SubHeader from '../../../components/subheader/page';
-import { contact_us } from '../../../core/constant';
+import { contact_us, useIsMobile } from '../../../core/constant';
 import Textareas from '@/components/textarea/page';
-import { Button, Grid, useMediaQuery } from '@mui/material';
+import { Button, Grid } from '@mui/material';
 
 
 const Contactus = () => {
@@ -90,7 +90,9 @@ const Contactus = () => {
   const handleFormSubmit = (event: React.FormEvent) => {
     event.preventDefault();
   };
-  const isMobile = useMediaQuery('(max-width:767px)');
+  
+  const isMobile = useIsMobile();
+  
   return (
     <>
       <SubHeader title={contact_us} />

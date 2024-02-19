@@ -75,7 +75,7 @@ const gotoAddPost = () => {
           </Grid>
         </Box>
       </div>
-      <div>
+      <div className="p-2">
         <Box>
           <Grid container spacing={2}>
             <Grid item xs={6}>

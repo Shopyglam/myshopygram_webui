@@ -10,7 +10,7 @@ import { accountAddress } from "../../../core/constant";
 import Box from '@mui/material/Box';
 import Textareas from "@/components/textarea/page";
 import OrderDetailsCard from "@/components/order-details-card/page";
-import { useMediaQuery } from '@mui/material';
+import { useIsMobile } from "../../../core/constant";
 
 export default function Address() {
   const [myData, setMyData] = useState(false);
@@ -86,8 +86,7 @@ export default function Address() {
     event.preventDefault();
     console.log(formData)
   }
-
-  const isMobile = useMediaQuery('(max-width:767px)');
+  const isMobile = useIsMobile();
 
   return (
     <>
