@@ -1,11 +1,11 @@
 "use client"
 import { useRouter } from 'next/navigation';
-import { AddressListCard } from "../../../address-list-card/page";
 import SubHeader from "../../../../Shared/subheader/page";
 import { accountAddressList, useIsMobile } from "../../../../../core/constant";
 import { USER_ADDRESS_ADD } from "@/core/routes";
 import { Card } from '@mui/material';
 import { DynamicFabButton } from '@/components/Shared/fabButton/page';
+import { AddressListCard } from '@/components/Pages/address-list-card/page';
 
 export default function AddressList() {
     const router = useRouter();
