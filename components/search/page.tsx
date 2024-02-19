@@ -26,7 +26,7 @@ export default function Searchs ({ text = '', onChange = () => {}, position='sta
              <img src={searchIcon.src} alt="" width="20px" height="20px"/>
             </InputAdornment>
           ),
-          className: styles.textFieldDescStyles
+          className: styles.textSearchInputStyles
         }}
         className={className}
       />

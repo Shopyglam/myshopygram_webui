@@ -6,6 +6,7 @@ import Tab from "@mui/material/Tab";
 import SubHeader from "../../../components/subheader/page";
 import { manageOrders } from "../../../core/constant";
 import { Badge, Button } from "@mui/material";
+import OrderCard from "@/components/seller-order-card/page";
 
 export function ManageOrders() {
   const [value, setValue] = React.useState(0);
@@ -14,7 +15,6 @@ export function ManageOrders() {
     id: string;
     label: string;
   }
-
 
   const ordersTabs: OrderLabels[] = [
     { id: "1", label: "All" },
@@ -105,49 +105,20 @@ export function ManageOrders() {
         </Tabs>
         {/* {renderTabContent()} */}
       </Box>
-        <div className=" mx-auto bg-white rounded-lg border shadow-md">
-          <div className="p-4 border-b">
-            <div className="flex justify-between items-center mb-4">
-              <h5 className="text-lg font-bold">Order #: 7848-571813-1069</h5>
-              <Badge>FAILED</Badge>
-            </div>
-            <div className="flex">
-              <img
-                alt="Anarkali Kurti"
-                className="rounded-md"
-                height="100"
-                src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16958082453010_shopygram_image.jpg"
-                style={{
-                  aspectRatio: "100/100",
-                  objectFit: "cover",
-                }}
-                width="100"
-              />
-              <div className="ml-4">
-                <p className="text-sm">DATE: 13/02/24</p>
-                <p className="font-bold">Anarkali Kurti</p>
-                <p className="text-sm">STYLE NO: #S318185922</p>
-                <p className="text-sm">SIZE: L</p>
-                <p className="text-sm">QTY: 0</p>
-                <p className="text-sm font-bold">
-                  ₹443{" "}
-                  <span className="line-through text-gray-500">₹1,999</span>{" "}
-                  77.84% off
-                </p>
-                <p className="text-sm">CARRIER: Xpressbees</p>
-              </div>
-              <div className="flex flex-col justify-between ml-auto">
-                {/* <ClipboardCheckIcon className="text-gray-500" />
-    <PrinterIcon className="text-gray-500" /> */}
-              </div>
-            </div>
-          </div>
-          <div className="flex justify-between items-center p-4">
-            <p className="text-sm ">Expires By: 15/02/24</p>
-            {/* <span className='border-r-2'></span> */}
-            <Button>Failed</Button>
-          </div>
-        </div>;
+      <OrderCard
+        orderNumber="7848-571813-1069"
+        status="FAILED"
+        date="13/02/24"
+        productName="Anarkali Kurti"
+        styleNo="#S318185922"
+        size="L"
+        quantity={0}
+        price={443}
+        discount={77.84}
+        carrier="Xpressbees"
+        imageUrl="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16958082453010_shopygram_image.jpg"
+        expiresBy="15/02/24"
+      />
     </>
   );
 }

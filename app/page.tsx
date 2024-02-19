@@ -165,15 +165,16 @@ const MainPage: React.FC = () => {
     setPostType(newValue);
   }
   return (
-    <main>
+    <main className="px-1">
       <CategoryList categorydata={storyData} />
       <StoryList storydata={storyData} />
-      <Grid container style={{ margin: "50px auto" }}>
-        {postTypesList.map((type, index) => (
-          <Grid item xs={1.9} key={type} style={{ margin: "0 12px" }}>
+      <Grid container spacing={1}>
+        {postTypesList.map((type) => (
+          <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
             <MSButton
-              className={`fs-18 ${styles.feedTabsBtn} ${postType === type ? styles.active : styles.inactive
-                } msBlackColor `}
+              className={`${styles.feedTabsBtn} ${
+                postType === type ? styles.active : styles.inactive
+              } msBlackColor `}
               color="msSecondaryBgColor"
               text={type}
               onClick={() => handlePostTypeChange(type)}

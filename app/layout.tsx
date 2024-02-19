@@ -15,6 +15,24 @@ import { FONT_COLOR, FONT_FAMILY } from "@/core/constant";
 import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
 import client from "../appolloClient";
+import ButtomBar from "@/components/bottombar/page";
+import shape1 from "../public/icons/shape (1).svg";
+import nitification2 from "../public/icons/shape (3).svg";
+import shape4 from "../public/icons/shape (4).svg";
+// import vecter from "../public/icons/Vector (2).svg";
+import nitification from "../public/icons/Fill notification.svg";
+// import grid from "../public/icons/grid-4.svg";
+// import grid2 from "../public/icons/Category vector (1).svg";
+import Search from "../public/icons/Search.svg";
+import Search2 from "../public/icons/Search.svg";
+import home from "../public/icons/home-1.svg";
+import home2 from "../public/icons/Home Vector (2).svg";
+import wishlist2 from "../public/icons/Fill Wishlist (1).svg";
+// import wishlist from "../public/icons/Wishlist (1).svg";
+import bag1 from "../public/icons/bag vector (3).svg";
+import profile from "../public/icons/Profile.svg";
+import setting from "../public/icons/Settings (1).svg";
+import styles from "../components/bottombar/style.module.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -83,6 +101,39 @@ let headerData = [
   },
 ];
 
+const tabData = [
+  {
+    value: "Home",
+    selectedIcon: home2.src,
+    unselectedIcon: home.src,
+    path: "/home",
+  },
+  {
+    value: "Explore",
+    selectedIcon: Search2.src,
+    unselectedIcon: Search.src,
+    path: "/search-explore",
+  },
+  {
+    value: "Seller",
+    selectedIcon: shape1.src,
+    unselectedIcon: shape1.src,
+    path: "/seller",
+  },
+  {
+    value: "Bag",
+    selectedIcon: bag1.src,
+    unselectedIcon: vecter.src,
+    path: "/bag",
+  },
+  {
+    value: "Profile",
+    selectedIcon: profile.src,
+    unselectedIcon: shape4.src,
+    path: "/myaccount",
+  },
+];
+
 export default function RootLayout({
   children,
 }: {
@@ -106,7 +157,14 @@ export default function RootLayout({
           {/* </ApolloProvider> */}
           <div  className="p-9 px-36 footer">
             <FooterPage />
+           
           </div>
+          <ButtomBar
+        iconSize="fs-32 iconColor"
+        tabButton={styles.tabButton}
+        tabData={tabData}
+        footerMain={styles.footerMain}
+      />
         </ThemeProvider>
       </body>
     </html>
