@@ -6,10 +6,13 @@ import IconButtons from "../../../components/icon-button/page";
 import CancelIcon from "@mui/icons-material/Cancel";
 import styles from './style.module.css'
 import { selectPostMedia } from "../../../core/constant";
+import { useRouter } from "next/navigation";
+import { postUpload } from '../../../core/routes'
 
 export default function PostImage() {
   const [imageList, setImageList] = useState<File[]>([]);
   const fileInputRef1 = useRef<HTMLInputElement | null>(null);
+  const router = useRouter();
   function handleImageChange(e: React.ChangeEvent<HTMLInputElement>): void {
     const selectedFiles = e?.target.files;
     const newFiles: File[] = [];
@@ -33,6 +36,11 @@ export default function PostImage() {
       fileInputRef.current.click();
     }
   };
+
+  function handleUpload()
+  {
+    router.push(postUpload)
+  }
   return (
     <>
       <div>
@@ -74,6 +82,7 @@ export default function PostImage() {
           color="msSecondaryBgColor"
           className="rounded-full w-full"
           text="Save & Proces"
+          onClick={handleUpload}
         />
       </div>
       </div>

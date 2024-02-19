@@ -1,95 +1,61 @@
-// import { CardContent, Card } from "@/components/ui/card"
-// import { TableCell, TableRow, TableBody, Table } from "@/components/ui/table"
-import {
-  Card,
-  CardContent,
-  Table,
-  TableBody,
-  TableCell,
-  TableRow,
-} from "@mui/material";
-import styles from "../../seller/sales-report/styles.module.css";
+// Import your TableCell component
+import { useEffect, useState } from 'react';
+import { Card, CardContent, Table, TableBody, TableCell, TableRow } from '@mui/material';
 
-export default function SalesReport() {
+const SalesReport = () => {
+  const [salesData, setSalesData] = useState([
+    { id: 1, label: "Today's", value: '₹ 0' },
+    { id: 2, label: 'Weekly', value: '₹ 0' },
+    { id: 3, label: 'Monthly', value: '₹ 1841' },
+    { id: 4, label: 'Annual', value: '₹ 2257' },
+  ]);
+
+  const [tableData, setTableData] = useState([
+    { id: 1, orderNumber: '7843-111681-3569', date: '19 Jan 24', amount: '₹297.00' },
+    { id: 2, orderNumber: '7843-624369-9958', date: '17 Jan 24', amount: '₹554.00' },
+    { id: 3, orderNumber: '7843-651953-3029', date: '17 Jan 24', amount: '₹416.00' },
+  ]);
+
   return (
-    <>
-      <div className="p-4">
-        <div className="flex">
-          <ChevronLeftIcon className="text-gray-600" />
-          <h1 className="font-semibold fs-20">Sales Report</h1>
-          <div className="flex items-center space-x-2">
-            <DownloadIcon className="text-gray-600" />
-            <MoreVerticalIcon className="text-gray-600" />
-          </div>
+    <div className="p-4">
+      <div className="flex">
+        <ChevronLeftIcon className="text-gray-600" />
+        <h1 className="font-semibold fs-20">Sales Report</h1>
+        <div className="flex items-center space-x-2">
+          <DownloadIcon className="text-gray-600" />
+          <MoreVerticalIcon className="text-gray-600" />
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-4">
-          <Card className="bg-[#b88675]">
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-4">
+        {salesData.map((item) => (
+          <Card key={item.id} className={`bg-${item.label === 'Monthly' ? '[#a49391]' : '[#b88675]'} ${item.label === 'Weekly' ? 'msWhiteTextColor' : ''}`}>
             <CardContent>
               <div className="text-center">
-                <p className="text-2xl font-bold ">₹ 0</p>
-                <p className="text-sm ">Today's</p>
+                <p className="text-2xl font-bold">{item.value}</p>
+                <p className="text-sm">{item.label}</p>
               </div>
             </CardContent>
           </Card>
-          <Card className="bg-[#9db7a5] msWhiteTextColor">
-            <CardContent>
-              <div className="text-center">
-                <p className="text-2xl font-bold">₹ 0</p>
-                <p className="text-sm">Weekly</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="bg-[#a49391] ">
-            <CardContent>
-              <div className="text-center msWhiteTextColor">
-                <p className="text-2xl font-bold ">₹ 1841</p>
-                <p className="text-sm ">Monthly</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="bg-[#607b8e]">
-            <CardContent>
-              <div className="text-center">
-                <p className="text-2xl font-bold">₹ 2257</p>
-                <p className="text-sm">Annual</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-        <div className="mt-4 flex justify-between  border-t border-b py-2">
+        ))}
+      </div>
+      <div className="mt-4 flex justify-between border-t border-b py-2">
         <h2 className="text-lg font-semibold">Sales</h2>
         <h2 className="text-lg font-semibold">Returns</h2>
       </div>
-        <Table className={`w-full}`}>
-          <TableBody className="w-full">
-            {/* <TableRow className="font-medium text-center">
-              <TableCell className="text-center font-semibold fs-16">
-                Sales
-              </TableCell>
-              <TableCell></TableCell>
-              <TableCell className="font-semibold fs-16">Returns</TableCell>
-            </TableRow> */}
-            <TableRow>
-              <TableCell className="fs-16">7843-111681-3569</TableCell>
-              <TableCell className="fs-16">19 Jan 24</TableCell>
-              <TableCell className="fs-16">₹297.00</TableCell>
+      <Table className={`w-full}`}>
+        <TableBody className="w-full">
+          {tableData.map((row) => (
+            <TableRow key={row.id}>
+              <TableCell className="fs-16">{row.orderNumber}</TableCell>
+              <TableCell className="fs-16">{row.date}</TableCell>
+              <TableCell className="fs-16">{row.amount}</TableCell>
             </TableRow>
-            <TableRow>
-              <TableCell className="fs-16">7843-624369-9958</TableCell>
-              <TableCell className="fs-16">17 Jan 24</TableCell>
-              <TableCell className="fs-16">₹554.00</TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell className="fs-16">7843-651953-3029</TableCell>
-              <TableCell className="fs-16">17 Jan 24</TableCell>
-              <TableCell className="fs-16">₹416.00</TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-      </div>
-    </>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   );
-}
+};
 
 function ChevronLeftIcon(props: any) {
   return (
@@ -151,3 +117,5 @@ function MoreVerticalIcon(props: any) {
     </svg>
   );
 }
+
+export default SalesReport;

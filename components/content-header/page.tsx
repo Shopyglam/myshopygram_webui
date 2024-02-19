@@ -91,7 +91,7 @@ export default function ContentHeader(props: any) {
                 <Searchs
                   text="Search..."
                   size="large"
-                  className= {`w-full rounded-full bg-white mt-3 ml-3 ${styles.searchInput}`}
+                  className= {`w-full rounded-full bg-white mt-2 ml-3 ${styles.searchInput}`}
                 />
               </Grid>
             </Grid>

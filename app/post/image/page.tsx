@@ -19,7 +19,7 @@ export default function page() {
   return (
     <div>
       <PostImage/>
-      <UploadPost/>
+      {/* <UploadPost/> */}
     </div>
   )
 }

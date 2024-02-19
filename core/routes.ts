@@ -48,3 +48,5 @@ export const KYC='/seller/registration/kyc'
 export const BANKDETAIL='/seller/registration/bank-detail'
 export const SHOPCREATED='/seller/registration/shop-created'
 export const POST_DETAIL='/post-detail'
+export const postImageAdd = "post/image"
+export const postUpload = "upload-post";

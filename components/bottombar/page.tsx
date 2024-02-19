@@ -5,18 +5,19 @@ import BottomNavigationAction from '@mui/material/BottomNavigationAction';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 import { HOME, SELLER, MYACCOUNT, WISHLIST, EXPRLORE, BAG } from '../../core/routes'
+import styles from "../bottombar/style.module.css";
 
 interface ButtombarData {
-  tabButton: string;
+  tabButton?: string;
   className?: string;
   tabData?: any;
-  footerMain: string;
+  footerMain?: string;
   iconSize?: string
 }
 interface TabData {
-  value: string;
-  selectedIcon: string;
-  unselectedIcon: string;
+  value?: string;
+  selectedIcon?: string;
+  unselectedIcon?: string;
   path: string
 }
 export default function ButtomBar(props: ButtombarData) {
@@ -31,7 +32,7 @@ export default function ButtomBar(props: ButtombarData) {
     })
   };
   return (
-    <Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block", lg: "none" } }} >
+    <Box sx={{ flexGrow: 1, display: { xs: "block", sm: "block",md:'none', lg: "none" } }} >
       <BottomNavigation sx={{ flexGrow: 1, display: 'inline-flex', justifyContent: 'space-between' }} className={props.footerMain} value={value} onChange={handleChange}>
         {props?.tabData?.map((tab: TabData) => (
           <BottomNavigationAction
