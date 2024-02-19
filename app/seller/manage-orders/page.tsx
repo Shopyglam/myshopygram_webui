@@ -1,4 +1,4 @@
-import ManageOrders from '@/components/seller/manage-orders/page'
+import ManageOrders from '@/components/Pages/seller/manage-orders/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

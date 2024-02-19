@@ -1,4 +1,4 @@
-import ShopCreated from '@/components/seller/registration/shop-created/page'
+import ShopCreated from '@/components/Pages/seller/registration/shop-created/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

@@ -1,6 +1,6 @@
 import "swiper/swiper-bundle.css";
 import { Metadata } from "next";
-import PostDetailCard from "@/components/post-detail-card/page";
+import PostDetailCard from "@/components/Pages/post-detail-card/page";
 
 export const metadata: Metadata = {
   title: 'Post Detail page page',

@@ -1,4 +1,4 @@
-import UserOrders from '@/components/myaccount/user-order/page'
+import UserOrders from '@/components/Pages/myaccount/user-order/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

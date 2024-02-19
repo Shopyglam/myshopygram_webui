@@ -1,4 +1,4 @@
-import Support from '@/components/myaccount/setting/support/page'
+import Support from '@/components/Pages/myaccount/setting/support/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

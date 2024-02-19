@@ -1,4 +1,4 @@
-import ResponsiveAppBar from '@/components/introduction/page'
+import ResponsiveAppBar from '@/components/Pages/introduction/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next';
 import React from 'react'

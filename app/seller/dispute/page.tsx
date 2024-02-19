@@ -1,4 +1,4 @@
-import { ManageProducts } from '@/components/seller/dispute/page'
+import { ManageProducts } from '@/components/Pages/seller/dispute/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

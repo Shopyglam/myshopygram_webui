@@ -1,4 +1,4 @@
-import PickAddress from '@/components/seller/werehouse/page'
+import PickAddress from '@/components/Pages/seller/werehouse/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next';
 import React from 'react'

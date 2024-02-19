@@ -1,8 +1,8 @@
 import React from "react";
-import SubHeader from "../../../components/subheader/page";
+import SubHeader from "../../../components/Shared/subheader/page";
 import IntroSvg from "../../../public/icons/seller-graphic.svg";
 import { BottomNavigation, Container } from "@mui/material";
-import { MSButton } from "../../../components/button/page";
+import { MSButton } from "../../../components/Shared/button/page";
 import { regSeller } from "../../../core/constant";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";

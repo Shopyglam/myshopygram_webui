@@ -1,4 +1,4 @@
-import SalesReport from "@/components/seller/sales-report/page";
+import SalesReport from "@/components/Pages/seller/sales-report/page";
 
 export  default function ReportPage(){
     return(

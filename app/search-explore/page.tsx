@@ -1,9 +1,9 @@
 import dynamic from "next/dynamic";
 import React from "react";
-import MasonryImageList from "../../components/post-cards/page";
-import Searchs from "../../components/search/page";
+import MasonryImageList from "../../components/Pages/post-cards/page";
+import Searchs from "../../components/Shared/search/page";
 import  Card  from "@mui/material/Card";
-const TabsButton = dynamic(() => import("../../components/tabs/page"), { ssr: false });
+const TabsButton = dynamic(() => import("../../components/Shared/tabs/page"), { ssr: false });
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import { Metadata } from "next";

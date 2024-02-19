@@ -1,4 +1,4 @@
-import UploadPosts from '@/components/post/upload-post/page';
+import UploadPoss from '@/components/Pages/post/upload-post/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next';
 import React from 'react'
@@ -18,7 +18,7 @@ export default function UploadPost() {
   return (
     <div>
       {/* <PostImage/> */}
-      <UploadPosts/>
+      <UploadPost/>
     </div>
   )
 }

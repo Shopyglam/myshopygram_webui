@@ -1,5 +1,5 @@
 import React from 'react';
-import SubHeader from '../../../../components/subheader/page';
+import SubHeader from '../../../../components/Shared/subheader/page';
 import styles from './style.module.css';
 import { privacy_Policy } from '../../../../core/constant';
 import { Metadata } from 'next';

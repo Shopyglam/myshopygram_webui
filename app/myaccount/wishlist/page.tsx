@@ -1,4 +1,4 @@
-import Wishlist from '@/components/myaccount/wishlist/page'
+import Wishlist from '@/components/Pages/myaccount/wishlist/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

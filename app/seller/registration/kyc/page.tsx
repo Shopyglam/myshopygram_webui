@@ -1,4 +1,4 @@
-import KYC from '@/components/seller/registration/kyc/page'
+import KYC from '@/components/Pages/seller/registration/kyc/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'

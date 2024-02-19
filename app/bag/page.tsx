@@ -1,8 +1,8 @@
 import React from "react";
-import SubHeader from "../../components/subheader/page";
-import BagCard from "../../components/bag-card/page";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
+import SubHeader from "@/components/Shared/subheader/page";
+import BagCard from "@/components/Pages/bag-card/page";
 
 const pageTitle = 'Bag Page';
 

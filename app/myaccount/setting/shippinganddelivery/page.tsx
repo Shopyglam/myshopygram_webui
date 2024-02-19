@@ -1,6 +1,6 @@
 import React from 'react';
 import shippingAndDelivery from '../../../../data/shippingAndDelivery.json';
-import SubHeader from '../../../../components/subheader/page';
+import SubHeader from '../../../../components/Shared/subheader/page';
 import { shippingDelivery } from '../../../../core/constant';
 import { Metadata } from 'next';
 import { siteMetadata } from '@/data/siteMetadata';

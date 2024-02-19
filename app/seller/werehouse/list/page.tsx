@@ -1,4 +1,4 @@
-import PickAddressList from '@/components/seller/werehouse/list/page'
+import PickAddressList from '@/components/Pages/seller/werehouse/list/page'
 import { Metadata } from 'next'
 import React from 'react'
 export const metadata: Metadata = {

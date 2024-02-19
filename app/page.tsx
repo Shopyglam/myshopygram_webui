@@ -1,13 +1,14 @@
 "use client";
-import { MSButton } from "@/components/button/page";
-import CategoryList from "@/components/category/page";
-import PostCard from "@/components/post-cards/page";
+import { MSButton } from "@/components/Shared/button/page";
+
+import PostCard from "@/components/Pages/post-cards/page";
 import Grid from "@mui/material/Grid";
 import React, { useState } from "react";
 import styles from "./style.module.css";
-import StoryList from "@/components/story/page";
+import StoryList from "@/components/Shared/story/page";
 import FollowingIcon from "../public/icons/Following.svg";
 import PlusIcon from "../public/icons/Plus.svg";
+import CategoryList from "@/components/Shared/category/page";
 
 const data = [
   {

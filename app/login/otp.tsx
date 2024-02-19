@@ -7,7 +7,7 @@ import Toolbar from "@mui/material/Toolbar";
 import IconButton from "@mui/material/IconButton";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import Typography from "@mui/material/Typography";
-import { MSButton } from "../../components/button/page";
+import { MSButton } from "../../components/Shared/button/page";
 import {
   Verify_Otp_MUTATION,
   User_REGISTER_MUTATION,

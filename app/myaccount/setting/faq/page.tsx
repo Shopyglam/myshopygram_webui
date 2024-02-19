@@ -1,5 +1,5 @@
 import React from 'react';
-import SubHeader from "../../../../components/subheader/page";
+import SubHeader from "../../../../components/Shared/subheader/page";
 import faqData from "../../../../data/faqData.json"
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';

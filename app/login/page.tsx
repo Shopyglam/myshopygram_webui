@@ -1,4 +1,4 @@
-import Logins from '@/components/auth/login/page'
+import Logins from '@/components/Pages/login/page'
 import { Metadata } from 'next'
 import React from 'react'
 

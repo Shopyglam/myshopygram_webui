@@ -4,8 +4,8 @@ import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { CardActionArea } from '@mui/material';
-import SubHeader from '../../../components/subheader/page';
-import { MSButton } from '../../../components/button/page';
+import SubHeader from '../../../components/Shared/subheader/page';
+import { MSButton } from '../../../components/Shared/button/page';
 import Tick from '../../../public/icons/108f022c0c40a33f17ef0f008672f648.gif'
 import { Metadata } from 'next';
 import { siteMetadata } from '@/data/siteMetadata';
