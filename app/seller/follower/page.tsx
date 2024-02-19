@@ -48,7 +48,7 @@ export default function Follower() {
             <div>
                 <SubHeader title={followersPage} />
                 <div className='p-3 fs-14'>
-                    <List >
+                    <List className="p-0">
                         <div>
                             {followerData.map((x) => (
                                 <ListItem className='ml-2 border-b'>
@@ -60,7 +60,6 @@ export default function Follower() {
                             ))}
                         </div>
                     </List>
-                    <Divider />
                 </div>
             </div>
         </>

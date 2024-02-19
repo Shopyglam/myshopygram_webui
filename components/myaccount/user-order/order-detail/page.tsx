@@ -1,16 +1,15 @@
 "use client"
 import React from 'react';
 import SubHeader from '../../../subheader/page';
-import { accountOrder } from '../../../../core/constant';
+import { accountOrder, useIsMobile } from '../../../../core/constant';
 import { UserOrderCard } from '../../../user-order-card/page';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import { Button, Card, CardContent } from '@mui/material';
 import style from './style.module.css'
-import { useMediaQuery } from '@mui/material';
 
 const OrderDetails = () => {
-    const isMobile = useMediaQuery('(max-width:767px)');
+    const isMobile = useIsMobile();
 
     return (
         <>

@@ -8,9 +8,9 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import { accountPayments } from '../../../core/constant';
+import { accountPayments, useIsMobile } from '../../../core/constant';
 import style from './style.module.css'
-import { Paper, TableContainer, useMediaQuery } from '@mui/material';
+import { Paper, TableContainer } from '@mui/material';
 
 const goToOrderDetail = () => {
 }
@@ -60,7 +60,7 @@ const paymentsData = [
 ];
 
 const UserPayment = () => {
-    const isMobile = useMediaQuery('(max-width:767px)');
+    const isMobile = useIsMobile();
     return (
         <>
             {isMobile ? (

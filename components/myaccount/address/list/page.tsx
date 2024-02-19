@@ -2,14 +2,14 @@
 import { useRouter } from 'next/navigation';
 import { AddressListCard } from "../../../../components/address-list-card/page";
 import SubHeader from "../../../../components/subheader/page";
-import { accountAddressList } from "../../../../core/constant";
+import { accountAddressList, useIsMobile } from "../../../../core/constant";
 import { USER_ADDRESS_ADD } from "@/core/routes";
-import { Card, useMediaQuery } from '@mui/material';
+import { Card } from '@mui/material';
 import { DynamicFabButton } from '@/components/fabButton/page';
 
 export default function AddressList() {
     const router = useRouter();
-    const isMobile = useMediaQuery('(max-width:767px)');
+    const isMobile = useIsMobile();
 
     function handleRedirect() {
         router.push(USER_ADDRESS_ADD);

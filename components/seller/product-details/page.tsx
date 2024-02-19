@@ -5,7 +5,7 @@ import SizePicker from '../../../components/size-picker/page';
 import { MSButton } from '../../../components/button/page';
 import styles from './style.module.css'
 import { RatingAndReview } from '../../../components/Rating-and-review/page';
-import { Avatar, Button, Card, IconButton, useMediaQuery } from '@mui/material';
+import { Avatar, Button, Card, IconButton } from '@mui/material';
 import avatarIcon from '../../../public/icons/favicon.png'
 import shareIcon from '../../../public/icons/share.svg'
 import wishlistIcon from '../../../public/icons/Whislist.svg'
@@ -18,6 +18,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import Paper from '@mui/material/Paper';
 import { useRouter } from 'next/navigation';
+import { useIsMobile } from '@/core/constant';
 
 const itemData = [
     {
@@ -75,7 +76,7 @@ const ProductDetail = () => {
     const handleThumbnailClick = (image: string) => {
         setSelectedImage(image);
     };
-    const isMobile = useMediaQuery('(max-width:767px)');
+    const isMobile = useIsMobile();
     const router = useRouter();
 
 
