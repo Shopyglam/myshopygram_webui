@@ -10,7 +10,7 @@ import grid2 from "../public/icons/Category vector (1).svg";
 import wishlist from "../public/icons/Whislist.svg";
 import vecter from "../public/icons/Vector (2).svg";
 import HeartLike from "../public/icons/like.svg";
-import { FONT_COLOR, FONT_FAMILY } from "@/core/constant";
+import { FONT_COLOR, FONT_FAMILY } from "@/core/constant" ;
 import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
 import client from "../appolloClient";
