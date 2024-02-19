@@ -16,7 +16,7 @@ interface StoryListProps {
   storydata: StoryData[];
 }
 
-const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) => {
+const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) =>  {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [showLeftButton, setShowLeftButton] = useState(false);
   const [showRightButton, setShowRightButton] = useState(false);
