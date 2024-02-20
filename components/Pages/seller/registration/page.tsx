@@ -104,6 +104,7 @@ export default function SellerRegistration() {
   return (
     <>
       <Header title={sellerRegister}/>
+      <div className="px-2">
       <input
         type="file"
         accept="image/*"
@@ -221,6 +222,7 @@ export default function SellerRegistration() {
       </form>
       <br />
       <br />
+      </div>
     </>
   );
 }

@@ -45,7 +45,7 @@ export default function OrderDetailsCard({
       <Card className={`${styles.msCardGrayColor}`}>
         <div>
           {content.map((data: contentData) => (
-            <CardContent className="mx-5">
+            <CardContent className="mx-5" key={data?.address?.Contact}>
               <div className="mt-2 float-right">Change</div>
               <div className="my-6">
                 <strong>Delivery Address</strong>
@@ -69,19 +69,19 @@ export default function OrderDetailsCard({
         <CardContent>
           <h1 className="font-bold mb-2 px-5">Order Details</h1>
           <Grid container className="px-5">
-            <Grid xs={6} className={`${styles.myGridItem}`}>
+            <Grid xs={6} item className={`${styles.myGridItem}`}>
               Total MRP
             </Grid>
-            <Grid xs={6} className={`text-right ${styles.myGridItem}`}>
+            <Grid xs={6} item className={`text-right ${styles.myGridItem}`}>
               ₹5,996
             </Grid>
-            <Grid xs={6} className={`${styles.myGridItem}`}>
+            <Grid xs={6} item className={`${styles.myGridItem}`}>
               Discount MRP
             </Grid>
-            <Grid xs={6} className={`text-right ${styles.myGridItem}`}>
+            <Grid xs={6} item className={`text-right ${styles.myGridItem}`}>
               -₹3,188
             </Grid>
-            <Grid item xs={6} className={`${styles.myGridItem}`}>
+            <Grid item xs={6}  className={`${styles.myGridItem}`}>
               Delivery
             </Grid>
             <Grid

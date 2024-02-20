@@ -10,7 +10,7 @@ import { FooterTabs } from './interface/footer'
 // Seller Page
 
 export const sellerDashboardPage: NavigateTabData[] = [
-    { id: '1', name: 'My Shop', path: '' },                     // Page Pending
+    { id: '1', name: 'My Shop', path: MY_SHOP },                     // Page Pending
     { id: '2', name: 'Products', path: MANAGE_PRODUCTS },
     { id: '3', name: 'Inventory', path: MANAGE_INVENTORY },
     { id: '4', name: 'Manage Post', path: MANAGE_POST },
@@ -19,7 +19,7 @@ export const sellerDashboardPage: NavigateTabData[] = [
     { id: '7', name: 'Payment', path: SELLER_PAYMENT },
     { id: '8', name: 'Dispute', path: DISPUTE },
     { id: '9', name: 'Reseller Products', path: RESELLER_PRODUCT },
-    { id: '10', name: 'Reseller Commission', path: '' },            // Page Pending
+    { id: '10', name: 'Reseller Commission', path: RESELLER_COMMISSION },            // Page Pending
     { id: '11', name: 'Pickup Address', path: PICKUP_ADDRESS },
     { id: '12', name: 'Watch and learn', path: WATCH_AND_LEARN },
     { id: '13', name: 'FAQs', path: FAQS },

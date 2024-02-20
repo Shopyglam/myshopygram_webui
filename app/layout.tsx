@@ -103,7 +103,7 @@ const tabData = [
     value: "Home",
     selectedIcon: home2.src,
     unselectedIcon: home.src,
-    path: "/home",
+    path: "/",
   },
   {
     value: "Explore",
@@ -149,9 +149,11 @@ export default function RootLayout({
           <div className="header">
             <ContentHeader headerData={headerData} />
           </div>
+          <div style={{marginBottom:'50px'}}>
           <Header headerData={headerData} logo={MSLOGO} />
+          </div>
           {/* <ApolloProvider client={client}> */}
-          <main className="mainContent min-h-screen w-4/5 m-auto" style={{padding:'10% 0px 12% 0px'}}>
+          <main className="mainContent min-h-screen w-4/5 m-auto">
             {children}
           </main>
           {/* </ApolloProvider> */}

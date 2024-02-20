@@ -8,9 +8,9 @@ import { useState } from "react";
 import { FormControl } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { bankDetail } from "../../../../../core/constant";
-import Header from "@/components/Shared/header/page";
 import Inputs from "@/components/Shared/input/page";
 import { MSButton } from "@/components/Shared/button/page";
+import SubHeader from "@/components/Shared/subheader/page";
 
 export default function BackDetails() {
   const [userNameTouched, setUserNameTouched] = useState(false);
@@ -63,8 +63,8 @@ export default function BackDetails() {
   }
   return (
     <>
-      <Header title={bankDetail} />
-      <form onSubmit={handleSubmit} className="mt-4 w-full ">
+      <SubHeader title={bankDetail} />
+      <form onSubmit={handleSubmit} className="mt-4 w-full px-2">
         <FormControl className="w-full">
           <Inputs
             label="Bank Account No.*"

@@ -103,6 +103,7 @@ export default function KYC() {
   return (
     <>
       <SubHeader title={Kyc} />
+      <div className="px-2">
       <Inputs
         label="Pan Card Number*"
         placeholder="Pan Card Number*"
@@ -234,6 +235,7 @@ export default function KYC() {
         type="button"
         onClick={submitForm}
       />
+      </div>
     </>
   );
 }

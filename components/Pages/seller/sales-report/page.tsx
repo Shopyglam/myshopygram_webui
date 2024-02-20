@@ -1,48 +1,84 @@
-'use client'
-import { useEffect, useState } from 'react';
-import { Card, CardContent, Table, TableBody, TableCell, TableRow } from '@mui/material';
+"use client";
+import { useEffect, useState } from "react";
+import {
+  Card,
+  CardContent,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
 
 const SalesReport = () => {
-  const [salesData, setSalesData] = useState([
-    { id: 1, label: "Today's", value: '₹ 0' },
-    { id: 2, label: 'Weekly', value: '₹ 0' },
-    { id: 3, label: 'Monthly', value: '₹ 1841' },
-    { id: 4, label: 'Annual', value: '₹ 2257' },
-  ]);
+  const salesData = [
+    { id: 1, label: "Today's", value: "₹ 0", color:'#b88675' },
+    { id: 2, label: "Weekly", value: "₹ 0", color:'red'},
+    { id: 3, label: "Monthly", value: "₹ 1841", color:'pink'},
+    { id: 4, label: "Annual", value: "₹ 2257", color:'red'},
+    { id: 5, label: "Sales", },
+    { id: 6, label: "Returns",}
+  ];
 
-  const [tableData, setTableData] = useState([
-    { id: 1, orderNumber: '7843-111681-3569', date: '19 Jan 24', amount: '₹297.00' },
-    { id: 2, orderNumber: '7843-624369-9958', date: '17 Jan 24', amount: '₹554.00' },
-    { id: 3, orderNumber: '7843-651953-3029', date: '17 Jan 24', amount: '₹416.00' },
-  ]);
+  const tableData = [
+    {
+      id: 1,
+      orderNumber: "7843-111681-3569",
+      date: "19 Jan 24",
+      amount: "₹297.00",
+    },
+    {
+      id: 2,
+      orderNumber: "7843-624369-9958",
+      date: "17 Jan 24",
+      amount: "₹554.00",
+    },
+    {
+      id: 3,
+      orderNumber: "7843-651953-3029",
+      date: "17 Jan 24",
+      amount: "₹416.00",
+    },
+  ];
 
   return (
     <div className="p-4">
       <div className="flex">
         <ChevronLeftIcon className="text-gray-600" />
         <h1 className="font-semibold fs-20">Sales Report</h1>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 float-right">
           <DownloadIcon className="text-gray-600" />
           <MoreVerticalIcon className="text-gray-600" />
         </div>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4">
         {salesData.map((item) => (
-          <Card key={item.id} className={`bg-${item.label === 'Monthly' ? '[#a49391]' : '[#b88675]'} ${item.label === 'Weekly' ? 'msWhiteTextColor' : ''}`}>
+          <Card
+            key={item.id}
+            className={`bg-${
+              item?.color }`}
+          >
             <CardContent>
               <div className="text-center">
-                <p className="text-2xl font-bold">{item.value}</p>
-                <p className="text-sm">{item.label}</p>
+                <p className="text-2xl font-bold">{item?.value}</p>
+                <p className="text-sm">{item?.label}</p>
               </div>
             </CardContent>
           </Card>
         ))}
       </div>
-      <div className="mt-4 flex justify-between border-t border-b py-2">
+      {/* <div className="mt-4 flex justify-between border-t border-b py-2">
         <h2 className="text-lg font-semibold">Sales</h2>
         <h2 className="text-lg font-semibold">Returns</h2>
-      </div>
+      </div> */}
       <Table className={`w-full}`}>
+        <TableHead>
+          <TableRow className="text-center">
+            <TableCell className="fs-16">Order Number</TableCell>
+            <TableCell className="fs-16">Date</TableCell>
+            <TableCell className="fs-16">Amount</TableCell>
+          </TableRow>
+        </TableHead>
         <TableBody className="w-full">
           {tableData.map((row) => (
             <TableRow key={row.id}>
