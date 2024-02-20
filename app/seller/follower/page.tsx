@@ -17,28 +17,28 @@ export const metadata: Metadata = {
 
 let followerData = [
     {
-        username: '@Shopygram.com',
-        shopname: 'Shopygram',
+        username: '@shopyglam.com',
+        shopname: 'shopyglam',
         img: '/broken-image.jpg'
     },
     {
-        username: '@Shopygram.com',
-        shopname: 'Shopygram',
+        username: '@shopyglam.com',
+        shopname: 'shopyglam',
         img: '/broken-image.jpg'
     },
     {
-        username: '@Shopygram.com',
-        shopname: 'Shopygram',
+        username: '@shopyglam.com',
+        shopname: 'shopyglam',
         img: '/broken-image.jpg'
     },
     {
-        username: '@Shopygram.com',
-        shopname: 'Shopygram',
+        username: '@shopyglam.com',
+        shopname: 'shopyglam',
         img: '/broken-image.jpg'
     },
     {
-        username: '@Shopygram.com',
-        shopname: 'Shopygram',
+        username: '@shopyglam.com',
+        shopname: 'shopyglam',
         img: '/broken-image.jpg'
     }
 ]

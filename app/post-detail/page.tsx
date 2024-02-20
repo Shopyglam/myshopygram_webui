@@ -35,7 +35,7 @@ export default function PostDetail() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 1,
+      id: 2,
     },
     {
       img: [
@@ -43,7 +43,7 @@ export default function PostDetail() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 1,
+      id: 3,
     },
     {
       img: [
@@ -51,7 +51,7 @@ export default function PostDetail() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 1,
+      id: 4,
     },
     {
       img: [
@@ -59,7 +59,7 @@ export default function PostDetail() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812633199_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 1,
+      id: 5,
     },
   ];
 

@@ -70,10 +70,10 @@ export default function MyAccount() {
                 <Box >
                     <Grid container className={style.userName}>
                         <Grid xs={10.9}>
-                            <strong>MYShopygram</strong>
+                            <strong>MYShopyglam</strong>
                             <br />
                             <Typography variant="body2" gutterBottom className={style.topography}>
-                                MyShopygram@gmail.com
+                                myshopyglam@gmail.com
                                 <br />
                                 9096949202
                             </Typography>

@@ -171,12 +171,14 @@ const UserOrders = () => {
                       <TableCell className={style.tableHeader}>{order.orderId}</TableCell>
                       <TableCell style={{ width: '25%' }} className={style.tableHeader}>
                         <div className={`${style.orderData}`}>
+                          <span  style={{ width: '25%' }}>
                           <img
                             alt="Product"
                             className={style.orderImgAlign}
                             src={order.productImg}
                           />
-                          <span>{order.product}</span>
+                          </span>
+                          <span  style={{ width: '75%' }}>{order.product}</span>
                         </div>
                       </TableCell>
                       <TableCell className={style.tableHeader}>&#8377; {order.price}</TableCell>

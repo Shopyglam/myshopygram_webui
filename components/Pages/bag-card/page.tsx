@@ -43,7 +43,7 @@ export default function BagCard({
   sellingPrice = "1896",
   discount = "00",
   saveValue = "0000",
-  soldName = "Shopygram",
+  soldName = "shopyglam",
   deliveryDate = "01 jan 2024",
   manageOrder = "Move to Wishlist",
   onCardClick = () => {},
@@ -64,7 +64,7 @@ export default function BagCard({
                   <Grid item xs={2} className={styles.imgBox}>
                     <img
                       src={orderImg}
-                      alt="Shopygram"
+                      alt="shopyglam"
                       className={styles.orderImage}
                     />
                   </Grid>
