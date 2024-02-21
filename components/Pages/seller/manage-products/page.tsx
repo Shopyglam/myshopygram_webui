@@ -4,18 +4,21 @@ import styles from './style.module.css'
 import { DynamicFabButton } from '../../../Shared/fabButton/page';
 import { manageProduct } from '../../../../core/constant';
 import {PlusIcon} from '../../../Shared/MUI-icons/page';
+import ManageProductCardWeb from '../../manageProductCardWeb/page';
+import { useIsMobile } from '../../../../core/constant';
 
 const ManageProductCard = dynamic(() => import("../../manageProductCard/page"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../Shared/tabs/page"), { ssr: false });
 const SubHeader = dynamic(() => import("../../../Shared/subheader/page"), { ssr: false });
 
 export const ManageProducts = () => {
+  const isMobile=useIsMobile();
   const goToAddProduct = ()=>{}
   return (
     <div>
       <div>
         <SubHeader title={manageProduct} />
-        <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[<ManageProductCard editOrUpdate='Edit' />]} />
+        {!isMobile ? <ManageProductCardWeb/> : <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[ <ManageProductCard/>]} />}
       </div>
       <div>
         <DynamicFabButton
