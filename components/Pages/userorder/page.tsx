@@ -20,7 +20,7 @@ const goToProduct = () => {
 };
 export const UserOrder: React.FC<DynamicUserOrderProps> = (
     {
-        orderImg = 'shopygram',
+        orderImg = 'shopyglam',
         date = "Jan 01 2024",
         name = 'Order',
         description = 'The Good Product',
@@ -39,7 +39,7 @@ export const UserOrder: React.FC<DynamicUserOrderProps> = (
                         <Grid container spacing={2.5}>
                             <Grid item xs={3.5}>
                                 <img src={orderImg}
-                                    alt="Shopygram"
+                                    alt="Shopyglam"
                                     onClick={goToProduct}
                                     className={styles.orderImage}
                                 />

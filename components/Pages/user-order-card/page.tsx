@@ -33,7 +33,7 @@ const steps = ['Accepted', 'Shipped', 'Delivered'];
 export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
     {
         orderStatus = 1,
-        orderImg = 'shopygram',
+        orderImg = 'shopyglam',
         orderID = '9999-99999-9999',
         date = "01/01/23",
         brandName = 'Order',
@@ -44,7 +44,7 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
         sellingPrice = "0000",
         discount = "00",
         saveValue = '0000',
-        soldName = 'Shopygram',
+        soldName = 'Shopyglam',
         deliveryDate = '01 jan 2024',
         manageOrder = 'Track Order',
         onCardClick = () => { },

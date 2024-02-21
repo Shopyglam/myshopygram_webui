@@ -51,7 +51,7 @@ export default function CommentModal() {
                           </ListItemAvatar>
                           <ListItemText
                             primary={highlightedDisplay}
-                            secondary="@Shopygram.com @Shopygram.com @Shopygram.com @Shopygram.com"
+                            secondary="@Shopyglam.com @Shopyglam.com @Shopyglam.com @Shopyglam.com"
                           />
                         </ListItem>
                       </List>

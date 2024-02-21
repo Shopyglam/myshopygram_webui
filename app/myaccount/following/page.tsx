@@ -25,7 +25,7 @@ export default function Following() {
                         <ListItemAvatar>
                             <Avatar src="/broken-image.jpg" />
                         </ListItemAvatar>
-                        <ListItemText primary="Shopygram" secondary="@Shopygram.com" />
+                        <ListItemText primary="Shopyglam" secondary="@Shopyglam.com" />
                     </ListItem>
                 </List>
                 <Divider />

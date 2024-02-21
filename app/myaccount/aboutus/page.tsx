@@ -39,7 +39,7 @@ const TermsAndConditions: React.FC<Data> = () => {
             <p className='mb-4 italic'>{item.title}</p>
             <p className='mb-6'>{item.description}</p>
             <p className='bg-[#3dc2ffe5] mb-4 text-base'>{item.subTitle}</p>
-            {item.subTitleImg ? <img className='mb-4' src={item.subTitleImg} alt="shopygram" /> : ' '}
+            {item.subTitleImg ? <img className='mb-4' src={item.subTitleImg} alt="shopyglam" /> : ' '}
             <p className='indent-4'>{item.subDescription}</p>
           </div>
         ))}

@@ -1,7 +1,7 @@
 export const siteMetadata = {
-    title: 'Shopygram - Social Ecommerce App',
+    title: 'Shopyglam - Social Ecommerce App',
     author: 'Tails Azimuth',
-    headerTitle: 'MyShopygram',
+    headerTitle: 'MyShopyglam',
     description: 'Online Shopping & Reselling site in India - Buy & Sell best quality Fashion, Electronics, Home & Kitchen products at lowest prices. ✔ Free Delivery ✔ Easy Returns ✔ Earn Money Online"',
     language: 'en-us',
     theme: 'system', // system, dark or light
@@ -10,8 +10,8 @@ export const siteMetadata = {
     siteLogo: 'https://nonprod-shopy-assets.s3.ap-south-1.amazonaws.com/logo/Shopygram+final+logo+typo.png',
     socialBanner: 'https://nonprod-shopy-assets.s3.ap-south-1.amazonaws.com/logo/Shopygram+final+logo+typo.png',
     // mastodon: 'https://mastodon.social/@mastodonuser',
-    email: 'support@myshopygram.com',
-    keywords:'shopygram,reseller,products,reselling',
+    email: 'support@myshopyglam.com',
+    keywords:'shopyglam,reseller,products,reselling',
     // github: 'https://github.com',
     // twitter: 'https://twitter.com/Twitter',
     // facebook: 'https://facebook.com',

@@ -103,7 +103,7 @@ export default function ContentHeader(props: any) {
             </div>
             <div className="flex items-center space-x-auto">
               {props.headerData.map((x: HeaderData) => (
-                <div>
+                <div key={x.value}>
                   {x.value !== "Setting" ? (
                     <img
                       src={

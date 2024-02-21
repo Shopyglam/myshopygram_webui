@@ -14,7 +14,7 @@ export function genPageMetadata({ title, description, image, ...rest }: PageSEOP
       locale: 'en_US',
       type: 'website',
     },
-    keywords:'shopygram,reseller,products,reselling',
+    keywords:'shopyglam,reseller,products,reselling',
     twitter: {
       title: `${title} | ${siteMetadata.title}`,
       card: 'summary_large_image',

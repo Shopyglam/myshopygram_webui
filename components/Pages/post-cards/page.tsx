@@ -43,7 +43,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   let datad = [
     {
       name: "Hide Post",
-      id: "1",
+      id: "5",
     },
     {
       name: "Turn of notification for newShirt",
@@ -68,8 +68,9 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
         gap={10}
         className={styles.feedCard}
       >
-        {imagesList.map((item: imagesListdata) => (
-          <ImageListItem key={item.id}>
+        {imagesList.map((item: imagesListdata, index: number) => (
+          <div key={index + 1}>
+              <ImageListItem>
             <div className="py-2">
               {currentPath !== "/search-explore" &&
               currentPath !== "/introduction" ? (
@@ -144,6 +145,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
               ""
             )}
           </ImageListItem>
+          </div>
         ))}
       </ImageList>
     </>
