@@ -3,7 +3,7 @@ import React, { ChangeEvent, useRef } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
-import styles from '../style.module.css'
+import styles from '../../seller/registration/style.module.css'
 import Header from "../../../Shared/header/page";
 import Inputs from "../../../Shared/input/page";
 import {

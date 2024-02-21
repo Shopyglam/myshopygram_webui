@@ -1,10 +1,17 @@
-'use client';
-import { Box } from '@mui/material';
-import BottomNavigation from '@mui/material/BottomNavigation';
-import BottomNavigationAction from '@mui/material/BottomNavigationAction';
-import { useRouter } from 'next/navigation';
-import React, { useState } from 'react';
-import { HOME, SELLER, MYACCOUNT, WISHLIST, EXPRLORE, BAG } from '../../../core/routes'
+"use client";
+import { Box } from "@mui/material";
+import BottomNavigation from "@mui/material/BottomNavigation";
+import BottomNavigationAction from "@mui/material/BottomNavigationAction";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import {
+  HOME,
+  SELLER,
+  MYACCOUNT,
+  WISHLIST,
+  EXPRLORE,
+  BAG,
+} from "../../../core/routes";
 import styles from "../bottombar/style.module.css";
 import { useIsMobile } from "@/core/constant";
 interface BottomBarData {
@@ -42,39 +49,43 @@ export default function BottomBar(props: BottomBarData) {
     return null; // Do not render BottomBar on larger screens
   }
   return (
+    <div >
     <Box
+    sx={{
+      flexGrow: 1,
+      display: { xs: "block", sm: "block", md: "none", lg: "none" },
+      marginTop:'50px'
+    }}
+  >
+    <BottomNavigation
       sx={{
-        flexGrow: 1,
-        display: { xs: "block", sm: "block", md: "none", lg: "none" },
+        display: "flex",
+        justifyContent: "space-around",
+        alignItems: "center",
+        borderTop:"1px solid lightgray"
       }}
+      className={props.footerMain}
+      value={value}
+      onChange={handleChange}
     >
-      <BottomNavigation
-        sx={{
-          flexGrow: 1,
-          display: "inline-flex",
-          justifyContent: "space-between",
-        }}
-        className={props.footerMain}
-        value={value}
-        onChange={handleChange}
-      >
-        {props?.tabData?.map((tab: TabData) => (
-          <BottomNavigationAction
-            key={tab.value}
-            className={props.tabButton}
-            value={tab.value}
-            icon={
-              <img
-                src={
-                  value === tab.value ? tab.selectedIcon : tab.unselectedIcon
-                }
-                alt=""
-                width="25px"
-              />
-            }
-          />
-        ))}
-      </BottomNavigation>
-    </Box>
+      {props?.tabData?.map((tab: TabData) => (
+        <BottomNavigationAction
+          key={tab.value}
+          className={props.tabButton}
+          value={tab.value}
+          icon={
+            <img
+              src={
+                value === tab.value ? tab.selectedIcon : tab.unselectedIcon
+              }
+              alt=""
+              width="25px"
+            />
+          }
+        />
+      ))}
+    </BottomNavigation>
+  </Box>
+  </div>
   );
 }

@@ -35,20 +35,20 @@ const gotoAddPost = () => {
       <div>
         <Box sx={{ flexGrow: 2 }}>
           <Grid container className={style.topMenu}>
-            <Grid xs>
+            <Grid item xs>
               <Avatar className={style.avatar} src="/broken-image.jpg" />
             </Grid>
-            <Grid xs onClick={gotToProductList} className="cursor-pointer">
+            <Grid item xs onClick={gotToProductList} className="cursor-pointer">
               <strong>{"143"}</strong>
               <br />
               <strong>{products}</strong>
             </Grid>
-            <Grid xs onClick={gotToPostList} className="cursor-pointer">
+            <Grid item xs onClick={gotToPostList} className="cursor-pointer">
               <strong>{"229"}</strong>
               <br />
               <strong>{posts}</strong>
             </Grid>
-            <Grid xs onClick={gotToFollowers} className="cursor-pointer">
+            <Grid item xs onClick={gotToFollowers} className="cursor-pointer">
               <strong>{"50"}</strong>
               <br />
               <strong>{followers}</strong>
@@ -59,7 +59,7 @@ const gotoAddPost = () => {
       <div>
         <Box>
           <Grid container className={style.userName}>
-            <Grid xs={10.9}>
+            <Grid item xs={10.9}>
               <strong>@Khuzaima_Darbar</strong>
               <MSButton
                 onClick={gotoAddProduct}
@@ -69,7 +69,7 @@ const gotoAddPost = () => {
                 
               />
             </Grid>
-            <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
+            <Grid item onClick={onEditProfile} xs={1.1} className={style.topMenu}>
               <EditIcon />
             </Grid>
           </Grid>

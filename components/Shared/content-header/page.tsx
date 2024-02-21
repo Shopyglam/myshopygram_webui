@@ -80,7 +80,7 @@ export default function ContentHeader(props: any) {
 
   return (
     <>
-      <div>
+      <div style={{marginBottom:"80px"}}>
         <header className={`bg-blue-100 p-1 ${styles.feedHeader} fixed top-0 w-full z-50`}>
           <div className={`mx-auto flex justify-between ${styles.headerContent}`}>
             <div className="flex items-center space-x-4">
