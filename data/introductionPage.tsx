@@ -137,3 +137,8 @@ export const recentPosts = [
         id: 4,
     },
 ];
+
+// Seller Introduction page
+
+export const introHeader = 'Sell Online with Shopyglam'
+export const introSubHeader = 'The future of social e-commerce. seamlessly connect seller, influencer and  buyers for a revolutionary online shopping experience.'

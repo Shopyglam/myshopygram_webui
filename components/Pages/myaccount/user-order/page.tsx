@@ -107,7 +107,7 @@ const UserOrders = () => {
           <div className={style.fixedHeader}>
             <SubHeader title={accountOrder} />
           </div>
-          <div className='m-4 py-4 mt-14'>
+          <div className='m-4 py-4'>
             <ul className="space-y-4">
               {orders.map((order, index) => (
                 <li key={index} className="bg-white rounded-lg shadow-md p-4" onClick={() => goToProductDetail(order.orderId)}>

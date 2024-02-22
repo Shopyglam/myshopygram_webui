@@ -1,0 +1,29 @@
+.discData {
+    height: auto;
+    margin-top: 25px;
+    background-color: #D0E7EC;
+}
+.introHead{
+    font-size: 65px;
+    font-style: italic;
+    line-height: 80px;
+}
+.iconsApp {
+    height: 40px;
+    width: 133px; 
+}
+.imgCenter {
+    display: flex;
+    justify-content: center !important;
+}
+.listAlign{
+    margin-top: auto !important;
+}
+.dataAlign{
+    margin: auto !important;
+}
+.intHeadImg{
+    padding: 0px !important;
+    margin: auto;
+}
+
