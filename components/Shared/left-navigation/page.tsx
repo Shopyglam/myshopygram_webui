@@ -1,12 +1,12 @@
 'use client';
 import React, { useState } from "react";
 import { Drawer, List,ListItem, ListItemIcon, ListItemText,} from "@mui/material";
-import styles from "../../components/left-navigation/LeftNavigation.module.css";
+import styles from "./LeftNavigation.module.css";
 import { useRouter } from "next/navigation";
-import appStore from "../../public/icons/Googal play.png";
-import appleStore from "../../public/icons/apple.png";
+import appStore from "../../../public/icons/Googal play.png";
+import appleStore from "../../../public/icons/apple.png";
 import Grid from "@material-ui/core/Grid";
-import edit from "../../public/icons/Edit.svg";
+import edit from "../../../public/icons/Edit.svg";
 
 interface LeftNavigationData {
   iconSize?: string;

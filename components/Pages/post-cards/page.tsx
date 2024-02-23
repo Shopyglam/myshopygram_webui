@@ -3,13 +3,10 @@ import React, { useEffect, useState } from "react";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
 import { Avatar, Card, CardHeader, IconButton } from "@mui/material";
-import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import styles from "../post-cards/style.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/swiper-bundle.css";
-import { useRouter } from "next/navigation";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
-import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import { BottomDrawer } from "../../Shared/drawer/page";
 
 interface DynamicImageProps {
@@ -33,8 +30,17 @@ const itemData = [
 ];
 
 export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
-  const router = useRouter();
-  const currentPath = router.pathname;
+  const [currentPath, setCurrentPath] = useState('');
+  useEffect(() => {
+    setCurrentPath(window.location.pathname);
+    const handleRouteChange = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handleRouteChange);
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+    };
+  }, []);
   const [viewportWidth, setViewportWidth] = useState<number>();
   useEffect(() => {
     setViewportWidth(window.innerWidth);
@@ -72,8 +78,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
           <div key={index + 1}>
               <ImageListItem>
             <div className="py-2">
-              {currentPath !== "/search-explore" &&
-              currentPath !== "/introduction" ? (
+              {currentPath !== "/search-explore" ? (
                 <Card className={`${styles.profileCard} shadow-none`}>
                   <div className={styles.profileCard}>
                     <div></div>

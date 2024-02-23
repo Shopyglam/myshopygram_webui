@@ -2,46 +2,6 @@ export const discoverIntro = 'Discover the latest trends effortlessly as you bro
 export const discoverData = 'Explore items in fashion, beauty, home, fitness, and beyond. All tested and styled by everyday individuals for real-life use.';
 export const discoverMobile = 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17017679743564_shopygram_image.webp'
 
-export const discoverImg = [
-    {
-        img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        ],
-        id: 2,
-    },
-    {
-        img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812635262_shopygram_image.webp",
-        ],
-        id: 3,
-    },
-    {
-        img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812638205_shopygram_image.webp",
-        ],
-        id: 5,
-    },
-    {
-        img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16982139989194_shopygram_image.webp",
-        ],
-        id: 4,
-    },
-
-    {
-        img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16963982986317_shopygram_image.jpeg",
-        ],
-        id: 6,
-    },
-    {
-        img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16982956037446_shopygram_image.webp"
-        ],
-        id: 7,
-    },
-];
-
 // Learn More
 
 export const learnMoreImg = [

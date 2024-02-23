@@ -15,14 +15,13 @@ import headerLogo from '../../../public/icons/headerLogo.svg';
 import styles from './style.module.css'
 import Grid from '@mui/material/Grid';
 import {
-    discoverData, discoverIntro, discoverImg, discoverMobile, learnMoreImg,
-    learnQue, learnAns, tradeTitle, storyData, tradeInfo, tradeImg, recentPosts,
+        discoverData, discoverIntro, discoverMobile, learnMoreImg,
+        learnQue, learnAns, tradeTitle, storyData, tradeInfo, tradeImg, recentPosts,
 } from '../../../data/introductionPage';
 import appleLogo from '../../../public/icons/apple_360.png';
 import googlePlay from '../../../public/icons/googal_play_360.png';
 import ImageList from '@mui/material/ImageList';
 import Styles from '../../Shared/story/style.module.css'
-import PostCard from '../post-cards/page';
 
 const pages = ['Discover', 'Shop', 'About Us', 'Contact Us'];
 
@@ -148,10 +147,8 @@ function ResponsiveAppBar() {
                             </div>
                         </Grid>
                         <Grid item xs={5}>
-                            <div>
-                                <PostCard
-                                    imagesList={discoverImg}
-                                />
+                            <div className={styles.imgCenter}>
+                                <img src={discoverMobile} className='rounded-3xl' />
                             </div>
                         </Grid>
                         <Grid item xs={2.5} >
