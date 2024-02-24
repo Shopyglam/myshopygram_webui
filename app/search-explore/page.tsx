@@ -7,11 +7,13 @@ const TabsButton = dynamic(() => import("../../components/Shared/tabs/page"), { 
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import { Metadata } from "next";
+import { genPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: 'Search Explore page',
-  description: 'This is Search Explore Page',
-}
+const pageTitle = "Search Explore";
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function Explore() {
   const itemData = [

@@ -10,17 +10,16 @@ import gpayIcon from "../../../public/icons/gpay 1.svg"
 import debitCardIcon from "../../../public/icons/credit-card.svg"
 import cashIcon from "../../../public/icons/banknotes 1.svg"
 import Filter from "@/components/Shared/shop-filter/page";
+import { genPageMetadata } from "@/app/seo";
 
   
 const pageTitle = 'Payment';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
+
 export default function PaymentType() {
   return (
     <>

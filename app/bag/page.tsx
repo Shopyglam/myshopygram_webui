@@ -3,16 +3,14 @@ import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
 import SubHeader from "@/components/Shared/subheader/page";
 import BagCard from "@/components/Pages/bag-card/page";
+import { genPageMetadata } from "../seo";
 
 const pageTitle = 'Bag Page';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+    title: pageTitle,
+    description: 'page description',
+})
 
 export default function Bag(){
     return(

@@ -1,11 +1,13 @@
 import "swiper/swiper-bundle.css";
 import { Metadata } from "next";
 import PostDetailCard from "@/components/Pages/post-detail-card/page";
+import { genPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: 'Post Detail page page',
-  description: 'This is post detail Page',
-}
+const pageTitle = "Post Detail page";
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function PostDetail() {
   let datad = [

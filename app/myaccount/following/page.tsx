@@ -4,16 +4,14 @@ import SubHeader from '../../../components/Shared/subheader/page';
 import styles from '../user/following.module.css';
 import {followingPage} from '../../../core/constant'
 import { siteMetadata } from '@/data/siteMetadata';
+import { genPageMetadata } from '@/app/seo';
 
 const pageTitle = 'Following page';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+    title: pageTitle,
+    description: 'page description',
+  })
 
 export default function Following() {
     return (

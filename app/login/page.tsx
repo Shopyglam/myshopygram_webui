@@ -1,11 +1,14 @@
 import Logins from '@/components/Pages/login/page'
 import { Metadata } from 'next'
 import React from 'react'
+import { genPageMetadata } from '../seo'
 
-export const metadata: Metadata = {
-  title: 'Login',
-  description: 'Description',
-}
+const pageTitle = "log-In";
+
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function page() {
   return (
