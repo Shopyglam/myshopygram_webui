@@ -1,12 +1,14 @@
 import React from "react";
 import PostEditCard from "../../../components/Pages/post-edit-card/page";
 import { Metadata } from "next";
+import { genPageMetadata } from "@/app/seo";
 
+const pageTitle = "Post List";
 
-export const metadata: Metadata = {
-  title: 'List',
-  description: 'Description',
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 export default function PostList() {
   let postCard = [
     {

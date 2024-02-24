@@ -8,16 +8,14 @@ import styles from './style.module.css'
 import { Faqs } from '../../../../core/constant';
 import { Metadata } from 'next';
 import { siteMetadata } from '@/data/siteMetadata';
+import { genPageMetadata } from '@/app/seo';
 
 const pageTitle = 'FAQ page';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+    title: pageTitle,
+    description: 'page description',
+  })
 
 type DataItem = {
     points: string;

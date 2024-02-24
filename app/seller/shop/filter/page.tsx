@@ -1,10 +1,15 @@
+import { genPageMetadata } from '@/app/seo';
 import FilterPage from '@/components/Pages/seller/shop/filter/page'
 import { Metadata } from 'next'
 import React from 'react'
-// export const metadata: Metadata = {
-//   title: 'Shop page',
-//   description: 'This is User Order Page',
-// }
+
+const pageTitle = 'Apply Filter';
+
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
+
 export default function page() {
   return (
     <div>

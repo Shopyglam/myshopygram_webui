@@ -4,16 +4,14 @@ import SubHeader from "../../../components/Shared/subheader/page";
 import { likesPage } from '../../../core/constant'
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
+import { genPageMetadata } from "@/app/seo";
 
 const pageTitle = 'Like page';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function LikesPage(){
     const itemData = [

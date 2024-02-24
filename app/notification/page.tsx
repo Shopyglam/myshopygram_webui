@@ -10,11 +10,14 @@ import ListItemText from "@mui/material/ListItemText";
 import Avatar from "@mui/material/Avatar";
 import { notification } from "../../core/constant";
 import { Metadata } from "next";
+import { genPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: 'Notification page',
-  description: 'Description',
-}
+const pageTitle = "Notifications";
+
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 let notificationData = [
   {
