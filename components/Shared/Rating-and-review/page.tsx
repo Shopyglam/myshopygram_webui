@@ -18,7 +18,7 @@ const productPost = () => { };
 export const RatingAndReview: React.FC<DynamicProps> = (
     {
         starRating = 3,
-        userName = 'Shopygram',
+        userName = 'Shopyglam',
         comment = 'The T-shirt was good..Just as it was in the product details..Good fit. Worth the money spent.',
         reviewImg = 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg',
         commentData = '06/12/23',

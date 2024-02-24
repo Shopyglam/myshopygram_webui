@@ -164,7 +164,7 @@ const ProductDetail = () => {
                                         key={index}
                                         src={image}
                                         className={styles.colorsImag}
-                                        alt={`shopygram-${index}`}
+                                        alt={`shopyglam-${index}`}
                                         onMouseEnter={() => handleThumbnailHover(image)}
                                     />
                                     <p>color</p>
@@ -240,7 +240,7 @@ const ProductDetail = () => {
                                         <Grid item xs={9} className={styles.productImageContainer}>
                                             <img
                                                 src={selectedImage}
-                                                alt="Shopygram"
+                                                alt="Shopyglam"
                                                 className={styles.productImg}
                                             />
                                         </Grid>
@@ -253,7 +253,7 @@ const ProductDetail = () => {
                                                         key={index}
                                                         src={image}
                                                         className={`${styles.productSubImg} ${image === hoveredImage ? styles.hoveredBorder : ''}`}
-                                                        alt={`shopygram-${index}`}
+                                                        alt={`shopyglam-${index}`}
                                                         onMouseEnter={() => handleThumbnailHover(image)}
                                                     />
                                                 ))}
@@ -317,7 +317,7 @@ const ProductDetail = () => {
                                                             key={index}
                                                             src={image}
                                                             className={styles.colorsImag}
-                                                            alt={`shopygram-${index}`}
+                                                            alt={`shopyglam-${index}`}
                                                             onMouseEnter={() => handleThumbnailHover(image)}
                                                         />
                                                     ))}

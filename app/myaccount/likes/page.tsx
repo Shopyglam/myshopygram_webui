@@ -4,16 +4,14 @@ import SubHeader from "../../../components/Shared/subheader/page";
 import { likesPage } from '../../../core/constant'
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
+import { genPageMetadata } from "@/app/seo";
 
 const pageTitle = 'Like page';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function LikesPage(){
     const itemData = [
@@ -31,7 +29,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 11,
         },
         {
           img: [
@@ -39,7 +37,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 12,
         },
         {
           img: [
@@ -47,7 +45,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 13,
         },
         {
           img: [
@@ -55,7 +53,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 14,
         },
         {
           img: [
@@ -63,7 +61,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 15,
         },
         {
           img: [
@@ -71,7 +69,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 16,
         },
         {
           img: [
@@ -79,7 +77,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 17,
         },
         {
           img: [
@@ -87,7 +85,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 18,
         },
         {
           img: [
@@ -95,7 +93,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Storage",
-          id: 10,
+          id: 19,
         },
         {
           img: [
@@ -103,7 +101,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Candle",
-          id: 11,
+          id: 20,
         },
         {
           img: [
@@ -112,7 +110,7 @@ export default function LikesPage(){
             "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
           ],
           title: "Coffee table",
-          id: 12,
+          id: 21,
         },
       ];
     return(

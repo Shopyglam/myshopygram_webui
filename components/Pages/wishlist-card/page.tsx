@@ -26,7 +26,7 @@ const removeToWishlist = () => {
 };
 export const WishlistCard: React.FC<DynamicWishlistProps> = (
     {
-        wishlistImg = 'shopygram',
+        wishlistImg = 'shopyglam',
         name = 'Wishlist',
         description = 'The Good Product',
         sellingPrice = '1000',
@@ -45,7 +45,7 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
                         className={style.imageAlignment}
                         component="img"
                         src={wishlistImg}
-                        alt="shopygram"
+                        alt="shopyglam"
                     />
                     <CardContent className="text-xs p-2 leading-snug">
                     <span className="text-xs">

@@ -11,12 +11,14 @@ import {
 import router from "next/router";
 import { newPost } from "../../core/constant";
 import { Metadata } from "next";
+import { genPageMetadata } from "../seo";
 
+const pageTitle = "Post"
 
-export const metadata: Metadata = {
-  title: 'Post',
-  description: 'Description',
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 interface FormData {
   caption: string;
   tags: string;

@@ -4,16 +4,14 @@ import SubHeader from '../../../../components/Shared/subheader/page';
 import { shippingDelivery } from '../../../../core/constant';
 import { Metadata } from 'next';
 import { siteMetadata } from '@/data/siteMetadata';
+import { genPageMetadata } from '@/app/seo';
 
 const pageTitle = 'Shipping-and-delivery';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+    title: pageTitle,
+    description: 'page description',
+  })
 
 type DataItem = {
     description: string;

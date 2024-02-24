@@ -6,16 +6,14 @@ import { MSButton } from "../../../components/Shared/button/page";
 import { regSeller } from "../../../core/constant";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
+import { genPageMetadata } from "@/app/seo";
 
 const pageTitle = 'Intro Page';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function sellerIntro() {
   return (

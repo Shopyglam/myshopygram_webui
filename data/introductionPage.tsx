@@ -60,8 +60,8 @@ export const learnMoreImg = [
 ];
 
 
-export const learnQue = 'Interested in becoming an Shopygram Creator?';
-export const learnAns = 'Collaborate with Products you love, grow your community and get access to a personalized shop on the shopygram app.';
+export const learnQue = 'Interested in becoming an Shopyglam Creator?';
+export const learnAns = 'Collaborate with Products you love, grow your community and get access to a personalized shop on the shopyglam app.';
 
 // Trade Div
 

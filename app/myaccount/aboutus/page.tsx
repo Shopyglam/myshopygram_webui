@@ -4,15 +4,14 @@ import SubHeader from '../../../components/Shared/subheader/page';
 import { about_us } from '../../../core/constant';
 import { Metadata } from 'next';
 import { siteMetadata } from '@/data/siteMetadata';
+import { genPageMetadata } from '@/app/seo';
 
 const pageTitle = 'About-us';
 
-export const metadata: Metadata = {
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 type DataItem = {
   id: number;
@@ -39,7 +38,7 @@ const TermsAndConditions: React.FC<Data> = () => {
             <p className='mb-4 italic'>{item.title}</p>
             <p className='mb-6'>{item.description}</p>
             <p className='bg-[#3dc2ffe5] mb-4 text-base'>{item.subTitle}</p>
-            {item.subTitleImg ? <img className='mb-4' src={item.subTitleImg} alt="shopygram" /> : ' '}
+            {item.subTitleImg ? <img className='mb-4' src={item.subTitleImg} alt="shopyglam" /> : ' '}
             <p className='indent-4'>{item.subDescription}</p>
           </div>
         ))}

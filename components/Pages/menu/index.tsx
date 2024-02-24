@@ -88,7 +88,7 @@ export default function AccountMenu(props: any) {
         anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
       >
         {props.settingDatas.map((x: any) => (
-          <div className="w-52">
+          <div key={x.path} className="w-52">
             <MenuItem onClick={() => handleClose(x.path)} className="m-2">
               {x.value}
             </MenuItem>

@@ -3,7 +3,14 @@ import { Avatar, Divider, List, ListItem, ListItemAvatar, ListItemText } from '@
 import { MSButton } from '../../components/Shared/button/page';
 import { MentionsInput, Mention } from 'react-mentions';
 import { DialogBox } from '../../components/Shared/dialog/page';
+import { genPageMetadata } from '../seo';
+import { Metadata } from 'next';
 
+const pageTitle = "Comment";
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function CommentModal() {
   const [open, setOpen] = useState(false);
@@ -51,7 +58,7 @@ export default function CommentModal() {
                           </ListItemAvatar>
                           <ListItemText
                             primary={highlightedDisplay}
-                            secondary="@Shopygram.com @Shopygram.com @Shopygram.com @Shopygram.com"
+                            secondary="@Shopyglam.com @Shopyglam.com @Shopyglam.com @Shopyglam.com"
                           />
                         </ListItem>
                       </List>

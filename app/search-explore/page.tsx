@@ -7,11 +7,13 @@ const TabsButton = dynamic(() => import("../../components/Shared/tabs/page"), { 
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import { Metadata } from "next";
+import { genPageMetadata } from "../seo";
 
-export const metadata: Metadata = {
-  title: 'Search Explore page',
-  description: 'This is Search Explore Page',
-}
+const pageTitle = "Search Explore";
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 export default function Explore() {
   const itemData = [
@@ -29,7 +31,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 11,
     },
     {
       img: [
@@ -37,7 +39,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 12,
     },
     {
       img: [
@@ -45,7 +47,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 13,
     },
     {
       img: [
@@ -53,7 +55,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 14,
     },
     {
       img: [
@@ -61,7 +63,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 15,
     },
     {
       img: [
@@ -69,7 +71,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 16,
     },
     {
       img: [
@@ -77,7 +79,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 17,
     },
     {
       img: [
@@ -85,7 +87,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 18,
     },
     {
       img: [
@@ -93,7 +95,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Storage",
-      id: 10,
+      id: 19,
     },
     {
       img: [
@@ -101,7 +103,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Candle",
-      id: 11,
+      id: 20,
     },
     {
       img: [
@@ -110,7 +112,7 @@ export default function Explore() {
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
       ],
       title: "Coffee table",
-      id: 12,
+      id: 21,
     },
   ];
   let myImg = [

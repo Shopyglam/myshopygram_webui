@@ -65,7 +65,7 @@ const ManageProductCard: React.FC<DynamicUserOrderProps> = ({
                             <Grid item xs={3.5}>
                                 <img
                                     src={cardImg}
-                                    alt="Shopygram"
+                                    alt="shopyglam"
                                     className={styles.orderImage}
                                 />
                             </Grid>

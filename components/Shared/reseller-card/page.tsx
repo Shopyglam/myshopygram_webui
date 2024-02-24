@@ -58,7 +58,7 @@ export const ResellerCard: React.FC<DynamicWishlistProps> = (
                             className={styles.imageAlignment}
                             component="img"
                             src={reSellerImg}
-                            alt="shopygram"
+                            alt="shopyglam"
                         />
                         <CardContent className="text-xs p-2 leading-snug">
                             <strong>{name}</strong>

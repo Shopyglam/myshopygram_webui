@@ -221,13 +221,17 @@
 // }
 
 
+import { genPageMetadata } from '@/app/seo'
 import UserProfile from '@/components/Pages/myaccount/profile/page'
+import { Metadata } from 'next'
 import React from 'react'
-export const metadata = {
-  title: 'Profile Meta',
-  description: 'Profile Meta Description',
 
-}
+const pageTitle = "User Profile"
+
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 function page() {
   return (
     <div>

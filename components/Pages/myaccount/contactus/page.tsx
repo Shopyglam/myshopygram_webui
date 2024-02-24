@@ -101,7 +101,7 @@ const Contactus = () => {
       {!isMobile ?<div className=" mx-auto p-6 bg-white shadow-lg rounded-lg flex mt-6" >
         {/* <div className="text-center m-2">
           Thank you for your interest in
-          <i className="text-blue-500">Shopygram!</i>.We're always here to help
+          <i className="text-blue-500">Shopyglam!</i>.We're always here to help
           you with any queries you may have. You can contact us in the following
           ways:
         </div> */}
@@ -155,20 +155,20 @@ const Contactus = () => {
           Maharashtra, India, 400102.
         </p>
         <p>+91 81695 65911</p>
-        <p>support@myshopygram.com</p>
+        <p>support@myshopyglam.com</p>
         <div className="align-items-center text-center">
           <InstagramIcon className="text-black-600" />
           <TwitterIcon className="text-black-600" />
           {/* <FileQuestionIcon className="text-gray-600" /> */}
         </div>
-        <p className='text-center'>Thank you for Choosing Shopygram! We appreciate your business and look forward to serving you.</p>
+        <p className='text-center'>Thank you for Choosing Shopyglam! We appreciate your business and look forward to serving you.</p>
       </div>
       </div>
        :
        <div className="py-0 px-5">
         <div className="text-center m-2">
           Thank you for your interest in
-          <i className="text-blue-500">Shopygram!</i>.We're always here to help
+          <i className="text-blue-500">Shopyglam!</i>.We're always here to help
           you with any queries you may have. You can contact us in the following
           ways:
         </div>
@@ -235,22 +235,22 @@ const Contactus = () => {
               {/* <EmailIcon /> */}
             </Grid>
             <Grid item xs={11}>
-              <a href="support@myshopygram.com" title="Send me an email">
-                support@myshopygram.com
+              <a href="support@myshopyglam.com" title="Send me an email">
+                support@myshopyglam.com
               </a>
             </Grid>
           </Grid>
         </div>
         <div className={styles.details}>
           <a
-            href="https://twitter.com/shopygram"
+            href="https://twitter.com/shopyglam"
             target="_blank"
             className={styles.socialMediaIconContainer}
           >
             <TwitterIcon fontSize="large" />
           </a>
           <a
-            href="https://instagram.com/myshopygram"
+            href="https://instagram.com/myshopyglam"
             target="_blank"
             className={styles.socialMediaIconContainer}
           >
@@ -261,7 +261,7 @@ const Contactus = () => {
           </a>
         </div>
         <p className="text-center">
-          Thank you for choosing <i className="text-blue-500">Shopygram!</i>. We
+          Thank you for choosing <i className="text-blue-500">Shopyglam!</i>. We
           appreciate your business and look forward to serving you.
         </p>
         <div className="text-center" >
