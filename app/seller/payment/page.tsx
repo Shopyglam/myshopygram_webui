@@ -1,3 +1,4 @@
+import { genPageMetadata } from '@/app/seo';
 import SellerPayment from '@/components/Pages/seller/payment/page'
 import ResellerCommission from '@/components/Pages/seller/reseller-commission/page';
 import { siteMetadata } from '@/data/siteMetadata';
@@ -6,13 +7,10 @@ import React from 'react'
 
 const pageTitle = 'Payment';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 export default function page() {
   return (
     <div>

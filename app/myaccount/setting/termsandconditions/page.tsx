@@ -4,16 +4,14 @@ import SubHeader from '../../../../components/Shared/subheader/page';
 import { termsAndCondition } from '../../../../core/constant';
 import { Metadata } from 'next';
 import { siteMetadata } from '@/data/siteMetadata';
+import { genPageMetadata } from '@/app/seo';
 
 const pageTitle = 'Terms and Conditions';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+  title: pageTitle,
+  description: 'page description',
+})
 
 type SuperPoint = {
   superPoint: string;

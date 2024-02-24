@@ -4,16 +4,14 @@ import SubHeader from '../../../components/Shared/subheader/page';
 import { followersPage } from "../../../core/constant";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
+import { genPageMetadata } from "@/app/seo";
 
 const pageTitle = 'Follower';
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteMetadata.siteUrl),
-    title: {
-      default: `${pageTitle}` ,
-      template: `%s | ${siteMetadata.title}`,
-    },
-}
+export const metadata: Metadata = genPageMetadata({
+    title: pageTitle,
+    description: 'page description',
+  })
 
 let followerData = [
     {
