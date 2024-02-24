@@ -1,3 +1,4 @@
+import AddProduct from "@/components/Pages/addProduct/page";
 import { genPageMetadata } from "@/app/seo";
 import ResellerCommission from "@/components/Pages/seller/reseller-commission/page";
 import { Metadata } from "next";
@@ -12,6 +13,7 @@ export default function CommissionPage(){
     return(
         <>
         <ResellerCommission/>
+        <AddProduct/>
         </>
     )
 }

@@ -17,7 +17,6 @@ import client from "../appolloClient";
 import shape1 from "../public/icons/shape (1).svg";
 import nitification2 from "../public/icons/shape (3).svg";
 import shape4 from "../public/icons/shape (4).svg";
-import nitification from "../public/icons/Fill notification.svg";
 import Search from "../public/icons/Search.svg";
 import Search2 from "../public/icons/Search.svg";
 import home from "../public/icons/home-1.svg";
@@ -49,7 +48,7 @@ let headerData = [
     value: "Like",
     selectedIcon: HeartLike.src,
     unselectedIcon: HeartLike.src,
-    path: "/like",
+    path: "myaccount/likes",
   },
   {
     value: "Wishlist",
