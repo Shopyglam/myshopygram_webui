@@ -3,14 +3,24 @@
     justify-content: center !important;
  }
 
+ .navHeight {
+    height: 76px;
+ }
+
  .iconsApp {
-    height: 40px;
-    width: 133px;
+    height: 32px;
+    width: 106px;
+ }
+ .imgAlign{
+   max-width: 92%;
+ }
+ .introHead{
+   width: 45%;
  }
 
  .storyAlign {
     display: flex;
-    justify-content: space-evenly !important;
+    justify-content: space-evenly ;
     padding: 0px 40px 0px 40px;
  }
 
@@ -24,4 +34,16 @@
  .scrollitem {
     margin: 0px 10px;
  }
- 
+
+ @media only screen and (max-width: 889px) {
+   .imgAlign {
+     display: none;
+   }
+ }
+
+ .newstyle {
+   width: 85px !important;
+   height: 85px !important;
+   border-radius: 35%;
+   overflow: hidden;
+ }

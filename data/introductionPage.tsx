@@ -70,17 +70,30 @@ export const learnMore = 'Collaborate with Products you love, grow your communit
 // Trade Div
 
 export const tradeInfo = 'What’s Trending in the app';
+
 export const storyData = [
     {
         sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/32_16959040217739_shopygram_image.jpg",
         sellerName: "Men’s Fashion",
     },
     {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg",
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16982956037446_shopygram_image.webp",
         sellerName: "Women’s Fashion",
     },
     {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895544988_shopygram_image.webp",
+        sellerName: "Beauty & makeup",
+    },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/32_16959040217739_shopygram_image.jpg",
+        sellerName: "Beauty & makeup",
+    },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812635262_shopygram_image.webp",
+        sellerName: "Beauty & makeup",
+    },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895544988_shopygram_image.webp",
         sellerName: "Beauty & makeup",
     },
     {
@@ -88,31 +101,19 @@ export const storyData = [
         sellerName: "Beauty & makeup",
     },
     {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
-        sellerName: "Beauty & makeup",
-    },
-    {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
-        sellerName: "Beauty & makeup",
-    },
-    {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
-        sellerName: "Beauty & makeup",
-    },
-    {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018403747921_shopygram_image.webp",
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541791_shopygram_image.webp",
         sellerName: "Kids & toys",
     },
     {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018403747921_shopygram_image.webp",
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/32_16959040216317_shopygram_image.jpg",
         sellerName: "Kids & toys",
     },
     {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018403747921_shopygram_image.webp",
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/33_16989037074089_shopygram_image.webp",
         sellerName: "Kids & toys",
     },
     {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018403747921_shopygram_image.webp",
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/33_16989037071641_shopygram_image.webp",
         sellerName: "Kids & toys",
     },
 ]
