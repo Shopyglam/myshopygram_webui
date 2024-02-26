@@ -1,6 +1,6 @@
 // 'use client'
 import type { Metadata } from "next";
-import "./globals.css";
+import "./../styles/global.css";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "../styles/theme";
 import { siteMetadata } from "@/data/siteMetadata";
