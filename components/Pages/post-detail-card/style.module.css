@@ -1,11 +1,11 @@
 .centerContainer img {
   border-radius: 50%;
-  height: 106px;
+  height: 85px;
 }
 
 .container {
   text-align: center;
-  font-size: 30px;
+  /* font-size: 24px; */
 }
 
 .hrLines {
@@ -24,7 +24,7 @@
 .text {
   margin: 5px 18px 3px 18px;
   font-weight: normal;
-  font-size: 30px;
+  /* font-size: 24px; */
 }
 
 .bottomtoplefts {
@@ -42,7 +42,8 @@
   align-items: center;
   justify-content: flex-start !important;
   min-height: 50px;
-  background-color: #EBEBEB;
+  border-radius: 0px;
+  /* background-color: #EBEBEB; */
 }
 
 .Mobileheader {
@@ -61,7 +62,7 @@
 }
 
 .descriptionContain {
-  padding: 10px;
+  padding: 15px 35px;
   background-color: #EBEBEB;
 }
 
@@ -104,15 +105,17 @@
   }
 }
 .subtitle{
-  font-size: 50px;
+  font-size: 40px;
   font-family: Cambria;
 }
 .productPrice{
-  font-size: 30px;
   font-family: Cambria;
 }
 
 .userProfileImg{
   width: 30px;
   height: 30px;
+}
+.full_content{
+  margin-top: 100px;
 }

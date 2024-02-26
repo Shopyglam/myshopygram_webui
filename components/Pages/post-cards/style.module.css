@@ -17,3 +17,13 @@
 .moreVertOut{
 height: 30px
 }
+
+.bottomtoplefts {
+    position: fixed;
+    bottom: 1%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    cursor: pointer;
+    right: 5%;
+  }

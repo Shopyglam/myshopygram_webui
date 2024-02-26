@@ -135,6 +135,9 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                       }}
                     />
                   </div>
+                  <div className={`${styles.bottomtoplefts}`}>
+                  <FavoriteBorderOutlinedIcon className="text-white mb-2 text-3xl" />
+                  </div>
                 </SwiperSlide>
               ))}
             </Swiper>

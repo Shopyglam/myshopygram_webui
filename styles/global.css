@@ -127,6 +127,10 @@
   font-size: 32px;
 }
 
+.fs-40 {
+  font-size: 40px;
+}
+
 
 /* Background colors */
 
@@ -141,7 +145,12 @@
 .bgLightGray{
   background-color: #EAEAEA;
 }
-
+.bgPirple{
+  background-color:#7D2C42;
+}
+.bgLightPirple{
+  background-color:#F1DEE3;
+}
 .bgPinkishRed{
   background-color: var(--ms-pinkishRed);
 }

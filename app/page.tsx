@@ -168,7 +168,7 @@ const MainPage: React.FC = () => {
     <main className="px-1">
       <CategoryList categorydata={storyData} />
       <StoryList storydata={storyData} />
-      <Grid container spacing={1}>
+      <Grid container spacing={2} className="my-10">
         {postTypesList.map((type) => (
           <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
             <MSButton

@@ -6,8 +6,8 @@ import theme from "../styles/theme";
 import { siteMetadata } from "@/data/siteMetadata";
 import ContentHeader from "@/components/Shared/content-header/page";
 import grid from "../public/icons/grid-4.svg";
-import grid2 from "../public/icons/Category vector (1).svg";
-import wishlist from "../public/icons/Whislist.svg";
+// import grid2 from "../public/icons/Category vector (1).svg";
+// import wishlist from "../public/icons/Whislist.svg";
 import vecter from "../public/icons/Vector (2).svg";
 import HeartLike from "../public/icons/like.svg";
 import { FONT_COLOR, FONT_FAMILY } from "@/core/constant" ;
@@ -15,13 +15,11 @@ import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
 import client from "../appolloClient";
 import shape1 from "../public/icons/shape (1).svg";
-import nitification2 from "../public/icons/shape (3).svg";
 import shape4 from "../public/icons/shape (4).svg";
 import Search from "../public/icons/Search.svg";
 import Search2 from "../public/icons/Search.svg";
 import home from "../public/icons/home-1.svg";
 import home2 from "../public/icons/Home Vector (2).svg";
-import wishlist2 from "../public/icons/Fill Wishlist (1).svg";
 import bag1 from "../public/icons/bag vector (3).svg";
 import profile from "../public/icons/Profile.svg";
 import setting from "../public/icons/Settings (1).svg";
@@ -31,7 +29,10 @@ import BottomBar from "@/components/Shared/bottombar/page";
 import Header from "@/components/Shared/header/page";
 import { MSLOGO } from "../core/constant";
 import { genPageMetadata } from "./seo";
-
+import wishlist from '../public/icons/W-Whislist.svg'
+import Categrory from '../public/icons/W-Categrory.svg'
+import Like from '../public/icons/W-Like.svg'
+import Bag from '../public/icons/W-Bag.svg'
 export const metadata: Metadata = genPageMetadata({
   title: 'Home page',
   description: 'page description',
@@ -40,14 +41,14 @@ export const metadata: Metadata = genPageMetadata({
 let headerData = [
   {
     value: "Categrory",
-    selectedIcon: grid2.src,
-    unselectedIcon: grid.src,
+    selectedIcon:  Categrory.src,
+    unselectedIcon: Categrory.src,
     path: "/categrory",
   },
   {
     value: "Like",
-    selectedIcon: HeartLike.src,
-    unselectedIcon: HeartLike.src,
+    selectedIcon: Like.src,
+    unselectedIcon: Like.src,
     path: "myaccount/likes",
   },
   {
@@ -58,8 +59,8 @@ let headerData = [
   },
   {
     value: "Bag",
-    selectedIcon: vecter.src,
-    unselectedIcon: vecter.src,
+    selectedIcon: Bag.src,
+    unselectedIcon: Bag.src,
     path: "/bag",
   },
 ];
