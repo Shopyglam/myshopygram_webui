@@ -1,5 +1,5 @@
 .feedHeader{
-  height: 70px;
+  height: 76px;
   /* padding: 0px 20% 0px 20%; */
 }
 .user_profile{
@@ -31,4 +31,16 @@
 } */
 .headerContent{
   margin: 0px 10% !important;
+}
+
+
+.UserName {
+  display: block;
+}
+
+/* Show the element on screens larger than md */
+@media (max-width: 900px) {
+  .UserName {
+    display: none;/* or any other display property you need */
+  }
 }

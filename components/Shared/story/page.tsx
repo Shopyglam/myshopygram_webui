@@ -4,7 +4,7 @@ import Styles from "../story/style.module.css";
 import { Grid } from "@mui/material";
 import leftIcon from '../../../public/icons/arrow-left-circle-fill.svg';
 import RightIcon from '../../../public/icons/arrow-right-circle-fill.svg';
-import GroupIcon from '../../../public/icons/Group 34437.svg';
+import GroupIcon from '../../../public/icons/P-Group-Icon.svg';
 
 interface StoryData {
   sellerImageUrl: string;
@@ -49,7 +49,7 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) =>  {
 
   return (
     <div className={Styles.storyList}>
-      <p className="userNames mb-8 fs-15 font-bold ml-5">Trending Creators</p>
+      <p className="userNames mb-8 fs-16 font-bold ml-5">Trending Creators</p>
       <Grid container>
         <Grid item xs={0.2}>
           {showLeftButton && (

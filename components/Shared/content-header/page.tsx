@@ -2,7 +2,7 @@
 import { Avatar, Box, Grid } from "@mui/material";
 import React, { useState } from "react";
 
-import ShopygramLogo from "../../../public/icons/Shopygram logo (1).svg";
+import ShopygramLogo from "../../../public/icons/shopyglamLogo.svg";
 import LeftNavigations from "../../components/left-navigation/LeftNavigation.module.css";
 import styles from "./style.module.css";
 import { useRouter } from "next/navigation";
@@ -82,7 +82,7 @@ export default function ContentHeader(props: any) {
     <>
       <div style={{ marginBottom: "80px" }}>
         <header
-          className={`bg-blue-100 p-1 ${styles.feedHeader} fixed top-0 w-full z-50`}
+          className={`bg-black p-1 ${styles.feedHeader} fixed top-0 w-full z-50`}
         >
           <div
             className={`mx-auto flex justify-between ${styles.headerContent}`}
@@ -101,13 +101,13 @@ export default function ContentHeader(props: any) {
                 <Searchs
                   text="Search..."
                   size="large"
-                  className={`w-full rounded-full bg-white mt-2.5 ml-3 `}
+                  className={`w-full rounded-full bg-white mt-3 ml-3 `}
                 />
               </div>
             </div>
-            <div className="flex items-center space-x-auto">
+            <div className="flex items-center space-x-auto" style={{color:'white'}}>
               {props.headerData.map((x: HeaderData) => (
-                <div key={x.value}>
+                <div key={x.value} >
                   {x.value !== "Setting" ? (
                     <img
                       src={
@@ -117,7 +117,7 @@ export default function ContentHeader(props: any) {
                       }
                       alt=""
                       width="25px"
-                      style={{ height: "25px" }}
+                      style={{ height: "25px",color:'white'}}
                       className="md:mx-3 lg:mx-5 xl:mx-7"
                       onClick={() => handleIconChange(x.value)}
                     />
@@ -127,7 +127,10 @@ export default function ContentHeader(props: any) {
                 </div>
               ))}
               <Avatar></Avatar>
-              <span className="md:mx-2 lg:mx-3 xl:mx-3 md:none">Nifa Jha</span>
+              <span className={`md:mx-2 lg:mx-3 xl:mx-3 ${styles.UserName}`}>
+                Nifa Jha
+              </span>
+
               <Menu settingDatas={settingData} />
             </div>
           </div>

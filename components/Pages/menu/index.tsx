@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
-import Menu_bar from "../../../public/icons/menu-bar 1.svg";
+import Menu_bar from "../../../public/icons/W-Menu.svg";
 import Divider from "@mui/material/Divider";
 import { useRouter } from "next/navigation";
 
@@ -53,6 +53,7 @@ export default function AccountMenu(props: any) {
         />
       </Box>
       <Menu
+    
         anchorEl={anchorEl}
         id="account-menu"
         open={open}

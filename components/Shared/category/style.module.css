@@ -1,5 +1,5 @@
 .storyList {
-  padding: 30px 0px 8px 0px;
+  padding: 50px 0px 8px 0px;
   margin-top: 16px;
 
   .scrollhorizontal {
@@ -21,8 +21,8 @@
   }
 }
 .newstyle {
-  width: 80px !important;
-  height: 80px !important;
+  width: 85px !important;
+  height: 85px !important;
   border-radius: 35%;
 }
 @media only screen and (min-width: 250px) and (max-width: 300px) {
