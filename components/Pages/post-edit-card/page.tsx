@@ -32,7 +32,7 @@ export default function PostEditCard({postList,postTabs}:dynamicCard) {
               <img style={{height: '100%',
                   width: '100%',
                   objectFit: 'cover',
-                  aspectRatio:' 1/1.5'
+                  aspectRatio:' 1/1.35'
                 }}
                 src={x.img}
               />

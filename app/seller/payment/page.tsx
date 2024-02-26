@@ -15,7 +15,7 @@ export default function page() {
   return (
     <div>
         <SellerPayment/>
-        <ResellerCommission/>
+        {/* <ResellerCommission/> */}
     </div>
   )
 }

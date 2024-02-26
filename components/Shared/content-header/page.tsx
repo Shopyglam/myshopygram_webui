@@ -4,7 +4,7 @@ import React, { useState } from "react";
 
 import ShopygramLogo from "../../../public/icons/Shopygram logo (1).svg";
 import LeftNavigations from "../../components/left-navigation/LeftNavigation.module.css";
-import styles from './style.module.css'
+import styles from "./style.module.css";
 import { useRouter } from "next/navigation";
 import nitification2 from "../../../public/icons/shape (3).svg";
 import Shape from "../../../public/icons/shape (1).svg";
@@ -80,9 +80,13 @@ export default function ContentHeader(props: any) {
 
   return (
     <>
-      <div style={{marginBottom:"80px"}}>
-        <header className={`bg-blue-100 p-1 ${styles.feedHeader} fixed top-0 w-full z-50`}>
-          <div className={`mx-auto flex justify-between ${styles.headerContent}`}>
+      <div style={{ marginBottom: "80px" }}>
+        <header
+          className={`bg-blue-100 p-1 ${styles.feedHeader} fixed top-0 w-full z-50`}
+        >
+          <div
+            className={`mx-auto flex justify-between ${styles.headerContent}`}
+          >
             <div className="flex items-center space-x-4">
               <span className="font-bold text-xl">
                 <img
@@ -114,7 +118,7 @@ export default function ContentHeader(props: any) {
                       alt=""
                       width="25px"
                       style={{ height: "25px" }}
-                      className="mx-7"
+                      className="md:mx-3 lg:mx-5 xl:mx-7"
                       onClick={() => handleIconChange(x.value)}
                     />
                   ) : (
@@ -123,9 +127,7 @@ export default function ContentHeader(props: any) {
                 </div>
               ))}
               <Avatar></Avatar>
-              <span className="hidden sm:block text-sm font-medium ml-2">
-                Nifa Juha
-              </span>
+              <span className="md:mx-2 lg:mx-3 xl:mx-3 md:none">Nifa Jha</span>
               <Menu settingDatas={settingData} />
             </div>
           </div>
