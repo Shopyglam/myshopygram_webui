@@ -11,20 +11,16 @@ import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Searchs from '../../Shared/search/page';
-import headerLogo from '../../../public/icons/headerLogo.svg';
 import shopyglamLogo from '../../../public/icons/shopyglamLogo.svg';
 import styles from './style.module.css'
-import Grid from '@mui/material/Grid';
 import {
-    discoverData, discoverIntro, discoverImg, discoverMobile, learnMoreImg,
+    discoverData, discoverIntro, learnMoreImg,
     learnMore, storyData, tradeInfo, tradeImg, recentPosts,
 } from '../../../data/introductionPage';
 import appleLogo from '../../../public/icons/apple_360.png';
 import googlePlay from '../../../public/icons/googal_play_360.png';
-import ImageList from '@mui/material/ImageList';
-import Styles from '../../Shared/story/style.module.css'
-import PostCard from '../post-cards/page';
 import { MSButton } from '@/components/Shared/button/page';
+import { Avatar } from '@mui/material';
 
 const pages = ['Discover', 'Shop', 'About Us', 'Contact Us'];
 
@@ -58,7 +54,7 @@ function ResponsiveAppBar() {
     return (
         <div className='mb-16'>
             <AppBar position="static" sx={{ backgroundColor: 'transparent', color: 'black', boxShadow: 'none' }}>
-                <Container maxWidth="xl" className='p-0 bgBlack'>
+                <Container maxWidth="xl" className={`${styles.navHeight} p-0 bgBlack`}>
                     <Toolbar disableGutters>
                         <Typography
                             className='ml-2'
@@ -105,7 +101,7 @@ function ResponsiveAppBar() {
                         <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'space-evenly' }}>
                             {pages.map((page) => (
                                 <Button
-                                    className='fs-16'
+                                    className='fs-13'
                                     key={page}
                                     onClick={handleCloseNavMenu}
                                     sx={{ my: 2, color: 'white', display: 'block', textTransform: 'none' }}
@@ -114,7 +110,7 @@ function ResponsiveAppBar() {
                                 </Button>
                             ))}
                         </Box>
-                        <Box sx={{ flexGrow: 0, display: { xs: 'none', md: 'flex', width: '25%' } }}>
+                        <Box sx={{ flexGrow: 0, display: { xs: 'none', md: 'flex', width: '28%' } }}>
                             <Searchs
                                 text='Search'
                                 className='bgLightGray w-full rounded-full'
@@ -124,113 +120,104 @@ function ResponsiveAppBar() {
                             <MSButton
                                 text="Log in"
                                 color='bgPinkishRed'
-                                className='fs-18 ml-12 mr-4'
+                                className='fs-15 ml-12 mr-4'
                             />
                         </Box>
                     </Toolbar>
                 </Container>
             </AppBar>
-            <div className={`bgLightPink h-auto my-12`} >
-                <Box sx={{ flexGrow: 1, padding: '12px' }}>
-                    <Grid container spacing={3}>
-                        <Grid item xs={4.5}>
-                            <div className='py-10 mx-2'>
-                                <p className='italic fs-30'>
-                                    {discoverIntro}
-                                </p>
-                                <p className='fs-16 mt-2'>
-                                    {discoverData}
-                                </p>
-                                <div className='text-center mt-2'>
-                                    <p className='font-bold fs-16'>
-                                        Download app
-                                    </p>
-                                    <div className={styles.imgCenter}>
-                                        <img src={googlePlay.src} className={styles.iconsApp} alt="play Store" />
-                                        <img src={appleLogo.src} className={styles.iconsApp} alt="apple Store" />
-                                    </div>
-                                </div>
-                            </div>
-                        </Grid>
-                        <Grid item xs={5}>
-                            <div>
-                                <PostCard
-                                    imagesList={discoverImg}
-                                />
-                            </div>
-                        </Grid>
-                        <Grid item xs={2.5} >
+            <div className={`bgLightPink h-auto my-12 max-w-7xl mx-auto p-4`} >
+                <div className='flex flex-col items-center md:flex-row md:items-start md:justify-between md:space-x-6'>
+                    <div className={` ${styles.introHead} py-10 mx-2`}>
+                        <p className='italic fs-25 leading-7'>
+                            {discoverIntro}
+                        </p>
+                        <p className='fs-13 mt-2'>
+                            {discoverData}
+                        </p>
+                        <div className='text-center mt-8'>
+                            <p className='font-bold fs-13'>
+                                Download app
+                            </p>
                             <div className={styles.imgCenter}>
-                                <img src={discoverMobile} className='rounded-3xl' />
+                                <img src={googlePlay.src} className={styles.iconsApp} alt="play Store" />
+                                <img src={appleLogo.src} className={styles.iconsApp} alt="apple Store" />
                             </div>
-                        </Grid>
-                    </Grid>
-                </Box>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://cdn.myshopygram.com/asset/0_17089325053588_shopygram_image.webp" alt="shopyglam" />
+                    </div>
+                    <div className={styles.imgAlign}>
+                        <img src="https://cdn.myshopygram.com/asset/0_17089394473040_shopygram_image.webp" />
+                    </div>
+                </div>
             </div>
             <hr className='mb-8 msLightGrayColor' />
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto">
                 <div className="flex flex-wrap justify-between items-center -mx-4">
                     <div className="flex flex-wrap w-full lg:w-3/5">
                         {learnMoreImg.map((img) => (
-                            <div className="px-4 w-1/2 md:w-1/4">
+                            <div className="px-3 w-1/2 md:w-1/4">
                                 <img
                                     alt="Fashion 1"
-                                    className="rounded-lg"
+                                    className="rounded-2xl"
                                     height="300"
                                     src={img.img}
                                     style={{
-                                        aspectRatio: "100/180",
+                                        aspectRatio: "100/167",
                                         objectFit: "cover",
                                     }}
-                                    width="200"
+                                    width="300"
                                 />
                             </div>
                         ))}
                     </div>
                     <div className="pl-16 w-full lg:w-2/5 mt-8 lg:mt-0">
                         <div className="max-w-md mx-auto lg:mx-0">
-                            <p className="fs-16 font-semibold"> {learnMore} </p>
+                            <p className="fs-13 font-semibold"> {learnMore} </p>
                             <MSButton
                                 text="Learn More"
                                 color='bgPinkishRed'
-                                className='h-11 w-36 mt-4'
+                                className='h-9 w-32 mt-4 fs-13'
                             />
                         </div>
                     </div>
                 </div>
             </div>
             <hr className='mt-8 msLightGrayColor' />
-            <div className={`${styles.storyAlign} my-20`}>
+            <div className={`${styles.storyAlign} my-32`}>
                 {storyData.map((data, index) => (
-                    <div className={Styles.scrollitem} key={index}>
+                    <div className={styles.scrollitem} key={index}>
                         <div
-                            className={Styles.newstyle}
+                            className={styles.newstyle}
                         >
-                            <img src={data.sellerImageUrl} alt="image" className={styles.storyImg} />
+                             <Avatar alt="Shopyglam" src={data.sellerImageUrl} className={styles.storyImg} />
+                            {/* <img src={data.sellerImageUrl} alt="image" className={styles.storyImg} /> */}
                         </div>
-                        <p className='fs-12 font-bold mt-4 text-center'>{data.sellerName}</p>
+                        <p className='fs-13 font-bold mt-4 text-center'>{data.sellerName}</p>
                     </div>
                 ))}
             </div>
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col items-center md:flex-row md:items-start md:justify-between md:space-x-6">
                     <div className="space-y-8 md:w-1/3 m-auto ml-0">
-                        <p className="fs-30 font-semibold "> {tradeInfo}</p>
+                        <p className="fs-26 font-semibold "> {tradeInfo}</p>
                         <MSButton
                             text="See the Trends"
                             color='bgPinkishRed'
-                            className='fs-16'
+                            className='fs-13 h-9'
                         />
                     </div>
                     <div className="mt-6 grid grid-cols-2 gap-4 md:mt-0 md:grid-cols-4 md:gap-6">
                         {tradeImg.map((data) => (
                             <img
                                 alt="Fashion Trend 1"
-                                className="rounded-lg"
+                                className="rounded-2xl"
                                 height="240"
                                 src={data.img}
                                 style={{
-                                    aspectRatio: "100/180",
+                                    aspectRatio: "100/170",
                                     objectFit: "cover",
                                 }}
                                 width="160"
@@ -240,7 +227,7 @@ function ResponsiveAppBar() {
                 </div>
             </div>
             <div>
-                <p className='ms-16 text-right mt-12'>
+                <p className='ms-13 text-right mt-16'>
                     Browse all
                 </p>
             </div>
@@ -250,11 +237,11 @@ function ResponsiveAppBar() {
                         <div>
                             <img
                                 alt="White sneakers"
-                                className="w-full h-auto rounded-lg"
+                                className="w-full h-auto rounded-2xl"
                                 height="300"
                                 src={data.img}
                                 style={{
-                                    aspectRatio: "100/150",
+                                    aspectRatio: "100/153",
                                     objectFit: "cover",
                                 }}
                                 width="160"
