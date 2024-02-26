@@ -57,15 +57,18 @@ export const learnMoreImg = [
         img: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895541791_shopygram_image.webp",
         id: 3,
     },
+    {
+        img: 
+        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16982956037446_shopygram_image.webp",
+        id: 4,
+    }    
 ];
 
 
-export const learnQue = 'Interested in becoming an Shopyglam Creator?';
-export const learnAns = 'Collaborate with Products you love, grow your community and get access to a personalized shop on the shopyglam app.';
+export const learnMore = 'Collaborate with Products you love, grow your community and get access to a personalized shop on the shopygram app.';
 
 // Trade Div
 
-export const tradeTitle = 'Find exactly what you’re looking for';
 export const tradeInfo = 'What’s Trending in the app';
 export const storyData = [
     {
@@ -75,6 +78,22 @@ export const storyData = [
     {
         sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg",
         sellerName: "Women’s Fashion",
+    },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
+        sellerName: "Beauty & makeup",
+    },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
+        sellerName: "Beauty & makeup",
+    },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
+        sellerName: "Beauty & makeup",
+    },
+    {
+        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",
+        sellerName: "Beauty & makeup",
     },
     {
         sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/sellerprofilephotos/26_17018392324967_shopygram_image.webp",

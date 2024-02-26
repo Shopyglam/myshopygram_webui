@@ -1,6 +1,5 @@
 "use client";
 import { MSButton } from "@/components/Shared/button/page";
-
 import PostCard from "@/components/Pages/post-cards/page";
 import Grid from "@mui/material/Grid";
 import React, { useState } from "react";
@@ -173,9 +172,8 @@ const MainPage: React.FC = () => {
         {postTypesList.map((type) => (
           <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
             <MSButton
-              className={`${styles.feedTabsBtn} ${
-                postType === type ? styles.active : styles.inactive
-              } msBlackColor `}
+              className={`${styles.feedTabsBtn} ${postType === type ? styles.active : styles.inactive
+                } msBlackColor `}
               color="msSecondaryBgColor"
               text={type}
               onClick={() => handlePostTypeChange(type)}

@@ -12,5 +12,5 @@ export const config = {
 }
 
 
-//     Ref - Bellow link
+//     Ref. - Bellow link
 // https://nextjs.org/docs/app/building-your-application/routing/middleware

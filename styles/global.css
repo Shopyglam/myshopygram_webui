@@ -10,23 +10,16 @@
   --ms-white: white;
   --ms-orange: #ff3d00;
   --ms-lightBlue:#D0E7EC;
+  --ms-blueColor:#32B5FF;
+
+  --ms-pinkishRed: #FF3269;
 }
 
-.msgrayBgColor {
-  background-color: #C9C9C9;
-}
 .msPrimaryBgColor {
   background-color: var(--ms-primary);
 }
-.msPrimarytextColor {
-  color: var(--ms-primary);
-}
 .mslightBlueBgColor {
   background-color: var(--ms-lightBlue);
-}
-
-.msWhiteTextColor {
-  color: var(--ms-white);
 }
 
 .msSecondaryBgColor {
@@ -48,13 +41,29 @@
   color: #666666;
 }
 
+.msBlueColor {
+  color: var(--ms-blueColor);
+}
+
 .msCardBgColor {
   background-color: #FFFCFC;
 }
-.msBagCardBgColor {
+
+.msBgGrayColor {
   background-color: #EBEBEB;
 }
 
+.msBgLightGrayColor {
+  background-color: #D0E7EC;
+}
+
+.msLightGrayColor {
+  border: 0.5px solid #B5B0B0;
+}
+
+.msOrderHeaderBgColor {
+  background-color: #F8F8F8;
+}
 .msBlackColor {
   color: var(--ms-black);
 }
@@ -89,12 +98,15 @@
 .fs-16 {
   font-size: 16px;
 }
-.fs-20 {
-  font-size: 20px;
-}
+
 .fs-18 {
   font-size: 18px;
 }
+
+.fs-20 {
+  font-size: 20px;
+}
+
 .fs-24 {
   font-size: 24px;
 }
@@ -102,16 +114,29 @@
 .fs-30 {
   font-size: 30px;
 }
+
 .fs-32 {
   font-size: 32px;
 }
-.fs-50s {
-  font-size: 50px !important;
+
+
+/* Background colors */
+
+.bgBlack{
+  background-color: #000000;
 }
 
-/* .flex {
-  justify-content: space-between;
-} */
+.bgLightPink {
+    background-color: #F1DEE3;
+}
+
+.bgLightGray{
+  background-color: #EAEAEA;
+}
+
+.bgPinkishRed{
+  background-color: var(--ms-pinkishRed);
+}
 
 @media (max-width: 1200px) {
   .center {
@@ -149,4 +174,18 @@
   overflow: hidden;
   white-space: nowrap;
   width: 100%;
+}
+
+@media (max-width: 767px) {
+  .header {
+    display: none;
+  }
+  
+  .footer {
+    display: none;
+  }
+
+  .mainContent{
+    width: 100%;
+  }
 }
