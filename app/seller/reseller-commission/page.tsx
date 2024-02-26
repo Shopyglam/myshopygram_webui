@@ -1,5 +1,5 @@
-import AddProduct from "@/components/Pages/addProduct/page";
 import { genPageMetadata } from "@/app/seo";
+import AddProduct from "@/components/Pages/seller/add-product/page";
 import ResellerCommission from "@/components/Pages/seller/reseller-commission/page";
 import { Metadata } from "next";
 

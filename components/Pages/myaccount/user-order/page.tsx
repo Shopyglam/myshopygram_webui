@@ -166,7 +166,7 @@ const UserOrders = () => {
                 </TableHead>
                 <TableBody className='border'>
                   {orders.map((order, index) => (
-                    <TableRow key={index} className={style.rowHeight}>
+                    <TableRow key={index} className={style.rowHeight} style={{padding:'20px 0px'}}>
                       <TableCell className={`text-center ${style.tableHeader}`}>{index + 1}</TableCell>
                       <TableCell className={style.tableHeader}>{order.orderId}</TableCell>
                       <TableCell style={{ width: '25%' }} className={style.tableHeader}>

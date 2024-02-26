@@ -7,7 +7,7 @@ import { dashboardPage, products, posts, followers } from "../../../core/navigat
 import { sellerDashboardPage } from "../../../core/navigationConstants";
 import { MSButton } from "../../Shared/button/page";
 import { useRouter } from "next/navigation";
-import { SELLER_REGISTRATION, FOLLOWERS,postImageAdd,postUpload } from '../../../core/routes'
+import { SELLER_REGISTRATION, FOLLOWERS,postImageAdd,postUpload,MANAGE_PRODUCTS,MANAGE_POST } from '../../../core/routes'
 import style from '../../../app/seller/style.module.css'
 import ListItems from "../../Shared/list-Item/page";
 import { EditIcon } from "../../Shared/MUI-icons/page";
@@ -17,10 +17,14 @@ const gotoAddProduct = () => { };
 
 export default function Dashboardseller() {
   const router = useRouter();
-  const gotToProductList = () => { };
-const gotToPostList = () => { };
+  const gotToProductList = () => { 
+    router.push(MANAGE_PRODUCTS)
+  };
+const gotToPostList = () => { 
+  router.push(MANAGE_POST)
+};
 const gotoAddPost = () => { 
-  router.push(postImageAdd)
+  router.push(postUpload)
 };
   function onEditProfile() {
     router.push(SELLER_REGISTRATION)
