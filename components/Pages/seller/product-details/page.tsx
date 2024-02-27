@@ -7,15 +7,14 @@ import styles from './style.module.css'
 import { RatingAndReview } from '../../../Shared/Rating-and-review/page';
 import { Avatar, Button, Card, IconButton } from '@mui/material';
 import avatarIcon from '../../../../public/icons/favicon.png'
+import wishlistWhite from '../../../../public/icons/wishlistWhite.svg'
 import shareIcon from '../../../../public/icons/share.svg'
 import wishlistIcon from '../../../../public/icons/Whislist.svg'
 import React, { useState } from 'react';
 import wishlist from './../../../../public/icons/Whislist.svg'
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/swiper-bundle.css";
-import { BottomDrawer } from '@/components/Shared/drawer/page';
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import Paper from '@mui/material/Paper';
 import { useRouter } from 'next/navigation';
 import { useIsMobile } from '@/core/constant';
@@ -86,7 +85,7 @@ const ProductDetail = () => {
                 <div className='bg-gray-50 overflow-hidden'>
                     <Paper elevation={0} className='rounded-none'>
                         <div className={`${styles.mobileHeader} mr-4 ml-1`}>
-                            <ChevronLeftIcon className="text-3xl" onClick={() => router.back()}/>
+                            <ChevronLeftIcon className="text-3xl" onClick={() => router.back()} />
                             <p className={`fs-16 oneLine font-semibold cursor-pointer`}>{"The Fancy Label"}</p>
                             <div className='flex gap-6'>
                                 <img src={shareIcon.src} alt="Share" width="100px" height="32px" />
@@ -184,10 +183,9 @@ const ProductDetail = () => {
                     <Paper elevation={0} className='border-none flex my-1.5'>
                         <div className='w-1/2 px-3 py-2.5'>
                             <MSButton
-                                className={`w-full h-10 rounded-3xl`}
+                                className={`w-full h-10 rounded-3xl bgBlack`}
                                 text='Add To Cart'
                                 size='small'
-                                color='msSecondaryBgColor'
                             />
                         </div>
                         <div className='w-1/2 px-3  py-2.5'>
@@ -195,7 +193,7 @@ const ProductDetail = () => {
                                 className='w-full h-10 rounded-3xl'
                                 text='Buy Now'
                                 size='small'
-                                color='msSecondaryBgColor'
+                                color='bgRedMaroon'
                             />
                         </div>
                     </Paper>
@@ -231,10 +229,11 @@ const ProductDetail = () => {
                     </Paper>
                 </div >
             ) : (
-                <div>
+
+                <div className='mt-32'>
                     <Box sx={{ flexGrow: 1 }}>
                         <Grid container >
-                            <Grid item xs={5.5}>
+                            <Grid item xs={5}>
                                 <Box sx={{ flexGrow: 1 }}>
                                     <Grid container >
                                         <Grid item xs={9} className={styles.productImageContainer}>
@@ -262,26 +261,26 @@ const ProductDetail = () => {
                                     </Grid>
                                 </Box>
                             </Grid>
-                            <Grid item xs={6.5}>
-                                <div className={`msBgGrayColor ${styles.header}`}>
+                            <Grid item xs={6.5} className='ml-6'>
+                                <div className={`bgBlushPink ${styles.header}`}>
                                     <div className='flex pl-7 justify-around'>
                                         <div className='mr-1'>
                                             <Avatar alt="Remy Sharp" src={avatarIcon.src} sx={{ width: 30, height: 30 }} />
                                         </div>
                                         <div className='m-auto'>
-                                            <p className={`fs-13 font-medium`}>{'The Fancy Label'}</p>
+                                            <p className={`fs-16 font-medium`}>{'The Fancy Label'}</p>
                                         </div>
                                     </div>
                                     <MSButton
                                         size='small'
-                                        color='msSecondaryBgColor'
+                                        color='bgRedMaroon'
                                         text='Following'
-                                        className='ml-5 rounded-2xl px-3.5 h-7 fs-12'
+                                        className='ml-5 rounded-2xl px-6 h-7 fs-13'
                                     />
                                     <img
                                         src={shareIcon.src}
                                         aria-label='share'
-                                        className='h-7 pr-3'
+                                        className='h-9 pr-3'
                                     />
                                 </div>
                                 <div className='mt-4 msBgGrayColor'>
@@ -292,10 +291,10 @@ const ProductDetail = () => {
                                                     <span className='fs-20'>
                                                         &#8377;{'1000'}
                                                     </span>
-                                                    <span className='px-2 fs-12'>
+                                                    <span className='px-2 fs-13'>
                                                         <s className='msGrayColor'>&#8377;{'500'}</s>
                                                     </span>
-                                                    <span className="text-[#FF0000] fs-12">
+                                                    <span className="textDarkRed fs-13">
                                                         &#8377;{'50'}<span>&#37; off</span>
                                                     </span>
                                                 </span>
@@ -307,9 +306,9 @@ const ProductDetail = () => {
                                         </div>
                                         <div>
                                             <div>
-                                                <p className='font-medium'>Colors : &nbsp;
-                                                    <span className='fs-14'>No color</span>
-                                                </p>
+                                                <span className='fs-16 font-semibold'>Colors : &nbsp;</span>
+                                                <span className='fs-16'>No color</span>
+
                                                 <div className={`my-2 ${styles.colorsData}`}>
                                                     {imageURLs.map((image, index) => (
                                                         <Avatar variant="rounded"
@@ -324,7 +323,7 @@ const ProductDetail = () => {
                                                 </div>
                                             </div>
                                             <div>
-                                                <p className='font-medium'>Size :</p>
+                                                <p className={`fs-16 font-semibold`}>Size :</p>
                                                 <div className='my-2'>
                                                     <SizePicker size='M' />
                                                     <SizePicker size='S' />
@@ -334,22 +333,22 @@ const ProductDetail = () => {
                                                 </div>
                                             </div>
                                             <div>
-                                                <p className='font-medium'>QTY :</p>
+                                                <p className='fs-16 font-semibold'>QTY :</p>
                                                 <div className='my-2'>
                                                     <div style={{ display: 'flex', alignItems: 'center' }}>
                                                         <button
-                                                            className='border border-[#464646] px-2.5'
+                                                            className={`${styles.qtyLeftRadius} h-8 border border-[#464646] px-2.5`}
                                                             onClick={handleDecrement}
                                                         >
                                                             -
                                                         </button>
                                                         <span
-                                                            className='border border-[#464646] px-2.5'
+                                                            className='border border-[#464646] px-2.5 pt-1 h-8 text-center'
                                                         >
                                                             {count}
                                                         </span>
                                                         <button
-                                                            className='border border-[#464646] px-2.5'
+                                                            className={`${styles.qtyRightRadius} h-8 border border-[#464646] px-2.5`}
                                                             onClick={handleIncrement}
                                                         >
                                                             +
@@ -357,49 +356,43 @@ const ProductDetail = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div className='pt-4 flex gap-10 '>
-                                                <div className='ml-5 flex justify-center'>
+                                            <div className="flex gap-4 mt-6">
+                                                <Button className={`flex h-9 gap-2 bgBlack px-4 py-2 rounded-full ${styles.wishlistAlign}`}>
                                                     <img
-                                                        src={wishlist.src}
-                                                        className="w-full "
+                                                        src={wishlistWhite.src}
+                                                        className={styles.wishList}
                                                     />
-                                                </div>
-
-                                                <div className='w-1/2 px-3 '>
-                                                    <MSButton
-                                                        className={`w-full h-9 rounded-3xl`}
+                                                </Button>
+                                                <div className='w-4/5 flex h-9 justify-around'>
+                                                    <MSButton className={`flex rounded-full bgBlack font-semibold ${styles.addToCartAlign}`}
                                                         text='Add To Cart'
                                                         size='small'
-                                                        color='msSecondaryBgColor'
                                                     />
-                                                </div>
-                                                <div className='w-1/2 px-3'>
-                                                    <MSButton
-                                                        className='w-full h-9 rounded-3xl'
+                                                    <MSButton className={`h-9 font-semibold rounded-full ${styles.buyNowAlign}`}
                                                         text='Buy Now'
                                                         size='small'
-                                                        color='msSecondaryBgColor'
+                                                        color='bgRedMaroon'
                                                     />
                                                 </div>
                                             </div>
                                         </div>
                                         <hr className='my-4 msLightGrayColor' />
                                         <div className='w-4/5'>
-                                            <p className='font-semibold fs-14'>Product Description</p>
-                                            <p className='fs-12 font-medium text-justify'>
+                                            <p className='font-semibold fs-16'>Product Description</p>
+                                            <p className='fs-13 font-medium text-justify'>
                                                 {'Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops Black dark wash 5-pocket mid-rise jeans, clean look with no fade, has a button and zip closure, waistband with belt loops'}
                                             </p>
                                         </div>
                                         <hr className='my-3 msLightGrayColor' />
                                         <div className='w-4/5'>
-                                            <p className='font-semibold fs-14'>Returns and Exchange</p>
-                                            <p className='fs-12 font-medium text-justify'>
+                                            <p className='font-semibold fs-16'>Returns and Exchange</p>
+                                            <p className='fs-13 font-medium text-justify'>
                                                 Easy 30 days return and exchange. Return Policies may vary based on products and promotions.
                                                 For full details on our Returns Policies, please
                                                 Easy 30 days return and exchange. Return Policies may vary based on products and promotions.
                                                 For full details on our Returns Policies, please
                                                 &nbsp;
-                                                <button className='msBlueColor'>click here</button>.
+                                                <button className='textPurple'>click here</button>.
                                             </p>
                                         </div>
                                     </div>
@@ -408,24 +401,24 @@ const ProductDetail = () => {
                         </Grid>
                     </Box>
                     <div>
-                        <strong>Rating & Review</strong>
+                        <strong className='fs-20'>Rating & Review</strong>
                         <hr className='border-t-2 mt-2 mb-5 text-msGrayColor' />
-                        <div className={`h-28 mslightBlueBgColor ${styles.reviewData}`}>
+                        <div className={`bgBlushPink ${styles.reviewData}`}>
                             <div className="px-3">
                                 <div className="flex justify-start w-fit">
-                                    <div className={`border-r-2 border-gray-400 border-solid ${styles.reviewScore}`}>
-                                        <p className="fs-24 font-medium">{'4.5'}/5</p>
-                                        <div className='ml-1 pr-2'>
-                                            <p className={`fs-12 font-normal ${styles.primaryStyle}`}>Overall Rating</p>
-                                            <p className="fs-12 msGrayColor">{'1500'} Verify Rating</p>
+                                    <div className={`border-r-2 border-gray-400 border-solid  ${styles.reviewScore}`}>
+                                        <p className="fs-30 font-medium textPurple">{'4.5'}/5</p>
+                                        <div className='ml-3 pr-2'>
+                                            <p className={`fs-12 font-semibold leading-3`}>Overall Rating</p>
+                                            <p className="fs-12 font-semibold">{'1500'} Verify Rating</p>
                                         </div>
                                     </div>
                                     <div className='ml-3'>
-                                        <p className={`fs-12 font-normal msGrayColor ${styles.primary}`}>Write a Product Review</p>
+                                        <p className={`fs-13 font-semibold ${styles.primary}`}>Write a Product Review</p>
                                         <MSButton
                                             text='Write Review'
-                                            color='msSecondaryBgColor'
-                                            className='h-7 px-2 fs-13 rounded-3xl'
+                                            color='bgRedMaroon'
+                                            className='h-7 px-4 fs-13 rounded-3xl mt-2'
                                         />
                                     </div>
                                 </div>
@@ -436,7 +429,7 @@ const ProductDetail = () => {
                             <RatingAndReview />
                             <RatingAndReview />
                             <RatingAndReview />
-                            <p className='font-medium fs-14 py-2 float-end msBlueColor cursor-pointer'>See more</p>
+                            <p className='font-medium fs-14 py-2 float-end textPurple cursor-pointer'>See more</p>
                         </div>
                     </div>
                     <div>
