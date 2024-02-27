@@ -1,5 +1,5 @@
 import React from "react";
-import PostEditCard from "../../../components/Pages/post-edit-card/page";
+import PostEditCard from "../../../components/Shared/post-edit-card/page";
 import { Metadata } from "next";
 import { genPageMetadata } from "@/app/seo";
 

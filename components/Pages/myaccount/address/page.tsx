@@ -9,7 +9,7 @@ import SubHeader from "../../../Shared/subheader/page";
 import { accountAddress } from "../../../../core/constant";
 import Box from '@mui/material/Box';
 import Textareas from "@/components/Shared/textarea/page";
-import OrderDetailsCard from "@/components/Pages/order-details-card/page";
+import OrderDetailsCard from "@/components/Shared/order-details-card/page";
 import { useIsMobile } from "../../../../core/constant";
 
 export default function Address() {

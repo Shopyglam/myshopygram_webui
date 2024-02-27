@@ -6,7 +6,7 @@ import Tab from "@mui/material/Tab";
 import SubHeader from "../../../Shared/subheader/page";
 import { manageOrders } from "../../../../core/constant";
 import { Badge, Button } from "@mui/material";
-import OrderCard from "@/components/Pages/seller-order-card/page";
+import OrderCard from "@/components/Shared/seller-order-card/page";
 
 export function ManageOrders() {
   const [value, setValue] = React.useState(0);

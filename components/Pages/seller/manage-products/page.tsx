@@ -4,10 +4,10 @@ import styles from './style.module.css'
 import { DynamicFabButton } from '../../../Shared/fabButton/page';
 import { manageProduct } from '../../../../core/constant';
 import {PlusIcon} from '../../../Shared/MUI-icons/page';
-import ManageProductCardWeb from '../../manageProductCardWeb/page';
+import ManageProductCardWeb from '../../../Shared/manageProductCardWeb/page';
 import { useIsMobile } from '../../../../core/constant';
 
-const ManageProductCard = dynamic(() => import("../../manageProductCard/page"), { ssr: false });
+const ManageProductCard = dynamic(() => import("../../../Shared/manageProductCard/page"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../Shared/tabs/page"), { ssr: false });
 const SubHeader = dynamic(() => import("../../../Shared/subheader/page"), { ssr: false });
 

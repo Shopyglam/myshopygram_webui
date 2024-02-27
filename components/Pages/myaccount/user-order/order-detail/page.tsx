@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import { Button, Card, CardContent } from '@mui/material';
 import style from './style.module.css'
-import { UserOrderCard } from '@/components/Pages/user-order-card/page';
+import { UserOrderCard } from '@/components/Shared/user-order-card/page';
 
 const OrderDetails = () => {
     const isMobile = useIsMobile();

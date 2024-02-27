@@ -1,6 +1,6 @@
 'use client'
 import SubHeader from "@/components/Shared/subheader/page";
-import { WishlistCard } from "@/components/Pages/wishlist-card/page";
+import { WishlistCard } from "@/components/Shared/wishlist-card/page";
 import styles from "../../../../app/myaccount/wishlist/style.module.css"
 import { wishlistPage } from '../../../../core/constant'
 
