@@ -51,6 +51,7 @@ export default function BottomBar(props: BottomBarData) {
   return (
     <div >
     <Box
+    className="bgBlack"
     sx={{
       flexGrow: 1,
       display: { xs: "block", sm: "block", md: "none", lg: "none" },
@@ -64,7 +65,7 @@ export default function BottomBar(props: BottomBarData) {
         alignItems: "center",
         borderTop:"1px solid lightgray"
       }}
-      className={props.footerMain}
+      className={`${props.footerMain} bgBlack`}
       value={value}
       onChange={handleChange}
     >
@@ -80,6 +81,7 @@ export default function BottomBar(props: BottomBarData) {
               }
               alt=""
               width="25px"
+              style={{  filter: 'invert(1)'}}
             />
           }
         />

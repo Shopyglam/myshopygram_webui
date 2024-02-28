@@ -37,7 +37,7 @@ export default function Header(props: HeaderProps) {
   }
 
   return (
-    <div className={`headerColor ${style.fixedHeader}`}>
+    <div className={`headerColor ${style.fixedHeader} bgBlack`}>
       <Box
         sx={{
           flexGrow: 1,

@@ -60,7 +60,7 @@ export default function OrderDetailsCard({
               </Typography>
               <IconButtons
                 iconLabel="Add New Address"
-                className={`${styles.add_address_button} msSecondaryBgColor msWhiteColor fs-16 mt-2`}
+                className={`${styles.add_address_button} bgPirple msWhiteColor fs-16 mt-2`}
                 iconName={<AddIcon style={{ fontSize: 20 }} />}
               />
             </CardContent>
@@ -110,8 +110,7 @@ export default function OrderDetailsCard({
           <div>
             <MSButton
               text="Proceed To Pay"
-              color="msSecondaryBgColor"
-              className={`${styles.centeredButton} mt-6`}
+              className={`${styles.centeredButton} mt-6 bgPirple`}
             />
           </div>
         </CardContent>

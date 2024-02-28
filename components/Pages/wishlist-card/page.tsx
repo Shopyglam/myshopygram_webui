@@ -26,7 +26,7 @@ const removeToWishlist = () => {
 };
 export const WishlistCard: React.FC<DynamicWishlistProps> = (
     {
-        wishlistImg = 'shopyglam',
+        wishlistImg = 'https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17017249985009_shopygram_image.webp',
         name = 'Wishlist',
         description = 'The Good Product',
         sellingPrice = '1000',

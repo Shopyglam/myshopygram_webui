@@ -194,10 +194,10 @@ export default function Filter(params: any) {
                       <div
                         className={`${styles.subEvents} cursor-pointer`}
                       ></div>
-                      <label> {option.value1}</label>
+                      <p> {option.value1}</p>
                       <Inputs text={option.value1} className="py-4" />
 
-                      <label> {option.value2}</label>
+                      <p> {option.value2}</p>
                       <Inputs text={option.value2} className="py-4" />
                     </div>
                   ))}
@@ -209,10 +209,10 @@ export default function Filter(params: any) {
                       <div
                         className={`${styles.subEvents} cursor-pointer`}
                       ></div>
-                      <label> {option.value1}</label>
+                      <p> {option.value1}</p>
                       <Inputs text={option.value1} className="py-4" />
 
-                      <label> {option.value2}</label>
+                      <p> {option.value2}</p>
                       <Inputs text={option.value2} className="py-4" />
                     </div>
                   ))}
@@ -223,12 +223,12 @@ export default function Filter(params: any) {
         <footer>
           <div className={`${styles.footer}`}>
             <MSButton
-              className={`${styles.footerButton} msgrayBgColor`}
+              className={`${styles.footerButton} bgLightGray iconColor`}
               onClick={() => console.log(" Clear All")}
               text="Clear All"
             />
             <MSButton
-              className={`${styles.footerButton} msSecondaryBgColor`}
+              className={`${styles.footerButton} bgPirple `}
               onClick={() => console.log(" Apply")}
               text="Apply"
             />

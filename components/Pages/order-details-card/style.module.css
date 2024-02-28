@@ -15,8 +15,9 @@
 
 /* In yourStyles.module.css */
 .centeredButton {
+  align-items: center;
+  justify-content: center;
   display: flex;
-  float: right;
   width: 257px;
   height: 38px;
   border-radius: 27.95px;

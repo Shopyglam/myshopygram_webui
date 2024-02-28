@@ -87,7 +87,7 @@ export default function BagCard({
                               <s>&#8377;{sellingPrice}</s>
                             </span>
                             &nbsp;&nbsp;&nbsp;
-                            <span className="text-[#FF0000]">
+                            <span className="textDarkRed">
                               &#8377;{discount}
                               <span>&#37; off</span>
                             </span>
@@ -114,7 +114,7 @@ export default function BagCard({
                             </span>
                           </span>
                         </p> */}
-                        <p className="my-2 fs-12">You save <span className="text-red-500"> {saveValue}</span> </p>
+                        <p className="my-2 fs-12">You save <span className="textDarkRed"> {saveValue}</span> </p>
                         <p className="my-2 fs-12"><span className="font-semibold">Sold by </span>: {soldName}</p>
                       </Grid>
                     </div>

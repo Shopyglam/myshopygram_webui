@@ -148,11 +148,20 @@
 .bgPirple{
   background-color:#7D2C42;
 }
+.textPirple{
+ color:#7D2C42;
+}
 .bgLightPirple{
   background-color:#F1DEE3;
 }
+.bgSoftPeach{
+  background-color:#F3E8E8;
+}
 .bgPinkishRed{
   background-color: var(--ms-pinkishRed);
+}
+.textDarkRed{
+ color:#B90000;
 }
 
 @media (max-width: 1200px) {

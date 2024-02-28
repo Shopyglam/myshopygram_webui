@@ -291,7 +291,7 @@ export default function PostDetailCard({
             </div>
             <MSButton
               text="Shop Now"
-              className="msSecondaryBgColor w-full rounded-full fs-20"
+              className="bgPirple w-full rounded-full fs-17"
             />
           </div>
         </div>
