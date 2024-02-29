@@ -17,7 +17,7 @@
 .hrLines::after {
   content: "";
   flex: 1 1;
-  border-bottom: 1px solid #d7d9d9;
+  border-bottom: 1px solid #FF3269;
   margin: auto;
 }
 
@@ -57,7 +57,7 @@
 .btn_wid {
   width: 100%;
   margin-top: 20px;
-  height: 43px;
+  /* height: 43px; */
   font-weight: bold;
 }
 

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import React, { useState, useEffect } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
@@ -10,7 +10,7 @@ import { Box, Button, DialogProps, Grid, IconButton } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { MSButton } from "../../../Shared/button/page";
 import dynamic from "next/dynamic";
-import styles from '../../../../app/style.module.css'
+import styles from "../../../../app/style.module.css";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { DynamicFabButton } from "../../../Shared/fabButton/page";
 import { ScrollDialogg } from "../../../Shared/group-dialog/page";
@@ -18,6 +18,8 @@ import { ResellerCard } from "../../../Shared/reseller-card/page";
 import Searchs from '../../search/page'
 import FilterPage from "@/app/seller/shop/filter/page";
 import CategoryList from "@/components/Shared/category/page";
+import CollectionList from "@/components/Shared/grid-collection/page";
+import { WishlistCard } from "../../../Shared/wishlist-card/page";
 
 const ManageProductCard = dynamic(
   () => import("../../../Shared/manageProductCard/page"),
@@ -27,50 +29,58 @@ const ManageProductCard = dynamic(
 const Shoppage: React.FC = () => {
   let datas = [
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "collection1",
       count: 1,
     },
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "collection2",
       count: 2,
     },
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "collection3",
       count: 3,
     },
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "Legging",
       count: 4,
     },
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "Maternity",
       count: 5,
     },
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "Sarees",
       count: 6,
     },
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "Winter Wear",
       count: 7,
     },
     {
-      sellerImageUrl:
+      sellerImageUrl: [
         "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+      ],
       sellerName: "Anarkali set",
       count: 8,
     },
@@ -175,6 +185,7 @@ const Shoppage: React.FC = () => {
       id: 12,
     },
   ];
+
   const [open, setOpen] = React.useState(false);
   const [scroll, setScroll] = React.useState<DialogProps["scroll"]>("paper");
 
@@ -191,12 +202,6 @@ const Shoppage: React.FC = () => {
     console.log("clicked");
   };
 
-  const postTypesList = ["Product", "Post"];
-  const [postType, setPostType] = useState("Product");
-
-  const handlePostTypeChange = (newValue: string) => {
-    setPostType(newValue);
-  };
   const [buttonType, setButtonType] = useState("Follow");
 
   const handleButtonTypeChange = () => {
@@ -240,198 +245,146 @@ const Shoppage: React.FC = () => {
 
   return (
     <>
-    <Grid container  spacing={2}>
-      <Grid item xs={9}>
-
-      <div className="bg-blue-100 rounded-md p-2">
-        <div className="m-2">
-          <Box sx={{ flexGrow: 1 }}>
-            <Grid container spacing={2}>
-              <Grid item xs={0.5}>
-                <IconButton
-                  className={style.backbutton}
-                  color="inherit"
-                  onClick={goBack}
-                >
-                  <ChevronLeftIcon />
-                </IconButton>
-              </Grid>
-              <Grid item xs={2}>
-                <Avatar className={style.avatar} src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/29_16959067555671_shopygram_image.jpeg">
-                  <CameraAltIcon />
-                </Avatar>
-              </Grid>
-
-              <Grid item xs={4.5} className="m-4">
-                <Grid>
-                  <strong className="m-auto">{"Muzammil Darbar"}</strong>
-                </Grid>
-                <Grid>
-                  <strong>@</strong>Khuzaima_Darbar
-                </Grid>
-              </Grid>
-              <Grid item xs={2} className="m-4">
-                <MSButton
-                  className={
-                    buttonType === "Follow" ? styles.active : styles.inactive
-                  }
-                  color="msSecondaryBgColor"
-                  text={buttonType}
-                  onClick={handleButtonTypeChange}
-                />
-              </Grid>
-            </Grid>
-          </Box>
-          <Grid container spacing={2}>
-            <Grid item xs={6}>
-            <span>
-            Fashionshop is a jeans manufacturer based in Mumbai allowing
-            distribution chennel in pan india
-          </span>
-            </Grid>
-            <Grid item xs={6}>
-            <div className={style.mediaq}>
-            <Grid container>
-              <Grid item xs={4} onClick={gotToProductList}>
-                {"105"} <br />
-                <strong>Products</strong>
-              </Grid>
-              <Grid item xs={4} onClick={gotToPostList}>
-                {"102"} <br />
-                <strong>Post</strong>
-              </Grid>
-              <Grid item xs={2} onClick={gotToFollowers}>
-                {"98"} <br />
-                <strong>Followers</strong>
-              </Grid>
-            </Grid>
-          </div>
-            </Grid>
-          </Grid>
-        
-
-      
-          <br />
-          <span>
-            Followed by: <strong>@Adidas</strong> and 4 more
-          </span>
-        </div>
-        <br />
-        <div>
-          <Stack direction="row" spacing={1}>
-            {/* <Button onClick={handleClickOpen('paper')}> */}
-            <Chip
-              label="+ New Group"
-              variant="outlined"
-              onDelete={handleDelete}
-            />
-            <ScrollDialogg buttonLabel="+ New Group" />
-            {/* </Button> */}
-          </Stack>
-        </div>
-        <br />
-      </div>
-      <div>
-        <CategoryList categorydata={datas} />
-      </div>
-      <div className=" rounded-md p-2 mt-2 m-1 bg-gray-200">
+      <div className="bgSoftPeach p-1 py-4 my-3 relative">
         <Grid container spacing={2}>
-          <Grid item xs={2}>
-            <span className="font-bold mt-4">My Product</span>
+          <Grid item xs={12} sm={6}>
+            <div>
+              <div className="inline-flex">
+                <Avatar
+                  className={style.avatar}
+                  src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/29_16959067555671_shopygram_image.jpeg"
+                ></Avatar>
+
+                <div className="mt-5">
+                  <h1 className="text-xl font-semibold">The Fancy Label</h1>
+                  <p className="text-sm text-gray-500">@Faisal Khan</p>
+                </div>
+              </div>
+
+              <p className="text-sm mx-4 my-6">
+                Fashionshop is a jeans manufacturer based in Mumbai allowing
+                distribution chennel in pan india
+              </p>
+
+              <p className="text-sm mx-4">
+                Followed by: <strong>@Adidas</strong> and{" "}
+                <strong>4 more</strong>
+              </p>
+            </div>
           </Grid>
-          <Grid item xs={8}>
+
+          <Grid item xs={12} sm={5}>
+            <div
+              className="mt-10"
+              style={{ alignItems: "center", textAlign: "center" }}
+            >
+              <Grid container className="text-center mb-5">
+                <Grid item xs={4} onClick={gotToProductList}>
+                <strong>105</strong><br />
+                 <p className="fs-14">Products</p> 
+                </Grid>
+                <Grid item xs={4} onClick={gotToPostList}>
+                   <strong>102</strong> <br />
+                  <p className="fs-14">Post</p>
+                </Grid>
+                <Grid item xs={4} onClick={gotToFollowers}>
+                   <strong>98</strong> <br />
+                  <p className="fs-14">Followers</p>
+                </Grid>
+              </Grid>
+              <MSButton
+                className={`${
+                  buttonType === "Follow" ? styles.active : styles.inactive
+                }
+                   rounded-full 
+                   ${style.FollowBtn}
+                   `}
+                color="msSecondaryBgColor"
+                text={buttonType}
+                onClick={handleButtonTypeChange}
+              />
+            </div>
+          </Grid>
+        </Grid>
+        <div
+          style={{
+            position: "absolute",
+            top: "20px",
+            right: "16px",
+            width: "29px",
+          }}
+        >
+          <img
+            src="https://cdn.myshopyglam.com/asset/0_17091023945095_shopygram_image.webp"
+            alt="share"
+          />
+        </div>
+      </div>
+
+      <div>
+        <CollectionList collectiondata={datas} />
+      </div>
+      <div className="px-3 py-4 my-4 bgSoftPeach">
+        <div className="flex items-center">
+          <div className="flex-shrink-0">
+            <p className="font-bold mt-2 fs-20">My Product</p>
+          </div>
+          <div className="flex-grow mx-3">
             <Searchs
               text="Search..."
-              size="small"
-              className="w-full rounded-full bg-white"
+              // size="xs"
+              className="rounded-full bg-white"
             />
-          </Grid>
-          <Grid item xs={2}>
-            <span
-              className="float-right font-bold text-blue-500 mt-2"
+          </div>
+          <div className="flex-shrink-0">
+            <p
+              className="float-right font-bold textPirple mt-2 cursor-pointer"
               onClick={productPage}
             >
               See all
-            </span>
-          </Grid>
-        </Grid>
+            </p>
+          </div>
+        </div>
       </div>
 
       <div className={style.cardContainer}>
-        <ResellerCard />
-        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        {/* <FloatingButton /> */}
+        <WishlistCard />
+        <WishlistCard />
+        <WishlistCard />
+        <WishlistCard />
       </div>
       <div>
-        <span className="font-bold">My Post</span>
+        <div className="px-3 py-4 my-4 bgSoftPeach">
+          <div className="flex items-center">
+            <div className="flex-shrink-0">
+              <p className="font-bold mt-2 fs-20">My Post</p>
+            </div>
+            <div className="flex-grow mx-3">
+              <Searchs
+                text="Search..."
+                // size="xs"
+                className="rounded-full bg-white"
+              />
+            </div>
+            <div className="flex-shrink-0">
+              <p
+                className="float-right font-bold textPirple mt-2 cursor-pointer"
+                onClick={productPage}
+              >
+                See all
+              </p>
+            </div>
+          </div>
+        </div>
         <div>
           <MasonryImageList imagesList={itemData} />
         </div>
       </div>
-
-      {/* <div className="w-full">
-        <Grid container spacing={1}>
-          {postTypesList.map((type) => (
-            <Grid item xs={6} key={type}>
-              <MSButton
-                className={postType === type ? styles.active : styles.inactive}
-                color="msSecondaryBgColor"
-                text={type}
-                onClick={() => handlePostTypeChange(type)}
-              />
-            </Grid>
-          ))}
-        </Grid>
-      </div> */}
       <br />
-
-      {/* {postType === "Product" && (
-        <div className={style.cardContainer}>
-          <ResellerCard />
-          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-          <ResellerCard isProductHandle="Add to my Shop" postButton="Post" />
-        </div>
-      )}
-      {postType === "Post" && (
-        <div className={style.cardContainer}>
-          <ResellerCard />
-          <ResellerCard
-            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
-            isProductHandle="Add to my Shop"
-            postButton="Post"
-          />
-          <ResellerCard
-            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
-            isProductHandle="Add to my Shop"
-            postButton="Post"
-          />
-          <ResellerCard
-            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
-            isProductHandle="Add to my Shop"
-            postButton="Post"
-          />
-          <ResellerCard
-            reSellerImg="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958194152133_shopygram_image.jpg"
-            isProductHandle="Add to my Shop"
-            postButton="Post"
-          />
-        </div>
-      )}
-      <FloatingButton /> */}
-      </Grid>
-      <Grid item xs={3}>
-        <FilterPage />
-      </Grid>
-
-
-    </Grid>
-      
     </>
   );
 };
 
 export default Shoppage;
+
+// export default Shoppage;

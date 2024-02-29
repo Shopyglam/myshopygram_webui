@@ -183,6 +183,7 @@ const MainPage: React.FC = () => {
       </Grid>
 
       <PostCard imagesList={data} />
+
     </main>
   );
 };

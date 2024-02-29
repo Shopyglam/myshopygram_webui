@@ -9,7 +9,7 @@ body {
 } */
 
 .filter_sidebar {
-    width: 250px;
+    /* width: 250px; */
     /* background-color: #f4f4f4; */
     border-right: 1px solid #ddd;
     height: 100vh;
@@ -100,7 +100,7 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 10px;
-    background-color: #f0f0f0; /* Set your desired background color */
+    /* background-color: #f0f0f0; Set your desired background color */
   }
   
   .footerButton {

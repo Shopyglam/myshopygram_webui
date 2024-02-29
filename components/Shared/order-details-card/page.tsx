@@ -1,9 +1,9 @@
 "use client";
 import { Card, CardContent, Grid, Typography } from "@mui/material";
 import React from "react";
-import { MSButton } from "../button/page";
+import { MSButton } from "../../Shared/button/page";
 import styles from "../order-details-card/style.module.css";
-import IconButtons from "../icon-button/page";
+import IconButtons from "../../Shared/icon-button/page";
 import AddIcon from "@mui/icons-material/Add";
 import PaymentCard from "../payment-card/page";
 import gpayIcon from "../../../public/icons/gpay 1.svg";
@@ -60,7 +60,7 @@ export default function OrderDetailsCard({
               </Typography>
               <IconButtons
                 iconLabel="Add New Address"
-                className={`${styles.add_address_button} msSecondaryBgColor msWhiteColor fs-16 mt-2`}
+                className={`${styles.add_address_button} bgPirple msWhiteColor fs-16 mt-2`}
                 iconName={<AddIcon style={{ fontSize: 20 }} />}
               />
             </CardContent>
@@ -110,8 +110,7 @@ export default function OrderDetailsCard({
           <div>
             <MSButton
               text="Proceed To Pay"
-              color="msSecondaryBgColor"
-              className={`${styles.centeredButton} mt-6`}
+              className={`${styles.centeredButton} bgPirple`}
             />
           </div>
         </CardContent>

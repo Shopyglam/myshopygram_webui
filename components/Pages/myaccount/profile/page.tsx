@@ -266,9 +266,8 @@ export default function UserProfile() {
           </FormControl>
           <MSButton
             // ${styles.subButton}
-            className={` w-full mt-5 rounded-full`}
+            className={` w-full mt-5 rounded-full bgPirple`}
             text="Save"
-            color="msSecondaryBgColor"
             // disabled={
             //   Object.values(formData).some((value) => value.trim() === "") ||
             //   !!Object.values(formErrors).find((error) => error)

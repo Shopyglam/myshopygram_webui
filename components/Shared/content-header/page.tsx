@@ -80,7 +80,7 @@ export default function ContentHeader(props: any) {
 
   return (
     <>
-      <div style={{ marginBottom: "80px" }}>
+      <div style={{ marginBottom: "120px" }}>
         <header
           className={`bg-black p-1 ${styles.feedHeader} fixed top-0 w-full z-50`}
         >

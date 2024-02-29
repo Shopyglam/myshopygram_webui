@@ -150,6 +150,13 @@
 .bgPurple{
   background-color:#7D2C42;
 }
+.textPurple{
+ color:#7D2C42;
+}
+
+.bgSoftPeach{
+  background-color:#F3E8E8;
+}
 
 .bgLightPurple{
   background-color:#F1DEE3;
@@ -161,6 +168,9 @@
 
 .bgPinkishRed{
   background-color: var(--ms-pinkishRed);
+}
+.textDarkRed{
+ color:#B90000;
 }
 
 .bgRedMaroon{
