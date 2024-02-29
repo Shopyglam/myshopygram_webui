@@ -18,6 +18,8 @@ interface Order {
   quantity: number;
   subtotal: string;
   status: string;
+  date: string;
+  brand: string;
 }
 
 const UserOrders = () => {
@@ -50,7 +52,9 @@ const UserOrders = () => {
       size: 32,
       quantity: 2,
       subtotal: '702',
-      status: 'Delivered'
+      status: 'Delivered',
+      date: '26/02/24',
+      brand: 'Krockers'
     },
     {
       id: 2,
@@ -61,7 +65,10 @@ const UserOrders = () => {
       size: 32,
       quantity: 3,
       subtotal: '802',
-      status: 'Returned'
+      status: 'Returned',
+      date: '26/02/24',
+      brand: 'Krockers'
+
     },
     {
       id: 3,
@@ -72,7 +79,9 @@ const UserOrders = () => {
       size: 32,
       quantity: 4,
       subtotal: '902',
-      status: 'Cancelled'
+      status: 'Cancelled',
+      date: '26/02/24',
+      brand: 'Krockers'
     },
     {
       id: 3,
@@ -83,7 +92,9 @@ const UserOrders = () => {
       size: 32,
       quantity: 4,
       subtotal: '902',
-      status: 'Cancelled'
+      status: 'Cancelled',
+      date: '26/02/24',
+      brand: 'Krockers'
     },
     {
       id: 3,
@@ -94,7 +105,9 @@ const UserOrders = () => {
       size: 32,
       quantity: 4,
       subtotal: '902',
-      status: 'Cancelled'
+      status: 'Cancelled',
+      date: '26/02/24',
+      brand: 'Krockers'
     },
   ];
 
@@ -149,54 +162,61 @@ const UserOrders = () => {
         <>
           <SubHeader title={accountOrder} />
           <div className="flex flex-col items-center my-8">
-            <div className="overflow-x-auto w-full">
+            <div className="overflow-x-auto w-full p-2">
               <Table>
-                <TableHead className='border msOrderHeaderBgColor'>
+                <TableHead className={`border-none bgBlushPink shadow-cyan-500/50 ${style.tableHeadShadow}`}>
                   <TableRow>
-                    <TableCell className={style.tableHeader}>Sr.No</TableCell>
-                    <TableCell className={style.tableHeader}>Order ID</TableCell>
-                    <TableCell className={style.tableHeader}>Product</TableCell>
-                    <TableCell className={style.tableHeader}>Price</TableCell>
-                    <TableCell className={style.tableHeader}>Size</TableCell>
-                    <TableCell className={style.tableHeader}>QTY</TableCell>
-                    <TableCell className={style.tableHeader}>Sub-Total</TableCell>
-                    <TableCell className={style.tableHeader}>Status</TableCell>
-                    <TableCell className={style.tableHeader}></TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple text-center fs-15`}>Data/Order ID</TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple fs-15`}>Product</TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple fs-15`}>Price</TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple fs-15`}>Size</TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple fs-15`}>QTY</TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple fs-15`}>Sub-Total</TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple fs-15`}>Status</TableCell>
+                    <TableCell className={`${style.tableHeader} textPurple fs-15`}></TableCell>
                   </TableRow>
                 </TableHead>
-                <TableBody className='border'>
+                <TableBody >
+                  <TableRow className='border-none'>
+                    <TableCell className='border-none'> </TableCell>
+                  </TableRow>
+                </TableBody>
+                <TableBody className={style.tableBody}>
                   {orders.map((order, index) => (
-                    <TableRow key={index} className={style.rowHeight} style={{padding:'20px 0px'}}>
-                      <TableCell className={`text-center ${style.tableHeader}`}>{index + 1}</TableCell>
-                      <TableCell className={style.tableHeader}>{order.orderId}</TableCell>
+                    <TableRow key={index} className={style.rowHeight}>
+                      <TableCell className={`text-center fs-13 ${style.tableHeader}`}>
+                        {order.date} <br /> order #{order.orderId}
+                      </TableCell>
                       <TableCell style={{ width: '25%' }} className={style.tableHeader}>
-                        <div className={`${style.orderData}`}>
-                          <span  style={{ width: '25%' }}>
+                        <div className={`${style.orderData} grid-cols-2`}>
                           <img
                             alt="Product"
                             className={style.orderImgAlign}
                             src={order.productImg}
                           />
-                          </span>
-                          <span  style={{ width: '75%' }}>{order.product}</span>
+                          <div>
+                            <p className='fs-13 font-semibold'>{order.brand}</p>
+                            <p className='fs-13 mediumGray'>{order.product}</p>
+                          </div>
                         </div>
                       </TableCell>
-                      <TableCell className={style.tableHeader}>&#8377; {order.price}</TableCell>
-                      <TableCell className={style.tableHeader}>{order.size}</TableCell>
-                      <TableCell className={style.tableHeader}>{order.quantity}</TableCell>
-                      <TableCell className={style.tableHeader}>&#8377; {order.subtotal}</TableCell>
-                      <TableCell className={style.tableHeader}>
+                      <TableCell className={`${style.tableHeader} fs-13`}>&#8377; {order.price}</TableCell>
+                      <TableCell className={`${style.tableHeader} fs-13`}>{order.size}</TableCell>
+                      <TableCell className={`${style.tableHeader} fs-13`}>{order.quantity}</TableCell>
+                      <TableCell className={`${style.tableHeader} fs-13`}>&#8377; {order.subtotal}</TableCell>
+                      <TableCell className={`${style.tableHeader} fs-13`}>
                         <Badge style={{ color: getStatusColor(order.status) }}>{order.status}</Badge>
                       </TableCell>
-                      <TableCell className={style.tableHeader}>
-                        <MSButton
-                          text="View Details"
-                          onClick={() => goToProductDetail(order.orderId)}
-                          color='msSecondaryBgColor'
-                        />
+                      <TableCell className={`${style.tableHeader}`}>
+                        <p
+                          className='fs-13 cursor-pointer hover:text-blue-500'
+                          onClick={() => goToProductDetail(order.orderId)}>
+                          View Details
+                        </p>
                       </TableCell>
                     </TableRow>
                   ))}
+
                 </TableBody>
               </Table>
             </div>

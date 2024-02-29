@@ -133,7 +133,7 @@ export const tradeImg = [
 
 export const recentPosts = [
     {
-        img: "https://cdn.myshopygram.com/products/5_16983282205556_shopygram_image.webp",
+        img: "https://cdn.myshopyglam.com/products/5_16983282205556_shopygram_image.webp",
         id: 1,
     },
     {

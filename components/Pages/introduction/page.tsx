@@ -145,10 +145,10 @@ function ResponsiveAppBar() {
                         </div>
                     </div>
                     <div>
-                        <img src="https://cdn.myshopygram.com/asset/0_17089325053588_shopygram_image.webp" alt="shopyglam" />
+                        <img src="https://cdn.myshopyglam.com/asset/0_17089325053588_shopygram_image.webp" alt="shopyglam" />
                     </div>
                     <div className={styles.imgAlign}>
-                        <img src="https://cdn.myshopygram.com/asset/0_17089394473040_shopygram_image.webp" />
+                        <img src="https://cdn.myshopyglam.com/asset/0_17089394473040_shopygram_image.webp" />
                     </div>
                 </div>
             </div>
