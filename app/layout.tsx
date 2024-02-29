@@ -115,7 +115,7 @@ export default function RootLayout({
       <body style={{ fontFamily: FONT_FAMILY, color: FONT_COLOR }}>
         <ThemeProvider theme={theme}>
           <div className="header">
-            <ContentHeader headerData={headerData} />
+            <ContentHeader headerData={headerData}/>
           </div>
           <div style={{marginBottom:'50px'}}>
           <Header headerData={headerData} logo={ShopygramLogo.src} />

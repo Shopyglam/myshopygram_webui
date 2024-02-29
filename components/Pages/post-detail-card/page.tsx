@@ -136,7 +136,7 @@ export default function PostDetailCard({
               className="px-4"
             >
               {/* Card with header */}
-              <Card className={`mb-4 pl-3 ${styles.header} relative bgLightPirple`}>
+              <Card className={`mb-4 pl-3 ${styles.header} relative bgSoftPeach`}>
                 <IconButton edge="start" color="inherit">
                   <ChevronLeftIcon className="text-3xl" />
                 </IconButton>
@@ -217,9 +217,9 @@ export default function PostDetailCard({
             <div className=" absolute right-2">
               <MSButton
                 size="small"
-                color="msSecondaryBgColor"
+                // color="msSecondaryBgColor"
                 text="Following"
-                className="rounded-2xl px-3.5 h-7 fs-10 "
+                className="rounded-2xl px-3.5 h-7 fs-10 bgPirple"
               />
               <IconButton aria-label="settings" className="h-7">
                 <BottomDrawer

@@ -3,7 +3,7 @@
 }
 
 .msCardGrayColor {
-  border-radius: 19px;
+  border-radius: 12px;
   background-color: #ebebeb;
 }
 .msPaymentCardGrayColor {
@@ -17,11 +17,13 @@
 .centeredButton {
   align-items: center;
   justify-content: center;
+  text-align: center;
   display: flex;
-  width: 257px;
-  height: 38px;
+  width: 60%;
+  /* height: 38px; */
   border-radius: 27.95px;
-  margin-bottom: 25px;
+  /* margin-bottom: 25px; */
+  margin: 20px auto;
 }
 .imageStyle {
   width: 15px !important;

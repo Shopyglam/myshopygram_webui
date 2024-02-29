@@ -1,14 +1,14 @@
-'use client'
+"use client";
 import React from "react";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
-import styles from './style.module.css'
+import styles from "./style.module.css";
 import trashIcons from "../../../public/icons/trash-2.png";
 import wishlisticon from "../../../public/icons/Whislist_1.png";
 import locationicon from "../../../public/icons/Address vector.png";
 import OrderDetailsCard from "../order-details-card/page";
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useRouter } from "next/navigation";
 
 interface DynamicUserOrderProps {
@@ -56,8 +56,8 @@ export default function BagCard({
     <>
       {/* <Grid className="inline-flex w-full mt-4"  > */}
       <div className={`${styles.container}`}>
-        <div  className={`${styles.item1}`}>
-          <Card className={`fs-14 msCardBgColor ${styles.CardBorder}`} >
+        <div className={`${styles.item1}`}>
+          <Card className={`fs-14 msCardBgColor ${styles.CardBorder}`}>
             <div className="p-3" onClick={onCardClick}>
               <Box sx={{ flexGrow: 1 }}>
                 <Grid container spacing={2}>
@@ -73,14 +73,21 @@ export default function BagCard({
                       <Grid item xs>
                         <p className="my-2 cursor-pointer">
                           <span className="float-right">
-                            <img src={deleteIcon} alt="delete" width='25px' height='25px'/>
+                            <img
+                              src={deleteIcon}
+                              alt="delete"
+                              width="25px"
+                              height="25px"
+                            />
                           </span>
                         </p>
                         {/* <p className="my-1 font-bold">{brandName}</p> */}
                         <p className="my-2">
                           <span className="text-xs">
                             <span>
-                              <span className="fs-18 font-medium">&#8377;{MRP}</span>
+                              <span className="fs-18 font-medium">
+                                &#8377;{MRP}
+                              </span>
                             </span>
                             &nbsp;&nbsp;&nbsp;
                             <span>
@@ -95,8 +102,16 @@ export default function BagCard({
                         </p>
                         <p className="my-2 font-medium">{description}</p>
                         <p className="my-2">
-                          <span className={`${styles.SizeBorder} cursor-pointer`}  >Size {size} <KeyboardArrowDownIcon/> </span>
-                          <span className={`${styles.SizeBorder} ml-2 cursor-pointer`}  >Qty {quantity} <KeyboardArrowDownIcon/></span>
+                          <span
+                            className={`${styles.SizeBorder} cursor-pointer`}
+                          >
+                            Size {size} <KeyboardArrowDownIcon />{" "}
+                          </span>
+                          <span
+                            className={`${styles.SizeBorder} ml-2 cursor-pointer`}
+                          >
+                            Qty {quantity} <KeyboardArrowDownIcon />
+                          </span>
                         </p>
                         {/* <p className="my-1">
                           <span className="text-xs">
@@ -114,8 +129,14 @@ export default function BagCard({
                             </span>
                           </span>
                         </p> */}
-                        <p className="my-2 fs-12">You save <span className="textDarkRed"> {saveValue}</span> </p>
-                        <p className="my-2 fs-12"><span className="font-semibold">Sold by </span>: {soldName}</p>
+                        <p className="my-2 fs-12">
+                          You save{" "}
+                          <span className="textDarkRed"> {saveValue}</span>{" "}
+                        </p>
+                        <p className="my-2 fs-12">
+                          <span className="font-semibold">Sold by </span>:{" "}
+                          {soldName}
+                        </p>
                       </Grid>
                     </div>
                   </Grid>
@@ -124,12 +145,21 @@ export default function BagCard({
             </div>
             <div className={`${styles.subEvents} cursor-pointer`}>
               <Box sx={{ flexGrow: 1 }}>
-                <Grid container  className="m-auto">
-                  <Grid item xs={7.5} className="p-0 border-r-2 border-gray-400">
+                <Grid container className="m-auto">
+                  <Grid
+                    item
+                    xs={7.5}
+                    className="p-0 border-r-2 border-gray-400"
+                  >
                     {/* <p className="cursor-pointer">
                   Estimated Delivery by : {deliveryDate}
                 </p> */}
-                    <div className={styles.card_footer} onClick={()=>{ router.push('myaccount/address/list') }}>
+                    <div
+                      className={styles.card_footer}
+                      onClick={() => {
+                        router.push("myaccount/address/list");
+                      }}
+                    >
                       <img
                         src={locationIcon}
                         alt=""
@@ -160,10 +190,10 @@ export default function BagCard({
             </div>
           </Card>
         </div>
-        <div className={`${styles.item2}`} >
+        <div className={`${styles.item2}`}>
           <OrderDetailsCard />
         </div>
-        </div>
+      </div>
       {/* </Grid> */}
     </>
   );

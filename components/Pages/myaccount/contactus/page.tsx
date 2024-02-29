@@ -138,7 +138,7 @@ const Contactus = () => {
           <br /><br />
           <Textareas label='Message' className={`${styles.input} ${styles.inputField}`} rows={5}/>
           <br /><br />
-          <MSButton  type="submit"  className={`${styles.subButton} msSecondaryBgColor`} text="Submit"/>
+          <MSButton  type="submit"  className={`${styles.subButton} bgPirple`} text="Submit"/>
           {/* <Button
             variant="contained"
             type="submit"
@@ -212,7 +212,7 @@ const Contactus = () => {
           <Button
             variant="contained"
             type="submit"
-            className={`${styles.subButton} darkBgColor`}
+            className={`${styles.subButton} bgPirple`}
             // endIcon={<SendIcon />}
           >
             Submit

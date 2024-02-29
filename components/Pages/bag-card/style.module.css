@@ -1,6 +1,7 @@
 .orderImage {
   border-radius: 10px;
   max-height: 100%;
+  height: 200px;
   width: 100%;
   object-fit: cover;
   aspect-ratio: 1/1.5;
@@ -35,7 +36,8 @@
   padding: 4px;
 }
 .CardBorder{
-  border-radius: 19px;
+  box-shadow: 0px 4px 15px 0px #00000040;
+  border-radius: 12px;
     padding: 4px;
   }
 
@@ -47,15 +49,16 @@
 }
 
 .item1 {
-    width: 60%; /* Initially set each item to take up 50% of the container width */
+    width: 59%; /* Initially set each item to take up 50% of the container width */
     box-sizing: border-box;
     padding: 10px;
     /* Add any other styling you want for the items */
 }
 .item2 {
-  width: 40%; /* Initially set each item to take up 50% of the container width */
+  width: 39%; /* Initially set each item to take up 50% of the container width */
   box-sizing: border-box;
   padding: 10px;
+  margin-left: 10px;
   /* Add any other styling you want for the items */
 }
 

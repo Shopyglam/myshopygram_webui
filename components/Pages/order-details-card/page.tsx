@@ -110,7 +110,7 @@ export default function OrderDetailsCard({
           <div>
             <MSButton
               text="Proceed To Pay"
-              className={`${styles.centeredButton} mt-6 bgPirple`}
+              className={`${styles.centeredButton} bgPirple`}
             />
           </div>
         </CardContent>
