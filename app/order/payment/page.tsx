@@ -1,9 +1,9 @@
 import React from "react";
 import SubHeader from "../../../components/Shared/subheader/page";
-import PaymentCard from "../../../components/Pages/payment-card/page";
+import PaymentCard from "../../../components/Shared/payment-card/page";
 import { Grid } from "@mui/material";
-import { AddressListCard } from "../../../components/Pages/address-list-card/page";
-import OrderDetailsCard from "../../../components/Pages/order-details-card/page";
+import { AddressListCard } from "../../../components/Shared/address-list-card/page";
+import OrderDetailsCard from "../../../components/Shared/order-details-card/page";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
 import gpayIcon from "../../../public/icons/gpay 1.svg"

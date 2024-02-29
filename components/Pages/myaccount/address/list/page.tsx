@@ -5,7 +5,7 @@ import { accountAddressList, useIsMobile } from "../../../../../core/constant";
 import { USER_ADDRESS_ADD } from "@/core/routes";
 import { Card } from '@mui/material';
 import { DynamicFabButton } from '@/components/Shared/fabButton/page';
-import { AddressListCard } from '@/components/Pages/address-list-card/page';
+import { AddressListCard } from '@/components/Shared/address-list-card/page';
 
 export default function AddressList() {
     const router = useRouter();

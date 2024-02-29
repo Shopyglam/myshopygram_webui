@@ -5,6 +5,8 @@ import Grid from '@mui/material/Grid';
 import ThumbUpOutlinedIcon from '@mui/icons-material/ThumbUpOutlined';
 import ThumbDownOffAltOutlinedIcon from '@mui/icons-material/ThumbDownOffAltOutlined';
 import Rating from '@mui/material/Rating';
+import rightMark from '../../../public/icons/rightMark.png'
+import verifySign from '../../../public/icons/verifySign.svg'
 interface DynamicProps {
     starRating?: number;
     userName?: string;
@@ -27,19 +29,25 @@ export const RatingAndReview: React.FC<DynamicProps> = (
 
     return (
         <>
-            <div className='mb-6'>
+            <div className='mb-6 py-4'>
                 <Box sx={{ flexGrow: 1 }}>
                     <Grid container spacing={2}>
                         <Grid item xs={2.5}>
-                            <p className='fs-14 font-medium'>{userName}</p>
-                            <p className='fs-12'>{'Verified Buyers'}</p>
+                            <p className='fs-13 font-medium'>{userName}</p>
+                            <div className='flex'>
+                                <img src={verifySign.src}
+                                    alt="right" className={`${styles.verifySign}`}
+                                />
+                                &nbsp;
+                                <p className='fs-11 mediumGray'>{'Verified Buyers'}</p>
+                            </div>
                         </Grid>
                         <Grid item xs={8}>
-                            <strong className='fs-12'>{comment}</strong>
-                            <img src={reviewImg} alt="" className={styles.reviewImgAlign}/>
+                            <strong className='fs-13'>{comment}</strong>
+                            <img src={reviewImg} alt="" className={styles.reviewImgAlign} />
                         </Grid>
                         <Grid item xs={1.5} >
-                            <p className='fs-12 font-bold float-end'>{commentData}</p>
+                            <p className='fs-13 font-bold float-end'>{commentData}</p>
                             <Box
                                 sx={{ '& > legend': { mt: 2 }, }}
                                 className='float-end'
@@ -49,7 +57,7 @@ export const RatingAndReview: React.FC<DynamicProps> = (
                                     value={starRating}
                                     readOnly
                                     size="small"
-                                    sx={{ color: '#385f69' }}
+                                    sx={{ color: '#7D2C42' }}
                                 />
                             </Box>
                             <div className='float-end'>

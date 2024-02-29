@@ -11,24 +11,13 @@
     height: 32px;
     width: 106px;
  }
- .imgAlign{
-   max-width: 92%;
- }
- .introHead{
-   width: 45%;
+
+ .imgAlign {
+    max-width: 92%;
  }
 
- .storyAlign {
-    display: flex;
-    justify-content: space-evenly ;
-    padding: 0px 40px 0px 40px;
- }
-
- .storyImg {
-    border-radius: 50%;
-    height: 100%;
-    width: 100%;
-    border: 1px solid rgb(229, 228, 228);
+ .introHead {
+    width: 45%;
  }
 
  .scrollitem {
@@ -36,14 +25,14 @@
  }
 
  @media only screen and (max-width: 889px) {
-   .imgAlign {
-     display: none;
-   }
+    .imgAlign {
+       display: none;
+    }
  }
 
  .newstyle {
-   width: 85px !important;
-   height: 85px !important;
-   border-radius: 35%;
-   overflow: hidden;
+    width: 85px !important;
+    height: 85px !important;
+    border-radius: 35%;
+    overflow: hidden;
  }

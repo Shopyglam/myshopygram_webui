@@ -1,6 +1,6 @@
 "use client";
 import { MSButton } from "@/components/Shared/button/page";
-import PostCard from "@/components/Pages/post-cards/page";
+import PostCard from "@/components/Shared/post-cards/page";
 import Grid from "@mui/material/Grid";
 import React, { useState } from "react";
 import styles from "./style.module.css";

@@ -9,8 +9,8 @@ import { useRouter } from "next/navigation";
 import nitification2 from "../../../public/icons/shape (3).svg";
 import Shape from "../../../public/icons/shape (1).svg";
 import Adrress from "../../../public/icons/Address vector.png";
-import Searchs from "../search/page";
-import Menu from "@/components/Pages/menu";
+import Searchs from "../../Pages/search/page";
+import Menu from "@/components/Shared/menu";
 import { useIsMobile } from "@/core/constant";
 
 interface HeaderProps {

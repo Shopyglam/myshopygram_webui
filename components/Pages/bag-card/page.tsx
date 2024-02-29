@@ -7,7 +7,7 @@ import styles from "./style.module.css";
 import trashIcons from "../../../public/icons/trash-2.png";
 import wishlisticon from "../../../public/icons/Whislist_1.png";
 import locationicon from "../../../public/icons/Address vector.png";
-import OrderDetailsCard from "../order-details-card/page";
+import OrderDetailsCard from "../../Shared/order-details-card/page";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useRouter } from "next/navigation";
 

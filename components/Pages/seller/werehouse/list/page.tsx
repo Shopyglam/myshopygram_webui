@@ -1,5 +1,5 @@
 'use client'
-import { AddressListCard } from "@/components/Pages/address-list-card/page";
+import { AddressListCard } from "@/components/Shared/address-list-card/page";
 import SubHeader from "@/components/Shared/subheader/page";
 import { DynamicFabButton } from "@/components/Shared/fabButton/page";
 import Router from "next/router";

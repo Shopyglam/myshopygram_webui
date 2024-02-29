@@ -9,7 +9,7 @@ import SubHeader from "../../../Shared/subheader/page";
 import { accountAddress } from "../../../../core/constant";
 import Box from '@mui/material/Box';
 import Textareas from "@/components/Shared/textarea/page";
-import OrderDetailsCard from "@/components/Pages/order-details-card/page";
+import OrderDetailsCard from "@/components/Shared/order-details-card/page";
 import { useIsMobile } from "../../../../core/constant";
 
 export default function Address() {
@@ -202,23 +202,24 @@ export default function Address() {
 
                 <p className="m-4 msGrayColor">
                   Save Address As
+
                 </p>
                 <div className="flex justify-around">
                   <MSButton
                     size="medium"
-                    className={`h-9 rounded-full msBgLightGrayColor msBlackColor`}
+                    className={`textPurple bgBlushPink h-8 shadow-none`}
                     text="Home"
                     onClick={() => toggleOtherAddress(false)}
                   />
                   <MSButton
                     size="large"
-                    className={`h-9 rounded-full msBgLightGrayColor msBlackColor`}
+                    className={`textPurple bgBlushPink h-8 shadow-none`}
                     text="Work"
                     onClick={() => toggleOtherAddress(false)}
                   />
                   <MSButton
                     size="large"
-                    className={`h-9 rounded-full msBgLightGrayColor msBlackColor`}
+                    className={`textPurple bgBlushPink h-8 shadow-none`}
                     text="Others"
                     onClick={() => toggleOtherAddress(true)}
                   />
@@ -227,7 +228,7 @@ export default function Address() {
               <MSButton
                 className={`mt-7 rounded-3xl mb-4 w-full`}
                 text="Save"
-                color="msSecondaryBgColor"
+                color="bgRedMaroon"
                 type="submit"
               />
             </form>
@@ -369,35 +370,36 @@ export default function Address() {
                       ) : (
                         ""
                       )}
-
-                      <p className="m-4 msGrayColor">
-                        Save Address As
-                      </p>
-                      <div className="flex justify-between px-4">
-                        <MSButton
-                          size="large"
-                          className={`${styles.homeButton} msBgLightGrayColor msBlackColor`}
-                          text="Home"
-                          onClick={() => toggleOtherAddress(false)}
-                        />
-                        <MSButton
-                          size="large"
-                          className={`${styles.workButton} msBgLightGrayColor msBlackColor`}
-                          text="Work"
-                          onClick={() => toggleOtherAddress(false)}
-                        />
-                        <MSButton
-                          size="large"
-                          className={`${styles.otherButton} msBgLightGrayColor msBlackColor`}
-                          text="Others"
-                          onClick={() => toggleOtherAddress(true)}
-                        />
+                      <div className="mt-4">
+                        <p className="m-4  msGrayColor mediumGray">
+                          Save Address As
+                        </p>
+                        <div className="flex justify-between px-4">
+                          <MSButton
+                            size="large"
+                            className={`${styles.homeButton} textPurple bgBlushPink h-8 shadow-none`}
+                            text="Home"
+                            onClick={() => toggleOtherAddress(false)}
+                          />
+                          <MSButton
+                            size="large"
+                            className={`${styles.workButton} textPurple bgBlushPink h-8 shadow-none`}
+                            text="Work"
+                            onClick={() => toggleOtherAddress(false)}
+                          />
+                          <MSButton
+                            size="large"
+                            className={`${styles.otherButton} textPurple bgBlushPink h-8 shadow-none`}
+                            text="Others"
+                            onClick={() => toggleOtherAddress(true)}
+                          />
+                        </div>
                       </div>
                     </FormControl>
                     <MSButton
-                      className={`${styles.submitButton} mt-7 rounded-3xl mb-4`}
+                      className={`${styles.submitButton} mt-7 rounded-3xl mb-4 h-8`}
                       text="Save"
-                      color="msSecondaryBgColor"
+                      color="bgRedMaroon"
                       //   disabled={
                       //     Object.values(formData).some((value) => value.trim() === "") ||
                       //     !!Object.values(formErrors).find((error) => error)
