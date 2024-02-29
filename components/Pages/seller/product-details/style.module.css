@@ -41,11 +41,12 @@
     cursor: pointer;
     display: flex;
     overflow-x: auto;
-    overflow-y: hidden; 
+    overflow-y: hidden;
     white-space: nowrap;
 }
+
 .colorsData::-webkit-scrollbar {
-    display: none; 
+    display: none;
 }
 
 .productSubImg {
@@ -57,6 +58,7 @@
     align-items: center;
     justify-content: center;
     justify-content: flex-start;
+    height: 109px;
 }
 
 .reviewScore {
@@ -87,21 +89,46 @@
     flex-grow: 1;
 }
 
-  .container {
+.container {
     text-align: center;
     font-size: 30px;
-  }
-  
-  .header {
+}
+
+.header {
     display: flex;
     align-items: center;
     min-height: 50px;
-    background-color: #EBEBEB;
-  }
-  
-  .mobileHeader {
+}
+
+.mobileHeader {
     display: flex;
     align-items: center;
-    justify-content: space-between; 
+    justify-content: space-between;
     min-height: 50px;
-  }
+}
+
+.qtyLeftRadius {
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.qtyRightRadius {
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.wishlistAlign {
+    width: 10%;
+}
+
+.addToCartAlign {
+    width: 45%;
+}
+
+.buyNowAlign {
+    width: 45%;
+}
+
+.wishList {
+    width: 18px;
+}

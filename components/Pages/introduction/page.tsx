@@ -20,7 +20,6 @@ import {
 import appleLogo from '../../../public/icons/apple_360.png';
 import googlePlay from '../../../public/icons/googal_play_360.png';
 import { MSButton } from '@/components/Shared/button/page';
-import { Avatar } from '@mui/material';
 
 const pages = ['Discover', 'Shop', 'About Us', 'Contact Us'];
 
@@ -119,7 +118,7 @@ function ResponsiveAppBar() {
                         <Box>
                             <MSButton
                                 text="Log in"
-                                color='bgPinkishRed'
+                                color='bgRedMaroon'
                                 className='fs-15 ml-12 mr-4'
                             />
                         </Box>
@@ -158,7 +157,7 @@ function ResponsiveAppBar() {
                 <div className="flex flex-wrap justify-between items-center -mx-4">
                     <div className="flex flex-wrap w-full lg:w-3/5">
                         {learnMoreImg.map((img) => (
-                            <div className="px-3 w-1/2 md:w-1/4">
+                            <div className="p-3 w-1/2 md:w-1/4">
                                 <img
                                     alt="Fashion 1"
                                     className="rounded-2xl"
@@ -178,7 +177,7 @@ function ResponsiveAppBar() {
                             <p className="fs-13 font-semibold"> {learnMore} </p>
                             <MSButton
                                 text="Learn More"
-                                color='bgPinkishRed'
+                                color='bgRedMaroon'
                                 className='h-9 w-32 mt-4 fs-13'
                             />
                         </div>
@@ -186,16 +185,21 @@ function ResponsiveAppBar() {
                 </div>
             </div>
             <hr className='mt-8 msLightGrayColor' />
-            <div className={`${styles.storyAlign} my-32`}>
+            <div className="my-32 flex flex-wrap justify-center gap-4 p-4 bg-white">
                 {storyData.map((data, index) => (
-                    <div className={styles.scrollitem} key={index}>
-                        <div
-                            className={styles.newstyle}
-                        >
-                             <Avatar alt="Shopyglam" src={data.sellerImageUrl} className={styles.storyImg} />
-                            {/* <img src={data.sellerImageUrl} alt="image" className={styles.storyImg} /> */}
-                        </div>
-                        <p className='fs-13 font-bold mt-4 text-center'>{data.sellerName}</p>
+                    <div className="flex flex-col items-center">
+                        <img
+                            alt="Winter Wear"
+                            className="h-24 w-24 rounded-full"
+                            height="100"
+                            src={data.sellerImageUrl}
+                            style={{
+                                aspectRatio: "100/100",
+                                objectFit: "cover",
+                            }}
+                            width="100"
+                        />
+                        <span className="mt-2 text-sm font-semibold">{data.sellerName}</span>
                     </div>
                 ))}
             </div>
@@ -205,7 +209,7 @@ function ResponsiveAppBar() {
                         <p className="fs-26 font-semibold "> {tradeInfo}</p>
                         <MSButton
                             text="See the Trends"
-                            color='bgPinkishRed'
+                            color='bgRedMaroon'
                             className='fs-13 h-9'
                         />
                     </div>

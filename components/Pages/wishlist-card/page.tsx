@@ -3,9 +3,10 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import { Box, CardActionArea, Grid } from "@mui/material";
-import DeleteIcon from '@mui/icons-material/Delete';
 import style from './style.module.css'
 import { MSButton } from "../../Shared/button/page";
+import  deleteIcon  from "../../../public/icons/deleteIcon.svg";
+import  wishlistIcon  from "../../../public/icons/wishlistWhite.svg";
 interface DynamicWishlistProps {
     wishlistImg?: string;
     name?: string
@@ -49,20 +50,20 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
                     />
                     <CardContent className="text-xs p-2 leading-snug">
                     <span className="text-xs">
-                                <span className="fs-18 font-medium">
+                                <span className="fs-20 font-medium">
                                     &#8377;{sellingPrice}
                                 </span>
                                   &nbsp;&nbsp;
-                            <span>
+                            <span className="fs-13">
                                 <s>&#8377;{pricingMRP}</s>
                             </span>
                             &nbsp;&nbsp;
-                            <span className="text-[#FF0000]">
+                            <span className="textDarkRed fs-13">
                                 &#8377;{finalDiscount}<span>&#37; {discountStatus}</span>
                             </span>
                         </span>
                         {/* <strong>{name}</strong> */}
-                        <p className="fs-13">
+                        <p className="fs-13 font-medium">
                             {description}
                         </p>
                     </CardContent>
@@ -70,21 +71,22 @@ export const WishlistCard: React.FC<DynamicWishlistProps> = (
                 <div className="pt-0 m-1 flex">
                     {/* <Box sx={{ flexGrow: 1 }}> */}
                         {/* <Grid container > */}
-                            <div className="rounded border border-gray-300 h-8 text-center mr-3">
+                            <div className="rounded border flex justify-center border-gray-500 h-8 w-9 text-center mr-3">
                                 <button
-                                    className="mt-0.5"
                                     onClick={removeToWishlist}
                                 >
-                                    {<DeleteIcon  className={style.iconLayout}/>}
+                                    <img src={deleteIcon.src} alt="delete" className={`${style.iconLayout} h-4`}/>
                                 </button>
                             </div>
                             {/* <Grid item xs={9.7} className="ml-1 pl-2"> */}
+                                
                                 <MSButton
                                     onClick={moveToBag}
                                     size="medium"
-                                    className="w-full min-w-max p-2 h-8 rounded-3xl"
-                                    color="msSecondaryBgColor"
+                                    className="w-full min-w-max p-2 h-8 font-semibold fs-16"
+                                    color="bgRedMaroon"
                                     text={buttonName}
+                                    startIcon={<img src={wishlistIcon.src} alt=""/>}
                                 />
                             {/* </Grid> */}
                         {/* </Grid> */}

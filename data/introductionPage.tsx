@@ -81,19 +81,11 @@ export const storyData = [
         sellerName: "Women’s Fashion",
     },
     {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895544988_shopygram_image.webp",
-        sellerName: "Beauty & makeup",
-    },
-    {
         sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/32_16959040217739_shopygram_image.jpg",
         sellerName: "Beauty & makeup",
     },
     {
         sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16977812635262_shopygram_image.webp",
-        sellerName: "Beauty & makeup",
-    },
-    {
-        sellerImageUrl: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895544988_shopygram_image.webp",
         sellerName: "Beauty & makeup",
     },
     {
