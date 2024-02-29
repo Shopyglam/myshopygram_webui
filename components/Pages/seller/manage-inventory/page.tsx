@@ -4,7 +4,7 @@ import { DynamicFabButton } from '../../../Shared/fabButton/page';
 import { manageInventory } from '../../../../core/constant';
 import {PlusIcon} from '../../../Shared/MUI-icons/page';
 
-const ManageProductCard = dynamic(() => import("../../manageProductCard/page"), { ssr: false });
+const ManageProductCard = dynamic(() => import("../../../Shared/manageProductCard/page"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../Shared/tabs/page"), { ssr: false });
 const SubHeader = dynamic(() => import("../../../Shared/subheader/page"), { ssr: false });
 

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import style from './style.module.css'
-import MasonryImageList from "../../post-cards/page";
+import MasonryImageList from "../../../Shared/post-cards/page";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import { Box, Button, DialogProps, Grid, IconButton } from "@mui/material";
@@ -15,12 +15,12 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { DynamicFabButton } from "../../../Shared/fabButton/page";
 import { ScrollDialogg } from "../../../Shared/group-dialog/page";
 import { ResellerCard } from "../../../Shared/reseller-card/page";
-import Searchs from '../../../Shared/search/page'
+import Searchs from '../../search/page'
 import FilterPage from "@/app/seller/shop/filter/page";
 import CategoryList from "@/components/Shared/category/page";
 
 const ManageProductCard = dynamic(
-  () => import("../../manageProductCard/page"),
+  () => import("../../../Shared/manageProductCard/page"),
   { ssr: false }
 );
 

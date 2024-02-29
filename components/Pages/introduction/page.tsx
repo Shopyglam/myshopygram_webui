@@ -10,7 +10,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
-import Searchs from '../../Shared/search/page';
+import Searchs from '../search/page';
 import shopyglamLogo from '../../../public/icons/shopyglamLogo.svg';
 import styles from './style.module.css'
 import {
