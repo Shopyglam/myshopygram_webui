@@ -1,12 +1,12 @@
 'use client';
 import React from 'react';
-import Card from "@mui/material/Card";
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 import Stepper from '@mui/material/Stepper';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 import styles from "./style.module.css";
+import { Avatar } from '@mui/material';
 
 interface DynamicUserOrderProps {
     orderStatus?: number;
@@ -28,7 +28,7 @@ interface DynamicUserOrderProps {
     onTrackOrderClick?: () => void;
 }
 
-const steps = ['Accepted', 'Shipped', 'Delivered'];
+const orderSteps = ['Accepted', 'Shipped', 'Delivered'];
 
 export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
     {
@@ -54,10 +54,34 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
     return (
         <>
             <div>
-                <div className='mb-3'>
-                    <Box>
-                        <Stepper activeStep={orderStatus} >
-                            {steps.map((label) => (
+                <div className='mb-5'>
+                    <Box sx={{ width: '100%' }}>
+                        <Stepper
+                            activeStep={orderStatus}
+                            alternativeLabel
+                            sx={{
+                                '& .MuiStepConnector-alternativeLabel': {
+                                    top: 10,
+                                    left: 'calc(-50% + 16px)', // align line with content
+                                    right: 'calc(50% + 16px)', // align line with content
+                                },
+                                '& .MuiStepConnector-line': {
+                                    borderColor: '#7D2C42', // change line color
+                                    borderTopWidth: 2, // increase line thickness
+                                    borderRadius: 1, // round line corners
+                                },
+                                '& .MuiStepIcon-root': {
+                                    color: '#7D2C42', // change step icon color
+                                },
+                                '& .MuiStepLabel-root': {
+                                    color: '#FFFFFF', // change step label color
+                                },
+                                '& .MuiStepLabel-active': {
+                                    color: '#7D2C42', // change active step label color
+                                },
+                            }}
+                        >
+                            {orderSteps.map((label) => (
                                 <Step key={label}>
                                     <StepLabel>{label}</StepLabel>
                                 </Step>
@@ -66,46 +90,32 @@ export const UserOrderCard: React.FC<DynamicUserOrderProps> = (
                     </Box>
                 </div>
 
-                <div className="py-4 fs-14 msOrderHeaderBgColor" onClick={onCardClick}>
-                    <Box sx={{ flexGrow: 1 }}>
-                        <Grid container className='px-6'>
-                            <Grid item xs={3}>
-                                    <p className="font-semibold">Order ID</p>
-                            </Grid>
-                            <Grid item xs={6}>
-                            </Grid>
-                            <Grid item xs={3}>
-                                <div className="flex flex-col items-end">
-                                    <p className="font-semibold">Total Price</p>
-                                </div>
-                            </Grid>
-                        </Grid>
-                    </Box>
-                    <Box sx={{ flexGrow: 1 }}>
-                        <Grid container className='px-6'>
-                            <Grid item xs={3} className='m-auto'>
-                                    <p className="font-bold">Order #4844458</p>
-                            </Grid>
-                            <Grid item xs={6}>
-                                <div className='flex'>
-                                <img
-                                        alt="Product"
-                                        className={styles.orderImgAlign}
-                                        src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg"
-                                    />
-                                      <span>black Mat with Boosted sound black Mat with Boosted sound</span>
-                                </div>
-                            </Grid>
-                            <Grid item xs={3} className=' m-auto'>
-                                <div className="flex flex-col items-end pr-4">
-                                    <p className="font-bold">&#8377; 702</p>
-                                </div>
-                            </Grid>
-                        </Grid>
-                    </Box>
+                <div className="p-5 bgBlushPink max-w-4xl mx-auto my-6">
+                    <div className=" gap-2 flex justify-between">
+                        <div>
+                            <p className="fs-13 mediumGray">26/02/2024</p>
+                            <p className="font-bold fs-15 mt-3">Order ID</p>
+                            <p className="fs-15">#4844458</p>
+                        </div>
+                        <div className="flex space-x-1 justify-center items-center">
+                            <img
+                                alt="Product"
+                                className={styles.orderImgAlign}
+                                src="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854317_shopygram_image.jpg"
+                            />
+                            <div >
+                                <div className="font-bold fs-13">Krockers</div>
+                                <div className="fs-13">Black Mat With Boosted Sound</div>
+                                <div className="fs-13">Black Mat With Boosted Sound</div>
+                            </div>
+                        </div>
+                        <div className="space-y-1 text-right mt-auto mb-auto">
+                            <div className="font-bold fs-15">Total Price</div>
+                            <div className="fs-13 mr-2">&#8377;702</div>
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </>
     );
 };

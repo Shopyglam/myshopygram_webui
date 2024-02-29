@@ -67,7 +67,7 @@ const UserPayment = () => {
                 <div>
                     <SubHeader title={accountPayments} />
                     <Box sx={{ flexGrow: 1 }}>
-                        <Grid container className='p-3 bg-[#EAEAEA]' >
+                        <Grid container className='p-3 bgBlushPink' >
                             <Grid item xs={8} >
                                 <strong>10</strong>
                                 <p className='fs-14'>Total Orders</p>
@@ -140,7 +140,7 @@ const UserPayment = () => {
                     <SubHeader title={accountPayments} />
                     <div className={`border my-5 w-4/5 m-auto rounded-lg ${style.paymentData}`}>
                         <div className='fs-14 p-5'>
-                            <div className='msOrderHeaderBgColor'>
+                            <div className='bgBlushPink'>
                                 <Box sx={{ flexGrow: 1 }}>
                                     <Grid container className='py-2 px-8 leading-7 ' >
                                         <Grid item xs={8} >

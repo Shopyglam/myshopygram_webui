@@ -1,5 +1,23 @@
 .orderOutSide{
-    border-width: 25px 15px;
-    border-color:#F8F8F8;
-    border-style: solid;
+    box-shadow: 0 0 5px 5px rgba(214, 214, 214, 0.5);
+    border-width: 18px;
+    border-color: #F3E8E8;
 }
+
+.buttons {
+    display: flex;
+    flex-direction: column; 
+  }
+  
+  @media (min-width: 1096px) { 
+    .buttons {
+      flex-direction: row; 
+      align-items: center; 
+      gap: 20px;
+    }
+  
+    .buttons .estimatedData {
+      margin-bottom: 0; 
+      margin-right: 20px; 
+    }
+  }
