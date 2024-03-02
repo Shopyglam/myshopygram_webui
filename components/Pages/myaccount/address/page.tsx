@@ -1,17 +1,26 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../Shared/input/page";
 import { MSButton } from "../../../Shared/button/page";
 import styles from "./style.module.css";
-import { validateCharactersAllowed, validateCharactersLimit, validateNumberLimit, validateOnlyCharacters, validateOnlyNumbers, validateRequiredField } from "../../../../helpers/formValidation";
+import {
+  validateCharactersAllowed,
+  validateCharactersLimit,
+  validateNumberLimit,
+  validateOnlyCharacters,
+  validateOnlyNumbers,
+  validateRequiredField,
+} from "../../../../helpers/formValidation";
 import SubHeader from "../../../Shared/subheader/page";
 import { accountAddress } from "../../../../core/constant";
-import Box from '@mui/material/Box';
+import Box from "@mui/material/Box";
 import Textareas from "@/components/Shared/textarea/page";
 import OrderDetailsCard from "@/components/Shared/order-details-card/page";
 import { useIsMobile } from "../../../../core/constant";
-
+import { User_Address_MUTATION } from "../../../../graphql/mutation";
+import { useMutation } from "@apollo/client";
+import client from "../../../../appolloClient";
 export default function Address() {
   const [myData, setMyData] = useState(false);
   const toggleOtherAddress = (value: any) => {
@@ -48,7 +57,8 @@ export default function Address() {
     let errorMessage = "";
 
     if (key === "username") {
-      errorMessage = validateRequiredField(value) || validateCharactersAllowed(value);
+      errorMessage =
+        validateRequiredField(value) || validateCharactersAllowed(value);
     }
     if (key === "Address") {
       errorMessage = validateRequiredField(value);
@@ -84,8 +94,36 @@ export default function Address() {
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    console.log(formData)
+    console.log(formData);
   }
+  // call address post api
+  const [UserAddressMutation] = useMutation(User_Address_MUTATION, {
+    client,
+  });
+  // async function addAddress() {
+  //   try {
+  //     const result = await UserAddressMutation({
+  //       variables:{
+  //         createAddressData: {
+  //           fullName: "John Doe",
+  //           flatNo: "A123",
+  //           road: "Main Street",
+  //           area: "Downtown",
+  //           pincode: 12345,
+  //           city: "Cityville",
+  //           stateId: 1,
+  //           addressType: 1,
+  //           otherAddressType: "Work",
+  //           phoneNo: "123-456-7890"
+  //         }
+  //       },
+  //     });
+  //     // Assuming you want to do something with the result, like displaying a message
+  //     console.log(result.data.sendOtps.message);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // }
   const isMobile = useIsMobile();
 
   return (
@@ -100,7 +138,9 @@ export default function Address() {
                   placeholder="Full Name"
                   label="Full Name*"
                   className={`${styles.field} w-full`}
-                  onChange={(e) => handleInputChange("username", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("username", e.target.value)
+                  }
                   variant="outlined"
                 />
                 {userNameTouched && formErrors.username && (
@@ -143,7 +183,9 @@ export default function Address() {
                   className={styles.field}
                   placeholder="Phone Number"
                   label="Phone Number*"
-                  onChange={(e) => handleInputChange("number", e.target.value, 10)}
+                  onChange={(e) =>
+                    handleInputChange("number", e.target.value, 10)
+                  }
                   type="number"
                 />
                 {userNameTouched && formErrors.number && (
@@ -154,7 +196,9 @@ export default function Address() {
                   className={styles.field}
                   placeholder="Pincode"
                   label="Pincode*"
-                  onChange={(e) => handleInputChange("Pincode", e.target.value, 10)}
+                  onChange={(e) =>
+                    handleInputChange("Pincode", e.target.value, 10)
+                  }
                   type="number"
                 />
                 {userNameTouched && formErrors.Pincode && (
@@ -166,7 +210,7 @@ export default function Address() {
                   placeholder="State"
                   label="State*"
                   onChange={(e) => handleInputChange("State", e.target.value)}
-                  readonly={true}
+                  // readonly={true}
                 />
                 {userNameTouched && formErrors.State && (
                   <p className="msRedColor">{formErrors.State}</p>
@@ -177,7 +221,7 @@ export default function Address() {
                   placeholder="City"
                   label="City*"
                   onChange={(e) => handleInputChange("City", e.target.value)}
-                  readonly={true}
+                  // readonly={true}
                 />
                 {userNameTouched && formErrors.City && (
                   <p className="msRedColor">{formErrors.City}</p>
@@ -185,7 +229,7 @@ export default function Address() {
                 {myData ? (
                   <>
                     <Inputs
-                      className='w-full m-auto mt-6'
+                      className="w-full m-auto mt-6"
                       placeholder="Other Address Type"
                       label="Other Address Type*"
                       onChange={(e) =>
@@ -200,10 +244,7 @@ export default function Address() {
                   ""
                 )}
 
-                <p className="m-4 msGrayColor">
-                  Save Address As
-
-                </p>
+                <p className="m-4 msGrayColor">Save Address As</p>
                 <div className="flex justify-around">
                   <MSButton
                     size="medium"
@@ -247,7 +288,9 @@ export default function Address() {
                         placeholder="Full Name"
                         label="Full Name*"
                         className={`${styles.field} w-full`}
-                        onChange={(e) => handleInputChange("username", e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("username", e.target.value)
+                        }
                         variant="outlined"
                       />
                       {userNameTouched && formErrors.username && (
@@ -268,7 +311,9 @@ export default function Address() {
                       <Textareas
                         rows={2}
                         label="Address"
-                        onChange={(e) => handleInputChange("Address", e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("Address", e.target.value)
+                        }
                         placeholder="Please type your address..."
                         className={styles.addressText}
                       />
@@ -284,7 +329,9 @@ export default function Address() {
                               className={styles.field}
                               placeholder="Area"
                               label="Area*"
-                              onChange={(e) => handleInputChange("Area", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("Area", e.target.value)
+                              }
                             />
                             {userNameTouched && formErrors.Area && (
                               <p className="msRedColor">{formErrors.Area}</p>
@@ -295,7 +342,9 @@ export default function Address() {
                               placeholder="Road"
                               label="Road*"
                               className={styles.field}
-                              onChange={(e) => handleInputChange("Road", e.target.value)}
+                              onChange={(e) =>
+                                handleInputChange("Road", e.target.value)
+                              }
                               variant="outlined"
                             />
                             {userNameTouched && formErrors.Road && (
@@ -307,7 +356,9 @@ export default function Address() {
                               className={styles.field}
                               placeholder="Phone Number"
                               label="Phone Number*"
-                              onChange={(e) => handleInputChange("number", e.target.value, 10)}
+                              onChange={(e) =>
+                                handleInputChange("number", e.target.value, 10)
+                              }
                               type="number"
                             />
                             {userNameTouched && formErrors.number && (
@@ -319,7 +370,9 @@ export default function Address() {
                               className={styles.field}
                               placeholder="Pincode"
                               label="Pincode*"
-                              onChange={(e) => handleInputChange("Pincode", e.target.value, 10)}
+                              onChange={(e) =>
+                                handleInputChange("Pincode", e.target.value, 10)
+                              }
                               type="number"
                             />
                             {userNameTouched && formErrors.Pincode && (
@@ -331,8 +384,10 @@ export default function Address() {
                               className={styles.field}
                               placeholder="State"
                               label="State*"
-                              onChange={(e) => handleInputChange("State", e.target.value)}
-                              readonly={true}
+                              onChange={(e) =>
+                                handleInputChange("State", e.target.value)
+                              }
+                              // readonly={true}
                             />
                             {userNameTouched && formErrors.State && (
                               <p className="msRedColor">{formErrors.State}</p>
@@ -343,8 +398,10 @@ export default function Address() {
                               className={styles.field}
                               placeholder="City"
                               label="City*"
-                              onChange={(e) => handleInputChange("City", e.target.value)}
-                              readonly={true}
+                              onChange={(e) =>
+                                handleInputChange("City", e.target.value)
+                              }
+                              // readonly={true}
                             />
                             {userNameTouched && formErrors.City && (
                               <p className="msRedColor">{formErrors.City}</p>
@@ -356,7 +413,7 @@ export default function Address() {
                       {myData ? (
                         <>
                           <Inputs
-                            className='w-full m-auto mt-6'
+                            className="w-full m-auto mt-6"
                             placeholder="Other Address Type"
                             label="Other Address Type*"
                             onChange={(e) =>
@@ -364,7 +421,9 @@ export default function Address() {
                             }
                           />
                           {userNameTouched && formErrors.otheraddress && (
-                            <p className="msRedColor">{formErrors.otheraddress}</p>
+                            <p className="msRedColor">
+                              {formErrors.otheraddress}
+                            </p>
                           )}
                         </>
                       ) : (
@@ -400,10 +459,11 @@ export default function Address() {
                       className={`${styles.submitButton} mt-7 rounded-3xl mb-4 h-8`}
                       text="Save"
                       color="bgRedMaroon"
-                      //   disabled={
-                      //     Object.values(formData).some((value) => value.trim() === "") ||
-                      //     !!Object.values(formErrors).find((error) => error)
-                      //   }
+                      disabled={
+                        Object.values(formData).some(
+                          (value) => value.trim() === ""
+                        ) || !!Object.values(formErrors).find((error) => error)
+                      }
                       type="submit"
                     />
                   </form>
