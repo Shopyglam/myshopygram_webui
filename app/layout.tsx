@@ -1,4 +1,4 @@
-// 'use client'
+'use client'
 import type { Metadata } from "next";
 import "./../styles/global.css";
 import { ThemeProvider } from "@mui/material/styles";
@@ -120,11 +120,11 @@ export default function RootLayout({
           <div style={{marginBottom:'50px'}}>
           <Header headerData={headerData} logo={ShopygramLogo.src} />
           </div>
-          {/* <ApolloProvider client={client}> */}
+          <ApolloProvider client={client}>
           <main className="mainContent min-h-screen w-4/5 m-auto">
             {children}
           </main>
-          {/* </ApolloProvider> */}
+          </ApolloProvider>
           <div className="p-9 px-36 footer">
             <FooterPage />
           </div>

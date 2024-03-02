@@ -7,7 +7,7 @@ import React, { ChangeEvent, useState } from "react";
 import { MSButton } from "@/components/Shared/button/page";
 import Inputs from "@/components/Shared/input/page";
 import indiaFlag from "../../../public/icons/indiaFlag.png";
-import ShopygramIcon from "../../../public/icons/shopygram 1.png";
+import ShopygramIcon from "../../../public/icons/shopyglamLogo.svg";
 import {
   validateCharactersLimit,
   validateRequiredField,
@@ -15,7 +15,9 @@ import {
 } from "../../../helpers/formValidation";
 import { useMutation, gql } from '@apollo/client';
 import client from '../../../appolloClient';
-import {REGISTER_USER_MUTATION,SEND_OTP_MUTATION} from '../../../services/api';
+import {REGISTER_USER_MUTATION,SEND_OTP_MUTATION} from '../../../graphql/mutation';
+import { checkPresentOrNot } from "../../../services/checkPresent";
+import { sendOtp } from "../../../services/sendOtp";
 
 
 export default function Logins() {
@@ -42,44 +44,57 @@ export default function Logins() {
     }));
   };
 
-  /// send otp
+  /// send otp api
 
   const [sendOtpMutation] = useMutation(SEND_OTP_MUTATION);
   const sendOtpsss = async () => {
-    try {
-      const result = await sendOtpMutation({
-        variables: {
-          sendOtp: {
-            phoneNo: phonenumber,
-          },
-        },
-      });
-    }
-    catch(error){
-      console.log(error);
-    }
-    }
+    const sendOtps = sendOtp(phonenumber,sendOtpMutation);
+    sendOtps.then((x)=>{
+      console.log(x);
+      
+    })
+    // try {
+    //   const result = await sendOtpMutation({
+    //     variables: {
+    //       sendOtpInput: {
+    //         phoneNo: phonenumber, // Make sure 'phonenumber' is defined and holds the user's phone number
+    //       },
+    //     },
+    //   });
+    //   // Assuming you want to do something with the result, like displaying a message
+    //   console.log(result.data.sendOtps.message);
+    // } catch (error) {
+    //   console.error(error);
+    // }
+  }
+  
 
  // prasent or not
-  const [registerUserMutation] = useMutation(REGISTER_USER_MUTATION, {
+  const [checkPresentOrNotMutation] = useMutation(REGISTER_USER_MUTATION, {
     client,
   });
-  const sendOtp = async () => {
-    console.log("Sending OTP for phone number:", phonenumber);
-    setModalOpen(true);
-    try {
-      const result = await registerUserMutation({
-        variables: { 
-            phoneNo: phonenumber
-         },
-      });
-      if (result.data) sendOtpsss();
-      localStorage.setItem('presentOrNot', JSON.stringify(result.data.userexistOrNot));
-      console.log("GraphQL Mutation Result:", result.data);
+  const submitNumber = async () => {
+    const checkUser=checkPresentOrNot(phonenumber,checkPresentOrNotMutation)
+    checkUser.then((x)=>{
+      localStorage.setItem('presentOrNot', JSON.stringify(x.data.userexistOrNot));
       setModalOpen(true);
-    } catch (error) {
-      console.log(error);
-    }
+      sendOtpsss();
+    })
+    // console.log("Sending OTP for phone number:", phonenumber);
+    // setModalOpen(true);
+    // try {
+    //   const result = await registerUserMutation({
+    //     variables: { 
+    //         phoneNo: phonenumber
+    //      },
+    //   });
+    //   if (result.data) sendOtpsss();
+    //   localStorage.setItem('presentOrNot', JSON.stringify(result.data.userexistOrNot));
+    //   console.log("GraphQL Mutation Result:", result.data);
+    //   setModalOpen(true);
+    // } catch (error) {
+    //   console.log(error);
+    // }
   };
 
   return (
@@ -115,10 +130,9 @@ export default function Logins() {
         )}
         <MSButton
           size="large"
-          color="msSecondaryBgColor"
           text="Next"
-          onClick={sendOtp}
-          className="w-full h-59 rounded-full mt-4"
+          onClick={submitNumber}
+          className="w-full h-59 rounded-full mt-4 bgPurple"
           disabled={
             phonenumber === "" || !!Object.values(errors).find((error) => error)
           }

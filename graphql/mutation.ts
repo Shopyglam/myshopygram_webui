@@ -7,10 +7,13 @@ const REGISTER_USER_MUTATION = gql`
 `;
 
 const SEND_OTP_MUTATION = gql`
-  mutation SendOtps($sendOtp: SendOtp!) {
-    sendOtps(sendOtp: $sendOtp)
+mutation SendOTP($sendOtpInput: SendOtp!) {
+  sendOtps(sendOtp: $sendOtpInput) {
+    message
   }
+}
 `;
+
 
 const Verify_Otp_MUTATION = gql`
   mutation VerifyOTP($verifyOtp: VerifyOtp!) {
@@ -28,9 +31,12 @@ const File_Upload_MUTATION = gql`
 `;
 
 const User_REGISTER_MUTATION = gql`
-  mutation UserRegistration($registration: UserRegistrationInput!) {
-    userRegistration(registration: $registration)
+mutation UserRegistration($registrationInput: UserRegistrationInput!) {
+  userRegistration(registration: $registrationInput) {
+    message
+    token
   }
+}
 `;
 
 const Update_User_MUTATION = gql`
@@ -41,6 +47,25 @@ const Update_User_MUTATION = gql`
   }
 `;
 
+const User_Address_MUTATION = gql`
+mutation CreateAddress($createAddressData: CreateAddressInput!) {
+  createAddress(createAddressData: $createAddressData) {
+    id
+    fullName
+    flatNo
+    road
+    area
+    pincode
+    city
+    stateId
+    addressType
+    otherAddressType
+    phoneNo
+    status
+  }
+}
+`;
+
 export {
   REGISTER_USER_MUTATION,
   SEND_OTP_MUTATION,
@@ -48,4 +73,5 @@ export {
   File_Upload_MUTATION,
   User_REGISTER_MUTATION,
   Update_User_MUTATION,
+  User_Address_MUTATION
 };

@@ -28,13 +28,20 @@ import { accountProfile } from "../../../../core/constant";
 import {
   File_Upload_MUTATION,
   Update_User_MUTATION,
-} from "../../../../services/api";
-import { useMutation } from "@apollo/client";
+} from "../../../../graphql/mutation";
+import { useMutation, useQuery } from "@apollo/client";
 import client from "@/appolloClient";
 import SubHeader from "@/components/Shared/subheader/page";
+import {userUpdates} from '../../../../services/userUpdate'
+import {User_Me_Query} from '../../../../graphql/queries'
 
 
 export default function UserProfile() {
+  const token =localStorage.getItem('Token')
+  const { loading, error, data } = useQuery(User_Me_Query);
+  console.log(data);
+  
+  
   const [userNameTouched, setUserNameTouched] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
@@ -108,52 +115,30 @@ export default function UserProfile() {
     }
   };
   // call api
-  const [registerUserMutation] = useMutation(File_Upload_MUTATION, {
-    client,
-  });
+  // const [fileUploadMutation] = useMutation(File_Upload_MUTATION, {
+  //   client,
+  // });
   const [userEditMutation] = useMutation(Update_User_MUTATION, {
     client,
   });
 
   const Submit = async () => {
-    UserUpdate();
-    console.log(fileInputRef1);
+      const updateUser= userUpdates(formData,token,userEditMutation)
+      updateUser.then((x)=>{
+        console.log(x);
+      })
+    // try {
+    //   console.log(userImage);
+    //   const result = await registerUserMutation({
+    //     variables: { file: userImage, purpose: 1 },
+    //   });
 
-    try {
-      console.log(userImage);
-      const result = await registerUserMutation({
-        variables: { file: userImage, purpose: 1 },
-      });
-
-      console.log("GraphQL Mutation Result:", result.data);
-    } catch (error) {
-      console.log(error);
-    }
+    //   console.log("GraphQL Mutation Result:", result.data);
+    // } catch (error) {
+    //   console.log(error);
+    // }
   };
 
-  async function UserUpdate() {
-    const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzZWN1cml0eUlkIjoiNCIsIm5hbWUiOiIgIiwiaWQiOjQsInBob25lTm8iOiI3MDI4Njk1MDQ2IiwiaWF0IjoxNzA3Mzk0OTQxLCJleHAiOjE3MDc0ODEzNDF9.H6OKHIInNB5H_yQOUlg21M0UjojSf28wo6k5-6rKv7A";
-    const result = await userEditMutation({
-      variables: {
-        updateUserInput: {
-          userName: formData.username,
-          email: formData.email,
-          firstName: formData.firstname,
-          lastName: formData.lastname,
-          dateOfBirth: formData.DateOfBirth,
-          userImage: "",
-          gender: 2,
-        },
-      },
-      context: {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
-    });
-
-    // console.log("GraphQL Mutation Result:", result.data);
-  }
 
   return (
     <>

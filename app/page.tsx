@@ -157,6 +157,36 @@ let storyData = [
     sellerName: "Anarkali set",
     count: PlusIcon.src,
   },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Anarkali set",
+    count: PlusIcon.src,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Anarkali set",
+    count: PlusIcon.src,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Anarkali set",
+    count: PlusIcon.src,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Anarkali set",
+    count: PlusIcon.src,
+  },
+  {
+    sellerImageUrl:
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    sellerName: "Anarkali set",
+    count: PlusIcon.src,
+  },
 ];
 const MainPage: React.FC = () => {
   const postTypesList = ["Following", "Trending", "For You"];

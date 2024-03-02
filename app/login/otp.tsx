@@ -11,10 +11,12 @@ import { MSButton } from "../../components/Shared/button/page";
 import {
   Verify_Otp_MUTATION,
   User_REGISTER_MUTATION,
-} from "../../services/api";
+} from "../../graphql/mutation";
 import { useMutation } from "@apollo/client";
 import { useRouter } from "next/navigation";
 import client from "../../appolloClient";
+import { verifyOtps } from "../../services/verifyOtp";
+import { userReg } from "../../services/userRegister";
 interface otpDynamicData {
   open?: boolean;
   onClose?: () => void;
@@ -31,67 +33,35 @@ export default function Otps(props: otpDynamicData) {
     setIsOtpValid(otp.length === 5);
   };
 
-  const [sendOtpMutation] = useMutation(Verify_Otp_MUTATION);
-
+  // const [sendOtpMutation] = useMutation(Verify_Otp_MUTATION);
   const [registerFirstUserMutation] = useMutation(User_REGISTER_MUTATION, {
     client,
   });
 
+  const [verifyOtpMutation] = useMutation(Verify_Otp_MUTATION, {
+    client,
+  });
   const handleSubmit = async () => {
-    sendOtpsss();
-  };
-  const sendOtpsss = async () => {
-    // router.push('/myaccount/profile');
-    try {
-      const result = await sendOtpMutation({
-        variables: {
-          verifyOtp: {
-            phoneNo: props.phoneNumber,
-            otp: Number(otp),
-          },
-        },
-      });
-
-      let checkUser: any = localStorage.getItem("presentOrNot");
-      console.log(checkUser);
-      if (checkUser == false) {
-        console.log("kkkk");
-      }
-
-      console.log(result.errors);
-    } catch (error) {
-      userReg();
-      let checkUser: any = localStorage.getItem("presentOrNot");
-      if (checkUser == "false") {
-        console.log("kkkk");
-      }
-      console.log(error);
-    }
-  };
-
-  async function userReg() {
-    const result = await registerFirstUserMutation({
-      variables: {
-        registration: {
-          phoneNo: props.phoneNumber,
-          userName: "",
-          firstName: "",
-          lastName: "",
-          dateofBirth: "",
-          email: "",
-          userImage: "",
-          gender: 1,
-        },
-      },
+    let apicall = verifyOtps(props.phoneNumber, otp, verifyOtpMutation);
+    apicall.then((x) => {
+      console.log(x);
+      localStorage.setItem("Token",x.data.verifyOtp.token);
+      console.log(x.data.verifyOtp.token);
+      
     });
     let checkUser: any = localStorage.getItem("presentOrNot");
-    console.log(checkUser);
-    if (checkUser == false) {
-      console.log("kkkk");
+    if (checkUser == "true") {
+      router.push("/myaccount");
+    } else {
+      const userRegisters = userReg(
+        props.phoneNumber,
+        registerFirstUserMutation
+      );
+      userRegisters.then((x)=>{
+        router.push("/myaccount");
+      })
     }
-
-    console.log(result.errors);
-  }
+  };
 
   const [time, setTime] = useState(30);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
