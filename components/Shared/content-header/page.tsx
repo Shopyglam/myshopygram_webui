@@ -92,7 +92,7 @@ export default function ContentHeader(props: any) {
                 <img
                   src={ShopygramLogo.src}
                   alt=""
-                  className={`mx-2 ${styles.logo} mb-2`}
+                  className={`mx-2 ${styles.logo} !mb-2`}
                 />
               </span>
             </div>

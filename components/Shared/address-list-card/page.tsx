@@ -1,27 +1,27 @@
 'use client';
 import Typography from "@mui/material/Typography";
 
-let listOfAddress = [
-  {
-    "address": {
-      "street": "123 Main Street",
-      "city": "Cityville",
-      "state": "Stateville",
-      "postalCode": "12345",
-      "country": "Countryland",
-      "Contact": "999999999"
-    }
-  },
-]
+// let listOfAddress = [
+//   {
+//     "address": {
+//       "street": "123 Main Street",
+//       "city": "Cityville",
+//       "state": "Stateville",
+//       "postalCode": "12345",
+//       "country": "Countryland",
+//       "Contact": "999999999"
+//     }
+//   },
+// ]
 interface contentData {
-  address: {
-    street: string;
-    city: string;
-    state: string;
-    country: string;
-    postalCode: string;
-    Contact: string; 
-  };
+//   address: {
+//     road: string;
+//     city: string;
+//     area: string;
+//     // country: string;
+//     pincode: string;
+//     phoneNo: string; 
+//   };
 }
 interface DynamicCardProps {
   onClick?: () => void;
@@ -29,7 +29,7 @@ interface DynamicCardProps {
   variant?: "h5" | "body2";
   size?: "small" | "medium" | "large";
   className?: string;
-  content?: contentData[] | null;
+  content?: any;
   action?: string;
   FlatNo?: string;
   Contact?: string;
@@ -42,7 +42,7 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
   variant = 'body2',
   size = 'medium',
   className ='',
-  content = listOfAddress,
+  content ='',
   action = '',
   FlatNo ='',
   Contact = ''
@@ -50,11 +50,11 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
 }) =>{
   return (
     <>
-      {content ? content.map((data: contentData) => (
+      {content ? content.map((data: any) => (
         <div
           className={`${className} my-8 border-2 border-solid border-gray-300`}
           color={color}
-          key={data?.address?.postalCode}
+          key={data?.pincode}
         >
           <div>
             <div className="m-4 overflow-hidden break-words">
@@ -65,12 +65,12 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
                 <p className="float-right fs-18 cursor-pointer"> {action}</p>
               </div>
               <p className="fs-16 overflow-auto">
-                 {data?.address?.street}{data?.address?.city},
-                 {data?.address?.state},{data?.address?.country},
-                 {data?.address?.postalCode}
+                 {data?.road}{data?.city},
+                 {data?.area},
+                 {data?.pincode}
               </p>
               <Typography>
-                <span> {Contact}</span> : {data?.address?.Contact}
+                <span> {Contact}</span> : {data?.phoneNo}
               </Typography>
             </div>
           </div>

@@ -101,7 +101,7 @@ export default function Logins() {
     <>
       <div className={styles.loginContainer}>
         <div className={styles.logoWrapper}>
-          <img src={ShopygramIcon.src} className={styles.logoImag} />
+          <img src="https://cdn.myshopyglam.com/asset/0_17090140242018_shopygram_image.webp" className={styles.logoImag} />
         </div>
         <Inputs
           className={`${styles.inputNumber} w-full rounded-full`}

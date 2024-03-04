@@ -1,9 +1,9 @@
 "use client";
-import React, { ChangeEvent, useRef } from "react";
+import React, { ChangeEvent, useEffect, useRef } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useRouter } from "next/router";
-import styles from '../../seller/registration/style.module.css'
+import styles from "../../seller/registration/style.module.css";
 import Header from "../../../Shared/header/page";
 import Inputs from "../../../Shared/input/page";
 import {
@@ -32,16 +32,17 @@ import {
 import { useMutation, useQuery } from "@apollo/client";
 import client from "@/appolloClient";
 import SubHeader from "@/components/Shared/subheader/page";
-import {userUpdates} from '../../../../services/userUpdate'
-import {User_Me_Query} from '../../../../graphql/queries'
-
+import { userUpdates } from "../../../../services/userUpdate";
+import { User_Me_Query } from "../../../../graphql/queries";
 
 export default function UserProfile() {
-  const token =localStorage.getItem('Token')
+  const [userEditMutation] = useMutation(Update_User_MUTATION, {
+    client,
+  });
+  // const token = localStorage.getItem("Token");
   const { loading, error, data } = useQuery(User_Me_Query);
   console.log(data);
-  
-  
+
   const [userNameTouched, setUserNameTouched] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
@@ -50,6 +51,7 @@ export default function UserProfile() {
     email: "",
     number: "",
     DateOfBirth: "",
+    gender: 1,
   });
 
   const [formErrors, setFormErrors] = useState({
@@ -118,15 +120,12 @@ export default function UserProfile() {
   // const [fileUploadMutation] = useMutation(File_Upload_MUTATION, {
   //   client,
   // });
-  const [userEditMutation] = useMutation(Update_User_MUTATION, {
-    client,
-  });
 
   const Submit = async () => {
-      const updateUser= userUpdates(formData,token,userEditMutation)
-      updateUser.then((x)=>{
-        console.log(x);
-      })
+    const updateUser = userUpdates(formData, userEditMutation);
+    updateUser.then((x) => {
+      console.log(x);
+    });
     // try {
     //   console.log(userImage);
     //   const result = await registerUserMutation({
@@ -139,12 +138,34 @@ export default function UserProfile() {
     // }
   };
 
+  useEffect(() => {
+    if (data?.GetCurrentUser) {
+      const {
+        userName,
+        firstName,
+        lastName,
+        email,
+        phoneNo,
+        dateOfBirth,
+        gender,
+      } = data?.GetCurrentUser;
+
+      setFormData({
+        username: userName,
+        firstname: firstName,
+        lastname: lastName,
+        email: email,
+        number: phoneNo,
+        DateOfBirth: dateOfBirth,
+        gender: gender,
+      });
+    }
+  }, [data]);
 
   return (
     <>
-      {/* <Header logo={""} headerData={[]} /> */}
       <SubHeader title={"My Profile"} />
-      <div className="px-4 pb-4">
+      <div className="px-4 pb-4" style={{boxShadow: '0px 4px 15px 0px #00000040'}}>
         <input
           type="file"
           accept="image/*"
@@ -152,106 +173,159 @@ export default function UserProfile() {
           ref={fileInputRef1}
           style={{ display: "none" }}
         />
-        <Avatar
-          className={`${styles.avatar}`}
-          src={userImage ? URL.createObjectURL(userImage) : "/broken-image.jpg"}
-          onClick={() => handleAttachButtonClick("userImage")}
-        >
-          <CameraAltIcon />
-        </Avatar>
+
         <form onSubmit={handleSubmit} className="mt-4 w-full ">
           <FormControl className="w-full">
-            <Inputs
-              label="User Name*"
-              placeholder="User Name"
-              // ${styles.field}
-              className={` w-full`}
-              onChange={(e) => handleInputChange("username", e.target.value)}
-              variant="outlined"
-            />
-            {userNameTouched && formErrors.username && (
-              <p className="msRedColor">{formErrors.username}</p>
-            )}
-            <br />
-            <div className="flex">
-              <Inputs
-                label="First Name*"
-                placeholder="First Name"
-                className="w-full mr-8"
-                onChange={(e) => handleInputChange("firstname", e.target.value)}
-                variant="outlined"
-              />
-              {userNameTouched && formErrors.firstname && (
-                <p className="msRedColor">{formErrors.firstname}</p>
-              )}
-              <Inputs
-                label="Last Name*"
-                placeholder="Last Name"
-                className="w-full"
-                onChange={(e) => handleInputChange("lastname", e.target.value)}
-                variant="outlined"
-              />
-              {userNameTouched && formErrors.lastname && (
-                <p className="msRedColor">{formErrors.lastname}</p>
-              )}
-            </div><br />
-
-            <Inputs
-              label="Email*"
-              placeholder="Email"
-              onChange={(e) => handleInputChange("email", e.target.value)}
-              type="email"
-            />
-            {userNameTouched && formErrors.email && (
-              <p className="msRedColor">{formErrors.email}</p>
-            )}
-            <br />
-            <Inputs
-              label="Phone Number*"
-              placeholder="Phone Number"
-              onChange={(e) => handleInputChange("number", e.target.value, 10)}
-              type="number"
-            />
-            {userNameTouched && formErrors.number && (
-              <p className="msRedColor">{formErrors.number}</p>
-            )}
-            <br />
-            <Inputs
-              placeholder="Birth Date"
-              label="Date Of Birth YYYY-MM-DD"
-              onChange={(e) => handleInputChange("DateOfBirth", e.target.value)}
-            />
-            {userNameTouched && formErrors.DateOfBirth && (
-              <p className="msRedColor">{formErrors.DateOfBirth}</p>
-            )}
-            <br />
-            <div>
-              <FormLabel
-                id="demo-controlled-radio-buttons-group"
-                className="m-2 "
-              >
-                Gender :
-              </FormLabel> <br />
-              <RadioGroup
-                aria-labelledby="demo-controlled-radio-buttons-group"
-                name="controlled-radio-buttons-group"
-                className="contents"
-                // value={value}
-                onChange={(e) => handleInputChange("gender", e.target.value)}
-              >
-                <FormControlLabel
-                  value="female"
-                  control={<Radio />}
-                  label="Female"
+            <div className="flex mt-4">
+              <div className="w-full !mr-8 flex  items-center justify-between">
+                <Avatar
+                  className={`${styles.avatar}`}
+                  src={
+                    userImage
+                      ? URL.createObjectURL(userImage)
+                      : "/broken-image.jpg"
+                  }
+                  onClick={() => handleAttachButtonClick("userImage")}
+                >
+                  <CameraAltIcon />
+                </Avatar>
+                <div >
+                  <MSButton text="Edit Profile" className="rounded-full bgLightPink w-full textPurple"/>
+                </div>
+              </div>
+              <div className="w-full text-center flex items-center">
+                <Inputs
+                  label="User Name*"
+                  placeholder="User Name"
+                  // ${styles.field}
+                  value={formData.username}
+                  className={` w-full`}
+                  onChange={(e) =>
+                    handleInputChange("username", e.target.value)
+                  }
+                  variant="outlined"
                 />
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <FormControlLabel value="male" control={<Radio />} label="Male" />
-              </RadioGroup>
+                {userNameTouched && formErrors.username && (
+                  <p className="msRedColor">{formErrors.username}</p>
+                )}
+              </div>
+            </div>
+            <br />
+            <div className="flex mt-4">
+              <div className="w-full !mr-8">
+                <Inputs
+                  label="First Name*"
+                  placeholder="First Name"
+                  className="w-full"
+                  value={formData.firstname}
+                  onChange={(e) =>
+                    handleInputChange("firstname", e.target.value)
+                  }
+                  variant="outlined"
+                />
+                {userNameTouched && formErrors.firstname && (
+                  <p className="msRedColor">{formErrors.firstname}</p>
+                )}
+              </div>
+              <div className="w-full">
+                <Inputs
+                  label="Last Name*"
+                  placeholder="Last Name"
+                  className="w-full"
+                  value={formData.lastname}
+                  onChange={(e) =>
+                    handleInputChange("lastname", e.target.value)
+                  }
+                  variant="outlined"
+                />
+                {userNameTouched && formErrors.lastname && (
+                  <p className="msRedColor">{formErrors.lastname}</p>
+                )}
+              </div>
+            </div>
+            <br />
+            <div className="flex mt-4">
+              <div className="w-full !mr-8">
+                <Inputs
+                  label="Email*"
+                  placeholder="Email"
+                  className="w-full"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange("email", e.target.value)}
+                  type="email"
+                />
+                {userNameTouched && formErrors.email && (
+                  <p className="msRedColor">{formErrors.email}</p>
+                )}
+                {/* <br /> */}
+              </div>
+              <div className="w-full">
+                <Inputs
+                  label="Phone Number*"
+                  placeholder="Phone Number"
+                  className="w-full"
+                  value={formData.number}
+                  onChange={(e) =>
+                    handleInputChange("number", e.target.value, 10)
+                  }
+                  type="number"
+                />
+                {userNameTouched && formErrors.number && (
+                  <p className="msRedColor">{formErrors.number}</p>
+                )}
+              </div>
+            </div>
+            <br />
+            <div className="flex mt-4">
+              <div className="w-full !mr-8">
+                <Inputs
+                  placeholder="Birth Date"
+                  label="Date Of Birth YYYY-MM-DD"
+                  className="w-full"
+                  value={formData.DateOfBirth}
+                  onChange={(e) =>
+                    handleInputChange("DateOfBirth", e.target.value)
+                  }
+                />
+                {userNameTouched && formErrors.DateOfBirth && (
+                  <p className="msRedColor">{formErrors.DateOfBirth}</p>
+                )}
+              </div>
+
+              {/* <br /> */}
+              <div className="mb-4 w-full">
+                <FormLabel
+                  id="demo-controlled-radio-buttons-group"
+                  className="!m-2"
+                >
+                  Gender :
+                </FormLabel>{" "}
+                <br />
+                <RadioGroup
+                  aria-labelledby="demo-controlled-radio-buttons-group"
+                  name="controlled-radio-buttons-group"
+                  className="!contents flex"
+                  value={formData.gender}
+                  onChange={(e) => handleInputChange("gender", e.target.value)}
+                >
+                  <FormControlLabel
+                    value={2}
+                    control={<Radio />}
+                    label="Female"
+                  />
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  <FormControlLabel
+                    value={1}
+                    control={<Radio />}
+                    label="Male"
+                  />
+                </RadioGroup>
+              </div>
             </div>
           </FormControl>
           <MSButton
             // ${styles.subButton}
-            className={` w-full mt-5 rounded-full bgPirple`}
+            className={` w-1/4 mt-5 rounded-full bgPurple`}
             text="Save"
             // disabled={
             //   Object.values(formData).some((value) => value.trim() === "") ||

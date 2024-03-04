@@ -1,6 +1,6 @@
 export const userUpdates = async (
   userData: any,
-  token: any,
+  // token: any,
   userEditMutation: any
 ) => {
    const result = await userEditMutation({
@@ -15,11 +15,11 @@ export const userUpdates = async (
         gender: 2,
       },
     },
-    context: {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
+    // context: {
+    //   headers: {
+    //     Authorization: `Bearer ${token}`,
+    //   },
+    // },
   });
   return result;
 };
