@@ -1,16 +1,21 @@
-'use client'
+"use client";
 import React, { ChangeEvent } from "react";
 // import styles from '../../../../../app/seller/registration/style.module.css';
-import styles from '../style.module.css'
-import { SHOPCREATED } from '../../../../../core/routes'
-import { validateBankAccountNumber, validateIFSCCode, validateRequiredField, } from "../../../../../helpers/formValidation";
+import styles from "../style.module.css";
+import { SHOPCREATED } from "../../../../../core/routes";
+import {
+  validateBankAccountNumber,
+  validateIFSCCode,
+  validateRequiredField,
+} from "../../../../../helpers/formValidation";
 import { useState } from "react";
-import { FormControl } from "@mui/material";
+import { FormControl, Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { bankDetail } from "../../../../../core/constant";
 import Inputs from "@/components/Shared/input/page";
 import { MSButton } from "@/components/Shared/button/page";
 import SubHeader from "@/components/Shared/subheader/page";
+import Steppers from "@/components/Shared/stepper/page";
 
 export default function BackDetails() {
   const [userNameTouched, setUserNameTouched] = useState(false);
@@ -35,7 +40,8 @@ export default function BackDetails() {
     let errorMessage = "";
 
     if (key === "BankAccountNo") {
-      errorMessage = validateRequiredField(value) || validateBankAccountNumber(value);
+      errorMessage =
+        validateRequiredField(value) || validateBankAccountNumber(value);
     }
     if (key === "AccountHolderName") {
       errorMessage = validateRequiredField(value);
@@ -59,12 +65,12 @@ export default function BackDetails() {
   };
   let router = useRouter();
   function submitForm() {
-    router.push(SHOPCREATED)
+    router.push(SHOPCREATED);
   }
   return (
     <>
       <SubHeader title={bankDetail} />
-      <form onSubmit={handleSubmit} className="mt-4 w-full px-2">
+      {/* <form onSubmit={handleSubmit} className="mt-4 w-full px-2">
         <FormControl className="w-full">
           <Inputs
             label="Bank Account No.*"
@@ -139,7 +145,109 @@ export default function BackDetails() {
           type="button"
           onClick={submitForm}
         />
-      </form>
+      </form> */}
+      <div className="flex h-screen mt-5">
+        <img
+          alt="Shopping illustration"
+          className="w-1/3"
+          src="https://cdn.myshopyglam.com/asset/0_17096436456126_shopygram_image.webp"
+          style={{
+            height: "100%",
+          }}
+        />
+        <div>
+          <div className="my-8">
+            <Steppers />
+          </div>
+          <div
+            className="px-2 ml-3 w-full"
+            style={{ boxShadow: "0px 4px 15px 0px #00000040" }}
+          >
+            <form onSubmit={handleSubmit} className="mt-4 w-full px-2">
+              <Grid container spacing={2}>
+                <Grid item xs={6}>
+                  <Inputs
+                    label="Bank Account No.*"
+                    placeholder="Bank Account No"
+                    className={`${styles.field} w-full mt-12`}
+                    onChange={(e) =>
+                      handleInputChange("BankAccountNo", e.target.value)
+                    }
+                    variant="outlined"
+                  />
+                  {userNameTouched && formErrors.BankAccountNo && (
+                    <p className="msRedColor">{formErrors.BankAccountNo}</p>
+                  )}
+
+                  <Inputs
+                    label="Bank Name*"
+                    placeholder="Bank Name"
+                    className="w-full mt-12"
+                    onChange={(e) =>
+                      handleInputChange("BankName", e.target.value)
+                    }
+                  />
+                  {userNameTouched && formErrors.BankName && (
+                    <p className="msRedColor">{formErrors.BankName}</p>
+                  )}
+
+                  <Inputs
+                    label="IFSC Code*"
+                    placeholder="IFSC Code"
+                    className="w-full mt-12"
+                    onChange={(e) =>
+                      handleInputChange("IFSCCode", e.target.value)
+                    }
+                  />
+                  {userNameTouched && formErrors.IFSCCode && (
+                    <p className="msRedColor">{formErrors.IFSCCode}</p>
+                  )}
+                </Grid>
+                <Grid item xs={6}>
+                  <Inputs
+                    label="Account Holder Name*"
+                    placeholder="Account Holder Name"
+                    className={`${styles.field} w-full mt-12`}
+                    onChange={(e) =>
+                      handleInputChange("AccountHolderName", e.target.value)
+                    }
+                    variant="outlined"
+                  />
+                  {userNameTouched && formErrors.AccountHolderName && (
+                    <p className="msRedColor">{formErrors.AccountHolderName}</p>
+                  )}
+                  <Inputs
+                    label="Branch Name*"
+                    placeholder="Branch Name"
+                    className="w-full mt-12"
+                    onChange={(e) =>
+                      handleInputChange("BranchName", e.target.value)
+                    }
+                  />
+                  {userNameTouched && formErrors.BranchName && (
+                    <p className="msRedColor">{formErrors.BranchName}</p>
+                  )}
+                </Grid>
+              </Grid>
+            </form>
+            <Grid container spacing={2} className="py-12 justify-end">
+              <Grid item xs={4}>
+                <MSButton
+                  text="Skip"
+                  className="bgSoftPeach textPurple rounded-full w-full"
+                />
+              </Grid>
+              <Grid item xs={4}>
+                <MSButton
+                  text="Next"
+                  className="bgPurple rounded-full w-full"
+                  onClick={submitForm}
+                />
+              </Grid>
+            </Grid>
+          </div>
+        </div>
+      </div>
     </>
   );
 }

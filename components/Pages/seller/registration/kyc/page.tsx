@@ -1,7 +1,7 @@
-'use client'
+"use client";
 import React, { ChangeEvent, useState, useRef } from "react";
 import Inputs from "../../../../Shared/input/page";
-import styles from '../style.module.css'
+import styles from "../style.module.css";
 import SubHeader from "../../../../Shared/subheader/page";
 import { MSButton } from "../../../../Shared/button/page";
 import {
@@ -12,8 +12,10 @@ import {
 } from "../../../../../helpers/formValidation";
 import Textareas from "../../../../Shared/textarea/page";
 import { useRouter } from "next/navigation";
-import {BANKDETAIL} from '../../../../../core/routes'
+import { BANKDETAIL } from "../../../../../core/routes";
 import { Kyc } from "../../../../../core/constant";
+import { Grid } from "@mui/material";
+import Steppers from "@/components/Shared/stepper/page";
 
 export default function KYC() {
   const [panCardImage1, setPanCardImage1] = useState<File | null>(null);
@@ -89,21 +91,22 @@ export default function KYC() {
       errorMessage =
         validateRequiredField(value) || validateNumberLimit(value, limit);
     } else if (name === "pan") {
-      errorMessage = validateRequiredField(value) || validateStringNumber(value);
+      errorMessage =
+        validateRequiredField(value) || validateStringNumber(value);
     } else if (name === "gstNumber") {
       errorMessage = validateGSTNumber(value);
     }
     setFormErrors({ ...formErrors, [name]: errorMessage });
   };
 
-  let router=useRouter();
-  function submitForm(){
-    router.push(BANKDETAIL)
+  let router = useRouter();
+  function submitForm() {
+    router.push(BANKDETAIL);
   }
   return (
     <>
       <SubHeader title={Kyc} />
-      <div className="px-2">
+      {/* <div className="px-2">
       <Inputs
         label="Pan Card Number*"
         placeholder="Pan Card Number*"
@@ -115,7 +118,6 @@ export default function KYC() {
         <p className="msRedColor">{formErrors.pan}</p>
       )}
 
-      {/* File Input 1 - Pan Card */}
       <input
         type="file"
         accept="image/*"
@@ -132,7 +134,6 @@ export default function KYC() {
         type="button"
       />
 
-      {/* File Input 2 - Pan Card */}
       <input
         type="file"
         accept="image/*"
@@ -149,7 +150,6 @@ export default function KYC() {
         type="button"
       />
 
-      {/* Aadhar Card Inputs */}
       <Inputs
         label="Aadhar Card*"
         placeholder="Aadhar Card*"
@@ -161,7 +161,6 @@ export default function KYC() {
         <p className="msRedColor">{formErrors.aadhar}</p>
       )}
 
-      {/* File Input 3 - Aadhar Card */}
       <input
         type="file"
         accept="image/*"
@@ -178,7 +177,6 @@ export default function KYC() {
         type="button"
       />
 
-      {/* File Input 4 - Aadhar Card */}
       <input
         type="file"
         accept="image/*"
@@ -235,6 +233,127 @@ export default function KYC() {
         type="button"
         onClick={submitForm}
       />
+      </div> */}
+      <div className="flex h-screen mt-5">
+        <img
+          alt="Shopping illustration"
+          className="w-1/3"
+          src="https://cdn.myshopyglam.com/asset/0_17096192115426_shopygram_image.webp"
+          style={{
+            height: "100%",
+          }}
+        />
+
+        <div >
+          <div className="my-8">
+            <Steppers />
+          </div>
+          <div
+            className="px-2 ml-3 w-full"
+            style={{ boxShadow: "0px 4px 15px 0px #00000040" }}
+          >
+            <Grid container spacing={2} className="mt-4">
+              <Grid item xs={6}>
+                <Inputs
+                  label="Pan Card Number*"
+                  placeholder="Pan Card Number*"
+                  className={`${styles.field} w-full mt-2`}
+                  variant="outlined"
+                  onChange={(e) => handleInputChange("pan", e.target.value)}
+                />
+                {userNameTouched && formErrors.pan && (
+                  <p className="msRedColor">{formErrors.pan}</p>
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageChange(e, "panCard1")}
+                  ref={fileInputRef1}
+                  style={{ display: "none" }}
+                />
+                <p className="text-center">{panCardImage1?.name}</p>
+
+                <MSButton
+                  className={`${styles.subButton} w-full mt-12 m-0 h-40 bgSoftPeach textPurple`}
+                  text="Attach front PAN card 1"
+                  // color="bgSoftPeach"
+                  onClick={() => handleAttachButtonClick("panCard1")}
+                  type="button"
+                />
+
+                <Textareas
+                  label="GST Address (If Available)*"
+                  placeholder="GST Address (If Available)"
+                  rows={4}
+                  className="w-full mt-12"
+                  onChange={(e) =>
+                    handleInputChange("gstAddress", e.target.value)
+                  }
+                />
+                {userNameTouched && formErrors.gstAddress && (
+                  <p className="msRedColor">{formErrors.gstAddress}</p>
+                )}
+              </Grid>
+              <Grid item xs={6}>
+                <Inputs
+                  label="Aadhar Card*"
+                  placeholder="Aadhar Card*"
+                  className={`${styles.field} w-full mt-5`}
+                  variant="outlined"
+                  onChange={(e) =>
+                    handleInputChange("aadhar", e.target.value, 12)
+                  }
+                />
+                {userNameTouched && formErrors.aadhar && (
+                  <p className="msRedColor">{formErrors.aadhar}</p>
+                )}
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleImageChange(e, "aadharCard1")}
+                  ref={fileInputRef3}
+                  style={{ display: "none" }}
+                />
+                <p className="text-center">{aadharCard1?.name}</p>
+                <MSButton
+                  className={`${styles.subButton} w-full mt-12 m-0 h-40 bgSoftPeach textPurple`}
+                  text="Aadhar Card 1"
+                  // color="msSecondaryBgColor"
+                  onClick={() => handleAttachButtonClick("aadharCard1")}
+                  type="button"
+                />
+                <Inputs
+                  label="GST Number (If Available)*"
+                  placeholder="GST Number (If Available)"
+                  className={`${styles.field} w-full !mt-12`}
+                  variant="outlined"
+                  onChange={(e) =>
+                    handleInputChange("gstNumber", e.target.value)
+                  }
+                />
+                {userNameTouched && formErrors.gstNumber && (
+                  <p className="msRedColor">{formErrors.gstNumber}</p>
+                )}
+              </Grid>
+            </Grid>
+            <Grid container spacing={2} className="py-12 justify-end">
+              <Grid item xs={4}>
+                <MSButton
+                  text="Skip"
+                  className="bgSoftPeach textPurple rounded-full w-full"
+                />
+              </Grid>
+              <Grid item xs={4}>
+                <MSButton
+                  text="Next"
+                  className="bgPurple rounded-full w-full"
+                  onClick={submitForm}
+                />
+              </Grid>
+            </Grid>
+          </div>
+        </div>
       </div>
     </>
   );
