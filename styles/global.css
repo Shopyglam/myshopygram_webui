@@ -238,3 +238,7 @@
     width: 100%;
   }
 }
+
+.custom-button:hover {
+  /* background-color: initial  !important; */
+}
