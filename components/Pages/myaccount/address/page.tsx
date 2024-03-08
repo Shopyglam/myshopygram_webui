@@ -19,9 +19,22 @@ import Textareas from "@/components/Shared/textarea/page";
 import OrderDetailsCard from "@/components/Shared/order-details-card/page";
 import { useIsMobile } from "../../../../core/constant";
 import { User_Address_MUTATION } from "../../../../graphql/mutation";
-import { useMutation } from "@apollo/client";
 import client from "../../../../appolloClient";
+import {addAddress} from '../../../../services/address'
+import { Get_Address_Pincode } from '@/graphql/queries';
+import { useMutation, useQuery } from "@apollo/client";
 export default function Address() {
+    //GET PINCODE API
+    const pincode = 400068;
+    const { loading, error, data } = useQuery(Get_Address_Pincode,{
+      variables: { pincode },
+    });
+    console.log(data?.GetCurrentUser);
+    // call address post api
+    const [UserAddressMutation] = useMutation(User_Address_MUTATION, {
+      client,
+    });
+
   const [myData, setMyData] = useState(false);
   const toggleOtherAddress = (value: any) => {
     setMyData(value);
@@ -94,36 +107,11 @@ export default function Address() {
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    const addAddresss= addAddress(formData,UserAddressMutation)
     console.log(formData);
   }
-  // call address post api
-  const [UserAddressMutation] = useMutation(User_Address_MUTATION, {
-    client,
-  });
-  // async function addAddress() {
-  //   try {
-  //     const result = await UserAddressMutation({
-  //       variables:{
-  //         createAddressData: {
-  //           fullName: "John Doe",
-  //           flatNo: "A123",
-  //           road: "Main Street",
-  //           area: "Downtown",
-  //           pincode: 12345,
-  //           city: "Cityville",
-  //           stateId: 1,
-  //           addressType: 1,
-  //           otherAddressType: "Work",
-  //           phoneNo: "123-456-7890"
-  //         }
-  //       },
-  //     });
-  //     // Assuming you want to do something with the result, like displaying a message
-  //     console.log(result.data.sendOtps.message);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // }
+
+  
   const isMobile = useIsMobile();
 
   return (
@@ -210,7 +198,7 @@ export default function Address() {
                   placeholder="State"
                   label="State*"
                   onChange={(e) => handleInputChange("State", e.target.value)}
-                  // readonly={true}
+                  readonly={true}
                 />
                 {userNameTouched && formErrors.State && (
                   <p className="msRedColor">{formErrors.State}</p>
@@ -221,7 +209,7 @@ export default function Address() {
                   placeholder="City"
                   label="City*"
                   onChange={(e) => handleInputChange("City", e.target.value)}
-                  // readonly={true}
+                  readonly={true}
                 />
                 {userNameTouched && formErrors.City && (
                   <p className="msRedColor">{formErrors.City}</p>

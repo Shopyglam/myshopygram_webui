@@ -44,9 +44,7 @@ export default function Otps(props: otpDynamicData) {
   const handleSubmit = async () => {
     let apicall = verifyOtps(props.phoneNumber, otp, verifyOtpMutation);
     apicall.then((x) => {
-      console.log(x);
       localStorage.setItem("Token",x.data.verifyOtp.token);
-      console.log(x.data.verifyOtp.token);
       
     });
     let checkUser: any = localStorage.getItem("presentOrNot");

@@ -15,7 +15,8 @@ import { BottomDrawer } from '../../Shared/drawer/page';
 import { FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../../core/routes';
 import ListItems from '../../Shared/list-Item/page';
 import { EditIcon } from '../../Shared/MUI-icons/page';
-
+import { User_Me_Query } from '@/graphql/queries';
+import { useMutation, useQuery } from "@apollo/client";
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -30,6 +31,8 @@ const Accordion = styled((props: AccordionProps) => (
 }));
 
 export default function MyAccount() {
+    const { loading, error, data } = useQuery(User_Me_Query);
+    console.log(data?.GetCurrentUser);
     const router = useRouter();
     const navigate = (path: string) => {
         router.push(path);
@@ -70,12 +73,12 @@ export default function MyAccount() {
                 <Box >
                     <Grid container className={style.userName}>
                         <Grid xs={10.9}>
-                            <strong>MYShopyglam</strong>
+                            <strong>{data?.GetCurrentUser?.userName}</strong>
                             <br />
                             <Typography variant="body2" gutterBottom className={style.topography}>
-                                myshopyglam@gmail.com
+                                {data?.GetCurrentUser?.email}
                                 <br />
-                                9096949202
+                                {data?.GetCurrentUser?.phoneNo}
                             </Typography>
                         </Grid>
                         <Grid onClick={onEditProfile} xs={1.1} className={style.topMenu}>
