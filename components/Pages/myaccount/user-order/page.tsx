@@ -27,6 +27,8 @@ const UserOrders = () => {
 
   const goToProductDetail = (orderId: string) => {
     router.push(`${USER_ORDER_DETAILS}`);
+    console.log('ID',orderId);
+    
   };
 
   const getStatusColor = (status: string) => {
