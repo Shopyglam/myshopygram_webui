@@ -21,8 +21,11 @@ export default function AddProduct() {
   // };
 
   return (
-    <div className="flex h-screen mt-5">
-      <div className="w-1/3 mr-4" style={{boxShadow: '0px 4px 15px 0px #00000040',height:'260px'}}>
+    <div className="flex  mt-5">
+      <div
+        className="w-1/3 mr-4"
+        style={{ boxShadow: "0px 4px 15px 0px #00000040", height: "260px" }}
+      >
         <ProductMenu />
       </div>
 
@@ -89,6 +92,73 @@ export default function AddProduct() {
               text="Tags"
               placeholder="Tags"
             />
+          </div>
+          <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
+            <div className="p-10">
+              <h2 className="text-lg font-semibold">Product Media</h2>
+              <div className="mt-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-5">
+                <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{height:"96",width:"96"}}>
+                  <span className="mt-2 text-sm text-gray-500">
+                    Upload Image
+                  </span>
+                </div>
+                <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{height:"96",width:"96"}}>
+                  <span className="mt-2 text-sm text-gray-500">Add Video</span>
+                </div>
+                <div className="flex flex-wrap space-x-2">
+                  <img
+                    alt="Product media"
+                    className="rounded-lg"
+                    height="96"
+                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012677751557_shopygram_image.webp"
+                    style={{
+                      objectFit: "cover",
+                    }}
+                    width="96"
+                  />
+                  <img
+                    alt="Product media"
+                    className="rounded-lg"
+                    height="96"
+                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012658516322_shopygram_image.webp"
+                    style={{
+                      objectFit: "cover",
+                    }}
+                    width="96"
+                  />
+                  <img
+                    alt="Product media"
+                    className="rounded-lg"
+                    height="96"
+                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17017249985009_shopygram_image.webp"
+                    style={{
+                      objectFit: "cover",
+                    }}
+                    width="96"
+                  />
+                  <img
+                    alt="Product media"
+                    className="rounded-lg"
+                    height="96"
+                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012707305278_shopygram_image.webp"
+                    style={{
+                      objectFit: "cover",
+                    }}
+                    width="96"
+                  />
+                  <img
+                    alt="Product media"
+                    className="rounded-lg"
+                    height="96"
+                    src="https://cdn.myshopyglam.com/products/5_17060229773202_shopygram_image.webp"
+                    style={{
+                      objectFit: "cover",
+                    }}
+                    width="96"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
           <MSButton
             className="bgPurple w-1/2 my-10 rounded-full text-white"

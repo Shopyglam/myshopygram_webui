@@ -1,20 +1,22 @@
 'use client'
 import dynamic from 'next/dynamic';
 import { DynamicFabButton } from '../../../Shared/fabButton/page';
-import { manageInventory } from '../../../../core/constant';
+import { manageInventory, useIsMobile } from '../../../../core/constant';
 import {PlusIcon} from '../../../Shared/MUI-icons/page';
+import ManageProductCardWeb from '@/components/Shared/manageProductCardWeb/page';
 
 const ManageProductCard = dynamic(() => import("../../../Shared/manageProductCard/page"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../Shared/tabs/page"), { ssr: false });
 const SubHeader = dynamic(() => import("../../../Shared/subheader/page"), { ssr: false });
 
 export const ManageProducts = () => {
+  const isMobile=useIsMobile();
   const goToAddProduct = ()=>{}
   return (
     <div>
     <div>
       <SubHeader title={manageInventory} />
-      <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[<ManageProductCard editOrUpdate='Update' />]} />
+      {!isMobile ? <ManageProductCardWeb/> : <TabsButton labels={['Active', 'Inactive', 'Promoted']} data={[ <ManageProductCard/>]} />}
     </div>
     
        <div>
