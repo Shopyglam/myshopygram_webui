@@ -4,21 +4,30 @@ import { Stepper, Step, StepLabel, Button } from "@mui/material";
 import { MSButton } from "@/components/Shared/button/page";
 import Inputs from "@/components/Shared/input/page";
 import Textareas from "@/components/Shared/textarea/page";
+import Sizes from "./size/page";
+import Variants from "./variants/page";
+import Inventorys from "./Inventory/page";
+import ProductMenu from "./product-menu/page";
 
 export default function AddProduct() {
-  const [activeStep, setActiveStep] = useState(0);
+  // const [activeStep, setActiveStep] = useState(0);
 
-  const handleNext = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
-  };
+  // const handleNext = () => {
+  //   setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  // };
 
-  const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
-  };
+  // const handleBack = () => {
+  //   setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  // };
 
   return (
-    <div className="my-8 p-6 bg-white shadow rounded-lg">
-      <Stepper activeStep={activeStep} alternativeLabel>
+    <div className="flex h-screen mt-5">
+      <div className="w-1/3 mr-4" style={{boxShadow: '0px 4px 15px 0px #00000040',height:'260px'}}>
+        <ProductMenu />
+      </div>
+
+      <div className="my-2 p-6 bg-white shadow rounded-lg w-full">
+        {/* <Stepper activeStep={activeStep} alternativeLabel>
         <Step>
           <StepLabel>Product Description</StepLabel>
         </Step>
@@ -31,35 +40,36 @@ export default function AddProduct() {
         <Step>
           <StepLabel>Price Control</StepLabel>
         </Step>
-      </Stepper>
+      </Stepper> */}
 
-      {activeStep === 0 && (
+        {/* {activeStep === 0 && ( */}
         <div>
           <h2 className="text-xl font-semibold mb-4">Product description</h2>
           <div className="grid grid-cols-1 gap-4 mb-4">
             <label></label>
-            <Inputs
-              className="mt-2"
-              label="Brand Name"
-              text="Brand Name"
-              placeholder="Brand Name"
-            />
             <div className="grid grid-cols-2 gap-4">
+              <Inputs
+                className="mt-2"
+                label="Brand Name"
+                text="Brand Name"
+                placeholder="Brand Name"
+              />
+
               <Inputs
                 className="mt-2"
                 label="Style No"
                 text="Style No"
                 placeholder="Style No"
               />
-              <Inputs
-                className="mt-2"
-                label="Category"
-                text="Category"
-                placeholder="Category"
-              />
             </div>
+            <Inputs
+              className="mt-2"
+              label="Category"
+              text="Category"
+              placeholder="Category"
+            />
             <Textareas placeholder="Description" label="Description" rows={4} />
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <Inputs
                 className="mt-2"
                 label="Product weight"
@@ -72,24 +82,25 @@ export default function AddProduct() {
                 text="HSN Code"
                 placeholder="HSN Code"
               />
-              <Inputs
-                className="mt-2"
-                label="Tags"
-                text="Tags"
-                placeholder="Tags"
-              />
             </div>
+            <Inputs
+              className="mt-2"
+              label="Tags"
+              text="Tags"
+              placeholder="Tags"
+            />
           </div>
           <MSButton
-            className="msSecondaryBgColor w-1/2 rounded-full text-white"
-            text="Continue"
-            onClick={handleNext}
+            className="bgPurple w-1/2 my-10 rounded-full text-white"
+            text="Next"
+            // onClick={handleNext}
           />
         </div>
-      )}
+      </div>
+      {/* )} */}
 
-      {activeStep === 1 && (
-        <div>
+      {/* {activeStep === 1 && ( */}
+      {/* <div>
           <div className="flex justify-between items-center mb-2">
             <h3 className="text-lg font-semibold">Upload Images</h3>
           </div>
@@ -141,7 +152,6 @@ export default function AddProduct() {
 
           <h1 className="text-blue-600">View Price Breakdown</h1>
 
-          {/* <h1 className="text-blue-600">Create New Color</h1> */}
           <div className="grid grid-cols-2 gap-4">
             <Inputs className="mt-2" label="MRP" text="MRP" placeholder="MRP" />
             <Inputs
@@ -170,11 +180,11 @@ export default function AddProduct() {
             text="Back"
             onClick={handleBack}
           />
-        </div>
-      )}
+        </div> */}
+      {/* )} */}
 
-      {activeStep === 2 && (
-        <div>
+      {/* {activeStep === 2 && ( */}
+      {/* <div>
           <h2 className="text-lg font-semibold">Select Size</h2>
           <div className="mt-6">
             <h3 className="font-medium">Age - Years</h3>
@@ -209,10 +219,10 @@ export default function AddProduct() {
             text="Back"
             onClick={handleBack}
           />
-        </div>
-      )}
+        </div> */}
+      {/* )} */}
 
-      {activeStep === 2 && <div></div>}
+      {/* {activeStep === 2 && <div></div>} */}
     </div>
   );
 }
