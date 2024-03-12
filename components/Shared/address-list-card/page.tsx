@@ -1,5 +1,7 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import Typography from "@mui/material/Typography";
+import { USER_ADDRESS_ADD } from '@/core/routes';
 
 // let listOfAddress = [
 //   {
@@ -48,6 +50,11 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
   Contact = ''
 
 }) =>{
+  console.log(content);
+  const router = useRouter();
+  function editAddress (id:any){
+    router.push(`${USER_ADDRESS_ADD}/${id}`);
+  }
   return (
     <>
       {content ? content.map((data: any) => (
@@ -62,7 +69,7 @@ export const AddressListCard : React.FC<DynamicCardProps> = ({
               {/* {!action ? <strong className="mt-2 float-right text-blue-500">Edit</strong> : ''} */}
               <div className="flex justify-between">
               <p className="font-bold fs-18 mt-1 mb-4">Delivery Address</p> 
-                <p className="float-right fs-18 cursor-pointer"> {action}</p>
+                <p className="float-right fs-18 cursor-pointer" onClick={(e:any) => editAddress(data.id)}> {action}</p>
               </div>
               <p className="fs-16 overflow-auto">
                  {data?.road}{data?.city},

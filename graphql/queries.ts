@@ -55,3 +55,37 @@ query {
   }
 }
 `;
+
+export const Get_All_State = gql`
+query {
+  states {
+    id
+    name
+    code
+  }
+}
+`;
+
+export const Get_Address_With_Id= gql`
+query GetAddress($id: Float!) {
+  address(id: $id) {
+    id
+    fullName
+    flatNo
+    road
+    area
+    city
+    pincode
+    stateId
+    addressType
+    otherAddressType
+    phoneNo
+    status
+    userId
+    state
+    address
+  }
+}
+`;
+
+
