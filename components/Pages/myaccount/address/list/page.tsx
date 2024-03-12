@@ -6,8 +6,9 @@ import { USER_ADDRESS_ADD } from "@/core/routes";
 import { Card } from '@mui/material';
 import { DynamicFabButton } from '@/components/Shared/fabButton/page';
 import { AddressListCard } from '@/components/Shared/address-list-card/page';
-import {Get_All_Address} from '@/graphql/queries'
+// import {Get_All_Address} from '@/graphql/queries'
 import { useQuery } from '@apollo/client';
+import { Get_All_Address } from '@/graphql/queries/address';
 
 export default function AddressList() {
     const { loading, error, data } = useQuery(Get_All_Address);

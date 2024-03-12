@@ -8,15 +8,17 @@ import IconButton from "@mui/material/IconButton";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import Typography from "@mui/material/Typography";
 import { MSButton } from "../../components/Shared/button/page";
-import {
-  Verify_Otp_MUTATION,
-  User_REGISTER_MUTATION,
-} from "../../graphql/mutation";
+// import {
+//   Verify_Otp_MUTATION,
+//   User_REGISTER_MUTATION,
+// } from "../../graphql/mutation";
 import { useMutation } from "@apollo/client";
 import { useRouter } from "next/navigation";
 import client from "../../appolloClient";
 import { verifyOtps } from "../../services/verifyOtp";
 import { userReg } from "../../services/userRegister";
+import { User_REGISTER_MUTATION } from "@/graphql/mutations/users";
+import { Verify_Otp_MUTATION } from "@/graphql/mutations/authUser";
 interface otpDynamicData {
   open?: boolean;
   onClose?: () => void;

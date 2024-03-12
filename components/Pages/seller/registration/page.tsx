@@ -17,19 +17,30 @@ import Textareas from "../../../Shared/textarea/page";
 import { useRouter } from "next/navigation";
 import { sellerRegister } from "../../../../core/constant";
 import Steppers from "@/components/Shared/stepper/page";
+import client from "@/appolloClient";
+import { useMutation, useQuery } from "@apollo/client";
+import { Seller_Reg_MUTATION } from "@/graphql/mutations/sellerInfo";
+import { sellerReg } from "@/services/sellerRegister";
+import { User_Address_MUTATION } from "@/graphql/mutations/address";
+import { Get_Address_Pincode, Get_All_State } from "@/graphql/queries/address";
 
 export default function SellerRegistration() {
+  const [sellerRegMutation] = useMutation(Seller_Reg_MUTATION, {
+    client,
+  });
+
   const [userNameTouched, setUserNameTouched] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
     shopname: "",
     Area: "",
-    Pincode: "",
+    Pincode: 0,
     message: "",
     Road: "",
     city: "",
     Address: "",
     state: "",
+    id: "",
   });
 
   const [formErrors, setFormErrors] = useState({
@@ -69,6 +80,12 @@ export default function SellerRegistration() {
     }
     if (key === "Pincode") {
       errorMessage = validateRequiredField(value);
+      setFormData((prevData) => ({
+        ...prevData,
+        state: matchedValues[0]?.name,
+        city: pincodeData?.findPostalPincode[0]?.Region,
+      }));
+      console.log(formData);
     }
     if (key === "state") {
       errorMessage = validateRequiredField(value);
@@ -102,8 +119,51 @@ export default function SellerRegistration() {
     }
   };
   let router = useRouter();
-  function submitForm() {
-    router.push(KYC);
+
+  /// apis
+  const pincode = 400068;
+  const {
+    loading: allStatesLoading,
+    error: allStatesError,
+    data: allStatesData,
+  } = useQuery(Get_All_State);
+
+  //get data base on pincode
+  const {
+    loading: pincodeLoading,
+    error: pincodeError,
+    data: pincodeData,
+  } = useQuery(Get_Address_Pincode, {
+    variables: { pincode },
+  });
+
+  // call address post api
+  const [UserAddressMutation] = useMutation(User_Address_MUTATION, {
+    client,
+  });
+  ///get state id
+  let matchedValues: any = allStatesData?.states?.filter(
+    (item2: { name: any; State: any }) =>
+      pincodeData?.findPostalPincode?.some(
+        (item1: { State: any }) => item1.State === item2.name
+      )
+  );
+
+  if (matchedValues && matchedValues.length > 0) {
+    console.log(matchedValues[0]);
+    formData.id = matchedValues[0]?.id;
+    // setFormData({
+    //   state:matchedValues[0]?.name,
+    // });
+  }
+
+  async function submitForm() {
+    console.log(formData);
+    const regResponsive = await sellerReg(formData, sellerRegMutation);
+    console.log(regResponsive);
+    if (regResponsive?.data?.saveBasicInfo?.message) {
+      router.push(KYC);
+    }
   }
   return (
     <>
@@ -232,6 +292,7 @@ export default function SellerRegistration() {
                   <Inputs
                     label="Pincode"
                     className="w-full mt-10"
+                    type="number"
                     onChange={(e) =>
                       handleInputChange("Pincode", e.target.value)
                     }
@@ -242,6 +303,7 @@ export default function SellerRegistration() {
                   <Inputs
                     label="City*"
                     className="w-full mt-10"
+                    value={formData.city}
                     onChange={(e) => handleInputChange("city", e.target.value)}
                     required
                   />
@@ -251,6 +313,7 @@ export default function SellerRegistration() {
                   <Inputs
                     label="State*"
                     className="w-full mt-10"
+                    value={formData.state}
                     onChange={(e) => handleInputChange("state", e.target.value)}
                   />
                   {userNameTouched && formErrors.state && (
@@ -260,11 +323,11 @@ export default function SellerRegistration() {
                     className={`${styles.subButton} w-full mt-12 rounded-full`}
                     text="Next"
                     color="msSecondaryBgColor"
-                    disabled={
-                      Object.values(formData).some(
-                        (value) => value.trim() === ""
-                      ) || !!Object.values(formErrors).find((error) => error)
-                    }
+                    // disabled={
+                    //   Object.values(formData).some(
+                    //     (value) => value.trim() === ""
+                    //   ) || !!Object.values(formErrors).find((error) => error)
+                    // }
                     onClick={submitForm}
                     type="submit"
                   />

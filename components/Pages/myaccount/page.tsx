@@ -15,8 +15,9 @@ import { BottomDrawer } from '../../Shared/drawer/page';
 import { FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../../core/routes';
 import ListItems from '../../Shared/list-Item/page';
 import { EditIcon } from '../../Shared/MUI-icons/page';
-import { User_Me_Query } from '@/graphql/queries';
+// import { User_Me_Query } from '@/graphql/queries';
 import { useMutation, useQuery } from "@apollo/client";
+import { User_Me_Query } from '@/graphql/queries/users';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
