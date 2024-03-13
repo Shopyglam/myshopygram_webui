@@ -26,6 +26,7 @@ export default function KYC() {
   const fileInputRef2 = useRef<HTMLInputElement | null>(null);
   const fileInputRef3 = useRef<HTMLInputElement | null>(null);
   const fileInputRef4 = useRef<HTMLInputElement | null>(null);
+  
   const [kycForm, setKycForm] = useState({
     aadhar: "",
     pan: "",

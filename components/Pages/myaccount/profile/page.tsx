@@ -25,16 +25,19 @@ import {
 } from "@mui/material";
 import { MSButton } from "../../../Shared/button/page";
 import { accountProfile } from "../../../../core/constant";
-import {
-  File_Upload_MUTATION,
-  Update_User_MUTATION,
-} from "../../../../graphql/mutation";
+// import {
+//   File_Upload_MUTATION,
+//   Update_User_MUTATION,
+// } from "../../../../graphql/mutation";
 import { useMutation, useQuery } from "@apollo/client";
 import client from "@/appolloClient";
 import SubHeader from "@/components/Shared/subheader/page";
 import { userUpdates } from "../../../../services/userUpdate";
-import { User_Me_Query } from "../../../../graphql/queries";
+// import { User_Me_Query } from "../../../../graphql/queries";
 import { fileUpload } from "../../../../services/fileUpload";
+import { Update_User_MUTATION } from "@/graphql/mutations/users";
+import { User_Me_Query } from "@/graphql/queries/users";
+import { File_Upload_MUTATION } from "@/graphql/mutations/fileUpload";
 
 export default function UserProfile() {
   // call api

@@ -15,9 +15,10 @@ import {
 } from "../../../helpers/formValidation";
 import { useMutation, gql } from '@apollo/client';
 import client from '../../../appolloClient';
-import {REGISTER_USER_MUTATION,SEND_OTP_MUTATION} from '../../../graphql/mutation';
+// import {REGISTER_USER_MUTATION,SEND_OTP_MUTATION} from '../../../graphql/mutation';
 import { checkPresentOrNot } from "../../../services/checkPresent";
 import { sendOtp } from "../../../services/sendOtp";
+import { REGISTER_USER_MUTATION, SEND_OTP_MUTATION } from "@/graphql/mutations/authUser";
 
 
 export default function Logins() {

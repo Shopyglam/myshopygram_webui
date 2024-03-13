@@ -18,15 +18,17 @@ import Box from "@mui/material/Box";
 import Textareas from "@/components/Shared/textarea/page";
 import OrderDetailsCard from "@/components/Shared/order-details-card/page";
 import { useIsMobile } from "../../../../core/constant";
-import { User_Address_MUTATION } from "../../../../graphql/mutation";
+// import { User_Address_MUTATION } from "../../../../graphql/mutation";
 import client from "../../../../appolloClient";
 import { addAddress } from "../../../../services/address";
-import {
-  Get_Address_Pincode,
-  Get_Address_With_Id,
-  Get_All_State,
-} from "@/graphql/queries";
+// import {
+//   Get_Address_Pincode,
+//   Get_Address_With_Id,
+//   Get_All_State,
+// } from "@/graphql/queries";
 import { useMutation, useQuery } from "@apollo/client";
+import { Get_Address_Pincode, Get_Address_With_Id, Get_All_State } from "@/graphql/queries/address";
+import { User_Address_MUTATION } from "@/graphql/mutations/address";
 // import { useRouter } from "next/navigation";
 // import { useRouter } from "next/router";
 let id: any;
