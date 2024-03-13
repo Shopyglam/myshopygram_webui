@@ -1,25 +1,24 @@
  
- export const addAddress = async (phonenumber:any,UserAddressMutation:any) =>{
+ export const addAddress = async (formData:any,UserAddressMutation:any) =>{
     try {
       const result = await UserAddressMutation({
         variables:{
           createAddressData: {
-            fullName: "John Doe",
-            flatNo: "A123",
-            road: "Main Street",
-            area: "Downtown",
-            pincode: 12345,
-            city: "Cityville",
+            fullName: formData.username,
+            flatNo: "501",
+            road: formData.Road,
+            area: formData.Area,
+            address: formData.Address,
+            pincode: 400068,
+            city: formData.City,
+            state: formData.State,
             stateId: 1,
             addressType: 1,
-            otherAddressType: "Work",
-            phoneNo: "123-456-7890"
+            otherAddressType: formData.otheraddress,
+            phoneNo: formData.number
           }
         },
       });
-      // Assuming you want to do something with the result, like displaying a message
-      console.log(result.data.sendOtps.message);
     } catch (error) {
-      console.error(error);
     }
 }

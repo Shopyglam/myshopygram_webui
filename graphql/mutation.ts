@@ -48,22 +48,24 @@ const Update_User_MUTATION = gql`
 `;
 
 const User_Address_MUTATION = gql`
-mutation CreateAddress($createAddressData: CreateAddressInput!) {
-  createAddress(createAddressData: $createAddressData) {
-    id
-    fullName
-    flatNo
-    road
-    area
-    pincode
-    city
-    stateId
-    addressType
-    otherAddressType
-    phoneNo
-    status
+  mutation CreateAddress($createAddressData: CreateAddressInput!) {
+    createAddress(createAddressData: $createAddressData) {
+      id
+      fullName
+      flatNo
+      road
+      area
+      pincode
+      address
+      city
+      stateId
+      state
+      addressType
+      otherAddressType
+      phoneNo
+      status
+    }
   }
-}
 `;
 
 export {

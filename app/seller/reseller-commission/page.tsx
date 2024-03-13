@@ -13,7 +13,7 @@ export default function CommissionPage(){
     return(
         <>
         <ResellerCommission/>
-        <AddProduct/>
+        {/* <AddProduct/> */}
         </>
     )
 }

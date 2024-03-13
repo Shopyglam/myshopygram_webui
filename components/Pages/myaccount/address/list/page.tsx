@@ -48,7 +48,7 @@ export default function AddressList() {
             {isMobile ? (
                 <>
                     <SubHeader title={accountAddressList} />
-                    {data.addresses.map((item:any, index:any) => (
+                    {data?.addresses?.map((item:any, index:any) => (
                         <div key={item?.pincode} className='p-4'>
                             <Card className="">
                                 <div className="text-sm p-4">

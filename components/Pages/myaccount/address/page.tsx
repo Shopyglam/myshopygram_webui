@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../Shared/input/page";
 import { MSButton } from "../../../Shared/button/page";
@@ -20,20 +20,56 @@ import OrderDetailsCard from "@/components/Shared/order-details-card/page";
 import { useIsMobile } from "../../../../core/constant";
 import { User_Address_MUTATION } from "../../../../graphql/mutation";
 import client from "../../../../appolloClient";
-import {addAddress} from '../../../../services/address'
-import { Get_Address_Pincode } from '@/graphql/queries';
+import { addAddress } from "../../../../services/address";
+import {
+  Get_Address_Pincode,
+  Get_Address_With_Id,
+  Get_All_State,
+} from "@/graphql/queries";
 import { useMutation, useQuery } from "@apollo/client";
+// import { useRouter } from "next/navigation";
+// import { useRouter } from "next/router";
+let id: any;
 export default function Address() {
-    //GET PINCODE API
-    const pincode = 400068;
-    const { loading, error, data } = useQuery(Get_Address_Pincode,{
-      variables: { pincode },
-    });
-    console.log(data?.GetCurrentUser);
-    // call address post api
-    const [UserAddressMutation] = useMutation(User_Address_MUTATION, {
-      client,
-    });
+  // useEffect(() => {
+  //   const pathArray = window.location.pathname.split("/");
+  //   const idString = pathArray[pathArray.length - 1];
+  //   id = parseInt(idString, 10);
+  // }, []);
+
+  //get all states
+  const pincode = 400068;
+  const {
+    loading: allStatesLoading,
+    error: allStatesError,
+    data: allStatesData,
+  } = useQuery(Get_All_State);
+
+  //get data base on pincode
+  const {
+    loading: pincodeLoading,
+    error: pincodeError,
+    data: pincodeData,
+  } = useQuery(Get_Address_Pincode, {
+    variables: { pincode },
+  });
+
+  // call address post api
+  const [UserAddressMutation] = useMutation(User_Address_MUTATION, {
+    client,
+  });
+  ///get state id
+  const matchedValues = allStatesData?.states?.filter(
+    (item2: { name: any; State: any }) =>
+      pincodeData?.findPostalPincode?.some(
+        (item1: { State: any }) => item1.State === item2.name
+      )
+  );
+
+  // function setAddressValue(dataWithId: any) {
+  //   console.log(dataWithId);
+
+  // }
 
   const [myData, setMyData] = useState(false);
   const toggleOtherAddress = (value: any) => {
@@ -107,12 +143,50 @@ export default function Address() {
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const addAddresss= addAddress(formData,UserAddressMutation)
     console.log(formData);
+    const addAddresss = addAddress(formData, UserAddressMutation);
   }
 
-  
   const isMobile = useIsMobile();
+
+  /// Get_Address_With_Id
+  useEffect(() => {
+    const pathArray = window.location.pathname.split("/");
+    const idString = pathArray[pathArray.length - 1];
+    const id = parseInt(idString, 10); // Declare id using const
+
+    // Fetch data based on ID
+    if (id) {
+      // Assuming you have an appropriate query for fetching data by ID
+      client
+        .query({
+          query: Get_Address_With_Id,
+          variables: { id },
+        })
+        .then((response) => {
+          const dataWithId = response.data;
+          console.log(dataWithId);
+          if (dataWithId) {
+            setFormData((prevData) => ({
+              ...prevData,
+              username: dataWithId?.address.fullName,
+              Address: dataWithId?.address.address,
+              Area: dataWithId?.address.area,
+              City: dataWithId?.address.city,
+              Pincode: dataWithId?.address.pincode,
+              State: dataWithId?.address.State,
+              number: dataWithId?.address.phoneNo,
+              otheraddress: dataWithId?.address.otherAddressType,
+              Road: dataWithId?.address.road,
+            }));
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching data:", error);
+        });
+      console.log(formData);
+    }
+  }, [id]);
 
   return (
     <>
@@ -126,6 +200,7 @@ export default function Address() {
                   placeholder="Full Name"
                   label="Full Name*"
                   className={`${styles.field} w-full`}
+                  value={formData.username}
                   onChange={(e) =>
                     handleInputChange("username", e.target.value)
                   }
@@ -138,6 +213,7 @@ export default function Address() {
                 <Inputs
                   placeholder="Address"
                   label="Address*"
+                  value={formData.Address}
                   className={styles.field}
                   onChange={(e) => handleInputChange("Address", e.target.value)}
                   variant="outlined"
@@ -149,6 +225,7 @@ export default function Address() {
                 <Inputs
                   className={styles.field}
                   placeholder="Area"
+                  value={formData.Area}
                   label="Area*"
                   onChange={(e) => handleInputChange("Area", e.target.value)}
                 />
@@ -159,6 +236,7 @@ export default function Address() {
                 <Inputs
                   placeholder="Road"
                   label="Road*"
+                  value={formData.Road}
                   className={styles.field}
                   onChange={(e) => handleInputChange("Road", e.target.value)}
                   variant="outlined"
@@ -171,6 +249,7 @@ export default function Address() {
                   className={styles.field}
                   placeholder="Phone Number"
                   label="Phone Number*"
+                  value={formData.number}
                   onChange={(e) =>
                     handleInputChange("number", e.target.value, 10)
                   }
@@ -184,6 +263,7 @@ export default function Address() {
                   className={styles.field}
                   placeholder="Pincode"
                   label="Pincode*"
+                  value={formData.Pincode}
                   onChange={(e) =>
                     handleInputChange("Pincode", e.target.value, 10)
                   }
@@ -197,6 +277,7 @@ export default function Address() {
                   className={styles.field}
                   placeholder="State"
                   label="State*"
+                  value={formData.State}
                   onChange={(e) => handleInputChange("State", e.target.value)}
                   readonly={true}
                 />
@@ -208,6 +289,7 @@ export default function Address() {
                   className={styles.field}
                   placeholder="City"
                   label="City*"
+                  value={formData.City}
                   onChange={(e) => handleInputChange("City", e.target.value)}
                   readonly={true}
                 />
@@ -220,6 +302,7 @@ export default function Address() {
                       className="w-full m-auto mt-6"
                       placeholder="Other Address Type"
                       label="Other Address Type*"
+                      value={formData.otheraddress}
                       onChange={(e) =>
                         handleInputChange("otheraddress", e.target.value)
                       }
@@ -268,7 +351,7 @@ export default function Address() {
           <SubHeader title={accountAddress} />
           <Box sx={{ flexGrow: 1 }}>
             <Grid container spacing={3} className="mt-3">
-              <Grid item xs={8}>
+              <Grid item xs={12}>
                 <div className={`p-4 rounded-xl ${styles.addressData}`}>
                   <form onSubmit={handleSubmit} className="mt-4 w-full ">
                     <FormControl className="w-full">
@@ -447,21 +530,21 @@ export default function Address() {
                       className={`${styles.submitButton} mt-7 rounded-3xl mb-4 h-8`}
                       text="Save"
                       color="bgRedMaroon"
-                      disabled={
-                        Object.values(formData).some(
-                          (value) => value.trim() === ""
-                        ) || !!Object.values(formErrors).find((error) => error)
-                      }
+                      // disabled={
+                      //   Object.values(formData).some(
+                      //     (value) => value.trim() === ""
+                      //   ) || !!Object.values(formErrors).find((error) => error)
+                      // }
                       type="submit"
                     />
                   </form>
                 </div>
               </Grid>
-              <Grid item xs={4}>
+              {/* <Grid item xs={4}>
                 <div>
                   <OrderDetailsCard />
                 </div>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Box>
         </div>

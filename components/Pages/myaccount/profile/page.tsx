@@ -34,8 +34,11 @@ import client from "@/appolloClient";
 import SubHeader from "@/components/Shared/subheader/page";
 import { userUpdates } from "../../../../services/userUpdate";
 import { User_Me_Query } from "../../../../graphql/queries";
+import { fileUpload } from "../../../../services/fileUpload";
 
 export default function UserProfile() {
+  // call api
+
   const [userEditMutation] = useMutation(Update_User_MUTATION, {
     client,
   });
@@ -43,6 +46,10 @@ export default function UserProfile() {
   const { loading, error, data } = useQuery(User_Me_Query);
   console.log(data);
 
+  const [fileUploadMutation] = useMutation(File_Upload_MUTATION, {
+    client,
+  });
+  //
   const [userNameTouched, setUserNameTouched] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
@@ -99,13 +106,18 @@ export default function UserProfile() {
     e.preventDefault();
     if (formData) {
     }
-    console.warn("Data", formData);
+    // console.warn("Data", formData);
   };
   const handleImageChange = (
     e: ChangeEvent<HTMLInputElement>,
     type: string
   ) => {
+    console.log("hii");
+
     const file = e.target.files && e.target.files[0];
+    console.log(file);
+    const userImages = fileUpload(file, 1, fileUploadMutation);
+
     if (file) {
       setUserImage(file);
     }
@@ -116,26 +128,12 @@ export default function UserProfile() {
       fileInputRef.current.click();
     }
   };
-  // call api
-  // const [fileUploadMutation] = useMutation(File_Upload_MUTATION, {
-  //   client,
-  // });
 
   const Submit = async () => {
     const updateUser = userUpdates(formData, userEditMutation);
     updateUser.then((x) => {
       console.log(x);
     });
-    // try {
-    //   console.log(userImage);
-    //   const result = await registerUserMutation({
-    //     variables: { file: userImage, purpose: 1 },
-    //   });
-
-    //   console.log("GraphQL Mutation Result:", result.data);
-    // } catch (error) {
-    //   console.log(error);
-    // }
   };
 
   useEffect(() => {
@@ -165,7 +163,10 @@ export default function UserProfile() {
   return (
     <>
       <SubHeader title={"My Profile"} />
-      <div className="px-4 pb-4" style={{boxShadow: '0px 4px 15px 0px #00000040'}}>
+      <div
+        className="px-4 pb-4"
+        style={{ boxShadow: "0px 4px 15px 0px #00000040" }}
+      >
         <input
           type="file"
           accept="image/*"
@@ -189,8 +190,11 @@ export default function UserProfile() {
                 >
                   <CameraAltIcon />
                 </Avatar>
-                <div >
-                  <MSButton text="Edit Profile" className="rounded-full bgLightPink w-full textPurple"/>
+                <div>
+                  <MSButton
+                    text="Edit Profile"
+                    className="rounded-full bgLightPink w-full textPurple"
+                  />
                 </div>
               </div>
               <div className="w-full text-center flex items-center">
