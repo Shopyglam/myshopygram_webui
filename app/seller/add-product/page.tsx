@@ -1,9 +1,14 @@
-import AddProduct from "@/components/Pages/seller/add-product/page";
+import AddProduct from '@/components/Pages/seller/add-product/page';
+import ImageUpload from '@/components/Shared/imageupload/page';
+import React from 'react';
 
-export default function AddProductPage(){
-    return(
-        <>
-        <AddProduct/>
-        </>
-    )
-}
+const Home: React.FC = () => {
+    return (
+        <div>
+            <AddProduct />
+            <ImageUpload />
+        </div>
+    );
+};
+
+export default Home;
