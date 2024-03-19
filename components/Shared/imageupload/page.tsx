@@ -1,64 +1,13 @@
 "use client"
-// import React, { useState } from 'react';
 
-// const ImageUpload: React.FC = () => {
-//     const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-//     const [imageURLs, setImageURLs] = useState<string[]>([]);
-
-//     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-//         if (event.target.files && event.target.files.length > 0) {
-//             const files = Array.from(event.target.files);
-//             setSelectedFiles(files);
-
-//             const urls: string[] = [];
-//             files.forEach(file => {
-//                 const reader = new FileReader();
-//                 reader.onload = () => {
-//                     if (reader.result) {
-//                         urls.push(reader.result as string);
-//                         setImageURLs([...urls]);
-//                     }
-//                 };
-//                 reader.readAsDataURL(file);
-//                 console.log("Image",file.name)
-//             });
-//         }
-//     };
-
-//     return (
-//         <div>
-//             <input type="file" accept="image/*" multiple onChange={handleFileChange} />
-//             {imageURLs.length > 0 && (
-//                 <div>
-//                     <h2>Selected Files:</h2>
-//                     <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-//                         {imageURLs.map((url, index) => (
-//                             <img
-//                                 key={index}
-//                                 src={url}
-//                                 alt={`Selected Image ${index + 1}`}
-//                                 style={{ width: '200px', height: '200px', margin: '5px' }}
-//                             />
-//                         ))}
-//                     </div>
-//                 </div>
-//             )}
-//         </div>
-//     );
-// };
-
-// pages/index.tsx
-
-
-// components/ImageCropper.tsx
-
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Cropper from 'cropperjs';
 import 'cropperjs/dist/cropper.css';
 
 const ImageCropper = () => {
   const [imageSrc, setImageSrc] = useState<string | ArrayBuffer | null>('');
-  let cropper: Cropper;
+  const [croppedImageVisible, setCroppedImageVisible] = useState(false);
+  const cropperRef = useRef<Cropper>();
 
   useEffect(() => {
     if (imageSrc) {
@@ -71,33 +20,41 @@ const ImageCropper = () => {
       const reader = new FileReader();
       reader.onload = (e: any) => {
         setImageSrc(e.target.result);
+        setCroppedImageVisible(false); // Hide cropped image when new image is selected
       };
       reader.readAsDataURL(input.files[0]);
     }
   };
 
   const initCropper = () => {
-    if (cropper) {
-      cropper.destroy();
+    if (cropperRef.current) {
+      cropperRef.current.destroy();
     }
 
     const image = document.getElementById('blah') as HTMLImageElement;
-    cropper = new Cropper(image, {
+    cropperRef.current = new Cropper(image, {
       aspectRatio: 16 / 9,
-      crop: (e) => {
-        console.log(e.detail.x);
-        console.log(e.detail.y);
+      crop: () => {
+        // You can perform additional actions here if needed
       },
     });
   };
 
   const handleCrop = () => {
-    if (cropper) {
-      const imgurl = cropper.getCroppedCanvas().toDataURL();
+    if (cropperRef.current) {
+      const imgurl = cropperRef.current.getCroppedCanvas().toDataURL();
       const img = document.createElement('img');
       img.src = imgurl;
       document.getElementById('cropped_result')?.appendChild(img);
-      // Here, you can add your code to send the cropped image to the server
+      setCroppedImageVisible(true); // Show cropped image
+      hideImageContainer(); // Hide image container
+    }
+  };
+
+  const hideImageContainer = () => {
+    const imageContainer = document.getElementById('image_container');
+    if (imageContainer) {
+      imageContainer.style.display = 'none';
     }
   };
 
@@ -105,11 +62,15 @@ const ImageCropper = () => {
     <div>
       <input type="file" name="image" id="image" onChange={(e) => readURL(e.target)} />
 
-      <div className="image_container">
+      <div id="image_container" style={{ display: croppedImageVisible ? 'none' : 'block' }}>
         <img id="blah" src={imageSrc ? imageSrc.toString() : '#'} alt="your image" />
       </div>
 
-      <div id="cropped_result"></div>
+  
+        <div id="cropped_result">
+          
+        </div>
+   
 
       <button id="crop_button" onClick={handleCrop}>
         Crop
