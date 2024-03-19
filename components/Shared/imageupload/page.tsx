@@ -1,5 +1,4 @@
 "use client"
-
 import React, { useState, useEffect, useRef } from 'react';
 import Cropper from 'cropperjs';
 import 'cropperjs/dist/cropper.css';
@@ -51,7 +50,7 @@ const ImageCropper: React.FC = () => {
 
       const newCropperRefs: Cropper[] = [];
       imageSrcs.forEach((_, index) => {
-        const image = document.getElementById(`blah-${index}`) as HTMLImageElement | null; // Use nullable type
+        const image = document.getElementById(`blah-${index}`) as HTMLImageElement | null;
         if (image) {
           const cropper = new Cropper(image, {
             aspectRatio: 16 / 9,
@@ -92,17 +91,40 @@ const ImageCropper: React.FC = () => {
     }
   };
 
+  const handleSubmission = () => {
+    console.log(imageSrcs);
+    setImageSrcs([]);
+  };
+
   return (
     <div>
+      <style>
+        {`
+          .cropper-bg {
+            background-image: none;
+          }
+
+          .cropper-modal {
+            background-color: none;
+            opacity: 0;
+          }
+
+          .inline-image-container {
+            display: inline-block;
+            margin-right: 10px;
+          }
+        `}
+      </style>
+
       <input type="file" name="image" id="image" multiple onChange={(e) => readURLs(e.target)} />
 
       {imageSrcs.map((imageSrc, index) => (
-        <div key={index}>
-          <div id={`image_container-${index}`} style={{ display: croppedImagesVisible[index] ? 'none' : 'block' }}>
-            <img id={`blah-${index}`} src={imageSrc?.toString() || '#'} alt={`your image ${index}`} /> {/* Optional chaining */}
+        <div key={index} className="inline-image-container">
+          <div id={`image_container-${index}`} style={{ display: croppedImagesVisible[index] ? 'none' : 'inline-block' }}>
+            <img id={`blah-${index}`} src={imageSrc?.toString() || '#'} alt={`your image ${index}`} />
           </div>
           <div id={`cropped_result-${index}`} />
-          <Button onClick={() => handleCropClick(index)}>Crop</Button>
+          <Button variant="contained" className='text-white bg-black' onClick={() => handleCropClick(index)}>Crop</Button>
         </div>
       ))}
 
@@ -110,16 +132,19 @@ const ImageCropper: React.FC = () => {
         <DialogTitle>Crop Image</DialogTitle>
         <DialogContent>
           {currentCropIndex !== -1 && (
-            <img id={`blah-${currentCropIndex}`} src={imageSrcs[currentCropIndex]?.toString() || '#'} alt={`your image ${currentCropIndex}`} /> 
+            <img id={`blah-${currentCropIndex}`} src={imageSrcs[currentCropIndex]?.toString() || '#'} alt={`your image ${currentCropIndex}`} />
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleCrop}>Crop</Button>
-          <Button onClick={() => setOpenCropDialog(false)}>Cancel</Button>
+          <Button variant="contained" className='text-white bg-black' onClick={handleCrop}>Crop</Button>
+          <Button variant="contained" className='text-white bg-black' onClick={() => setOpenCropDialog(false)}>Cancel</Button>
         </DialogActions>
       </Dialog>
+
+      <Button variant="contained" className='text-white bg-black' onClick={handleSubmission}>Submit</Button>
     </div>
   );
 };
 
 export default ImageCropper;
+

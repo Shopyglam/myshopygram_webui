@@ -34,10 +34,10 @@ import Categrory from '../public/icons/W-Categrory.svg'
 import Like from '../public/icons/W-Like.svg'
 import Bag from '../public/icons/W-Bag.svg'
 import ShopygramLogo from "../public/icons/shopyglamLogo.svg";
-export const metadata: Metadata = genPageMetadata({
-  title: 'Home page',
-  description: 'page description',
-})
+// export const metadata: Metadata = genPageMetadata({
+//   title: 'Home page',
+//   description: 'page description',
+// })
 
 let headerData = [
   {
