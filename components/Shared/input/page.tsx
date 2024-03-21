@@ -18,7 +18,8 @@ interface DynamicInputProps {
   onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void; // Update the type
   value?: string
   readonly?: boolean,
-  icon?: React.ReactNode
+  icon?: React.ReactNode,
+  name?:string
 }
 
 export default function Inputs({
@@ -31,7 +32,8 @@ export default function Inputs({
   onKeyDown = () => { },
   value,
   readonly,
-  icon
+  icon,
+  name
 }: DynamicInputProps) {
   return (
     <TextField
@@ -49,6 +51,7 @@ export default function Inputs({
       onKeyDown={onKeyDown}
       label={label}
       value={value}
+      name={name}
     />
   );
 }
