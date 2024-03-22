@@ -1,82 +1,56 @@
+'use client'
 import { MSButton } from "@/components/Shared/button/page";
 import { Button } from "@mui/material";
+import { useState } from "react";
 
-export default function Sizes() {
+const Sizes: React.FC = () => {
+  const [selectedSize, setSelectedSize] = useState<string>('');
+
+  const handleSelectSize = (size: string) => {
+    setSelectedSize(size);
+  };
+
+  const handleNextButtonClick = () => {
+    localStorage.setItem('selectedSize', selectedSize);
+    console.log('Next button clicked');
+    window.location.href = '/seller/add-product/price-control';
+  };
+
+  const ageRanges = [
+    '1Y - 2Y', '2Y - 3Y', '3Y - 4Y', '4Y - 5Y', '5Y - 6Y', '6Y - 7Y',
+    '7Y - 8Y', '8Y - 9Y', '9Y - 10Y', '10Y - 11Y', '11Y - 12Y',
+    '12Y - 13Y', '13Y - 14Y', '14Y - 15Y', '15Y - 16Y', '16Y - 17Y',
+    '17Y - 18Y', '18Y & Above'
+  ];
   return (
     <>
       <div>
-       
         <h2 className="text-lg font-semibold">Select Size</h2>
         <div className="mt-6">
           <h3 className="font-medium">Age - Years</h3>
           <div className="mt-2 grid grid-cols-4 gap-2">
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              1Y - 2Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              2Y - 3Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              3Y - 4Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              4Y - 5Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              5Y - 6Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              6Y - 7Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              7Y - 8Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              8Y - 9Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              9Y - 10Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              10Y - 11Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              11Y - 12Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              12Y - 13Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              13Y - 14Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              14Y - 15Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              15Y - 16Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              16Y - 17Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              17Y - 18Y
-            </Button>
-            <Button className="w-full" style={{ border: "1px solid #000000" }}>
-              18Y & Above
-            </Button>
+            {ageRanges.map((range) => (
+              <Button
+                key={range}
+                className={`w-full ${selectedSize === range ? 'bg-gray-200' : ''
+                  }`}
+                onClick={() => handleSelectSize(range)}
+                style={{ border: '1px solid #000000' }}
+              >
+                {range}
+              </Button>
+            ))}
           </div>
         </div>
-        <MSButton
+        <Button
           className="msSecondaryBgColor w-1/2 rounded-full text-white mt-6"
-          text="Next"
-          // onClick={handleNext}
-        />
-        {/* <MSButton
-            className="msSecondaryBgColor w-1/2 rounded-full text-white mt-6"
-            text="Back"
-            onClick={handleBack}
-          /> */}
+          onClick={handleNextButtonClick} 
+        >
+          Next
+        </Button>
       </div>
+
     </>
   );
 }
+export default Sizes;

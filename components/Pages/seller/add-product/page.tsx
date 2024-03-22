@@ -1,28 +1,31 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Stepper, Step, StepLabel, Button } from "@mui/material";
+import { FormControl, MenuItem, Select, Box, TextField } from "@mui/material";
+import { SelectChangeEvent } from "@mui/material/Select";
 import { MSButton } from "@/components/Shared/button/page";
 import Inputs from "@/components/Shared/input/page";
-import Textareas from "@/components/Shared/textarea/page";
 import ProductMenu from "./product-menu/page";
 
 const AddProduct = () => {
   const [formData, setFormData] = useState({
-    brandName: '',
-    styleNo: '',
-    category: '',
-    description: '',
-    productWeight: '',
-    hsnCode: '',
-    tags: ''
+    brandName: "",
+    styleNo: "",
+    category: "",
+    description: "",
+    productWeight: "",
+    hsnCode: "",
+    tags: "",
+    age: ""
   });
 
   useEffect(() => {
-    const existingFormData = JSON.parse(localStorage.getItem('formData') || '{}');
+    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
     setFormData(existingFormData);
   }, []);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -30,20 +33,24 @@ const AddProduct = () => {
     }));
   };
 
+  const handleSelectChange = (event: SelectChangeEvent<string>) => {
+    const value = event.target.value;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      productWeight: value
+    }));
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const existingFormData = JSON.parse(localStorage.getItem('formData') || '{}');
-    const combinedFormData = { ...existingFormData, ...formData };
-    localStorage.setItem('formData', JSON.stringify(combinedFormData));
-    window.location.href = '/seller/add-product/variants';
+    const combinedFormData = { ...formData };
+    localStorage.setItem("formData", JSON.stringify(combinedFormData));
+    window.location.href = "/seller/add-product/variants";
   };
 
   return (
-    <div className="flex  mt-5">
-      <div
-        className="w-1/3 mr-4"
-        style={{ boxShadow: "0px 4px 15px 0px #00000040", height: "260px" }}
-      >
+    <div className="flex mt-5">
+      <div className="w-1/3 mr-4" style={{ boxShadow: "0px 4px 15px 0px #00000040", height: "260px" }}>
         <ProductMenu />
       </div>
 
@@ -53,7 +60,8 @@ const AddProduct = () => {
           <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 gap-4 mb-4">
               <div className="grid grid-cols-2 gap-4">
-                <Inputs
+                <TextField
+                  required
                   className="mt-2"
                   type="text"
                   name="brandName"
@@ -79,25 +87,42 @@ const AddProduct = () => {
                 onChange={handleInputChange}
                 placeholder="Category"
               />
+
               <Inputs
                 className="mt-2"
                 placeholder="Description"
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
-              // rows={4}
               />
               <div className="grid grid-cols-2 gap-4">
+                <Box>
+                  <FormControl fullWidth>
+                    <Select
+                      labelId="demo-simple-select-placeholder"
+                      id="demo-simple-select"
+                      value={formData.productWeight}
+                      onChange={handleSelectChange}
+                      displayEmpty
+                      renderValue={(selected) => {
+                        if (!selected) {
+                          return <em>Placeholder</em>;
+                        }
+                        return selected as string;
+                      }}
+                      inputProps={{ "aria-label": "Without label" }}
+                    >
+                      <MenuItem disabled value="">
+                        <p>Select product weight</p>
+                      </MenuItem>
+                      <MenuItem value={10}>Ten</MenuItem>
+                      <MenuItem value={20}>Twenty</MenuItem>
+                      <MenuItem value={30}>Thirty</MenuItem>
+                    </Select>
+                  </FormControl>
+                </Box>
                 <Inputs
-                  className="mt-2"
-                  type="text"
-                  name="productWeight"
-                  value={formData.productWeight}
-                  onChange={handleInputChange}
-                  placeholder="Product weight"
-                />
-                <Inputs
-                  className="mt-2"
+                  className="justify-center	"
                   type="text"
                   name="hsnCode"
                   value={formData.hsnCode}
@@ -195,5 +220,3 @@ const AddProduct = () => {
   );
 }
 export default AddProduct;
-
-
