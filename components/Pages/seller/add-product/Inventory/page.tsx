@@ -1,7 +1,86 @@
-import { MSButton } from "@/components/Shared/button/page";
+'use client'
+import { useState, useEffect } from 'react';
 import { Button } from "@mui/material";
+const Inventorys = () => {
 
-export default function Inventorys() {
+  // Start 1Y-2Y
+  const [numbercount, setNumberCount] = useState<number>(1);
+
+  const numberincrement = () => {
+    setNumberCount(prevCount => prevCount + 1);
+  };
+
+  const numberdecrement = () => {
+    setNumberCount(prevCount => Math.max(1, prevCount - 1));
+  };
+
+  useEffect(() => {
+    localStorage.setItem('numbercount', numbercount.toString());
+  }, [numbercount]);
+  useEffect(() => {
+    console.log('1Y-2Y:', numbercount);
+  }, [numbercount]);
+
+  //End
+
+  // Start 2Y-3Y
+
+  const [number, setNumber] = useState<number>(1);
+
+  const incrementt = () => {
+    setNumber(prevCount => prevCount + 1);
+  };
+
+  const decrementt = () => {
+    setNumber(prevCount => Math.max(1, prevCount - 1));
+  };
+
+  useEffect(() => {
+    localStorage.setItem('number', number.toString());
+  }, [number]);
+  useEffect(() => {
+    console.log('2Y-3Y:', number);
+  }, [number]);
+
+  //End
+
+  // Start 18Y & Above
+
+  const [count, setCount] = useState<number>(1);
+
+  const increment = () => {
+    setCount(prevCount => prevCount + 1);
+  };
+
+  const decrement = () => {
+    setCount(prevCount => Math.max(1, prevCount - 1));
+  };
+
+  useEffect(() => {
+    localStorage.setItem('count', count.toString());
+  }, [count]);
+  useEffect(() => {
+    console.log(' 18Y & Above:', count);
+  }, [count]);
+  
+  //End
+
+  useEffect(() => {
+    const storedNumberCount = localStorage.getItem('numbercount');
+    if (storedNumberCount) {
+      setNumberCount(parseInt(storedNumberCount));
+    }
+
+    const storedNumber = localStorage.getItem('number');
+    if (storedNumber) {
+      setNumber(parseInt(storedNumber));
+    }
+
+    const storedCount = localStorage.getItem('count');
+    if (storedCount) {
+      setCount(parseInt(storedCount));
+    }
+  }, []);
   return (
     <>
       <div className="max-w-lg mx-auto my-8 p-6 bg-white rounded-lg shadow-md">
@@ -10,35 +89,33 @@ export default function Inventorys() {
           <div className="flex justify-between items-center">
             <div className="text-sm">1Y-2Y</div>
             <div className="flex space-x-2">
-              <Button className="bg-gray-200 text-black">-</Button>
-              <div className="px-4 py-2 text-sm border">1</div>
-              <Button className="bg-gray-200 text-black">+</Button>
+              <Button className="bg-gray-200 text-black" onClick={numberdecrement}>-</Button>
+              <div className="px-4 py-2 text-sm border">{numbercount}</div>
+              <Button className="bg-gray-200 text-black" onClick={numberincrement}>+</Button>
             </div>
           </div>
           <div className="border-t my-4" />
           <div className="flex justify-between items-center">
             <div className="text-sm">2Y-3Y</div>
             <div className="flex space-x-2">
-              <Button className="bg-gray-200 text-black">-</Button>
-              <div className="px-4 py-2 text-sm border">1</div>
-              <Button className="bg-gray-200 text-black">+</Button>
+              <Button className="bg-gray-200 text-black" onClick={decrementt}>-</Button>
+              <div className="px-4 py-2 text-sm border">{number}</div>
+              <Button className="bg-gray-200 text-black" onClick={incrementt}>+</Button>
             </div>
           </div>
           <div className="border-t my-4" />
           <div className="flex justify-between items-center">
             <div className="text-sm">18Y & Above</div>
             <div className="flex space-x-2">
-              <Button className="bg-gray-200 text-black">-</Button>
-              <div className="px-4 py-2 text-sm border">1</div>
-              <Button className="bg-gray-200 text-black">+</Button>
+              <Button className="bg-gray-200 text-black" onClick={decrement}>-</Button>
+              <div className="px-4 py-2 text-sm border">{count}</div>
+              <Button className="bg-gray-200 text-black" onClick={increment}>+</Button>
             </div>
           </div>
-        </div>
-        <div className="border-t my-4" />
-        <div className="mt-6">
-          <MSButton text="Save" className="w-full rounded-full bgPurple" />
         </div>
       </div>
     </>
   );
-}
+};
+
+export default Inventorys;
