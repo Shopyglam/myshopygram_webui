@@ -2,10 +2,19 @@
 import React, { useEffect, useState } from "react";
 import { FormControl, MenuItem, Select, Box, TextField } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
-import { MSButton } from "@/components/Shared/button/page";
-import Inputs from "@/components/Shared/input/page";
 import ProductMenu from "./product-menu/page";
-
+import { validateRequiredField } from "@/helpers/formValidation";
+import { MSButton } from "@/components/Shared/button/page";
+interface FormErrors {
+  brandName: string;
+  styleNo: string;
+  category: string;
+  description: string;
+  productWeight: string;
+  hsnCode: string;
+  tags: string;
+  // age: string;
+}
 const AddProduct = () => {
   const [formData, setFormData] = useState({
     brandName: "",
@@ -15,7 +24,18 @@ const AddProduct = () => {
     productWeight: "",
     hsnCode: "",
     tags: "",
-    age: ""
+    // age: ""
+  });
+
+  const [errors, setErrors] = useState<FormErrors>({
+    brandName: "",
+    styleNo: "",
+    category: "",
+    description: "",
+    productWeight: "",
+    hsnCode: "",
+    tags: "",
+    // age: ""
   });
 
   useEffect(() => {
@@ -31,6 +51,10 @@ const AddProduct = () => {
       ...prevFormData,
       [name]: value
     }));
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      [name]: validateRequiredField(value)
+    }));
   };
 
   const handleSelectChange = (event: SelectChangeEvent<string>) => {
@@ -39,14 +63,32 @@ const AddProduct = () => {
       ...prevFormData,
       productWeight: value
     }));
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      productWeight: validateRequiredField(value)
+    }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const combinedFormData = { ...formData };
-    localStorage.setItem("formData", JSON.stringify(combinedFormData));
-    window.location.href = "/seller/add-product/variants";
+    const newErrors: FormErrors = {
+      brandName: validateRequiredField(formData.brandName),
+      styleNo: validateRequiredField(formData.styleNo),
+      category: validateRequiredField(formData.category),
+      description: validateRequiredField(formData.description),
+      productWeight: validateRequiredField(formData.productWeight),
+      hsnCode: validateRequiredField(formData.hsnCode),
+      tags: validateRequiredField(formData.tags),
+      // age: validateRequiredField(formData.age)
+    };
+    setErrors(newErrors);
+    if (Object.values(newErrors).every(error => !error)) {
+      const combinedFormData = { ...formData };
+      localStorage.setItem("formData", JSON.stringify(combinedFormData));
+      window.location.href = "/seller/add-product/variants";
+    }
   };
+
 
   return (
     <div className="flex mt-5">
@@ -67,33 +109,45 @@ const AddProduct = () => {
                   name="brandName"
                   value={formData.brandName}
                   onChange={handleInputChange}
-                  placeholder="Brand Name"
+                  placeholder="Brand Name *"
+                  error={!!errors.brandName}
+                  helperText={errors.brandName}
                 />
 
-                <Inputs
+                <TextField
+                  required
                   className="mt-2"
                   type="text"
                   name="styleNo"
                   value={formData.styleNo}
                   onChange={handleInputChange}
-                  placeholder="Style No"
+                  placeholder="Style No *"
+                  error={!!errors.styleNo}
+                  helperText={errors.styleNo}
                 />
+
               </div>
-              <Inputs
+              <TextField
+                required
                 className="mt-2"
                 type="text"
                 name="category"
                 value={formData.category}
                 onChange={handleInputChange}
-                placeholder="Category"
+                placeholder="Category *"
+                error={!!errors.category}
+                helperText={errors.category}
               />
 
-              <Inputs
+              <TextField
+                required
                 className="mt-2"
-                placeholder="Description"
+                placeholder="Description *"
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
+                error={!!errors.description}
+                helperText={errors.description}
               />
               <div className="grid grid-cols-2 gap-4">
                 <Box>
@@ -101,12 +155,13 @@ const AddProduct = () => {
                     <Select
                       labelId="demo-simple-select-placeholder"
                       id="demo-simple-select"
+                      placeholder="Placeholder"
                       value={formData.productWeight}
                       onChange={handleSelectChange}
                       displayEmpty
                       renderValue={(selected) => {
                         if (!selected) {
-                          return <em>Placeholder</em>;
+                          return <em>Placeholder *</em>;
                         }
                         return selected as string;
                       }}
@@ -120,28 +175,34 @@ const AddProduct = () => {
                       <MenuItem value={30}>Thirty</MenuItem>
                     </Select>
                   </FormControl>
+                  {errors.productWeight && (
+                    <p className="text-red-500">{errors.productWeight}</p>
+                  )}
                 </Box>
-                <Inputs
-                  className="justify-center	"
+                <TextField
+                  className="mt-2"
                   type="text"
                   name="hsnCode"
                   value={formData.hsnCode}
                   onChange={handleInputChange}
                   placeholder="HSN Code"
+                  error={!!errors.hsnCode}
+                  helperText={errors.hsnCode}
                 />
               </div>
-              <Inputs
+              <TextField
                 className="mt-2"
                 type="text"
                 name="tags"
                 value={formData.tags}
                 onChange={handleInputChange}
-                placeholder="Tags"
+                placeholder="Tags *"
+                error={!!errors.tags}
+                helperText={errors.tags}
               />
             </div>
             <button type="submit">Submit</button>
           </form>
-
 
           <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
             <div className="p-10">
