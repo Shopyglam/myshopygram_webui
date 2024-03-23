@@ -1,6 +1,6 @@
 "use client"
 import { useEffect, useState } from "react";
-import { Grid, Link, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent } from "@mui/material"; // Import SelectChangeEvent
+import { Grid, Link, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel } from "@mui/material"; // Import SelectChangeEvent
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
 
@@ -53,7 +53,6 @@ const Variants: React.FC = () => {
     }
   };
 
-  // Define separate handler for Select component
   const handleSelectChange = (event: SelectChangeEvent<string>) => {
     const { name, value } = event.target;
     setFormData((prevFormData) => ({
@@ -85,9 +84,8 @@ const Variants: React.FC = () => {
         transferPrice: parseInt(formData.transferPrice),
         GST: parseInt(formData.GST)
       };
-      setFormData(combinedFormData as any); // Type casting to any to resolve the type error
+      setFormData(combinedFormData as any); 
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
-      // Redirect or perform any other action after successful submission
     }
   };
 
@@ -97,7 +95,8 @@ const Variants: React.FC = () => {
         <div className="grid grid-cols-2 gap-4">
           <TextField
             required
-            placeholder="MRP *"
+            label="MRP"
+            variant="outlined"
             className="w-full mx-2"
             onChange={handleInputChange}
             value={formData.MRP}
@@ -107,7 +106,8 @@ const Variants: React.FC = () => {
           />
           <TextField
             required
-            placeholder="Selling Price *"
+            label="Selling Price"
+            variant="outlined"
             className="w-full mx-2"
             onChange={handleInputChange}
             value={formData.sellingPrice}
@@ -119,7 +119,8 @@ const Variants: React.FC = () => {
         <div className="grid grid-cols-2 gap-4 mt-2">
           <TextField
             required
-            placeholder="Transfer Price *"
+            label="Transfer Price"
+            variant="outlined"
             className="w-full mx-2"
             onChange={handleInputChange}
             value={formData.transferPrice}
@@ -129,17 +130,15 @@ const Variants: React.FC = () => {
           />
           <Box>
             <FormControl fullWidth>
+            <InputLabel id="demo-simple-select-label">GST *</InputLabel>
               <Select
                 labelId="demo-simple-select-placeholder"
                 id="demo-simple-select"
-                placeholder="Placeholder *"
+                label="GST *"
                 value={formData.GST}
-                onChange={handleSelectChange} // Use handleSelectChange for Select component
+                onChange={handleSelectChange}
                 displayEmpty
                 renderValue={(selected) => {
-                  if (!selected) {
-                    return <em>GST *</em>;
-                  }
                   return selected as string;
                 }}
                 inputProps={{ "aria-label": "Without label" }}
@@ -226,7 +225,6 @@ const Variants: React.FC = () => {
             <MSButton
               text="Next"
               className="bgPurple rounded-full w-full"
-              //   onClick={submitForm}
               type="submit"
             />
           </Grid>

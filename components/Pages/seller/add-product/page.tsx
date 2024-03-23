@@ -1,7 +1,6 @@
 "use client";
-
 import React, { useEffect, useState } from "react";
-import { FormControl, MenuItem, Select, Box, TextField } from "@mui/material";
+import { FormControl, MenuItem, Select, Box, TextField, InputLabel } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import ProductMenu from "./product-menu/page";
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
@@ -47,7 +46,6 @@ const AddProduct: React.FC = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     if (name === "category") {
-      // If category is selected from autocomplete, store it in localStorage
       localStorage.setItem("category", value);
     }
     setFormData((prevFormData) => ({
@@ -111,25 +109,27 @@ const AddProduct: React.FC = () => {
             <div className="grid grid-cols-1 gap-4 mb-4">
               <div className="grid grid-cols-2 gap-4">
                 <TextField
+                  label="Brand Name"
+                  variant="outlined"
                   required
                   className="mt-2"
                   type="text"
                   name="brandName"
                   value={formData.brandName}
                   onChange={handleInputChange}
-                  placeholder="Brand Name *"
                   error={!!errors.brandName}
                   helperText={errors.brandName}
                 />
 
                 <TextField
+                  label="Style No"
+                  variant="outlined"
                   required
                   className="mt-2"
                   type="text"
                   name="styleNo"
                   value={formData.styleNo}
                   onChange={handleInputChange}
-                  placeholder="Style No *"
                   error={!!errors.styleNo}
                   helperText={errors.styleNo}
                 />
@@ -149,7 +149,9 @@ const AddProduct: React.FC = () => {
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    placeholder="Category *"
+                    variant="outlined"
+                    required
+                    label="Category"
                     name="category"
                     value={formData.category}
                     onChange={handleInputChange}
@@ -161,71 +163,63 @@ const AddProduct: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <TextField
+                  label="Description"
+                  variant="outlined"
                   required
                   className="mt-2"
-                  placeholder="Description *"
                   name="description"
                   value={formData.description}
                   onChange={handleInputChange}
                   error={!!errors.description}
                   helperText={errors.description}
                 />
-
-                <Box>
-                  <FormControl fullWidth className="mt-2">
-                    <Select
-                      labelId="demo-simple-select-placeholder"
-                      id="demo-simple-select"
-                      placeholder="Placeholder"
-                      value={formData.productWeight}
-                      onChange={handleSelectChange}
-                      displayEmpty
-                      renderValue={(selected) => {
-                        if (!selected) {
-                          return <p>Product Weight *</p>;
-                        }
-                        return selected as string;
-                      }}
-                      inputProps={{ "aria-label": "Without label" }}
-                    >
-                      <MenuItem disabled value="">
-                        <p>Select product weight</p>
-                      </MenuItem>
-                      <MenuItem value={10}>Ten</MenuItem>
-                      <MenuItem value={20}>Twenty</MenuItem>
-                      <MenuItem value={30}>Thirty</MenuItem>
-                    </Select>
-                  </FormControl>
-                  {errors.productWeight && (
-                    <p className="text-red-500">{errors.productWeight}</p>
-                  )}
-                </Box>
+                <FormControl fullWidth className="mt-2">
+                  <InputLabel id="demo-simple-select-label">Product Weight</InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    label="Product Weight"
+                    value={formData.productWeight}
+                    onChange={handleSelectChange}
+                  >
+                    <MenuItem disabled value="">
+                      <p>Select product weight</p>
+                    </MenuItem>
+                    <MenuItem value={10}>Ten</MenuItem>
+                    <MenuItem value={20}>Twenty</MenuItem>
+                    <MenuItem value={30}>Thirty</MenuItem>
+                  </Select>
+                </FormControl>
+                {errors.productWeight && (
+                  <p className="text-red-500">{errors.productWeight}</p>
+                )}
               </div>
 
               <TextField
                 className="mt-2"
                 type="text"
                 name="hsnCode"
+                label="HSN Code"
+                variant="outlined"
                 value={formData.hsnCode}
                 onChange={handleInputChange}
-                placeholder="HSN Code"
                 error={!!errors.hsnCode}
                 helperText={errors.hsnCode}
               />
 
               <TextField
+                label="Tags"
+                variant="outlined"
                 className="mt-2"
                 type="text"
+                required
                 name="tags"
                 value={formData.tags}
                 onChange={handleInputChange}
-                placeholder="Tags *"
                 error={!!errors.tags}
                 helperText={errors.tags}
               />
             </div>
-            {/* <button type="submit">Submit</button>
-          </form> */}
             <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
               <div className="p-10">
                 <h2 className="text-lg font-semibold">Product Media</h2>
