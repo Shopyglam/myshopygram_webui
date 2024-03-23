@@ -3,20 +3,29 @@ import { Button } from "@mui/material";
 import { useState, useEffect } from "react";
 
 const Sizes: React.FC = () => {
-  const [selectedSize, setSelectedSize] = useState<string>('');
+  const [selectedSizes, setSelectedSizes] = useState<string>('');
   const [formData, setFormData] = useState<any>({});
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
     setFormData(existingFormData);
+    
+    const selectedSizesFromLocalStorage = existingFormData.selectedSizes || '';
+    setSelectedSizes(selectedSizesFromLocalStorage);
   }, []);
 
   const handleSelectSize = (size: string) => {
-    setSelectedSize(size);
+    setSelectedSizes(prevSelectedSizes => {
+      if (prevSelectedSizes.includes(size)) {
+        return prevSelectedSizes.replace(size + ", ", "");
+      } else {
+        return prevSelectedSizes + size + ", ";
+      }
+    });
   };
 
   const handleNextButtonClick = () => {
-    const updatedFormData = { ...formData, selectedSize };
+    const updatedFormData = { ...formData, selectedSizes };
     localStorage.setItem('formData', JSON.stringify(updatedFormData));
     console.log('Next button clicked');
     window.location.href = '/seller/add-product/price-control';
@@ -39,9 +48,9 @@ const Sizes: React.FC = () => {
             {ageRanges.map((range) => (
               <Button
                 key={range}
-                className={`w-full ${selectedSize === range ? 'bg-gray-200' : ''}`}
+                className={`w-full ${selectedSizes.includes(range) ? 'bg-gray-200' : ''}`}
                 onClick={() => handleSelectSize(range)}
-                style={{ border: '1px solid #000000' }}
+                style={{ border: '1px solid #000000', backgroundColor: selectedSizes.includes(range) ? '#CCCCCC' : 'inherit' }}
               >
                 {range}
               </Button>
@@ -60,3 +69,4 @@ const Sizes: React.FC = () => {
 }
 
 export default Sizes;
+
