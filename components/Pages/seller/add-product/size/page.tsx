@@ -1,17 +1,23 @@
 'use client'
-import { MSButton } from "@/components/Shared/button/page";
 import { Button } from "@mui/material";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const Sizes: React.FC = () => {
   const [selectedSize, setSelectedSize] = useState<string>('');
+  const [formData, setFormData] = useState<any>({});
+
+  useEffect(() => {
+    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setFormData(existingFormData);
+  }, []);
 
   const handleSelectSize = (size: string) => {
     setSelectedSize(size);
   };
 
   const handleNextButtonClick = () => {
-    localStorage.setItem('selectedSize', selectedSize);
+    const updatedFormData = { ...formData, selectedSize };
+    localStorage.setItem('formData', JSON.stringify(updatedFormData));
     console.log('Next button clicked');
     window.location.href = '/seller/add-product/price-control';
   };
@@ -22,6 +28,7 @@ const Sizes: React.FC = () => {
     '12Y - 13Y', '13Y - 14Y', '14Y - 15Y', '15Y - 16Y', '16Y - 17Y',
     '17Y - 18Y', '18Y & Above'
   ];
+  
   return (
     <>
       <div>
@@ -32,8 +39,7 @@ const Sizes: React.FC = () => {
             {ageRanges.map((range) => (
               <Button
                 key={range}
-                className={`w-full ${selectedSize === range ? 'bg-gray-200' : ''
-                  }`}
+                className={`w-full ${selectedSize === range ? 'bg-gray-200' : ''}`}
                 onClick={() => handleSelectSize(range)}
                 style={{ border: '1px solid #000000' }}
               >
@@ -49,8 +55,8 @@ const Sizes: React.FC = () => {
           Next
         </Button>
       </div>
-
     </>
   );
 }
+
 export default Sizes;
