@@ -1,10 +1,12 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
 import { FormControl, MenuItem, Select, Box, TextField } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import ProductMenu from "./product-menu/page";
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
+import Autocomplete from "@mui/material/Autocomplete";
 
 interface FormErrors {
   brandName: string;
@@ -44,6 +46,10 @@ const AddProduct: React.FC = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    if (name === "category") {
+      // If category is selected from autocomplete, store it in localStorage
+      localStorage.setItem("category", value);
+    }
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: value
@@ -129,63 +135,72 @@ const AddProduct: React.FC = () => {
                 />
               </div>
 
-
-              <TextField
-                required
-                className="mt-2"
-                type="text"
-                name="category"
+              <Autocomplete
+                id="category-autocomplete"
+                options={top100Films.map((option) => option.title)}
                 value={formData.category}
-                onChange={handleInputChange}
-                placeholder="Category *"
-                error={!!errors.category}
-                helperText={errors.category}
+                onChange={(event, newValue) => {
+                  setFormData((prevFormData) => ({
+                    ...prevFormData,
+                    category: newValue || ""
+                  }));
+                  localStorage.setItem("category", newValue || "");
+                }}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    placeholder="Category *"
+                    name="category"
+                    value={formData.category}
+                    onChange={handleInputChange}
+                    error={!!errors.category}
+                    helperText={errors.category}
+                  />
+                )}
               />
-              
+
               <div className="grid grid-cols-2 gap-4">
                 <TextField
-                required
-                className="mt-2"
-                placeholder="Description *"
-                name="description"
-                value={formData.description}
-                onChange={handleInputChange}
-                error={!!errors.description}
-                helperText={errors.description}
-              />
+                  required
+                  className="mt-2"
+                  placeholder="Description *"
+                  name="description"
+                  value={formData.description}
+                  onChange={handleInputChange}
+                  error={!!errors.description}
+                  helperText={errors.description}
+                />
 
-              <Box>
-                <FormControl fullWidth className="mt-2">
-                  <Select
-                    labelId="demo-simple-select-placeholder"
-                    id="demo-simple-select"
-                    placeholder="Placeholder"
-                    value={formData.productWeight}
-                    onChange={handleSelectChange}
-                    displayEmpty
-                    renderValue={(selected) => {
-                      if (!selected) {
-                        return <em>Placeholder *</em>;
-                      }
-                      return selected as string;
-                    }}
-                    inputProps={{ "aria-label": "Without label" }}
-                  >
-                    <MenuItem disabled value="">
-                      <p>Select product weight</p>
-                    </MenuItem>
-                    <MenuItem value={10}>Ten</MenuItem>
-                    <MenuItem value={20}>Twenty</MenuItem>
-                    <MenuItem value={30}>Thirty</MenuItem>
-                  </Select>
-                </FormControl>
-                {errors.productWeight && (
-                  <p className="text-red-500">{errors.productWeight}</p>
-                )}
-              </Box>
+                <Box>
+                  <FormControl fullWidth className="mt-2">
+                    <Select
+                      labelId="demo-simple-select-placeholder"
+                      id="demo-simple-select"
+                      placeholder="Placeholder"
+                      value={formData.productWeight}
+                      onChange={handleSelectChange}
+                      displayEmpty
+                      renderValue={(selected) => {
+                        if (!selected) {
+                          return <p>Product Weight *</p>;
+                        }
+                        return selected as string;
+                      }}
+                      inputProps={{ "aria-label": "Without label" }}
+                    >
+                      <MenuItem disabled value="">
+                        <p>Select product weight</p>
+                      </MenuItem>
+                      <MenuItem value={10}>Ten</MenuItem>
+                      <MenuItem value={20}>Twenty</MenuItem>
+                      <MenuItem value={30}>Thirty</MenuItem>
+                    </Select>
+                  </FormControl>
+                  {errors.productWeight && (
+                    <p className="text-red-500">{errors.productWeight}</p>
+                  )}
+                </Box>
               </div>
-
-              
 
               <TextField
                 className="mt-2"
@@ -209,85 +224,88 @@ const AddProduct: React.FC = () => {
                 helperText={errors.tags}
               />
             </div>
-            <button type="submit">Submit</button>
-          </form>
-          <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
-            <div className="p-10">
-              <h2 className="text-lg font-semibold">Product Media</h2>
-              <div className="mt-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-5">
-                <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
-                  <span className="mt-2 text-sm text-gray-500">
-                    Upload Image
-                  </span>
-                </div>
-                <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
-                  <span className="mt-2 text-sm text-gray-500">Add Video</span>
-                </div>
-                <div className="flex flex-wrap space-x-2">
-                  <img
-                    alt="Product media"
-                    className="rounded-lg"
-                    height="96"
-                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012677751557_shopygram_image.webp"
-                    style={{
-                      objectFit: "cover",
-                    }}
-                    width="96"
-                  />
-                  <img
-                    alt="Product media"
-                    className="rounded-lg"
-                    height="96"
-                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012658516322_shopygram_image.webp"
-                    style={{
-                      objectFit: "cover",
-                    }}
-                    width="96"
-                  />
-                  <img
-                    alt="Product media"
-                    className="rounded-lg"
-                    height="96"
-                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17017249985009_shopygram_image.webp"
-                    style={{
-                      objectFit: "cover",
-                    }}
-                    width="96"
-                  />
-                  <img
-                    alt="Product media"
-                    className="rounded-lg"
-                    height="96"
-                    src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012707305278_shopygram_image.webp"
-                    style={{
-                      objectFit: "cover",
-                    }}
-                    width="96"
-                  />
-                  <img
-                    alt="Product media"
-                    className="rounded-lg"
-                    height="96"
-                    src="https://cdn.myshopyglam.com/products/5_17060229773202_shopygram_image.webp"
-                    style={{
-                      objectFit: "cover",
-                    }}
-                    width="96"
-                  />
+            {/* <button type="submit">Submit</button>
+          </form> */}
+            <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
+              <div className="p-10">
+                <h2 className="text-lg font-semibold">Product Media</h2>
+                <div className="mt-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-5">
+                  <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
+                    <span className="mt-2 text-sm text-gray-500">
+                      Upload Image
+                    </span>
+                  </div>
+                  <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
+                    <span className="mt-2 text-sm text-gray-500">Add Video</span>
+                  </div>
+                  <div className="flex flex-wrap space-x-2">
+                    <img
+                      alt="Product media"
+                      className="rounded-lg"
+                      height="96"
+                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012677751557_shopygram_image.webp"
+                      style={{
+                        objectFit: "cover",
+                      }}
+                      width="96"
+                    />
+                    <img
+                      alt="Product media"
+                      className="rounded-lg"
+                      height="96"
+                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012658516322_shopygram_image.webp"
+                      style={{
+                        objectFit: "cover",
+                      }}
+                      width="96"
+                    />
+                    <img
+                      alt="Product media"
+                      className="rounded-lg"
+                      height="96"
+                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17017249985009_shopygram_image.webp"
+                      style={{
+                        objectFit: "cover",
+                      }}
+                      width="96"
+                    />
+                    <img
+                      alt="Product media"
+                      className="rounded-lg"
+                      height="96"
+                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012707305278_shopygram_image.webp"
+                      style={{
+                        objectFit: "cover",
+                      }}
+                      width="96"
+                    />
+                    <img
+                      alt="Product media"
+                      className="rounded-lg"
+                      height="96"
+                      src="https://cdn.myshopyglam.com/products/5_17060229773202_shopygram_image.webp"
+                      style={{
+                        objectFit: "cover",
+                      }}
+                      width="96"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <MSButton
-            className="bgPurple w-1/2 my-10 rounded-full text-white"
-            text="Next"
-          />
+            <MSButton
+              className="bgPurple w-1/2 my-10 rounded-full text-white"
+              text="Next"
+              type="submit"
+            />
+          </form>
         </div>
       </div>
     </div>
   );
 }
 export default AddProduct;
+
 const top100Films = [
   { title: 'The Shawshank Redemption', year: 1994 },
   { title: 'The Godfather', year: 1972 },
