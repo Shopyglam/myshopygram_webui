@@ -2,25 +2,33 @@
 import { Button } from "@mui/material";
 import { useState, useEffect } from "react";
 
+interface SelectedSizes {
+  [key: string]: string;
+}
+
+interface FormData {
+  selectedSizes: SelectedSizes;
+}
+
 const Sizes: React.FC = () => {
-  const [selectedSizes, setSelectedSizes] = useState<string>('');
-  const [formData, setFormData] = useState<any>({});
+  const [selectedSizes, setSelectedSizes] = useState<SelectedSizes>({});
+  const [formData, setFormData] = useState<FormData>({ selectedSizes: {} });
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
     setFormData(existingFormData);
-    
-    const selectedSizesFromLocalStorage = existingFormData.selectedSizes || '';
-    setSelectedSizes(selectedSizesFromLocalStorage);
+    setSelectedSizes(existingFormData.selectedSizes || {});
   }, []);
 
   const handleSelectSize = (size: string) => {
-    setSelectedSizes(prevSelectedSizes => {
-      if (prevSelectedSizes.includes(size)) {
-        return prevSelectedSizes.replace(size + ", ", "");
+    setSelectedSizes(prevSizes => {
+      const updatedSizes = { ...prevSizes };
+      if (updatedSizes[size]) {
+        delete updatedSizes[size];
       } else {
-        return prevSelectedSizes + size + ", ";
+        updatedSizes[size] = size;
       }
+      return updatedSizes;
     });
   };
 
@@ -48,9 +56,9 @@ const Sizes: React.FC = () => {
             {ageRanges.map((range) => (
               <Button
                 key={range}
-                className={`w-full ${selectedSizes.includes(range) ? 'bg-gray-200' : ''}`}
+                className={`w-full ${selectedSizes[range] ? 'bg-gray-200' : ''}`}
                 onClick={() => handleSelectSize(range)}
-                style={{ border: '1px solid #000000', backgroundColor: selectedSizes.includes(range) ? '#CCCCCC' : 'inherit' }}
+                style={{ border: '1px solid #000000', backgroundColor: selectedSizes[range] ? '#CCCCCC' : 'inherit' }}
               >
                 {range}
               </Button>
@@ -69,4 +77,3 @@ const Sizes: React.FC = () => {
 }
 
 export default Sizes;
-
