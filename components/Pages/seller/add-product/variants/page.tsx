@@ -1,21 +1,37 @@
 "use client"
-import { PlusIcon } from "@/components/Shared/MUI-icons/page";
-import { MSButton } from "@/components/Shared/button/page";
-import Inputs from "@/components/Shared/input/page";
-import { Button, Grid, Input, Link, TextField } from "@mui/material";
 import { useEffect, useState } from "react";
+import { Grid, Link, TextField } from "@mui/material";
+import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
+import { MSButton } from "@/components/Shared/button/page";
 
-const Variants = () => {
+interface FormErrors {
+  MRP: string | null;
+  sellingPrice: string | null;
+  transferPrice: string | null;
+  GST: string | null;
+}
+
+const Variants: React.FC = () => {
   const [formData, setFormData] = useState({
-    MRP: '',
-    sellingPrice: '',
-    transferPrice: '',
-    GST: ''
+    MRP: "",
+    sellingPrice: "",
+    transferPrice: "",
+    GST: ""
+  });
+
+  const [errors, setErrors] = useState<FormErrors>({
+    MRP: null,
+    sellingPrice: null,
+    transferPrice: null,
+    GST: null
   });
 
   useEffect(() => {
-    const existingFormData = JSON.parse(localStorage.getItem('formData') || '{}');
-    setFormData(existingFormData);
+    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      ...existingFormData
+    }));
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -24,49 +40,87 @@ const Variants = () => {
       ...prevFormData,
       [name]: value
     }));
+    if (name === "MRP" || name === "sellingPrice" || name === "transferPrice" || name === "GST") {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        [name]: validateOnlyNumbers(value)
+      }));
+    } else {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        [name]: validateRequiredField(value)
+      }));
+    }
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const existingFormData = JSON.parse(localStorage.getItem('formData') || '{}');
-    const combinedFormData = { ...existingFormData, ...formData };
-    localStorage.setItem('formData', JSON.stringify(combinedFormData));
+    const newErrors: FormErrors = {
+      MRP: validateRequiredField(formData.MRP),
+      sellingPrice: validateRequiredField(formData.sellingPrice),
+      transferPrice: validateRequiredField(formData.transferPrice),
+      GST: validateRequiredField(formData.GST)
+    };
+    setErrors(newErrors);
+    if (Object.values(newErrors).every((error) => !error)) {
+      const combinedFormData = {
+        ...JSON.parse(localStorage.getItem("formData") || "{}"),
+        MRP: parseInt(formData.MRP),
+        sellingPrice: parseInt(formData.sellingPrice),
+        transferPrice: parseInt(formData.transferPrice),
+        GST: parseInt(formData.GST)
+      };
+      setFormData(combinedFormData as any); // Type casting to any to resolve the type error
+      localStorage.setItem("formData", JSON.stringify(combinedFormData));
+      // Redirect or perform any other action after successful submission
+    }
   };
 
   return (
     <div className="my-8">
       <form onSubmit={handleSubmit}>
         <div className="flex justify-between mb-4">
-          <Inputs
+          <TextField
+            required
             placeholder="MRP"
             className="w-full mx-2"
             onChange={handleInputChange}
             value={formData.MRP}
             name="MRP"
-
+            error={!!errors.MRP}
+            helperText={errors.MRP}
           />
-          <Inputs
+          <TextField
+            required
             placeholder="Selling Price"
             className="w-full mx-2"
             onChange={handleInputChange}
             value={formData.sellingPrice}
             name="sellingPrice"
+            error={!!errors.sellingPrice}
+            helperText={errors.sellingPrice}
           />
         </div>
         <div className="flex justify-between mb-4">
           <TextField
+            required
             placeholder="Transfer Price"
             className="w-full mx-2"
             onChange={handleInputChange}
             value={formData.transferPrice}
             name="transferPrice"
+            error={!!errors.transferPrice}
+            helperText={errors.transferPrice}
           />
-          <Inputs
+          <TextField
+            required
             placeholder="GST"
             className="w-full mx-2"
             onChange={handleInputChange}
             value={formData.GST}
             name="GST"
+            error={!!errors.GST}
+            helperText={errors.GST}
           />
         </div>
         <button type="submit">Submit</button>
