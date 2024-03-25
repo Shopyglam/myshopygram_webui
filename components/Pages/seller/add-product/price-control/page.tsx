@@ -1,46 +1,77 @@
-import { MSButton } from "@/components/Shared/button/page";
-import { Button, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
+'use client'
+import { useEffect, useState } from 'react';
 
-export default function PriceControl() {
+interface SelectedSizes {
+  [key: string]: {
+    inputData: string;
+    selectData: string;
+  };
+}
+
+const PriceControl: React.FC = () => {
+  const [selectedSizes, setSelectedSizes] = useState<SelectedSizes>({});
+  const [formData, setFormData] = useState<{ selectedSizes: SelectedSizes }>({ selectedSizes: {} });
+
+  useEffect(() => {
+    const existingFormData = JSON.parse(localStorage.getItem('formData') || '{}');
+    setFormData(existingFormData);
+    setSelectedSizes(existingFormData.selectedSizes || {});
+  }, []);
+
+  const handleInputChange = (size: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSelectedSizes = {
+      ...selectedSizes,
+      [size]: {
+        inputData: e.target.value,
+        selectData: selectedSizes[size]?.selectData || ''
+      }
+    };
+    setSelectedSizes(updatedSelectedSizes);
+  };
+
+  const handleSelectChange = (size: string, e: React.ChangeEvent<HTMLSelectElement>) => {
+    const updatedSelectedSizes = {
+      ...selectedSizes,
+      [size]: {
+        inputData: selectedSizes[size]?.inputData || '',
+        selectData: e.target.value
+      }
+    };
+    setSelectedSizes(updatedSelectedSizes);
+  };
+
+  const handleSubmit = () => {
+    const updatedFormData = { ...formData, selectedSizes };
+    localStorage.setItem('formData', JSON.stringify(updatedFormData));
+    console.log('Form data submitted:', updatedFormData);
+  };
+
   return (
-    <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow">
-      <h2 className="text-lg font-semibold">Price Control</h2>
-      <p className="text-sm text-gray-600">Color - Blue</p>
-      <div className="mt-4">
-        <Table>
-          <TableHead className="bgSoftPeach">
-            <TableRow>
-              <TableCell>Size</TableCell>
-              <TableCell>MRP</TableCell>
-              <TableCell>Selling Price</TableCell>
-              <TableCell>GST</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            <TableRow>
-              <TableCell>1Y-2Y</TableCell>
-              <TableCell>500</TableCell>
-              <TableCell>350</TableCell>
-              <TableCell>GST 5%</TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>2Y-3Y</TableCell>
-              <TableCell>500</TableCell>
-              <TableCell>350</TableCell>
-              <TableCell>GST 5%</TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell>18Y & Above</TableCell>
-              <TableCell>500</TableCell>
-              <TableCell>350</TableCell>
-              <TableCell>GST 5%</TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-      </div>
-      <div className="mt-6 flex justify-end">
-        <MSButton text="Next" className="rounded-full w-1/2 bgPurple"/>
-      </div>
+    <div>
+      <h1>Selected Sizes Data</h1>
+      {Object.keys(selectedSizes).map((size) => (
+        <div key={size}>
+          <h2>{size}</h2>
+          <input
+            type="text"
+            value={selectedSizes[size]?.inputData || ''}
+            onChange={(e) => handleInputChange(size, e)}
+            placeholder="Enter data"
+          />
+          <select
+            value={selectedSizes[size]?.selectData || ''}
+            onChange={(e) => handleSelectChange(size, e)}
+          >
+            <option value="">Select an option</option>
+            <option value="option1">Option 1</option>
+            <option value="option2">Option 2</option>
+            <option value="option3">Option 3</option>
+          </select>
+        </div>
+      ))}
+      <button onClick={handleSubmit}>Submit</button>
     </div>
   );
-}
+};
+
+export default PriceControl;
