@@ -17,3 +17,11 @@ mutation SaveKYC($sellerKYC: SellerKYCInput!) {
   }
 `;
 
+export const Seller_Bank_Detail_MUTATION = gql`
+mutation SaveBank($bankDetails: BankDetails!) {
+    saveBank(bankDetails: $bankDetails) {
+      message
+    }
+  }
+`;
+
