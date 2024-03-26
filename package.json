@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "dev:dev": "env-cmd -f .env.dev next dev",
+    "dev:qa": "env-cmd -f .env.qa next dev",
+    "dev:prod": "env-cmd -f .env.prod next dev"
   },
   "dependencies": {
     "@apollo/client": "^3.9.2",
@@ -19,6 +22,7 @@
     "@reduxjs/toolkit": "^1.9.7",
     "axios": "^1.6.2",
     "bootstrap": "^5.3.2",
+    "dotenv": "^16.4.5",
     "graphql": "^16.8.1",
     "next": "13.4",
     "react": "^18.2.0",
@@ -36,6 +40,7 @@
     "@types/react": "^18.2.24",
     "@types/react-dom": "^18.2.8",
     "autoprefixer": "^10.4.16",
+    "env-cmd": "^10.1.0",
     "eslint": "^8",
     "eslint-config-next": "14.0.4",
     "postcss": "^8.4.32",

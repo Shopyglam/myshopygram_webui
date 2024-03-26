@@ -1,12 +1,11 @@
 .discData {
     height: auto;
     margin-top: 25px;
-    background-color: #D0E7EC;
 }
 .introHead{
-    font-size: 65px;
+    font-size: 68px;
     font-style: italic;
-    line-height: 80px;
+    line-height: 62px;
 }
 .iconsApp {
     height: 40px;
@@ -27,3 +26,24 @@
     margin: auto;
 }
 
+.appBar{
+    height: 76px;
+}
+
+.logStyle{
+    max-width: 170px !important;
+    max-height: 39px !important;
+}
+.numberBorder{
+    border: 1px solid #7D2C42;
+    display: flex !important;
+    height: 26px;
+    width: 26px;
+    justify-content: center;
+    align-items: center;
+}
+.divRadial{
+    background: radial-gradient(circle at center, rgba(171, 128, 134, 0.5) 0%, #7D2C42 20%, #ae7878 100%, #7D2C42 90%);
+    width: 80%;
+    height: 4px;
+}
