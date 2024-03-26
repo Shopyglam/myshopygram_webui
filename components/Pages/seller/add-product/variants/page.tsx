@@ -86,6 +86,7 @@ const Variants: React.FC = () => {
       };
       setFormData(combinedFormData as any); 
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
+      window.location.href = "/seller/add-product/size";
     }
   };
 
@@ -223,6 +224,7 @@ const Variants: React.FC = () => {
           </Grid>
           <Grid item xs={4}>
             <MSButton
+
               text="Next"
               className="bgPurple rounded-full w-full"
               type="submit"
