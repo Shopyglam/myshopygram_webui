@@ -1,9 +1,14 @@
-import AddProduct from "@/components/Pages/seller/add-product/page";
+import AddProduct from '@/components/Pages/seller/add-product/page';
+import ImageCropper from '@/components/Shared/imageupload/page';
+import React from 'react';
 
-export default function AddProductPage(){
-    return(
-        <>
-        <AddProduct/>
-        </>
-    )
-}
+const Home: React.FC = () => {
+    return (
+        <div>
+            <AddProduct/>
+            <ImageCropper />
+        </div>
+    );
+};
+
+export default Home;
