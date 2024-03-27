@@ -270,6 +270,138 @@
 
 
 
+// import { useState, useEffect, ChangeEvent } from "react";
+// import { TextField, FormControl, Select, MenuItem, InputLabel, Button, TableCell, TableHead, TableRow, Table } from "@mui/material";
+// import { SelectChangeEvent } from "@mui/material/Select";
+
+// interface SizeFormData {
+//   MRP: string;
+//   GST: string;
+// }
+
+// const PriceControl: React.FC = () => {
+//   const [formData, setFormData] = useState({
+//     selectedSizes: {} as Record<string, SizeFormData>,
+//     MRP: "",
+//     sellingPrice: "",
+//     GST: "",
+//   });
+
+//   const [errors, setErrors] = useState({
+//     MRP: null,
+//     sellingPrice: null,
+//     GST: null,
+//   });
+
+//   useEffect(() => {
+//     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
+//     setFormData(existingFormData);
+//   }, []);
+
+//   const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, size: string) => {
+//     const { name, value } = e.target as HTMLInputElement; // Type assertion to HTMLInputElement
+//     setFormData((prevFormData) => ({
+//       ...prevFormData,
+//       selectedSizes: {
+//         ...prevFormData.selectedSizes,
+//         [size]: {
+//           ...prevFormData.selectedSizes[size],
+//           [name]: value,
+//         },
+//       },
+//     }));
+//     setErrors((prevErrors) => ({
+//       ...prevErrors,
+//       [name]: null,
+//     }));
+//   };
+
+
+//   const handleSelectChange = (e: SelectChangeEvent<string>, size: string) => {
+//     const value = e.target.value;
+//     setFormData((prevFormData) => ({
+//       ...prevFormData,
+//       selectedSizes: {
+//         ...prevFormData.selectedSizes,
+//         [size]: {
+//           ...prevFormData.selectedSizes[size],
+//           GST: value,
+//         },
+//       },
+//     }));
+//     setErrors((prevErrors) => ({
+//       ...prevErrors,
+//       GST: null,
+//     }));
+//   };
+
+//   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+//     e.preventDefault();
+//     console.log("Form submitted successfully:", formData);
+//   };
+//   <Table>
+//   <TableHead className="bgSoftPeach">
+//     <TableRow>
+//       <TableCell>Size</TableCell>
+//       <TableCell>MRP</TableCell>
+//       <TableCell>Additional Data</TableCell>
+//       <TableCell>GST</TableCell>
+//     </TableRow>
+//   </TableHead>
+// </Table>
+//   return (
+//     <div className="my-8">
+//       <form onSubmit={handleSubmit}>
+       
+
+//         {Object.keys(formData.selectedSizes).map((size) => (
+//           <div key={size} className="grid grid-cols-3 gap-4">
+//             <p>{size}</p>
+//             <TextField
+//               required
+//               label={`MRP for `}
+//               variant="outlined"
+//               className="w-full mx-2"
+//               onChange={(e) => handleInputChange(e, "common")}
+//               value={formData.MRP}
+//               name="MRP"
+//               error={!!errors.MRP}
+//               helperText={errors.MRP}
+//             />
+//             <TextField
+//               required
+//               label={`MRP for `}
+//               variant="outlined"
+//               className="w-full mx-2"
+//               onChange={(e) => handleInputChange(e, "common")}
+//               value={formData.GST}
+//               name="GST"
+//               error={!!errors.GST}
+//               helperText={errors.GST}
+//             />
+//             <TextField
+//               required
+//               label="Selling Price"
+//               variant="outlined"
+//               className="w-full mx-2 mt-4"
+//               onChange={(e) => handleInputChange(e, "common")}
+//               value={formData.sellingPrice}
+//               name="sellingPrice"
+//               error={!!errors.sellingPrice}
+//               helperText={errors.sellingPrice}
+//             />
+//           </div>
+//         ))}
+//         <Button type="submit" variant="contained" color="primary" className="mt-4">
+//           Submit
+//         </Button>
+//       </form>
+//     </div>
+//   );
+// };
+
+// export default PriceControl;
+
 import { useState, useEffect, ChangeEvent } from "react";
 import { TextField, FormControl, Select, MenuItem, InputLabel, Button, TableCell, TableHead, TableRow, Table } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
