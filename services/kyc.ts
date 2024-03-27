@@ -1,16 +1,16 @@
-export const addKyc = async (formData:any,sellerRegMutation:any) => {
+export const addKyc = async (kycForm:any,sellerRegMutation:any) => {
     try {
       const result = await sellerRegMutation({
         variables:{
             sellerKYC: {
-              panCardNo: "AKDOEKD876",
-              aadharCardNo: "123456789012",
-              gstNo: "GST123456",
-              gstAddress: "123 Main Street",
-              aadharCardFront: "base64-encoded-image-front",
-              aadharCardBack: "base64-encoded-image-back",
-              panCardFront: "base64-encoded-image-front",
-              panCardBack: "base64-encoded-image-back"
+              panCardNo: kycForm.pan,
+              aadharCardNo:kycForm. aadhar,
+              gstNo:kycForm.gstNumber ,
+              gstAddress: kycForm.gstAddress,
+              aadharCardFront: kycForm.aadharFront,
+              aadharCardBack: kycForm.aadharBack,
+              panCardFront:kycForm.panFront,
+              panCardBack: kycForm.panBack
             }
           }
       });

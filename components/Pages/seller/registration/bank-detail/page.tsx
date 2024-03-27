@@ -16,8 +16,16 @@ import Inputs from "@/components/Shared/input/page";
 import { MSButton } from "@/components/Shared/button/page";
 import SubHeader from "@/components/Shared/subheader/page";
 import Steppers from "@/components/Shared/stepper/page";
+import { Seller_Bank_Detail_MUTATION } from "@/graphql/mutations/sellerInfo";
+import { useMutation } from "@apollo/client";
+import client from "@/appolloClient";
+import { bank_detail } from "@/services/bankDeatil";
 
 export default function BackDetails() {
+  const [sellerBankDetilMutation] = useMutation(Seller_Bank_Detail_MUTATION, {
+    client,
+  });
+
   const [userNameTouched, setUserNameTouched] = useState(false);
   const [formData, setFormData] = useState({
     BankAccountNo: "",
@@ -64,8 +72,12 @@ export default function BackDetails() {
     }
   };
   let router = useRouter();
-  function submitForm() {
-    router.push(SHOPCREATED);
+  async function submitForm() {
+    const kycResponsive = await bank_detail(formData, sellerBankDetilMutation);
+    console.log(kycResponsive);
+    if (kycResponsive.data.saveBank) {
+      router.push(SHOPCREATED);
+    }
   }
   return (
     <>

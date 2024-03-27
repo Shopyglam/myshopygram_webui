@@ -16,8 +16,15 @@ import { BANKDETAIL } from "../../../../../core/routes";
 import { Kyc } from "../../../../../core/constant";
 import { Grid } from "@mui/material";
 import Steppers from "@/components/Shared/stepper/page";
+import client from "@/appolloClient";
+import { Seller_Kyc_MUTATION } from "@/graphql/mutations/sellerInfo";
+import { useMutation } from "@apollo/client";
+import { addKyc } from "@/services/kyc";
 
 export default function KYC() {
+  const [sellerKycMutation] = useMutation(Seller_Kyc_MUTATION, {
+    client,
+  });
   const [panCardImage1, setPanCardImage1] = useState<File | null>(null);
   const [panCardImage2, setPanCardImage2] = useState<File | null>(null);
   const [aadharCard1, setAadharCard1] = useState<File | null>(null);
@@ -26,12 +33,16 @@ export default function KYC() {
   const fileInputRef2 = useRef<HTMLInputElement | null>(null);
   const fileInputRef3 = useRef<HTMLInputElement | null>(null);
   const fileInputRef4 = useRef<HTMLInputElement | null>(null);
-  
+
   const [kycForm, setKycForm] = useState({
     aadhar: "",
     pan: "",
     gstNumber: "",
     gstAddress: "",
+    aadharFront: "",
+    aadharBack: "",
+    panFront: "",
+    panBack: "",
   });
   const [formErrors, setFormErrors] = useState({
     aadhar: "",
@@ -101,8 +112,13 @@ export default function KYC() {
   };
 
   let router = useRouter();
-  function submitForm() {
-    router.push(BANKDETAIL);
+  async function submitForm() {
+    console.log(kycForm);
+
+    const kycResponsive = await addKyc(kycForm, sellerKycMutation);
+    if (kycResponsive.data.saveKYC) {
+      router.push(BANKDETAIL);
+    }
   }
   return (
     <>
@@ -235,7 +251,7 @@ export default function KYC() {
         onClick={submitForm}
       />
       </div> */}
-      <div className="flex h-screen mt-5">
+      <div className="flex mt-5">
         <img
           alt="Shopping illustration"
           className="w-1/3"
@@ -245,12 +261,12 @@ export default function KYC() {
           }}
         />
 
-        <div >
+        <div>
           <div className="my-8">
             <Steppers />
           </div>
           <div
-            className="px-2 ml-3 w-full"
+            className="px-2 ml-3"
             style={{ boxShadow: "0px 4px 15px 0px #00000040" }}
           >
             <Grid container spacing={2} className="mt-4">

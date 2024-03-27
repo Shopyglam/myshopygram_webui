@@ -1,41 +1,63 @@
-'use client';
+"use client";
 import * as React from "react";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import { dashboardPage, products, posts, followers } from "../../../core/navigationConstants";
+import {
+  dashboardPage,
+  products,
+  posts,
+  followers,
+} from "../../../core/navigationConstants";
 import { sellerDashboardPage } from "../../../core/navigationConstants";
 import { MSButton } from "../../Shared/button/page";
 import { useRouter } from "next/navigation";
-import { SELLER_REGISTRATION, FOLLOWERS,postImageAdd,postUpload,MANAGE_PRODUCTS,MANAGE_POST } from '../../../core/routes'
-import style from '../../../app/seller/style.module.css'
+import {
+  SELLER_REGISTRATION,
+  FOLLOWERS,
+  postImageAdd,
+  postUpload,
+  MANAGE_PRODUCTS,
+  MANAGE_POST,
+} from "../../../core/routes";
+import style from "../../../app/seller/style.module.css";
 import ListItems from "../../Shared/list-Item/page";
 import { EditIcon } from "../../Shared/MUI-icons/page";
+import { Get_Seller_Info } from "@/graphql/queries/sellerInfo";
+import { useQuery } from "@apollo/client";
 
-
-const gotoAddProduct = () => { };
+const gotoAddProduct = () => {};
 
 export default function Dashboardseller() {
+  const { loading, error, data } = useQuery(Get_Seller_Info);
+  console.log(data?.getSellerInfo);
+  if (data?.getSellerInfo) {
+    localStorage.setItem("sellerInfo", JSON.stringify(data?.getSellerInfo));
+  }
+
   const router = useRouter();
-  const gotToProductList = () => { 
-    router.push(MANAGE_PRODUCTS)
+  const gotToProductList = () => {
+    router.push(MANAGE_PRODUCTS);
   };
-const gotToPostList = () => { 
-  router.push(MANAGE_POST)
-};
-const gotoAddPost = () => { 
-  router.push(postUpload)
-};
+  const gotToPostList = () => {
+    router.push(MANAGE_POST);
+  };
+  const gotoAddPost = () => {
+    router.push(postUpload);
+  };
   function onEditProfile() {
-    router.push(SELLER_REGISTRATION)
-  };
+    router.push(SELLER_REGISTRATION);
+  }
   const gotToFollowers = () => {
     router.push(FOLLOWERS);
   };
 
   return (
     <div>
-      <h2 className={style.header}>{dashboardPage}{"Seller Name"}</h2>
+      <h2 className={style.header}>
+        {dashboardPage} of 
+        {data?.getSellerInfo?.basicInfo?.shopName}
+      </h2>
       <div>
         <Box sx={{ flexGrow: 2 }}>
           <Grid container className={style.topMenu}>
@@ -64,16 +86,20 @@ const gotoAddPost = () => {
         <Box>
           <Grid container className={style.userName}>
             <Grid item xs={10.9}>
-              <strong>@Khuzaima_Darbar</strong>
+              <strong>@{data?.getSellerInfo.basicInfo.userName}</strong>
               <MSButton
                 onClick={gotoAddProduct}
                 size="small"
                 className="ml-12"
                 text="verified"
-                
               />
             </Grid>
-            <Grid item onClick={onEditProfile} xs={1.1} className={style.topMenu}>
+            <Grid
+              item
+              onClick={onEditProfile}
+              xs={1.1}
+              className={style.topMenu}
+            >
               <EditIcon />
             </Grid>
           </Grid>

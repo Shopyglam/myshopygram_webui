@@ -1,5 +1,5 @@
 "use client";
-import React, { ChangeEvent, useRef } from "react";
+import React, { ChangeEvent, useEffect, useRef } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import styles from "./style.module.css";
@@ -25,6 +25,30 @@ import { User_Address_MUTATION } from "@/graphql/mutations/address";
 import { Get_Address_Pincode, Get_All_State } from "@/graphql/queries/address";
 
 export default function SellerRegistration() {
+  useEffect(() => {
+    let sellerInfo: any = localStorage.getItem('sellerInfo');
+    if (sellerInfo !== null) {
+      sellerInfo = JSON.parse(sellerInfo);
+      console.log(sellerInfo);
+      setFormData((prevData) => ({
+        ...prevData,
+        username: sellerInfo?.getSellerInfo?.basicInfo.userName,
+        shopname :sellerInfo?.getSellerInfo?.basicInfo.shopName,
+        Area : sellerInfo?.getSellerInfo?.basicInfo.area,
+        Pincode : sellerInfo?.getSellerInfo?.basicInfo.pincode,
+        message:sellerInfo?.getSellerInfo?.basicInfo.shopDescription,
+        Road:sellerInfo?.getSellerInfo?.basicInfo.road,
+        city :sellerInfo?.getSellerInfo?.basicInfo.city,
+        Address :sellerInfo?.getSellerInfo?.basicInfo.city,
+        // state: matchedValues[0]?.name,
+        id:sellerInfo?.getSellerInfo?.basicInfo.stateId,
+      }));
+    }
+  }, []);
+  
+
+  
+
   const [sellerRegMutation] = useMutation(Seller_Reg_MUTATION, {
     client,
   });
@@ -226,6 +250,7 @@ export default function SellerRegistration() {
                     rows={5}
                     label="shop description*"
                     className={`w-full rounded-full mt-5`}
+                    value={formData.message}
                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
                       handleInputChange("message", e.target.value)
                     }
@@ -237,6 +262,7 @@ export default function SellerRegistration() {
                   <Inputs
                     label="Address*"
                     className={`w-full !mt-10`}
+                    value={formData.Address}
                     onChange={(e) =>
                       handleInputChange("Address", e.target.value)
                     }
@@ -247,6 +273,7 @@ export default function SellerRegistration() {
 
                   <Inputs
                     label="User Name*"
+                    value={formData.username}
                     className={`${styles.field} w-full !mt-10`}
                     onChange={(e) =>
                       handleInputChange("username", e.target.value)
@@ -260,6 +287,7 @@ export default function SellerRegistration() {
                   <br />
                   <Inputs
                     label="Shop name*"
+                    value={formData.shopname}
                     className={`${styles.field} !mt-10`}
                     onChange={(e) =>
                       handleInputChange("shopname", e.target.value)
@@ -274,6 +302,7 @@ export default function SellerRegistration() {
                 <Grid item xs={6} className="w-full">
                   <Inputs
                     label="Road*"
+                    value={formData.Road}
                     onChange={(e) => handleInputChange("Road", e.target.value)}
                     className="w-full mt-9"
                   />
@@ -283,6 +312,7 @@ export default function SellerRegistration() {
                   <br />
                   <Inputs
                     label="Area*"
+                    value={formData.Area}
                     className="w-full mt-10"
                     onChange={(e) => handleInputChange("Area", e.target.value)}
                   />
@@ -291,6 +321,7 @@ export default function SellerRegistration() {
                   )}
                   <Inputs
                     label="Pincode"
+                    value={formData.Pincode}
                     className="w-full mt-10"
                     type="number"
                     onChange={(e) =>
