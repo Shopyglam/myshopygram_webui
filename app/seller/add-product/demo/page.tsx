@@ -1,75 +1,80 @@
 'use client'
-import { useState, useEffect } from 'react';
-import { gql, useQuery } from '@apollo/client';
-import Autocomplete from '@mui/material/Autocomplete';
-import TextField from '@mui/material/TextField';
+import { useState } from 'react';
+import { useQuery, gql } from '@apollo/client';
 
 const GET_ALL_CATEGORIES = gql`
   query {
     getAllCategories {
       id
+      parentId
+      parentName
       name
+      description
+      gender
+      tatday
+      gstNo
+      status
+      type
+      tatpenalty
+      cancelpenalty
+      hasSubcategories
+      hasProduct
     }
   }
 `;
 
-const CategoriesPage = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [paginatedCategories, setPaginatedCategories] = useState<any[]>([]);
-  const limit = 10;
-
+export default function Home() {
   const { loading, error, data } = useQuery(GET_ALL_CATEGORIES);
+  const [query, setQuery] = useState('');
+  const [paginate, setPaginate] = useState(8);
 
-  useEffect(() => {
-    if (data) {
-      const categories = data.getAllCategories.filter((category: any) =>
-        category.name.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-      const offset = (currentPage - 1) * limit;
-      setPaginatedCategories((prevCategories) => [
-        ...prevCategories,
-        ...categories.slice(offset, offset + limit),
-      ]);
-    }
-  }, [data, searchTerm, currentPage]);
+  const search = (items: any[]) => {
+    return items.filter(
+      (item) =>
+        item.id.toString().toLowerCase().includes(query.toLowerCase())
+    );
+  };
 
-  useEffect(() => {
-    function handleScroll() {
-      if (
-        window.innerHeight + document.documentElement.scrollTop !==
-          document.documentElement.offsetHeight ||
-        loading ||
-        error
-      ) {
-        return;
-      }
-      setCurrentPage((prevPage) => prevPage + 1);
-    }
+  const loadMore = () => {
+    setPaginate((prevPaginate) => prevPaginate + 8);
+  };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [loading, error]);
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error! {error.message}</div>;
 
-  if (loading && paginatedCategories.length === 0) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
+  const categories = data.getAllCategories;
 
   return (
-    <div>
-      <Autocomplete
-        disablePortal
-        id="category-autocomplete"
-        options={paginatedCategories}
-        getOptionLabel={(option: any) => option.id}
-        sx={{ width: 300 }}
-        renderInput={(params) => <TextField {...params} label="Search categories" />}
-        onChange={(event, value) => {
-          setSearchTerm(value ? value.id : '');
-          setCurrentPage(1);
-        }}
-      />
+    <div className="wrapper">
+      <div className="search-wrapper">
+        <label htmlFor="search-form">
+          <input
+            type="search"
+            name="search-form"
+            id="search-form"
+            className="search-input"
+            placeholder="Search for..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <span className="sr-only">Search categories here</span>
+        </label>
+      </div>
+
+      <ul className="card-grid">
+        {search(categories)
+          .slice(0, paginate)
+          .map((category: any) => (
+            <li key={category.id}>
+              <article className="card">
+                <div className="card-content">
+                  <h2 className="card-name">{category.id}</h2>
+                </div>
+              </article>
+            </li>
+          ))}
+      </ul>
+      <button onClick={loadMore}>Load More</button>
     </div>
   );
-};
-
-export default CategoriesPage;
+}
