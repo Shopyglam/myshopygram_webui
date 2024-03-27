@@ -122,16 +122,13 @@
 
 
 import { useEffect, useState } from "react";
-
+import { Button } from "@mui/material";
 interface FormData {
   selectedSizes: SelectedSizes;
 }
 
 interface SelectedSizeData {
   count: number;
-  // inputData1?: string;
-  // selectGST?: string;
-  // inputData2?: string;
 }
 
 interface SelectedSizes {
@@ -180,16 +177,21 @@ const Inventorys: React.FC = () => {
 
   return (
     <div>
-      <h2>Size Counters</h2>
-      <ul>
-        {Object.entries(selectedSizes).map(([size, data]) => (
-          <li key={size}>
-            {size}: {data.count}
-            <button onClick={() => handleIncrement(size)}>+</button>
-            <button onClick={() => handleDecrement(size)}>-</button>
-          </li>
-        ))}
-      </ul>
+      <div className="max-w-lg mx-auto my-8 p-6 bg-white rounded-lg shadow-md">
+        <div className="mb-4 font-semibold">Color - Blue</div>
+        <div className="space-y-4">
+          {Object.entries(selectedSizes).map(([size, data]) => (
+            <div key={size} className="flex justify-between items-center">
+              <div className="text-sm">{size}</div>
+              <div className="flex space-x-2">
+                <Button className="bg-gray-200 text-black" onClick={() => handleDecrement(size)}>-</Button>
+                <div className="px-4 py-2 text-sm border">{data.count}</div>
+                <Button className="bg-gray-200 text-black" onClick={() => handleIncrement(size)}>+</Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
