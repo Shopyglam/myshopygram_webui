@@ -1,13 +1,13 @@
 "use client";
 import React, { useState } from "react";
-import { Stepper, Step, StepLabel, Button } from "@mui/material";
 import { MSButton } from "@/components/Shared/button/page";
 import Inputs from "@/components/Shared/input/page";
 import Textareas from "@/components/Shared/textarea/page";
-import Sizes from "./size/page";
-import Variants from "./variants/page";
-import Inventorys from "./Inventory/page";
+// import Sizes from "./size/page";
+// import Variants from "./variants/page";
+// import Inventorys from "./Inventory/page";
 import ProductMenu from "./product-menu/page";
+import CategoryPicker from "./category-picker/page";
 
 export default function AddProduct() {
   // const [activeStep, setActiveStep] = useState(0);
@@ -160,6 +160,7 @@ export default function AddProduct() {
               </div>
             </div>
           </div>
+          <CategoryPicker/>
           <MSButton
             className="bgPurple w-1/2 my-10 rounded-full text-white"
             text="Next"
