@@ -8,5 +8,5 @@ const client = new ApolloClient({
   link: httpLink,
   cache: new InMemoryCache(),
 });
-
+console.log("============>",process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT)
 export default client;
