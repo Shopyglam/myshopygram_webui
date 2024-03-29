@@ -140,73 +140,75 @@ export default function Logins() {
           </p>
         </div>
       ) : (
-        <div className="flex h-screen w-full">
-          <div className="flex flex-col justify-between text-white">
+        <div className="shadow flex my-10">
             <img
               alt="Shopping illustration"
-              className="self-end"
-              // height="400"
+              className="self-end w-1/3"
+              style={{
+                height: "100%",
+                width:'75%'
+              }}
               src="https://cdn.myshopyglam.com/asset/0_17115355514743_shopygram_image.webp"
             />
-          </div>
 
-          <div className="flex flex-col items-center justify-center ">
-            <div className="w-full">
-              <h2 className="text-3xl font-semibold mb-10 textPurple text-center">
-                Log IN
-              </h2>
-              <div className="flex flex-col space-y-6">
-                <div className="flex space-x-2">
-                  <Inputs
-                    className={`${styles.inputNumber} w-full rounded-full`}
-                    text="Number"
-                    label=""
-                    placeholder="Please Enter Your Mobile number"
-                    type="number"
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <img
-                            src={indiaFlag.src}
-                            alt="indiaFlag"
-                            height="30px"
-                            width="30px"
-                            className="m-0 p-0"
-                          />{" "}
-                          &nbsp; +91 &nbsp;{" "}
-                        </InputAdornment>
-                      ),
-                    }}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      inputValue(e, 10)
+            <div className="flex flex-col items-center justify-center w-full mx-6">
+              <div className="w-full">
+                <h2 className="text-3xl font-semibold mb-10 textPurple text-center">
+                  Log IN
+                </h2>
+                <div className="flex flex-col space-y-6">
+                  <div className="flex space-x-2">
+                    <Inputs
+                      className="w-full rounded-full" // Add your custom class for input styling
+                      text="Number"
+                      label=""
+                      placeholder="Please Enter Your Mobile number"
+                      type="number"
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <img
+                              src={indiaFlag.src}
+                              alt="indiaFlag"
+                              height="30px"
+                              width="30px"
+                              className="m-0 p-0"
+                            />{" "}
+                            &nbsp; +91 &nbsp;{" "}
+                          </InputAdornment>
+                        ),
+                      }}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        inputValue(e, 10)
+                      }
+                    />
+                  </div>
+                  {phoneNumberTouched && errors.phonenumber && (
+                    <p className="msRedColor mb-3">{errors.phonenumber}</p>
+                  )}
+                  <MSButton
+                    size="large"
+                    text="Next"
+                    onClick={submitNumber}
+                    className="w-full h-59 rounded-full mt-4 bgPurple" // Add your custom class for button styling
+                    disabled={
+                      phonenumber === "" ||
+                      !!Object.values(errors).find((error) => error)
                     }
                   />
+                  {otpValue === true ? (
+                    <Otps
+                      open={otpValue}
+                      onClose={closeModal}
+                      phoneNumber={phonenumber}
+                    />
+                  ) : (
+                    ""
+                  )}
                 </div>
-                {phoneNumberTouched && errors.phonenumber && (
-                  <p className="msRedColor mb-3">{errors.phonenumber}</p>
-                )}
-                <MSButton
-                  size="large"
-                  text="Next"
-                  onClick={submitNumber}
-                  className="w-full h-59 rounded-full mt-4 bgPurple"
-                  disabled={
-                    phonenumber === "" ||
-                    !!Object.values(errors).find((error) => error)
-                  }
-                />
-                {otpValue === true ? (
-                  <Otps
-                    open={otpValue}
-                    onClose={closeModal}
-                    phoneNumber={phonenumber}
-                  />
-                ) : (
-                  ""
-                )}
               </div>
             </div>
-          </div>
+          {/* </div> */}
         </div>
       )}
     </>
