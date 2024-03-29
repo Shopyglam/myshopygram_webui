@@ -1,3 +1,4 @@
+
 import AddProduct from '@/components/Pages/seller/add-product/page';
 import ImageCropper from '@/components/Shared/imageupload/page';
 import React from 'react';
@@ -5,8 +6,8 @@ import React from 'react';
 const Home: React.FC = () => {
     return (
         <div>
-            <AddProduct/>
-            <ImageCropper />
+            <AddProduct />
+            {/* <ImageCropper /> */}
         </div>
     );
 };
