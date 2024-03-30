@@ -6,6 +6,7 @@ import ProductMenu from "./product-menu/page";
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
 import Autocomplete from "@mui/material/Autocomplete";
+import CategoryPicker from "./category-picker/page";
 
 interface FormErrors {
   brandName: string;
@@ -95,6 +96,11 @@ const AddProduct: React.FC = () => {
       window.location.href = "/seller/add-product/variants";
     }
   };
+  function handleCategoryOnClick(){
+    return(
+      <CategoryPicker/>
+    )
+  }
 
   return (
     <div className="flex mt-5">
@@ -135,7 +141,7 @@ const AddProduct: React.FC = () => {
                 />
               </div>
 
-              <Autocomplete
+              {/* <Autocomplete
                 id="category-autocomplete"
                 options={top100Films.map((option) => option.title)}
                 value={formData.category}
@@ -159,7 +165,14 @@ const AddProduct: React.FC = () => {
                     helperText={errors.category}
                   />
                 )}
-              />
+              /> */}
+               <TextField
+                    required
+                    label="Category"
+                    name="category"
+                    value={formData.category}
+                    onClick={handleCategoryOnClick}
+                  />
 
               <div className="grid grid-cols-2 gap-4">
                 <TextField

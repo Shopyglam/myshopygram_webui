@@ -104,7 +104,7 @@ export default function Otps(props: otpDynamicData) {
         <Box
           sx={{
             position: "relative",
-            width: 450,
+            width: 650,
             height: 400,
             bgcolor: "background.paper",
             boxShadow: (theme) => theme.shadows[5],

@@ -23,32 +23,10 @@ import { Seller_Reg_MUTATION } from "@/graphql/mutations/sellerInfo";
 import { sellerReg } from "@/services/sellerRegister";
 import { User_Address_MUTATION } from "@/graphql/mutations/address";
 import { Get_Address_Pincode, Get_All_State } from "@/graphql/queries/address";
+import { File_Upload_MUTATION } from "@/graphql/mutations/fileUpload";
+import { fileUpload } from "@/services/fileUpload";
 
 export default function SellerRegistration() {
-  useEffect(() => {
-    let sellerInfo: any = localStorage.getItem('sellerInfo');
-    if (sellerInfo !== null) {
-      sellerInfo = JSON.parse(sellerInfo);
-      console.log(sellerInfo);
-      setFormData((prevData) => ({
-        ...prevData,
-        username: sellerInfo?.getSellerInfo?.basicInfo.userName,
-        shopname :sellerInfo?.getSellerInfo?.basicInfo.shopName,
-        Area : sellerInfo?.getSellerInfo?.basicInfo.area,
-        Pincode : sellerInfo?.getSellerInfo?.basicInfo.pincode,
-        message:sellerInfo?.getSellerInfo?.basicInfo.shopDescription,
-        Road:sellerInfo?.getSellerInfo?.basicInfo.road,
-        city :sellerInfo?.getSellerInfo?.basicInfo.city,
-        Address :sellerInfo?.getSellerInfo?.basicInfo.city,
-        // state: matchedValues[0]?.name,
-        id:sellerInfo?.getSellerInfo?.basicInfo.stateId,
-      }));
-    }
-  }, []);
-  
-
-  
-
   const [sellerRegMutation] = useMutation(Seller_Reg_MUTATION, {
     client,
   });
@@ -127,11 +105,17 @@ export default function SellerRegistration() {
     if (formData) {
     }
   };
-  const handleImageChange = (
+  const handleImageChange = async(
     e: ChangeEvent<HTMLInputElement>,
     type: string
   ) => {
-    const file = e.target.files && e.target.files[0];
+    const file:any = e.target.files && e.target.files[0];
+    // let formData = new FormData();
+    // formData.append('file', file);
+    // console.log(formData);
+    
+  const sendFile= await fileUpload(file,5,FileUoloadMutation);
+
     if (file) {
       setSellerImage(file);
     }
@@ -173,6 +157,12 @@ export default function SellerRegistration() {
       )
   );
 
+  //call fileUpload api
+  const [FileUoloadMutation] = useMutation(File_Upload_MUTATION, {
+    client,
+  });
+
+
   if (matchedValues && matchedValues.length > 0) {
     console.log(matchedValues[0]);
     formData.id = matchedValues[0]?.id;
@@ -189,11 +179,32 @@ export default function SellerRegistration() {
       router.push(KYC);
     }
   }
+  //set seller info
+  useEffect(() => {
+    const sellerInfo = localStorage.getItem("sellerInfo");
+    if (sellerInfo) {
+      const parsedSellerInfo = JSON.parse(sellerInfo);
+      console.log(parsedSellerInfo);
+      setFormData({
+        ...formData,
+        username: parsedSellerInfo?.basicInfo.userName,
+        shopname: parsedSellerInfo?.basicInfo.shopName,
+        Area: parsedSellerInfo?.basicInfo.area,
+        Pincode: parsedSellerInfo?.basicInfo.pincode,
+        message: parsedSellerInfo?.basicInfo.shopDescription,
+        Road: parsedSellerInfo?.basicInfo.road,
+        city: parsedSellerInfo?.basicInfo.city,
+        Address: parsedSellerInfo?.basicInfo.city,
+        // state: matchedValues[0]?.name,
+        id: parsedSellerInfo?.basicInfo.stateId,
+      });
+    }
+  }, []);
+
   return (
     <>
       <Header title={sellerRegister} />
       <div className="flex h-screen mt-5">
-        {/* <div className="w-1/3 bg-[#bd1e59]  text-white"> */}
         <img
           alt="Shopping illustration"
           className="w-1/3"
@@ -205,7 +216,6 @@ export default function SellerRegistration() {
             // aspectRatio: "400/300",
             // objectFit: "cover",
           }}
-          // width="400"
         />
         <div>
           <div className="my-8">
