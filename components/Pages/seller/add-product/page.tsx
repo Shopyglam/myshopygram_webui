@@ -6,6 +6,7 @@ import ProductMenu from "./product-menu/page";
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
 import Autocomplete from "@mui/material/Autocomplete";
+import Color from "./color/page";
 
 interface FormErrors {
   brandName: string;
@@ -287,6 +288,7 @@ const AddProduct: React.FC = () => {
                 </div>
               </div>
             </div>
+            <Color />
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
               text="Next"

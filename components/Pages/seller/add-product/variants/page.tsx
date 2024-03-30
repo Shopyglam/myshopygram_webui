@@ -1,8 +1,19 @@
 "use client"
 import { useEffect, useState } from "react";
-import { Grid, Link, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel } from "@mui/material"; // Import SelectChangeEvent
+import { Grid, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel } from "@mui/material"; // Import SelectChangeEvent
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
+import Accordion from '@mui/material/Accordion';
+import AccordionSummary from '@mui/material/AccordionSummary';
+import AccordionDetails from '@mui/material/AccordionDetails';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableRow from '@mui/material/TableRow';
+import Paper from '@mui/material/Paper';
+import { styled } from '@mui/material/styles';
 
 interface FormErrors {
   MRP: string | null;
@@ -10,6 +21,42 @@ interface FormErrors {
   transferPrice: string | null;
   GST: string | null;
 }
+
+const StyledTableCell = styled(TableCell)(({ theme }) => ({
+  [`&.${tableCellClasses.head}`]: {
+    backgroundColor: theme.palette.common.black,
+    color: theme.palette.common.white,
+  },
+  [`&.${tableCellClasses.body}`]: {
+    fontSize: 14,
+  },
+}));
+
+const StyledTableRow = styled(TableRow)(({ theme }) => ({
+  '&:nth-of-type(odd)': {
+    backgroundColor: theme.palette.action.hover,
+  },
+  '&:last-child td, &:last-child th': {
+    border: 0,
+  },
+}));
+
+function createData(
+  name: string,
+  calories: string,
+) {
+  return { name, calories };
+}
+
+const rows = [
+  createData('Commision', "₹280.00",),
+  createData('Fixed Fee', "₹20.00"),
+  createData('PCC', "₹70.00",),
+  createData('Delivery Charges', "100.00"),
+  createData('GST', "₹66.60"),
+  createData('TCS', "₹33.33"),
+  createData('TDS', "₹33.33"),
+];
 
 const Variants: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -84,7 +131,7 @@ const Variants: React.FC = () => {
         transferPrice: parseInt(formData.transferPrice),
         GST: parseInt(formData.GST)
       };
-      setFormData(combinedFormData as any); 
+      setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
       window.location.href = "/seller/add-product/size";
     }
@@ -131,7 +178,7 @@ const Variants: React.FC = () => {
           />
           <Box>
             <FormControl fullWidth>
-            <InputLabel id="demo-simple-select-label">GST *</InputLabel>
+              <InputLabel id="demo-simple-select-label">GST *</InputLabel>
               <Select
                 labelId="demo-simple-select-placeholder"
                 id="demo-simple-select"
@@ -158,10 +205,44 @@ const Variants: React.FC = () => {
             )}
           </Box>
         </div>
+        <div className="mt-2 mb-5">
+          <Accordion>
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon
+                className="text-white"
+              />}
+              aria-controls="panel1-content"
+              id="panel1-header"
+              className="bg-red-950 text-white rounded-lg"
+            >
+              Price Breakdown
+            </AccordionSummary>
+            <AccordionDetails>
+              <TableContainer component={Paper}>
+                <Table aria-label="customized table">
+                  <TableBody>
+                    {rows.map((row) => (
+                      <StyledTableRow key={row.name}>
+                        <StyledTableCell component="th" scope="row">
+                          {row.name}
+                        </StyledTableCell>
+                        <StyledTableCell align="right" >{row.calories}</StyledTableCell>
 
-        <div className="text-right text-sm text-blue-600 mb-4">
-          <Link href="#">View Price Breakdown</Link>
+                      </StyledTableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
+                  <p className="ml-4 mt-3">TRANSFER PRICE</p>
+                  <p className="mr-3 mt-3">₹2,896.73</p>
+                </div>
+              </TableContainer>
+            </AccordionDetails>
+          </Accordion>
         </div>
+        {/* <div className="text-right text-sm text-blue-600 mb-4">
+          <Link href="#">View Price Breakdown</Link>
+        </div> */}
         <div className="border mb-4 text-center">
           <div className="font-semibold text-lg py-4 bgSoftPeach">
             PAYOUT (YOU WILL GET)
@@ -235,4 +316,5 @@ const Variants: React.FC = () => {
     </div>
   );
 }
+
 export default Variants;
