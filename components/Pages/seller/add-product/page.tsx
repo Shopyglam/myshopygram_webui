@@ -93,7 +93,13 @@ const AddProduct: React.FC = () => {
     if (Object.values(newErrors).every(error => !error)) {
       const combinedFormData = { ...formData };
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
+      window.location.href = "/seller/add-product/size/";
     }
+  };
+
+  const handleAutoSubmit = () => {
+    const combinedFormData = { ...formData };
+    localStorage.setItem("formData", JSON.stringify(combinedFormData));
   };
 
   return (
@@ -117,6 +123,7 @@ const AddProduct: React.FC = () => {
                   name="brandName"
                   value={formData.brandName}
                   onChange={handleInputChange}
+                  onBlur={handleAutoSubmit}
                   error={!!errors.brandName}
                   helperText={errors.brandName}
                 />
@@ -130,6 +137,7 @@ const AddProduct: React.FC = () => {
                   name="styleNo"
                   value={formData.styleNo}
                   onChange={handleInputChange}
+                  onBlur={handleAutoSubmit}
                   error={!!errors.styleNo}
                   helperText={errors.styleNo}
                 />
@@ -144,7 +152,7 @@ const AddProduct: React.FC = () => {
                     ...prevFormData,
                     category: newValue || ""
                   }));
-                  localStorage.setItem("category", newValue || "");
+                  // localStorage.setItem("category", newValue || "");
                 }}
                 renderInput={(params) => (
                   <TextField
@@ -155,6 +163,7 @@ const AddProduct: React.FC = () => {
                     name="category"
                     value={formData.category}
                     onChange={handleInputChange}
+                    onBlur={handleAutoSubmit}
                     error={!!errors.category}
                     helperText={errors.category}
                   />
@@ -170,6 +179,7 @@ const AddProduct: React.FC = () => {
                   name="description"
                   value={formData.description}
                   onChange={handleInputChange}
+                  onBlur={handleAutoSubmit}
                   error={!!errors.description}
                   helperText={errors.description}
                 />
@@ -181,6 +191,7 @@ const AddProduct: React.FC = () => {
                     label="Product Weight"
                     value={formData.productWeight}
                     onChange={handleSelectChange}
+                    onBlur={handleAutoSubmit}
                   >
                     <MenuItem disabled value="">
                       <p>Select product weight</p>
@@ -203,6 +214,7 @@ const AddProduct: React.FC = () => {
                 variant="outlined"
                 value={formData.hsnCode}
                 onChange={handleInputChange}
+                onBlur={handleAutoSubmit}
                 error={!!errors.hsnCode}
                 helperText={errors.hsnCode}
               />
@@ -216,6 +228,7 @@ const AddProduct: React.FC = () => {
                 name="tags"
                 value={formData.tags}
                 onChange={handleInputChange}
+                onBlur={handleAutoSubmit}
                 error={!!errors.tags}
                 helperText={errors.tags}
               />
@@ -287,7 +300,7 @@ const AddProduct: React.FC = () => {
                 </div>
               </div>
             </div>
-            <Color />
+            <Color formData={formData} setFormData={setFormData} />
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
               text="Next"
@@ -300,6 +313,7 @@ const AddProduct: React.FC = () => {
   );
 }
 export default AddProduct;
+
 
 const top100Films = [
   { title: 'The Shawshank Redemption', year: 1994 },

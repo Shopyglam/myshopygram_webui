@@ -1,6 +1,6 @@
 "use client"
 import { useEffect, useState } from "react";
-import { Grid, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel } from "@mui/material"; // Import SelectChangeEvent
+import { Grid, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel, Button } from "@mui/material"; // Import SelectChangeEvent
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
 import Accordion from '@mui/material/Accordion';
@@ -20,7 +20,7 @@ interface FormErrors {
   sellingPrice: string | null;
   transferPrice: string | null;
   GST: string | null;
-  selectedColor:string | null;
+  selectedColor: string | null;
 }
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -65,7 +65,7 @@ const Variants: React.FC = () => {
     sellingPrice: "",
     transferPrice: "",
     GST: "",
-    selectedColor:""
+    selectedColor: ""
   });
 
   const [errors, setErrors] = useState<FormErrors>({
@@ -73,8 +73,8 @@ const Variants: React.FC = () => {
     sellingPrice: null,
     transferPrice: null,
     GST: null,
-    selectedColor:null
-    
+    selectedColor: null
+
   });
 
   useEffect(() => {
@@ -144,6 +144,7 @@ const Variants: React.FC = () => {
 
   return (
     <div className="my-8">
+      <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
           <TextField
@@ -245,9 +246,6 @@ const Variants: React.FC = () => {
             </AccordionDetails>
           </Accordion>
         </div>
-        {/* <div className="text-right text-sm text-blue-600 mb-4">
-          <Link href="#">View Price Breakdown</Link>
-        </div> */}
         <div className="border mb-4 text-center">
           <div className="font-semibold text-lg py-4 bgSoftPeach">
             PAYOUT (YOU WILL GET)
@@ -280,7 +278,6 @@ const Variants: React.FC = () => {
             </div>
           </div>
         </div>
-
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
           <div className="flex space-x-2">
@@ -311,7 +308,7 @@ const Variants: React.FC = () => {
           <Grid item xs={4}>
             <MSButton
 
-              text="Next"
+              text="Done"
               className="bgPurple rounded-full w-full"
               type="submit"
             />
