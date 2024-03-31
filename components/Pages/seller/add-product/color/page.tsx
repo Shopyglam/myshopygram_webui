@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Autocomplete, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Checkbox, FormControlLabel, Paper, Button } from '@mui/material';
 import { styled } from '@mui/system';
 import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 
@@ -43,7 +42,6 @@ const initialData: Data[] = [
     { id: 29, name: 'Dark green' },
     { id: 30, name: 'Burgundy' },
 ];
-
 const CustomCheckbox = styled((props) => (
     <Checkbox
         {...props}
@@ -58,10 +56,24 @@ const CustomCheckbox = styled((props) => (
 }) as React.ComponentType<any>;
 
 const Color: React.FC = () => {
-    const [selectedByCheckbox, setSelectedByCheckbox] = useState<number | null>(null);
+    const [formData, setFormData] = useState<any>({});
+    const [selectedByCheckbox, setSelectedByCheckbox] = useState<string | null>(null);
     const [selectedByAutocomplete, setSelectedByAutocomplete] = useState<Data | null>(null);
     const [options, setOptions] = useState<Data[]>(initialData);
     const [open, setOpen] = useState(false);
+
+    useEffect(() => {
+        const storedFormData = localStorage.getItem("formData");
+        if (storedFormData) {
+            try {
+                const parsedFormData = JSON.parse(storedFormData);
+                setFormData(parsedFormData);
+                setSelectedByCheckbox(parsedFormData.selectedColor || null);
+            } catch (error) {
+                console.error("Error parsing JSON from localStorage:", error);
+            }
+        }
+    }, []);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -71,20 +83,22 @@ const Color: React.FC = () => {
         setOpen(false);
     };
 
-    useEffect(() => {
-        if (selectedByAutocomplete) {
-            const updatedOptions = options.filter(option => option.id !== selectedByAutocomplete.id);
-            setOptions([selectedByAutocomplete, ...updatedOptions]);
-            setSelectedByCheckbox(selectedByAutocomplete.id);
-        }
-    }, [selectedByAutocomplete]);
-
     const handleAutocompleteChange = (event: React.SyntheticEvent, value: Data | null) => {
         setSelectedByAutocomplete(value);
+        if (value) {
+            setSelectedByCheckbox(value.name);
+            const updatedFormData = { ...formData, selectedColor: value.name };
+            setFormData(updatedFormData);
+            localStorage.setItem("formData", JSON.stringify(updatedFormData));
+        }
     };
 
-    const handleCheckboxChange = (id: number) => {
-        setSelectedByCheckbox(id);
+    const handleCheckboxChange = (name: string) => {
+        setSelectedByCheckbox(name);
+        const updatedFormData = { ...formData, selectedColor: name };
+        setFormData(updatedFormData);
+        localStorage.setItem("formData", JSON.stringify(updatedFormData));
+        window.location.href = "/seller/add-product/variants";
     };
 
     return (
@@ -116,8 +130,8 @@ const Color: React.FC = () => {
                                                 <FormControlLabel
                                                     control={
                                                         <CustomCheckbox
-                                                            checked={selectedByCheckbox === option.id}
-                                                            onChange={() => handleCheckboxChange(option.id)}
+                                                            checked={selectedByCheckbox === option.name}
+                                                            onChange={() => handleCheckboxChange(option.name)}
                                                         />
                                                     }
                                                     label=""

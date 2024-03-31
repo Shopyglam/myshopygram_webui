@@ -93,7 +93,6 @@ const AddProduct: React.FC = () => {
     if (Object.values(newErrors).every(error => !error)) {
       const combinedFormData = { ...formData };
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
-      window.location.href = "/seller/add-product/variants";
     }
   };
 

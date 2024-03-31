@@ -20,6 +20,7 @@ interface FormErrors {
   sellingPrice: string | null;
   transferPrice: string | null;
   GST: string | null;
+  selectedColor:string | null;
 }
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -63,14 +64,17 @@ const Variants: React.FC = () => {
     MRP: "",
     sellingPrice: "",
     transferPrice: "",
-    GST: ""
+    GST: "",
+    selectedColor:""
   });
 
   const [errors, setErrors] = useState<FormErrors>({
     MRP: null,
     sellingPrice: null,
     transferPrice: null,
-    GST: null
+    GST: null,
+    selectedColor:null
+    
   });
 
   useEffect(() => {
@@ -120,7 +124,8 @@ const Variants: React.FC = () => {
       MRP: validateRequiredField(formData.MRP),
       sellingPrice: validateRequiredField(formData.sellingPrice),
       transferPrice: validateRequiredField(formData.transferPrice),
-      GST: validateRequiredField(formData.GST)
+      GST: validateRequiredField(formData.GST),
+      selectedColor: null
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
@@ -133,7 +138,7 @@ const Variants: React.FC = () => {
       };
       setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
-      window.location.href = "/seller/add-product/size";
+      window.location.href = "/seller/add-product/";
     }
   };
 
