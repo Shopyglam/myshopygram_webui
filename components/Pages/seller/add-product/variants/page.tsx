@@ -1,6 +1,6 @@
 "use client"
 import { useEffect, useState } from "react";
-import { Grid, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel, Button } from "@mui/material"; // Import SelectChangeEvent
+import { Grid, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel, Button } from "@mui/material";
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
 import Accordion from '@mui/material/Accordion';
@@ -65,7 +65,11 @@ const Variants: React.FC = () => {
     sellingPrice: "",
     transferPrice: "",
     GST: "",
-    selectedColor: ""
+    selectedColor: "",
+    TDS: "", // Add TDS property
+    TCS: "", // Add TCS property
+    GSTOnPlatformCharges: "", // Add GSTOnPlatformCharges property
+    netPayout: "", // Add netPayout property
   });
 
   const [errors, setErrors] = useState<FormErrors>({
@@ -91,7 +95,7 @@ const Variants: React.FC = () => {
       ...prevFormData,
       [name]: value
     }));
-    if (name === "MRP" || name === "sellingPrice" || name === "transferPrice" || name === "GST") {
+    if (name === "MRP" || name === "sellingPrice" || name === "GST") {
       setErrors((prevErrors) => ({
         ...prevErrors,
         [name]: validateOnlyNumbers(value)
@@ -101,6 +105,9 @@ const Variants: React.FC = () => {
         ...prevErrors,
         [name]: validateRequiredField(value)
       }));
+    }
+    if (name === "MRP" || name === "sellingPrice" || name === "GST") {
+      calculateTransferPrice(formData.MRP, formData.sellingPrice, formData.GST);
     }
   };
 
@@ -116,6 +123,30 @@ const Variants: React.FC = () => {
         [name]: validateRequiredField(value)
       }));
     }
+    calculateTransferPrice(formData.MRP, formData.sellingPrice, value);
+  };
+
+  const calculateTransferPrice = (mrp: string, sellingPrice: string, gst: string) => {
+    const transferPrice = parseFloat(mrp) - (parseFloat(mrp) * (parseFloat(gst) / 100)) + parseFloat(sellingPrice);
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      transferPrice: transferPrice.toFixed(2)
+    }));
+    calculateNetPayout(transferPrice);
+  };
+
+  const calculateNetPayout = (transferPrice: number) => {
+    const TDS = 0.01 * parseFloat(formData.MRP);
+    const TCS = 0.01 * parseFloat(formData.MRP);
+    const GSTOnPlatformCharges = 0.01 * parseFloat(formData.MRP);
+    const netPayout = parseFloat(formData.sellingPrice) + TDS + TCS + GSTOnPlatformCharges;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      TDS: TDS.toFixed(2), // Assign TDS value
+      TCS: TCS.toFixed(2), // Assign TCS value
+      GSTOnPlatformCharges: GSTOnPlatformCharges.toFixed(2), // Assign GSTOnPlatformCharges value
+      netPayout: netPayout.toFixed(2)
+    }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -181,6 +212,7 @@ const Variants: React.FC = () => {
             name="transferPrice"
             error={!!errors.transferPrice}
             helperText={errors.transferPrice}
+            disabled
           />
           <Box>
             <FormControl fullWidth>
@@ -201,9 +233,10 @@ const Variants: React.FC = () => {
                 <MenuItem disabled value="">
                   <p>Select GST</p>
                 </MenuItem>
-                <MenuItem value={10}>Ten</MenuItem>
-                <MenuItem value={20}>Twenty</MenuItem>
-                <MenuItem value={30}>Thirty</MenuItem>
+                <MenuItem value={5}>5%</MenuItem>
+                <MenuItem value={12}>12%</MenuItem>
+                <MenuItem value={18}>18%</MenuItem>
+                <MenuItem value={28}>28%</MenuItem>
               </Select>
             </FormControl>
             {errors.GST && (
@@ -233,14 +266,13 @@ const Variants: React.FC = () => {
                           {row.name}
                         </StyledTableCell>
                         <StyledTableCell align="right" >{row.calories}</StyledTableCell>
-
                       </StyledTableRow>
                     ))}
                   </TableBody>
                 </Table>
                 <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
                   <p className="ml-4 mt-3">TRANSFER PRICE</p>
-                  <p className="mr-3 mt-3">₹2,896.73</p>
+                  <p className="mr-3 mt-3">₹{formData.transferPrice}</p>
                 </div>
               </TableContainer>
             </AccordionDetails>
@@ -253,28 +285,28 @@ const Variants: React.FC = () => {
           <div className="p-4">
             <div className="flex justify-between mb-1">
               <span>CASH</span>
-              <span>₹98.99</span>
+              <span>₹{formData.sellingPrice}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TDS</span>
-              <span>₹1.90</span>
+              <span>₹{formData.TDS}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TCS</span>
-              <span>₹1.90</span>
+              <span>₹{formData.TCS}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>GST ON Platform Charges</span>
-              <span>₹7.20</span>
+              <span>₹{formData.GSTOnPlatformCharges}</span>
             </div>
           </div>
           <div className="bgPurple py-4">
             <div className="px-4 flex justify-between font-semibold text-lg">
               <span>NET PAYOUT</span>
-              <span>₹104.70</span>
+              <span>₹{formData.netPayout}</span>
             </div>
           </div>
         </div>
@@ -307,7 +339,6 @@ const Variants: React.FC = () => {
           </Grid>
           <Grid item xs={4}>
             <MSButton
-
               text="Done"
               className="bgPurple rounded-full w-full"
               type="submit"
