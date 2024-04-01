@@ -1,11 +1,12 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from 'react';
 import { FormControl, MenuItem, Select, Box, TextField, InputLabel } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
-import ProductMenu from "./product-menu/page";
+import Autocomplete from "@mui/material/Autocomplete";
+import Chip from '@mui/material/Chip';
 import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
-import Autocomplete from "@mui/material/Autocomplete";
+import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
 
 interface FormErrors {
@@ -100,6 +101,27 @@ const AddProduct: React.FC = () => {
   const handleAutoSubmit = () => {
     const combinedFormData = { ...formData };
     localStorage.setItem("formData", JSON.stringify(combinedFormData));
+  };
+
+  const [inputValue, setInputValue] = useState<string>('');
+  const [chips, setChips] = useState<string[]>([]);
+
+  const handleInputChangeChips = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(event.target.value);
+  };
+
+  const handleInputKeyDownChips = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (inputValue.trim() !== '') {
+        setChips([...chips, inputValue.trim()]);
+        setInputValue('');
+      }
+    }
+  };
+
+  const handleDeleteChip = (chipToDelete: string) => () => {
+    setChips(chips.filter(chip => chip !== chipToDelete));
   };
 
   return (
@@ -232,6 +254,26 @@ const AddProduct: React.FC = () => {
                 error={!!errors.tags}
                 helperText={errors.tags}
               />
+              <div>
+                <TextField
+                  fullWidth
+                  label="Add Chips"
+                  variant="outlined"
+                  value={inputValue}
+                  onChange={handleInputChangeChips}
+                  onKeyDown={handleInputKeyDownChips}
+                />
+                <div style={{ marginTop: '1rem' }}>
+                  {chips.map(chip => (
+                    <Chip
+                      key={chip}
+                      label={chip}
+                      onDelete={handleDeleteChip(chip)}
+                      style={{ marginRight: '0.5rem', marginBottom: '0.5rem' }}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
             <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
               <div className="p-10">
@@ -312,6 +354,7 @@ const AddProduct: React.FC = () => {
     </div>
   );
 }
+
 export default AddProduct;
 
 

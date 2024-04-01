@@ -78,7 +78,6 @@ const Variants: React.FC = () => {
     transferPrice: null,
     GST: null,
     selectedColor: null
-
   });
 
   useEffect(() => {
@@ -95,7 +94,7 @@ const Variants: React.FC = () => {
       ...prevFormData,
       [name]: value
     }));
-    if (name === "MRP" || name === "sellingPrice" || name === "GST") {
+    if (name === "MRP" || name === "GST") {
       setErrors((prevErrors) => ({
         ...prevErrors,
         [name]: validateOnlyNumbers(value)
@@ -106,8 +105,8 @@ const Variants: React.FC = () => {
         [name]: validateRequiredField(value)
       }));
     }
-    if (name === "MRP" || name === "sellingPrice" || name === "GST") {
-      calculateTransferPrice(formData.MRP, formData.sellingPrice, formData.GST);
+    if (name === "sellingPrice") {
+      calculateTransferPrice(formData.MRP, value, formData.GST);
     }
   };
 
@@ -127,7 +126,7 @@ const Variants: React.FC = () => {
   };
 
   const calculateTransferPrice = (mrp: string, sellingPrice: string, gst: string) => {
-    const transferPrice = parseFloat(mrp) - (parseFloat(mrp) * (parseFloat(gst) / 100)) + parseFloat(sellingPrice);
+    const transferPrice = parseFloat(sellingPrice);
     setFormData((prevFormData) => ({
       ...prevFormData,
       transferPrice: transferPrice.toFixed(2)
