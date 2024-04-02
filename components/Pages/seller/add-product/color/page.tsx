@@ -1,51 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Autocomplete, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Checkbox, FormControlLabel, Paper, Button, DialogContentText, DialogContent, Dialog } from '@mui/material';
+import { gql, useQuery } from '@apollo/client';
+import { GET_COLORS } from '@/graphql/queries/color';
 
 interface ColorProps {
   formData: any;
   setFormData: React.Dispatch<React.SetStateAction<any>>;
 }
-interface Data {
-    id: number;
-    name: string;
+
+interface Color {
+  id: number;
+  name: string;
 }
-const initialData: Data[] = [
-    { id: 1, name: 'White' },
-    { id: 2, name: 'Black' },
-    { id: 3, name: 'Orange' },
-    { id: 4, name: 'Maroon' },
-    { id: 5, name: 'Coral' },
-    { id: 6, name: 'Red' },
-    { id: 7, name: 'Yellow' },
-    { id: 8, name: 'Lime green' },
-    { id: 9, name: 'Sky blue' },
-    { id: 10, name: 'Crimson Aqua' },
-    { id: 11, name: 'Grey' },
-    { id: 12, name: 'Purple' },
-    { id: 13, name: 'Mustard Peach' },
-    { id: 14, name: 'Violet' },
-    { id: 15, name: 'Saffron' },
-    { id: 16, name: 'Pink' },
-    { id: 17, name: 'Tan' },
-    { id: 18, name: 'Teal' },
-    { id: 19, name: 'Navy Blue' },
-    { id: 20, name: 'Turquoise' },
-    { id: 21, name: 'Lavender' },
-    { id: 22, name: 'Beige' },
-    { id: 23, name: 'Lemon yellow' },
-    { id: 24, name: 'Grape vine' },
-    { id: 25, name: 'Indigo' },
-    { id: 26, name: 'Fuchsia' },
-    { id: 27, name: 'Amber' },
-    { id: 28, name: 'Sea green' },
-    { id: 29, name: 'Dark green' },
-    { id: 30, name: 'Burgundy' },
-];
+
+
 const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
   const [selectedByCheckbox, setSelectedByCheckbox] = useState<string | null>(null);
   const [selectedByAutocomplete, setSelectedByAutocomplete] = useState<any>(null);
-  const [options, setOptions] = useState<any[]>(initialData);
   const [open, setOpen] = useState(false);
+
+  const { loading, error, data } = useQuery(GET_COLORS);
 
   useEffect(() => {
     // Retrieve stored form data and initialize state
@@ -84,7 +58,11 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
     const updatedFormData = { ...formData, selectedColor: name };
     setFormData(updatedFormData);
     localStorage.setItem("formData", JSON.stringify(updatedFormData));
-    window.location.href = "/seller/add-product/variants";  };
+    window.location.href = "/seller/add-product/variants";
+  };
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
 
   return (
     <div>
@@ -100,8 +78,8 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
         <DialogContent>
           <DialogContentText id="alert-dialog-description" className='w-80'>
             <Autocomplete
-              options={options}
-              getOptionLabel={(option) => option.name}
+              options={data.colors}
+              getOptionLabel={(option: Color) => option.name}
               renderInput={(params) => <TextField {...params} label="Choose item" />}
               onChange={handleAutocompleteChange}
               value={selectedByAutocomplete}
@@ -109,7 +87,7 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
             <TableContainer component={Paper}>
               <Table>
                 <TableBody>
-                  {options.map((option) => (
+                  {data.colors.map((option: Color) => (
                     <TableRow key={option.id}>
                       <TableCell padding="checkbox">
                         <FormControlLabel
