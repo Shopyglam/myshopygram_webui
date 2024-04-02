@@ -40,12 +40,26 @@ const Sizes: React.FC = () => {
   };
 
   const ageRanges = [
-    '1Y - 2Y', '2Y - 3Y', '3Y - 4Y', '4Y - 5Y', '5Y - 6Y', '6Y - 7Y',
-    '7Y - 8Y', '8Y - 9Y', '9Y - 10Y', '10Y - 11Y', '11Y - 12Y',
-    '12Y - 13Y', '13Y - 14Y', '14Y - 15Y', '15Y - 16Y', '16Y - 17Y',
-    '17Y - 18Y', '18Y & Above'
+    { size: '1Y - 2Y' },
+    { size: '2Y - 3Y' },
+    { size: '3Y - 4Y' },
+    { size: '4Y - 5Y' },
+    { size: '5Y - 6Y' },
+    { size: '6Y - 7Y' },
+    { size: '7Y - 8Y' },
+    { size: '8Y - 9Y' },
+    { size: '9Y - 10Y' },
+    { size: '10Y - 11Y' },
+    { size: '11Y - 12Y' },
+    { size: '12Y - 13Y' },
+    { size: '13Y - 14Y' },
+    { size: '14Y - 15Y' },
+    { size: '15Y - 16Y' },
+    { size: '16Y - 17Y' },
+    { size: '18Y - 18Y' },
+    { size: '18Y & Above' },
   ];
-  
+
   return (
     <>
       <div>
@@ -53,21 +67,22 @@ const Sizes: React.FC = () => {
         <div className="mt-6">
           <h3 className="font-medium">Age - Years</h3>
           <div className="mt-2 grid grid-cols-4 gap-2">
-            {ageRanges.map((range) => (
+            {ageRanges.map(({ size }) => (
               <Button
-                key={range}
-                className={`w-full ${selectedSizes[range] ? 'bg-gray-200' : ''}`}
-                onClick={() => handleSelectSize(range)}
-                style={{ border: '1px solid #000000', backgroundColor: selectedSizes[range] ? '#CCCCCC' : 'inherit' }}
+                key={size}
+                className={`w-full ${selectedSizes[size] ? 'bg-gray-200' : ''}`}
+                onClick={() => handleSelectSize(size)}
+                style={{ border: '1px solid #000000', backgroundColor: selectedSizes[size] ? '#CCCCCC' : 'inherit' }}
               >
-                {range}
+                {size}
               </Button>
             ))}
+
           </div>
         </div>
         <Button
           className="msSecondaryBgColor w-1/2 rounded-full text-white mt-6"
-          onClick={handleNextButtonClick} 
+          onClick={handleNextButtonClick}
         >
           Next
         </Button>
@@ -77,3 +92,30 @@ const Sizes: React.FC = () => {
 }
 
 export default Sizes;
+
+
+
+
+
+
+
+const ageRanges = [
+  { size: '1Y - 2Y' },
+  { size: '2Y - 3Y' },
+  { size: '3Y - 4Y' },
+  { size: '4Y - 5Y' },
+  { size: '5Y - 6Y' },
+  { size: '6Y - 7Y' },
+  { size: '7Y - 8Y' },
+  { size: '8Y - 9Y' },
+  { size: '9Y - 10Y' },
+  { size: '10Y - 11Y' },
+  { size: '11Y - 12Y' },
+  { size: '12Y - 13Y' },
+  { size: '13Y - 14Y' },
+  { size: '14Y - 15Y' },
+  { size: '15Y - 16Y' },
+  { size: '16Y - 17Y' },
+  { size: '18Y - 18Y' },
+  { size: '18Y & Above' },
+];
