@@ -27,11 +27,8 @@ const PriceControl: React.FC = () => {
     setFormData(existingFormData);
   }, []);
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, size: string) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, size: string, index: number) => {
     const { name, value } = e.target as HTMLInputElement;
-    if (name === "sellingPrice") {
-      console.log("formData.sellingPrice:", value);
-    }
     setFormData((prevFormData) => ({
       ...prevFormData,
       selectedSizes: {
@@ -41,7 +38,6 @@ const PriceControl: React.FC = () => {
           [name]: value,
         },
       },
-      [name]: value,
     }));
     setErrors((prevErrors) => ({
       ...prevErrors,
@@ -70,22 +66,22 @@ const PriceControl: React.FC = () => {
               label={`MRP`}
               variant="outlined"
               className="w-full mx-2"
-              onChange={(e) => handleInputChange(e, size)}
+              onChange={(e) => handleInputChange(e, size, index)}
               value={formData.selectedSizes[size]?.MRP || formData.MRP}
-              name={`MRP_${index}`} // Use index in the name
-            // error={!!errors[`MRP_${index}`]} 
-            // helperText={errors[`MRP_${index}`]}
+              name="MRP"
+              error={!!errors.MRP}
+              helperText={errors.MRP}
             />
             <TextField
               required
               label={`GST`}
               variant="outlined"
               className="w-full mx-2"
-              onChange={(e) => handleInputChange(e, size)}
+              onChange={(e) => handleInputChange(e, size, index)}
               value={formData.selectedSizes[size]?.GST || formData.GST}
-              name={`GST_${index}`}
-            // error={!!errors[`GST_${index}`]} // Use index in the errors object
-            // helperText={errors[`GST_${index}`]}
+              name="GST"
+              error={!!errors.GST}
+              helperText={errors.GST}
             />
 
             <TextField
@@ -93,11 +89,11 @@ const PriceControl: React.FC = () => {
               label={`Selling Price`}
               variant="outlined"
               className="w-full mx-2 mt-4"
-              onChange={(e) => handleInputChange(e, size)}
+              onChange={(e) => handleInputChange(e, size, index)}
               value={formData.selectedSizes[size]?.sellingPrice || formData.sellingPrice}
-              name={`sellingPrice_${index}`} // Use index in the name
-            // error={!!errors[`sellingPrice_${index}`]} // Use index in the errors object
-            // helperText={errors[`sellingPrice_${index}`]}
+              name="sellingPrice"
+              error={!!errors.sellingPrice}
+              helperText={errors.sellingPrice}
             />
           </div>
         ))}
@@ -105,7 +101,6 @@ const PriceControl: React.FC = () => {
           Submit
         </Button>
       </form>
-
     </div>
   );
 };
