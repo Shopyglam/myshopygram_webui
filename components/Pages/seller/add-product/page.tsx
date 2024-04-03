@@ -10,6 +10,7 @@ import { MSButton } from "@/components/Shared/button/page";
 import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
 import { GET_WEIGHTS } from '@/graphql/queries/weight';
+import ImageUpload from './image-upload/page';
 
 interface WeightOption {
   id: string;
@@ -285,8 +286,10 @@ const AddProduct: React.FC = () => {
                 </div>
               </div>
             </div>
-              <div className="p-10">
+            <ImageUpload/>
+              {/* <div className="p-10">
                 <h2 className="text-lg font-semibold">Product Media</h2>
+              
                 <div className="mt-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-5">
                   <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
                     <span className="mt-2 text-sm text-gray-500">
@@ -351,7 +354,7 @@ const AddProduct: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </div> */}
             <Color formData={formData} setFormData={setFormData} />
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
