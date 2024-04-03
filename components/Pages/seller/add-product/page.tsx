@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
+import { useQuery } from '@apollo/client';
 import { FormControl, MenuItem, Select, Box, TextField, InputLabel } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import Autocomplete from "@mui/material/Autocomplete";
@@ -8,15 +9,18 @@ import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValida
 import { MSButton } from "@/components/Shared/button/page";
 import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
+import { GET_WEIGHTS } from '@/graphql/queries/weight';
 
-interface FormErrors {
-  brandName: string;
-  styleNo: string;
-  category: string;
-  description: string;
-  productWeight: string;
-  hsnCode: string;
-  tags: string;
+interface WeightOption {
+  id: string;
+  name: string;
+  unit: string;
+  value: number;
+  status: string;
+}
+
+interface WeightData {
+  weights: WeightOption[];
 }
 
 const AddProduct: React.FC = () => {
@@ -30,7 +34,7 @@ const AddProduct: React.FC = () => {
     tags: "",
   });
 
-  const [errors, setErrors] = useState<FormErrors>({
+  const [errors, setErrors] = useState({
     brandName: "",
     styleNo: "",
     category: "",
@@ -40,10 +44,14 @@ const AddProduct: React.FC = () => {
     tags: "",
   });
 
+  const { loading, error, data } = useQuery<WeightData>(GET_WEIGHTS);
+  const [weightOptions, setWeightOptions] = useState<WeightOption[]>([]);
+
   useEffect(() => {
-    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setFormData(existingFormData);
-  }, []);
+    if (data && data.weights) {
+      setWeightOptions(data.weights);
+    }
+  }, [data]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -81,7 +89,7 @@ const AddProduct: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const newErrors: FormErrors = {
+    const newErrors = {
       brandName: validateRequiredField(formData.brandName),
       styleNo: validateOnlyNumbers(formData.styleNo),
       category: validateRequiredField(formData.category),
@@ -218,9 +226,11 @@ const AddProduct: React.FC = () => {
                     <MenuItem disabled value="">
                       <p>Select product weight</p>
                     </MenuItem>
-                    <MenuItem value={10}>Ten</MenuItem>
-                    <MenuItem value={20}>Twenty</MenuItem>
-                    <MenuItem value={30}>Thirty</MenuItem>
+                    {weightOptions.map((option) => (
+                      <MenuItem key={option.id} value={option.value}>
+                        {option.name} 
+                      </MenuItem>
+                    ))}
                   </Select>
                 </FormControl>
                 {errors.productWeight && (
@@ -275,7 +285,6 @@ const AddProduct: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
               <div className="p-10">
                 <h2 className="text-lg font-semibold">Product Media</h2>
                 <div className="mt-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-5">
@@ -287,6 +296,7 @@ const AddProduct: React.FC = () => {
                   <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
                     <span className="mt-2 text-sm text-gray-500">Add Video</span>
                   </div>
+                  <div className="flex flex-wrap space-x-2">
                   <div className="flex flex-wrap space-x-2">
                     <img
                       alt="Product media"
@@ -356,6 +366,7 @@ const AddProduct: React.FC = () => {
 }
 
 export default AddProduct;
+
 
 
 const top100Films = [
