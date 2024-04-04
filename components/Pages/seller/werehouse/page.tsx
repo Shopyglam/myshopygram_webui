@@ -1,10 +1,10 @@
-'use client'
+"use client";
 import router from "next/router";
 import React, { useState } from "react";
 import { FormControl, Grid } from "@mui/material";
 import Inputs from "../../../Shared/input/page";
 import { MSButton } from "../../../Shared/button/page";
-import styles from '../registration/style.module.css'
+import styles from "../registration/style.module.css";
 import {
   validateCharactersAllowed,
   validateCharactersLimit,
@@ -15,6 +15,8 @@ import {
 } from "../../../../helpers/formValidation";
 import { pickupAddress } from "../../../../core/constant";
 import SubHeader from "../../../Shared/subheader/page";
+import { Get_Address_Pincode, Get_All_State } from "@/graphql/queries/address";
+import { useQuery } from "@apollo/client";
 
 export default function PickAddress() {
   const [myData, setMyData] = useState(false);
@@ -75,10 +77,36 @@ export default function PickAddress() {
     }
     setFormErrors({ ...formErrors, [key]: errorMessage });
   };
+
+  //get all states
+  const pincode = 400068;
+  const {
+    loading: allStatesLoading,
+    error: allStatesError,
+    data: allStatesData,
+  } = useQuery(Get_All_State);
+
+  //get data base on pincode
+  const {
+    loading: pincodeLoading,
+    error: pincodeError,
+    data: pincodeData,
+  } = useQuery(Get_Address_Pincode, {
+    variables: { pincode },
+  });
+  ///get state id
+  const matchedValues = allStatesData?.states?.filter(
+    (item2: { name: any; State: any }) =>
+      pincodeData?.findPostalPincode?.some(
+        (item1: { State: any }) => item1.State === item2.name
+      )
+  );
+  console.log(matchedValues);
+  
   function handleSubmit() {}
   return (
     <>
-      <SubHeader title={pickupAddress}/>
+      <SubHeader title={pickupAddress} />
       <form onSubmit={handleSubmit} className="mt-4 w-full ">
         <FormControl className="w-full">
           <Inputs

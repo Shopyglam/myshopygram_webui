@@ -25,6 +25,8 @@ import { User_Address_MUTATION } from "@/graphql/mutations/address";
 import { Get_Address_Pincode, Get_All_State } from "@/graphql/queries/address";
 import { File_Upload_MUTATION } from "@/graphql/mutations/fileUpload";
 import { fileUpload } from "@/services/fileUpload";
+import { Check_Username_Availability_MUTATION } from "@/graphql/mutations/checkUsernameAvailability";
+import { CheckUsernameAvailability } from "@/services/checkUsernameAvailability";
 
 export default function SellerRegistration() {
   const [sellerRegMutation] = useMutation(Seller_Reg_MUTATION, {
@@ -36,7 +38,7 @@ export default function SellerRegistration() {
     username: "",
     shopname: "",
     Area: "",
-    Pincode: 0,
+    Pincode: "",
     message: "",
     Road: "",
     city: "",
@@ -105,16 +107,16 @@ export default function SellerRegistration() {
     if (formData) {
     }
   };
-  const handleImageChange = async(
+  const handleImageChange = async (
     e: ChangeEvent<HTMLInputElement>,
     type: string
   ) => {
-    const file:any = e.target.files && e.target.files[0];
+    const file: any = e.target.files && e.target.files[0];
     // let formData = new FormData();
     // formData.append('file', file);
     // console.log(formData);
-    
-  const sendFile= await fileUpload(file,5,FileUoloadMutation);
+
+    const sendFile = await fileUpload(file, 5, FileUoloadMutation);
 
     if (file) {
       setSellerImage(file);
@@ -162,6 +164,12 @@ export default function SellerRegistration() {
     client,
   });
 
+  const [CheckUsernameAvailabilityMutation] = useMutation(
+    Check_Username_Availability_MUTATION,
+    {
+      client,
+    }
+  );
 
   if (matchedValues && matchedValues.length > 0) {
     console.log(matchedValues[0]);
@@ -201,6 +209,12 @@ export default function SellerRegistration() {
     }
   }, []);
 
+  function checkSellerName(name: any) {
+    const anc = CheckUsernameAvailability(
+      name,
+      CheckUsernameAvailabilityMutation
+    );
+  }
   return (
     <>
       <Header title={sellerRegister} />
@@ -288,6 +302,7 @@ export default function SellerRegistration() {
                     onChange={(e) =>
                       handleInputChange("username", e.target.value)
                     }
+                    onBlur={(e) => checkSellerName(e.target.value)}
                     variant="outlined"
                   />
 
@@ -364,11 +379,12 @@ export default function SellerRegistration() {
                     className={`${styles.subButton} w-full mt-12 rounded-full`}
                     text="Next"
                     color="msSecondaryBgColor"
-                    // disabled={
-                    //   Object.values(formData).some(
-                    //     (value) => value.trim() === ""
-                    //   ) || !!Object.values(formErrors).find((error) => error)
-                    // }
+                    disabled={
+                      Object.values(formData).some(
+                        (value) => value.trim() === ""
+                      ) || 
+                      !!Object.values(formErrors).find((error) => error)
+                    }
                     onClick={submitForm}
                     type="submit"
                   />

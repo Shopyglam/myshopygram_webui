@@ -20,6 +20,7 @@ interface DynamicInputProps {
   readonly?: boolean,
   icon?: React.ReactNode,
   name?:string
+  onBlur?:React.FocusEventHandler<HTMLInputElement | HTMLTextAreaElement>;
 }
 
 export default function Inputs({
@@ -33,7 +34,8 @@ export default function Inputs({
   value,
   readonly,
   icon,
-  name
+  name,
+  onBlur= () => { }
 }: DynamicInputProps) {
   return (
     <TextField
@@ -52,6 +54,7 @@ export default function Inputs({
       label={label}
       value={value}
       name={name}
+      onBlur={onBlur}
     />
   );
 }

@@ -42,7 +42,7 @@
   }
   .inputField {
     border-radius: 16px !important;
-    box-shadow: 0px 0px 15px 1px #00000040;
+    /* box-shadow: 0px 0px 15px 1px #00000040; */
   }
   .dashboard{
     width: 100%;

@@ -18,27 +18,17 @@ import Box from "@mui/material/Box";
 import Textareas from "@/components/Shared/textarea/page";
 import OrderDetailsCard from "@/components/Shared/order-details-card/page";
 import { useIsMobile } from "../../../../core/constant";
-// import { User_Address_MUTATION } from "../../../../graphql/mutation";
 import client from "../../../../appolloClient";
 import { addAddress } from "../../../../services/address";
-// import {
-//   Get_Address_Pincode,
-//   Get_Address_With_Id,
-//   Get_All_State,
-// } from "@/graphql/queries";
 import { useMutation, useQuery } from "@apollo/client";
-import { Get_Address_Pincode, Get_Address_With_Id, Get_All_State } from "@/graphql/queries/address";
+import {
+  Get_Address_Pincode,
+  Get_Address_With_Id,
+  Get_All_State,
+} from "@/graphql/queries/address";
 import { User_Address_MUTATION } from "@/graphql/mutations/address";
-// import { useRouter } from "next/navigation";
-// import { useRouter } from "next/router";
 let id: any;
 export default function Address() {
-  // useEffect(() => {
-  //   const pathArray = window.location.pathname.split("/");
-  //   const idString = pathArray[pathArray.length - 1];
-  //   id = parseInt(idString, 10);
-  // }, []);
-
   //get all states
   const pincode = 400068;
   const {
@@ -156,10 +146,7 @@ export default function Address() {
     const pathArray = window.location.pathname.split("/");
     const idString = pathArray[pathArray.length - 1];
     const id = parseInt(idString, 10); // Declare id using const
-
-    // Fetch data based on ID
     if (id) {
-      // Assuming you have an appropriate query for fetching data by ID
       client
         .query({
           query: Get_Address_With_Id,
@@ -167,28 +154,29 @@ export default function Address() {
         })
         .then((response) => {
           const dataWithId = response.data;
-          console.log(dataWithId);
           if (dataWithId) {
-            setFormData((prevData) => ({
-              ...prevData,
+            console.log(dataWithId?.address);
+            setFormData({
+              ...formData,
               username: dataWithId?.address.fullName,
               Address: dataWithId?.address.address,
               Area: dataWithId?.address.area,
               City: dataWithId?.address.city,
               Pincode: dataWithId?.address.pincode,
-              State: dataWithId?.address.State,
+              State: dataWithId?.address.state,
               number: dataWithId?.address.phoneNo,
               otheraddress: dataWithId?.address.otherAddressType,
               Road: dataWithId?.address.road,
-            }));
+            });
           }
         })
-        .catch((error) => {
-          console.error("Error fetching data:", error);
-        });
-      console.log(formData);
+        .catch((error) => {});
     }
-  }, [id]);
+  }, []);
+
+  useEffect(() => {
+    console.log(formData);
+  }, [formData]);
 
   return (
     <>
@@ -197,7 +185,7 @@ export default function Address() {
           <SubHeader title={accountAddress} />
           <div className={`p-4 ${styles.addressData}`}>
             <form onSubmit={handleSubmit} className="mt-4 w-full ">
-              <FormControl className="w-full">
+              <div className="w-full">
                 <Inputs
                   placeholder="Full Name"
                   label="Full Name*"
@@ -338,7 +326,7 @@ export default function Address() {
                     onClick={() => toggleOtherAddress(true)}
                   />
                 </div>
-              </FormControl>
+              </div>
               <MSButton
                 className={`mt-7 rounded-3xl mb-4 w-full`}
                 text="Save"
@@ -361,6 +349,7 @@ export default function Address() {
                         placeholder="Full Name"
                         label="Full Name*"
                         className={`${styles.field} w-full`}
+                        value={formData.username}
                         onChange={(e) =>
                           handleInputChange("username", e.target.value)
                         }
@@ -371,15 +360,17 @@ export default function Address() {
                       )}
                       <br />
                       {/* <Inputs
-                      placeholder="Address"
-                      label="Address*"
-                      className={styles.field}
-                      onChange={(e) => handleInputChange("Address", e.target.value)}
-                      variant="outlined"
-                    />
-                    {userNameTouched && formErrors.Address && (
-                      <p className="msRedColor">{formErrors.Address}</p>
-                    )} */}
+                        placeholder="Address"
+                        label="Address*"
+                        className={styles.field}
+                        onChange={(e) =>
+                          handleInputChange("Address", e.target.value)
+                        }
+                        variant="outlined"
+                      />
+                      {userNameTouched && formErrors.Address && (
+                        <p className="msRedColor">{formErrors.Address}</p>
+                      )} */}
 
                       <Textareas
                         rows={2}
@@ -389,6 +380,7 @@ export default function Address() {
                         }
                         placeholder="Please type your address..."
                         className={styles.addressText}
+                        value={formData.Address}
                       />
                       {userNameTouched && formErrors.Address && (
                         <p className="msRedColor">{formErrors.Address}</p>
@@ -402,6 +394,7 @@ export default function Address() {
                               className={styles.field}
                               placeholder="Area"
                               label="Area*"
+                              value={formData.Area}
                               onChange={(e) =>
                                 handleInputChange("Area", e.target.value)
                               }
@@ -415,6 +408,7 @@ export default function Address() {
                               placeholder="Road"
                               label="Road*"
                               className={styles.field}
+                              value={formData.Road}
                               onChange={(e) =>
                                 handleInputChange("Road", e.target.value)
                               }
@@ -429,10 +423,11 @@ export default function Address() {
                               className={styles.field}
                               placeholder="Phone Number"
                               label="Phone Number*"
+                              value={formData.number}
                               onChange={(e) =>
                                 handleInputChange("number", e.target.value, 10)
                               }
-                              type="number"
+                              // type="text"
                             />
                             {userNameTouched && formErrors.number && (
                               <p className="msRedColor">{formErrors.number}</p>
@@ -443,6 +438,7 @@ export default function Address() {
                               className={styles.field}
                               placeholder="Pincode"
                               label="Pincode*"
+                              value={formData.Pincode}
                               onChange={(e) =>
                                 handleInputChange("Pincode", e.target.value, 10)
                               }
@@ -457,6 +453,7 @@ export default function Address() {
                               className={styles.field}
                               placeholder="State"
                               label="State*"
+                              value={formData.State}
                               onChange={(e) =>
                                 handleInputChange("State", e.target.value)
                               }
@@ -471,6 +468,7 @@ export default function Address() {
                               className={styles.field}
                               placeholder="City"
                               label="City*"
+                              value={formData.City}
                               onChange={(e) =>
                                 handleInputChange("City", e.target.value)
                               }
