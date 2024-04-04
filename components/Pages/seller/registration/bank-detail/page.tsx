@@ -1,6 +1,5 @@
-"use client";
-import React, { ChangeEvent } from "react";
-// import styles from '../../../../../app/seller/registration/style.module.css';
+"use client"
+import React, { ChangeEvent, useEffect, useState } from "react";
 import styles from "../style.module.css";
 import { SHOPCREATED } from "../../../../../core/routes";
 import {
@@ -8,7 +7,6 @@ import {
   validateIFSCCode,
   validateRequiredField,
 } from "../../../../../helpers/formValidation";
-import { useState } from "react";
 import { FormControl, Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { bankDetail } from "../../../../../core/constant";
@@ -22,6 +20,24 @@ import client from "@/appolloClient";
 import { bank_detail } from "@/services/bankDeatil";
 
 export default function BackDetails() {
+  useEffect(() => {
+    const sellerInfo = localStorage.getItem("sellerInfo");
+    if (sellerInfo) {
+      const parsedSellerInfo = JSON.parse(sellerInfo);
+      console.log(parsedSellerInfo.bankDetails);
+      
+      setFormData({
+        ...formData,
+        BankAccountNo: parsedSellerInfo.bankDetails.bankAccountNo,
+        AccountHolderName:parsedSellerInfo.bankDetails.bankAccountHolderName,
+        BranchName:parsedSellerInfo.bankDetails.bankBranchName,
+        IFSCCode : parsedSellerInfo.bankDetails.bankIFSC,
+        BankName: parsedSellerInfo.bankDetails.bankName
+        // ...parsedSellerInfo
+      });
+    }
+  }, []);
+
   const [sellerBankDetilMutation] = useMutation(Seller_Bank_Detail_MUTATION, {
     client,
   });
@@ -42,6 +58,7 @@ export default function BackDetails() {
     BankName: "",
     IFSCCode: "",
   });
+
   const handleInputChange = (key: string, value: any) => {
     setUserNameTouched(true);
     setFormData((prevData) => ({ ...prevData, [key]: value }));
@@ -66,12 +83,16 @@ export default function BackDetails() {
 
     setFormErrors({ ...formErrors, [key]: errorMessage });
   };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData) {
+      submitForm();
     }
   };
+
   let router = useRouter();
+
   async function submitForm() {
     const kycResponsive = await bank_detail(formData, sellerBankDetilMutation);
     console.log(kycResponsive);
@@ -79,85 +100,10 @@ export default function BackDetails() {
       router.push(SHOPCREATED);
     }
   }
+
   return (
     <>
       <SubHeader title={bankDetail} />
-      {/* <form onSubmit={handleSubmit} className="mt-4 w-full px-2">
-        <FormControl className="w-full">
-          <Inputs
-            label="Bank Account No.*"
-            placeholder="Bank Account No"
-            className={`${styles.field} w-full`}
-            onChange={(e) => handleInputChange("BankAccountNo", e.target.value)}
-            variant="outlined"
-          />
-
-          {userNameTouched && formErrors.BankAccountNo && (
-            <p className="msRedColor">{formErrors.BankAccountNo}</p>
-          )}
-          <br />
-          <Inputs
-            label="Account Holder Name*"
-            placeholder="Account Holder Name"
-            className={styles.field}
-            onChange={(e) =>
-              handleInputChange("AccountHolderName", e.target.value)
-            }
-            variant="outlined"
-          />
-          {userNameTouched && formErrors.AccountHolderName && (
-            <p className="msRedColor">{formErrors.AccountHolderName}</p>
-          )}
-          <br />
-
-          <Inputs
-            label="Bank Name*"
-            placeholder="Bank Name"
-            onChange={(e) => handleInputChange("BankName", e.target.value)}
-          />
-          {userNameTouched && formErrors.BankName && (
-            <p className="msRedColor">{formErrors.BankName}</p>
-          )}
-          <br />
-
-          <Inputs
-            label="IFSC Code*"
-            placeholder="IFSC Code"
-            onChange={(e) => handleInputChange("IFSCCode", e.target.value)}
-          />
-          {userNameTouched && formErrors.IFSCCode && (
-            <p className="msRedColor">{formErrors.IFSCCode}</p>
-          )}
-          <br />
-          <Inputs
-            label="Branch Name*"
-            placeholder="Branch Name"
-            onChange={(e) => handleInputChange("BranchName", e.target.value)}
-          />
-          {userNameTouched && formErrors.BranchName && (
-            <p className="msRedColor">{formErrors.BranchName}</p>
-          )}
-          <br />
-        </FormControl>
-        <MSButton
-          className={`${styles.subButton} w-full mt-5 rounded-full`}
-          text="Next"
-          color="msSecondaryBgColor"
-          disabled={
-            Object.values(formData).some((value) => value.trim() === "") ||
-            !!Object.values(formErrors).find((error) => error)
-          }
-          type="submit"
-          onClick={submitForm}
-        />
-        <MSButton
-          className={`${styles.subButton} w-full mt-2 rounded-full bg-black`}
-          text="Skip Now"
-          color="msSecondaryBgColor"
-          type="button"
-          onClick={submitForm}
-        />
-      </form> */}
       <div className="flex h-screen mt-5">
         <img
           alt="Shopping illustration"
@@ -186,6 +132,7 @@ export default function BackDetails() {
                       handleInputChange("BankAccountNo", e.target.value)
                     }
                     variant="outlined"
+                    value={formData.BankAccountNo}
                   />
                   {userNameTouched && formErrors.BankAccountNo && (
                     <p className="msRedColor">{formErrors.BankAccountNo}</p>
@@ -198,6 +145,7 @@ export default function BackDetails() {
                     onChange={(e) =>
                       handleInputChange("BankName", e.target.value)
                     }
+                    value={formData.BankName}
                   />
                   {userNameTouched && formErrors.BankName && (
                     <p className="msRedColor">{formErrors.BankName}</p>
@@ -210,6 +158,7 @@ export default function BackDetails() {
                     onChange={(e) =>
                       handleInputChange("IFSCCode", e.target.value)
                     }
+                    value={formData.IFSCCode}
                   />
                   {userNameTouched && formErrors.IFSCCode && (
                     <p className="msRedColor">{formErrors.IFSCCode}</p>
@@ -224,6 +173,7 @@ export default function BackDetails() {
                       handleInputChange("AccountHolderName", e.target.value)
                     }
                     variant="outlined"
+                    value={formData.AccountHolderName}
                   />
                   {userNameTouched && formErrors.AccountHolderName && (
                     <p className="msRedColor">{formErrors.AccountHolderName}</p>
@@ -235,6 +185,7 @@ export default function BackDetails() {
                     onChange={(e) =>
                       handleInputChange("BranchName", e.target.value)
                     }
+                    value={formData.BranchName}
                   />
                   {userNameTouched && formErrors.BranchName && (
                     <p className="msRedColor">{formErrors.BranchName}</p>

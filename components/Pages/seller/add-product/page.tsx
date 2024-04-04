@@ -162,7 +162,7 @@ const AddProduct: React.FC = () => {
                 />
               </div>
 
-              <Autocomplete
+              {/* <Autocomplete
                 id="category-autocomplete"
                 options={top100Films.map((option) => option.title)}
                 value={formData.category}
@@ -186,7 +186,7 @@ const AddProduct: React.FC = () => {
                     helperText={errors.category}
                   />
                 )}
-              /> 
+                /> */}
               <TextField
                 required
                 label="Category"
