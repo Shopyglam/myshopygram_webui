@@ -133,25 +133,25 @@ interface SelectedSizes {
 }
 
 const Inventorys: React.FC = () => {
-  const [selectedSizes, setSelectedSizes] = useState<SelectedSizes>({});
+  const [sizeData, setSelectedSizes] = useState<SelectedSizes>({});
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setSelectedSizes(existingFormData.selectedSizes || {});
+    setSelectedSizes(existingFormData.pricecontrol || []);
   }, []);
 
   const updateLocalStorage = (updatedSelectedSizes: SelectedSizes) => {
-    const updatedFormData = { selectedSizes: updatedSelectedSizes };
-    localStorage.setItem("formData", JSON.stringify(updatedFormData));
     setSelectedSizes(updatedSelectedSizes);
+    const updatedFormData = { ...JSON.parse(localStorage.getItem("formData") || "{}"), pricecontrol: sizeData };
+    localStorage.setItem('formData', JSON.stringify(updatedFormData));
   };
 
   const handleIncrement = (size: string) => {
     const updatedSelectedSizes = {
-      ...selectedSizes,
+      ...sizeData,
       [size]: {
-        ...selectedSizes[size],
-        count: (selectedSizes[size]?.count || 0) + 1
+        ...sizeData[size],
+        count: (sizeData[size]?.count || 0) + 1
       }
     };
     setSelectedSizes(updatedSelectedSizes);
@@ -160,10 +160,10 @@ const Inventorys: React.FC = () => {
 
   const handleDecrement = (size: string) => {
     const updatedSelectedSizes = {
-      ...selectedSizes,
+      ...sizeData,
       [size]: {
-        ...selectedSizes[size],
-        count: Math.max((selectedSizes[size]?.count || 0) - 1, 0)
+        ...sizeData[size],
+        count: Math.max((sizeData[size]?.count || 0) - 1, 0)
       }
     };
     setSelectedSizes(updatedSelectedSizes);
@@ -175,7 +175,7 @@ const Inventorys: React.FC = () => {
       <div className="max-w-lg mx-auto my-8 p-6 bg-white rounded-lg shadow-md">
         <div className="mb-4 font-semibold">Color - Blue</div>
         <div className="space-y-4">
-          {Object.entries(selectedSizes).map(([size, data]) => (
+          {Object.entries(sizeData).map(([size, data]) => (
             <div key={size} className="flex justify-between items-center">
               <div className="text-sm">{size}</div>
               <div className="flex space-x-2">
