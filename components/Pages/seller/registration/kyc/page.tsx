@@ -1,5 +1,5 @@
 "use client";
-import React, { ChangeEvent, useState, useRef } from "react";
+import React, { ChangeEvent, useState, useRef, useEffect } from "react";
 import Inputs from "../../../../Shared/input/page";
 import styles from "../style.module.css";
 import SubHeader from "../../../../Shared/subheader/page";
@@ -22,13 +22,46 @@ import { useMutation } from "@apollo/client";
 import { addKyc } from "@/services/kyc";
 
 export default function KYC() {
+  let aadharCardFrontLink: any = "";
+  let aadharCardBackLink: any = "";
+  let panCardFrontLink: any = "";
+  let panCardBackLink: any = "";
+  useEffect(() => {
+    const sellerInfo = localStorage.getItem("sellerInfo");
+    if (sellerInfo) {
+      const parsedSellerInfo = JSON.parse(sellerInfo);
+      console.log(parsedSellerInfo.kycDetails);
+      setKycForm({
+        ...kycForm,
+        aadhar: parsedSellerInfo.kycDetails.aadharCardNo || "",
+        pan: parsedSellerInfo.kycDetails.panCardNo || "",
+        gstNumber: parsedSellerInfo.kycDetails.gstNo || "",
+        gstAddress: parsedSellerInfo.kycDetails.gstAddress || "",
+        // Assuming you have URLs for the attached images in your kycDetails
+        // If not, you need to adjust this part accordingly
+        aadharFront: parsedSellerInfo.kycDetails.aadharCardFront || "",
+        aadharBack: parsedSellerInfo.kycDetails.aadharCardBack || "",
+        panFront: parsedSellerInfo.kycDetails.panCardFront || "",
+        panBack: parsedSellerInfo.kycDetails.panCardBack || "",
+      });
+      
+      aadharCardFrontLink = parsedSellerInfo.kycDetails.aadharCardFront;
+      aadharCardBackLink = parsedSellerInfo.kycDetails.aadharCardBack;
+      panCardFrontLink = parsedSellerInfo.kycDetails.panCardFront;
+      panCardBackLink = parsedSellerInfo.kycDetails.panCardBack;
+
+      // console.log(aadharCardFrontLink,aadharCardBackLink,panCardFrontLink);
+      
+    }
+  }, []);
+
   const [sellerKycMutation] = useMutation(Seller_Kyc_MUTATION, {
     client,
   });
-  const [panCardImage1, setPanCardImage1] = useState<File | null>(null);
-  const [panCardImage2, setPanCardImage2] = useState<File | null>(null);
-  const [aadharCard1, setAadharCard1] = useState<File | null>(null);
-  const [aadharCard2, setAadharCard2] = useState<File | null>(null);
+  const [panCardImage1, setPanCardImage1] = useState<any>(null);
+  const [panCardImage2, setPanCardImage2] = useState<any>(null);
+  const [aadharCard1, setAadharCard1] = useState<any>(null);
+  const [aadharCard2, setAadharCard2] = useState<any>(null);
   const fileInputRef1 = useRef<HTMLInputElement | null>(null);
   const fileInputRef2 = useRef<HTMLInputElement | null>(null);
   const fileInputRef3 = useRef<HTMLInputElement | null>(null);
@@ -94,6 +127,7 @@ export default function KYC() {
       fileInputRef.current.click();
     }
   };
+
   const handleInputChange = (name: string, value: string, limit?: any) => {
     setUserNameTouched(true);
     setKycForm((prevData) => ({ ...prevData, [name]: value }));
@@ -112,6 +146,7 @@ export default function KYC() {
   };
 
   let router = useRouter();
+
   async function submitForm() {
     console.log(kycForm);
 
@@ -120,137 +155,10 @@ export default function KYC() {
       router.push(BANKDETAIL);
     }
   }
+  console.log(panCardImage1);
   return (
     <>
       <SubHeader title={Kyc} />
-      {/* <div className="px-2">
-      <Inputs
-        label="Pan Card Number*"
-        placeholder="Pan Card Number*"
-        className={`${styles.field} w-full`}
-        variant="outlined"
-        onChange={(e) => handleInputChange("pan", e.target.value)}
-      />
-      {userNameTouched && formErrors.pan && (
-        <p className="msRedColor">{formErrors.pan}</p>
-      )}
-
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => handleImageChange(e, "panCard1")}
-        ref={fileInputRef1}
-        style={{ display: "none" }}
-      />
-      <p className="text-center">{panCardImage1?.name}</p>
-      <MSButton
-        className={`${styles.subButton} w-full mt-2 rounded-full m-0`}
-        text="Attach front PAN card 1"
-        color="msSecondaryBgColor"
-        onClick={() => handleAttachButtonClick("panCard1")}
-        type="button"
-      />
-
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => handleImageChange(e, "panCard2")}
-        ref={fileInputRef2}
-        style={{ display: "none" }}
-      />
-      <p>{panCardImage2?.name}</p>
-      <MSButton
-        className={`${styles.subButton} w-full mt-2 rounded-full`}
-        text="Attach front PAN card 2"
-        color="msSecondaryBgColor"
-        onClick={() => handleAttachButtonClick("panCard2")}
-        type="button"
-      />
-
-      <Inputs
-        label="Aadhar Card*"
-        placeholder="Aadhar Card*"
-        className={`${styles.field} w-full mt-5`}
-        variant="outlined"
-        onChange={(e) => handleInputChange("aadhar", e.target.value, 12)}
-      />
-      {userNameTouched && formErrors.aadhar && (
-        <p className="msRedColor">{formErrors.aadhar}</p>
-      )}
-
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => handleImageChange(e, "aadharCard1")}
-        ref={fileInputRef3}
-        style={{ display: "none" }}
-      />
-      <p className="text-center">{aadharCard1?.name}</p>
-      <MSButton
-        className={`${styles.subButton} w-full mt-2 rounded-full m-0`}
-        text="Aadhar Card 1"
-        color="msSecondaryBgColor"
-        onClick={() => handleAttachButtonClick("aadharCard1")}
-        type="button"
-      />
-
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => handleImageChange(e, "aadharCard2")}
-        ref={fileInputRef4}
-        style={{ display: "none" }}
-      />
-      <p>{aadharCard2?.name}</p>
-      <MSButton
-        className={`${styles.subButton} w-full mt-2 rounded-full`}
-        text="Aadhar Card 2"
-        color="msSecondaryBgColor"
-        onClick={() => handleAttachButtonClick("aadharCard2")}
-        type="button"
-      />
-
-      <Inputs
-        label="GST Number (If Available)*"
-        placeholder="GST Number (If Available)"
-        className={`${styles.field} w-full mt-5`}
-        variant="outlined"
-        onChange={(e) => handleInputChange("gstNumber", e.target.value)}
-      />
-      {userNameTouched && formErrors.gstNumber && (
-        <p className="msRedColor">{formErrors.gstNumber}</p>
-      )}
-
-      <Textareas
-        label="GST Address (If Available)*"
-        placeholder="GST Address (If Available)"
-        rows={3}
-        className="w-full mt-4"
-        onChange={(e) => handleInputChange("gstAddress", e.target.value)}
-      />
-      {userNameTouched && formErrors.gstAddress && (
-        <p className="msRedColor">{formErrors.gstAddress}</p>
-      )}
-
-      <MSButton
-        className={`${styles.subButton} w-full mt-5 rounded-full`}
-        text="Next"
-        color="msSecondaryBgColor"
-        disabled={
-          Object.values(kycForm).some((value) => value.trim() === "") ||
-          !!Object.values(formErrors).find((error) => error)
-        }
-        onClick={submitForm}
-        type="button"
-      />
-      <MSButton
-        className={`${styles.subButton} w-full mt-2 rounded-full bg-black`}
-        text="Skip Now"
-        color="msSecondaryBgColor"
-        type="button"
-        onClick={submitForm}
-      />
-      </div> */}
       <div className="flex mt-5">
         <img
           alt="Shopping illustration"
@@ -276,6 +184,7 @@ export default function KYC() {
                   placeholder="Pan Card Number*"
                   className={`${styles.field} w-full mt-2`}
                   variant="outlined"
+                  value={kycForm.pan}
                   onChange={(e) => handleInputChange("pan", e.target.value)}
                 />
                 {userNameTouched && formErrors.pan && (
@@ -288,21 +197,22 @@ export default function KYC() {
                   ref={fileInputRef1}
                   style={{ display: "none" }}
                 />
-                <p className="text-center">{panCardImage1?.name}</p>
 
                 <MSButton
                   className={`${styles.subButton} w-full mt-12 m-0 h-40 bgSoftPeach textPurple`}
                   text="Attach front PAN card 1"
-                  // color="bgSoftPeach"
                   onClick={() => handleAttachButtonClick("panCard1")}
                   type="button"
                 />
+                <p className="text-center">{panCardFrontLink}</p>
+                <p className="text-center">{panCardBackLink}</p>
 
                 <Textareas
                   label="GST Address (If Available)*"
                   placeholder="GST Address (If Available)"
                   rows={4}
                   className="w-full mt-12"
+                  value={kycForm.gstAddress}
                   onChange={(e) =>
                     handleInputChange("gstAddress", e.target.value)
                   }
@@ -317,6 +227,7 @@ export default function KYC() {
                   placeholder="Aadhar Card*"
                   className={`${styles.field} w-full mt-5`}
                   variant="outlined"
+                  value={kycForm.aadhar}
                   onChange={(e) =>
                     handleInputChange("aadhar", e.target.value, 12)
                   }
@@ -332,19 +243,21 @@ export default function KYC() {
                   ref={fileInputRef3}
                   style={{ display: "none" }}
                 />
-                <p className="text-center">{aadharCard1?.name}</p>
                 <MSButton
                   className={`${styles.subButton} w-full mt-12 m-0 h-40 bgSoftPeach textPurple`}
                   text="Aadhar Card 1"
-                  // color="msSecondaryBgColor"
                   onClick={() => handleAttachButtonClick("aadharCard1")}
                   type="button"
                 />
+                <p className="text-center">{aadharCardFrontLink}</p>
+                <p className="text-center">{panCardBackLink}</p>
+
                 <Inputs
                   label="GST Number (If Available)*"
                   placeholder="GST Number (If Available)"
                   className={`${styles.field} w-full !mt-12`}
                   variant="outlined"
+                  value={kycForm.gstNumber}
                   onChange={(e) =>
                     handleInputChange("gstNumber", e.target.value)
                   }

@@ -11,6 +11,7 @@ interface TextareasData {
   className?: string;
   placeholder?: string;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  value?:any;
 }
 
 export default function Textareas({
@@ -20,6 +21,7 @@ export default function Textareas({
   className = '',
   placeholder = 'Type here...',
   onChange,
+  value
 }: TextareasData) {
   
   return (
@@ -35,6 +37,7 @@ export default function Textareas({
         InputProps={{
           className: styles.textFieldDescStyles,
         }}
+        value={value}
       />
     </>
   );
