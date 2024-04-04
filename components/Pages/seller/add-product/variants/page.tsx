@@ -66,10 +66,10 @@ const Variants: React.FC = () => {
     transferPrice: "",
     GST: "",
     selectedColor: "",
-    TDS: "", // Add TDS property
-    TCS: "", // Add TCS property
-    GSTOnPlatformCharges: "", // Add GSTOnPlatformCharges property
-    netPayout: "", // Add netPayout property
+    TDS: "",
+    TCS: "", 
+    GSTOnPlatformCharges: "",
+    netPayout: "", 
   });
 
   const [errors, setErrors] = useState<FormErrors>({
@@ -141,9 +141,9 @@ const Variants: React.FC = () => {
     const netPayout = parseFloat(formData.sellingPrice) + TDS + TCS + GSTOnPlatformCharges;
     setFormData((prevFormData) => ({
       ...prevFormData,
-      TDS: TDS.toFixed(2), // Assign TDS value
-      TCS: TCS.toFixed(2), // Assign TCS value
-      GSTOnPlatformCharges: GSTOnPlatformCharges.toFixed(2), // Assign GSTOnPlatformCharges value
+      TDS: TDS.toFixed(2),
+      TCS: TCS.toFixed(2),
+      GSTOnPlatformCharges: GSTOnPlatformCharges.toFixed(2),
       netPayout: netPayout.toFixed(2)
     }));
   };
@@ -159,26 +159,28 @@ const Variants: React.FC = () => {
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
-      const newObject = {
+      const pricecontrol
+        = {
         MRP: parseInt(formData.MRP),
         sellingPrice: parseInt(formData.sellingPrice),
         GST: parseInt(formData.GST)
       };
-  
+
       const combinedFormData = {
         ...JSON.parse(localStorage.getItem("formData") || "{}"),
         MRP: parseInt(formData.MRP),
         sellingPrice: parseInt(formData.sellingPrice),
         transferPrice: parseInt(formData.transferPrice),
         GST: parseInt(formData.GST),
-        newObject: newObject
+        pricecontrol: pricecontrol
+
       };
       setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
       window.location.href = "/seller/add-product/";
     }
   };
-  
+
 
   return (
     <div className="my-8">

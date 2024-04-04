@@ -123,9 +123,6 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@mui/material";
-interface FormData {
-  selectedSizes: SelectedSizes;
-}
 
 interface SelectedSizeData {
   count: number;
@@ -136,19 +133,17 @@ interface SelectedSizes {
 }
 
 const Inventorys: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({ selectedSizes: {} });
   const [selectedSizes, setSelectedSizes] = useState<SelectedSizes>({});
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setFormData(existingFormData);
     setSelectedSizes(existingFormData.selectedSizes || {});
   }, []);
 
   const updateLocalStorage = (updatedSelectedSizes: SelectedSizes) => {
-    const updatedFormData = { ...formData, selectedSizes: updatedSelectedSizes };
+    const updatedFormData = { selectedSizes: updatedSelectedSizes };
     localStorage.setItem("formData", JSON.stringify(updatedFormData));
-    setFormData(updatedFormData);
+    setSelectedSizes(updatedSelectedSizes);
   };
 
   const handleIncrement = (size: string) => {

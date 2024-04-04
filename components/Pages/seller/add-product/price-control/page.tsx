@@ -1,5 +1,5 @@
 'use client'
-import { TextField, Button } from "@mui/material";
+import { TextField, Button, Select, MenuItem, SelectChangeEvent } from "@mui/material";
 import { useState, useEffect } from "react";
 
 interface SizeData {
@@ -30,6 +30,20 @@ const PriceControl: React.FC = () => {
     });
   };
 
+  const handleSelectChange = (e: SelectChangeEvent<number>, index: number) => {
+    const { value } = e.target;
+    setSizeData(prevData => {
+      const newData = prevData.map((item, idx) => {
+        if (idx === index) {
+          return { ...item, GST: typeof value === 'number' ? value : parseFloat(value as string) };
+        }
+        return item;
+      });
+      return newData as SizeData[];
+    });
+  };
+
+
   const handleSaveButtonClick = () => {
     const updatedFormData = { ...JSON.parse(localStorage.getItem("formData") || "{}"), pricecontrol: sizeData };
     localStorage.setItem('formData', JSON.stringify(updatedFormData));
@@ -59,26 +73,29 @@ const PriceControl: React.FC = () => {
                 onChange={(e) => handleTextFieldChange(e, index, "sellingPrice")}
                 fullWidth
               />
-              <TextField
+              <Select
                 label="GST"
-                type="number"
                 value={sizeItem.GST}
-                onChange={(e) => handleTextFieldChange(e, index, "GST")}
+                onChange={(e) => handleSelectChange(e, index)}
                 fullWidth
-              />
+              > <MenuItem disabled value="">
+                  <p>Select GST</p>
+                </MenuItem>
+                <MenuItem value={5}>5</MenuItem>
+                <MenuItem value={12}>12</MenuItem>
+                <MenuItem value={18}>18</MenuItem>
+                <MenuItem value={28}>28</MenuItem>
+              </Select>
             </div>
           ))}
         </div>
         <Button
-          className="msSecondaryBgColor w-1/2 rounded-full text-white mt-6"
+          className="msSecondaryBgColor w-full rounded-md text-white mt-6"
           onClick={handleSaveButtonClick}
         >
           Save
         </Button>
         <div className="mt-3 text-center">
-          {/* <Link href="/next-page-route">
-            <a className="text-blue-600 hover:underline">Go to Next Page</a>
-          </Link> */}
         </div>
       </div>
     </>
