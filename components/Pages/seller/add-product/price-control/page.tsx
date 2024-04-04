@@ -1,137 +1,88 @@
 'use client'
-import { useEffect, useState } from 'react';
-import { TextField, Button } from '@mui/material';
+import { TextField, Button } from "@mui/material";
+import { useState, useEffect } from "react";
 
 interface SizeData {
-  MRP: string;
-  sellingPrice: string;
-  GST: string;
-}
-interface GSTData {
-  [key: string]: string | SizeData;
-}
-interface PriceData {
-  [key: string]: string | SizeData;
-}
-interface MRPData {
-  [key: string]: string | SizeData;
-}
-interface FormData {
-  [key: string]: SizeData;
+  Size: string;
+  sellingPrice: number;
+  MRP: number;
+  GST: number;
 }
 
-const ProductDetails: React.FC = () => {
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
-  const [formData, setFormData] = useState<FormData>({});
+const PriceControl: React.FC = () => {
+  const [sizeData, setSizeData] = useState<SizeData[]>([]);
 
   useEffect(() => {
-    // Retrieve data from localStorage
-    const storedFormData = JSON.parse(localStorage.getItem('formData') || '{}');
-    setSelectedSizes(Object.keys(storedFormData.selectedSizes || {}));
-    setFormData(storedFormData);
+    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setSizeData(existingFormData.pricecontrol || []);
   }, []);
 
-  useEffect(() => {
-    // Save data to localStorage whenever formData changes
-    localStorage.setItem('formData', JSON.stringify(formData));
-  }, [formData]);
-  const handleSave = () => {
-    const formDataToStore: {
-      [key: string]: {
-        GST: string;
-        MRP: string;
-        Price: string;
-      };
-    } = {};
-  
-    selectedSizes.forEach((size) => {
-      formDataToStore[size] = {
-        GST: formData[size]?.GST || ''|| formData.GST,
-        MRP: formData[size]?.MRP || ''||formData.MRP,
-        Price: formData[size]?.sellingPrice || ''||formData.sellingPrice,
-      };
-    });
-  
-    localStorage.setItem('formData', JSON.stringify(formDataToStore));
-  
-    // Log form data for each selected size
-    selectedSizes.forEach((size) => {
-      const gstValue = formDataToStore[size]?.GST;
-      const mrpValue = formDataToStore[size]?.MRP;
-      const sellingPriceValue = formDataToStore[size]?.Price;
-      console.log(`Form Data for ${size}:`, {
-        GST: gstValue,
-        MRP: mrpValue,
-        Price: sellingPriceValue
+  const handleTextFieldChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number, field: keyof SizeData) => {
+    const { value } = e.target;
+    setSizeData(prevData => {
+      const newData = prevData.map((item, idx) => {
+        if (idx === index) {
+          return { ...item, [field]: parseFloat(value) };
+        }
+        return item;
       });
+      return newData;
     });
   };
-  
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    const [key, size] = name.split('_');
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [size]: {
-        ...prevFormData[size],
-        [key]: value,
-      },
-    }));
+  const handleSaveButtonClick = () => {
+    const updatedFormData = { ...JSON.parse(localStorage.getItem("formData") || "{}"), pricecontrol: sizeData };
+    localStorage.setItem('formData', JSON.stringify(updatedFormData));
+    console.log('Form data saved');
+    // window.location.href = '/next-page-route';
   };
 
   return (
-    <div className="container mx-auto p-8">
-      <h1 className="text-2xl font-semibold mb-4">Product Details</h1>
-
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <h2 className="font-semibold mb-2">Selected Sizes</h2>
-          <ul>
-            {selectedSizes.map((size, index) => (
-              <li key={index}>{size}</li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Display MRP, Selling Price, and GST for each selected size */}
-        <div>
-          <h2 className="font-semibold mb-2">Product Pricing</h2>
-          {selectedSizes.map((size, index) => (
-            <div key={index}>
+    <>
+      <div>
+        <h2 className="text-lg font-semibold">Price Control</h2>
+        <div className="mt-6">
+          {sizeData.map((sizeItem, index) => (
+            <div key={index} className="mt-4">
+              <h3 className="font-medium">{sizeItem.Size}</h3>
               <TextField
-                label={`MRP (${size})`}
-                variant="outlined"
-                className="w-full mb-2"
-                value={formData[size]?.MRP || '' || formData.MRP}
-                name={`MRP_${size}`}
-                onChange={handleChange}
+                label="MRP"
+                type="number"
+                value={sizeItem.MRP}
+                onChange={(e) => handleTextFieldChange(e, index, "MRP")}
+                fullWidth
               />
               <TextField
-                label={`Selling Price (${size})`}
-                variant="outlined"
-                className="w-full mb-2"
-                value={formData[size]?.sellingPrice || ''||formData.sellingPrice}
-                name={`sellingPrice_${size}`}
-                onChange={handleChange}
+                label="Selling Price"
+                type="number"
+                value={sizeItem.sellingPrice}
+                onChange={(e) => handleTextFieldChange(e, index, "sellingPrice")}
+                fullWidth
               />
               <TextField
-                label={`GST (${size})`}
-                variant="outlined"
-                className="w-full mb-2"
-                value={formData[size]?.GST || ''||formData.GST}
-                name={`GST_${size}`}
-                onChange={handleChange}
+                label="GST"
+                type="number"
+                value={sizeItem.GST}
+                onChange={(e) => handleTextFieldChange(e, index, "GST")}
+                fullWidth
               />
             </div>
           ))}
-          <Button variant="outlined" onClick={handleSave} className="mr-2">
-            Save
-          </Button>
+        </div>
+        <Button
+          className="msSecondaryBgColor w-1/2 rounded-full text-white mt-6"
+          onClick={handleSaveButtonClick}
+        >
+          Save
+        </Button>
+        <div className="mt-3 text-center">
+          {/* <Link href="/next-page-route">
+            <a className="text-blue-600 hover:underline">Go to Next Page</a>
+          </Link> */}
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
-export default ProductDetails;
+export default PriceControl;

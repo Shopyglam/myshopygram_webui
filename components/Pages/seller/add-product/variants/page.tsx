@@ -159,18 +159,26 @@ const Variants: React.FC = () => {
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
+      const newObject = {
+        MRP: parseInt(formData.MRP),
+        sellingPrice: parseInt(formData.sellingPrice),
+        GST: parseInt(formData.GST)
+      };
+  
       const combinedFormData = {
         ...JSON.parse(localStorage.getItem("formData") || "{}"),
         MRP: parseInt(formData.MRP),
         sellingPrice: parseInt(formData.sellingPrice),
         transferPrice: parseInt(formData.transferPrice),
-        GST: parseInt(formData.GST)
+        GST: parseInt(formData.GST),
+        newObject: newObject
       };
       setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
       window.location.href = "/seller/add-product/";
     }
   };
+  
 
   return (
     <div className="my-8">

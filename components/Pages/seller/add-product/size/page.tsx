@@ -8,11 +8,14 @@ interface SelectedSizes {
 
 interface FormData {
   selectedSizes: SelectedSizes;
+  sellingPrice: number;
+  MRP: number; 
+  GST: number; 
 }
 
 const Sizes: React.FC = () => {
   const [selectedSizes, setSelectedSizes] = useState<SelectedSizes>({});
-  const [formData, setFormData] = useState<FormData>({ selectedSizes: {} });
+  const [formData, setFormData] = useState<FormData>({ selectedSizes: {}, sellingPrice: 0, MRP: 0, GST: 0 });
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
@@ -33,12 +36,19 @@ const Sizes: React.FC = () => {
   };
 
   const handleNextButtonClick = () => {
-    const updatedFormData = { ...formData, selectedSizes };
+    const pricecontrol = Object.entries(selectedSizes).map(([key, value]) => ({
+      GST: formData.GST,
+      MRP: formData.MRP,
+      sellingPrice: formData.sellingPrice,
+      Size: key
+    }));
+  
+    const updatedFormData = { ...formData, pricecontrol };
     localStorage.setItem('formData', JSON.stringify(updatedFormData));
     console.log('Next button clicked');
     window.location.href = '/seller/add-product/price-control';
   };
-
+  
   const ageRanges = [
     { size: '1Y - 2Y' },
     { size: '2Y - 3Y' },
@@ -92,30 +102,3 @@ const Sizes: React.FC = () => {
 }
 
 export default Sizes;
-
-
-
-
-
-
-
-const ageRanges = [
-  { size: '1Y - 2Y' },
-  { size: '2Y - 3Y' },
-  { size: '3Y - 4Y' },
-  { size: '4Y - 5Y' },
-  { size: '5Y - 6Y' },
-  { size: '6Y - 7Y' },
-  { size: '7Y - 8Y' },
-  { size: '8Y - 9Y' },
-  { size: '9Y - 10Y' },
-  { size: '10Y - 11Y' },
-  { size: '11Y - 12Y' },
-  { size: '12Y - 13Y' },
-  { size: '13Y - 14Y' },
-  { size: '14Y - 15Y' },
-  { size: '15Y - 16Y' },
-  { size: '16Y - 17Y' },
-  { size: '18Y - 18Y' },
-  { size: '18Y & Above' },
-];

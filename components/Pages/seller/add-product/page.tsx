@@ -10,7 +10,6 @@ import { MSButton } from "@/components/Shared/button/page";
 import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
 import { GET_WEIGHTS } from '@/graphql/queries/weight';
-import ImageUpload from './image-upload/page';
 
 interface WeightOption {
   id: string;
@@ -286,7 +285,7 @@ const AddProduct: React.FC = () => {
                 </div>
               </div>
             </div>
-            <ImageUpload/>
+           
               {/* <div className="p-10">
                 <h2 className="text-lg font-semibold">Product Media</h2>
               
