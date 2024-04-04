@@ -1,6 +1,21 @@
 'use client'
-import { TextField, Button, Select, MenuItem, SelectChangeEvent } from "@mui/material";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  TextField,
+  Button,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+} from "@mui/material";
+import { SelectChangeEvent } from "@mui/material";
 
 interface SizeData {
   Size: string;
@@ -17,9 +32,13 @@ const PriceControl: React.FC = () => {
     setSizeData(existingFormData.pricecontrol || []);
   }, []);
 
-  const handleTextFieldChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number, field: keyof SizeData) => {
+  const handleTextFieldChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    index: number,
+    field: keyof SizeData
+  ) => {
     const { value } = e.target;
-    setSizeData(prevData => {
+    setSizeData((prevData) => {
       const newData = prevData.map((item, idx) => {
         if (idx === index) {
           return { ...item, [field]: parseFloat(value) };
@@ -30,12 +49,15 @@ const PriceControl: React.FC = () => {
     });
   };
 
-  const handleSelectChange = (e: SelectChangeEvent<number>, index: number) => {
+  const handleSelectChange = (
+    e: SelectChangeEvent<number>,
+    index: number
+  ) => {
     const { value } = e.target;
-    setSizeData(prevData => {
+    setSizeData((prevData) => {
       const newData = prevData.map((item, idx) => {
         if (idx === index) {
-          return { ...item, GST: typeof value === 'number' ? value : parseFloat(value as string) };
+          return { ...item, GST: typeof value === "number" ? value : parseFloat(value as string) };
         }
         return item;
       });
@@ -43,62 +65,67 @@ const PriceControl: React.FC = () => {
     });
   };
 
-
   const handleSaveButtonClick = () => {
     const updatedFormData = { ...JSON.parse(localStorage.getItem("formData") || "{}"), pricecontrol: sizeData };
-    localStorage.setItem('formData', JSON.stringify(updatedFormData));
-    console.log('Form data saved');
-    // window.location.href = '/next-page-route';
+    localStorage.setItem("formData", JSON.stringify(updatedFormData));
+    console.log("Form data saved");
+    window.location.href = '/seller/add-product/inventory/';
   };
 
   return (
-    <>
-      <div>
-        <h2 className="text-lg font-semibold">Price Control</h2>
-        <div className="mt-6">
-          {sizeData.map((sizeItem, index) => (
-            <div key={index} className="mt-4">
-              <h3 className="font-medium">{sizeItem.Size}</h3>
-              <TextField
-                label="MRP"
-                type="number"
-                value={sizeItem.MRP}
-                onChange={(e) => handleTextFieldChange(e, index, "MRP")}
-                fullWidth
-              />
-              <TextField
-                label="Selling Price"
-                type="number"
-                value={sizeItem.sellingPrice}
-                onChange={(e) => handleTextFieldChange(e, index, "sellingPrice")}
-                fullWidth
-              />
-              <Select
-                label="GST"
-                value={sizeItem.GST}
-                onChange={(e) => handleSelectChange(e, index)}
-                fullWidth
-              > <MenuItem disabled value="">
-                  <p>Select GST</p>
-                </MenuItem>
-                <MenuItem value={5}>5</MenuItem>
-                <MenuItem value={12}>12</MenuItem>
-                <MenuItem value={18}>18</MenuItem>
-                <MenuItem value={28}>28</MenuItem>
-              </Select>
-            </div>
-          ))}
-        </div>
-        <Button
-          className="msSecondaryBgColor w-full rounded-md text-white mt-6"
-          onClick={handleSaveButtonClick}
-        >
-          Save
-        </Button>
-        <div className="mt-3 text-center">
-        </div>
-      </div>
-    </>
+    <div>
+      <h2 className="text-lg font-semibold mb-5">Price Control</h2>
+      <TableContainer component={Paper}>
+        <Table aria-label="price-control-table">
+          <TableHead>
+            <TableRow>
+              <TableCell>Size</TableCell>
+              <TableCell>MRP</TableCell>
+              <TableCell>Selling Price</TableCell>
+              <TableCell>GST</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {sizeData.map((sizeItem, index) => (
+              <TableRow key={index}>
+                <TableCell>{sizeItem.Size}</TableCell>
+                <TableCell>
+                  <TextField
+                    type="number"
+                    value={sizeItem.MRP}
+                    onChange={(e) => handleTextFieldChange(e, index, "MRP")}
+                  />
+                </TableCell>
+                <TableCell>
+                  <TextField
+                    type="number"
+                    value={sizeItem.sellingPrice}
+                    onChange={(e) => handleTextFieldChange(e, index, "sellingPrice")}
+                  />
+                </TableCell>
+                <TableCell>
+                  <FormControl fullWidth>
+                    {/* <InputLabel>GST</InputLabel> */}
+                    <Select value={sizeItem.GST} onChange={(e) => handleSelectChange(e, index)}>
+                      <MenuItem disabled value="">
+                        <p>Select GST</p>
+                      </MenuItem>
+                      <MenuItem value={5}>5</MenuItem>
+                      <MenuItem value={12}>12</MenuItem>
+                      <MenuItem value={18}>18</MenuItem>
+                      <MenuItem value={28}>28</MenuItem>
+                    </Select>
+                  </FormControl>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <Button variant="contained" className="msSecondaryBgColor mt-5" onClick={handleSaveButtonClick}>
+        Save
+      </Button>
+    </div>
   );
 };
 
