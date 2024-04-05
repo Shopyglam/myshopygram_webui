@@ -1,31 +1,31 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import {
-  FormControl,
-  MenuItem,
-  Select,
-  Box,
-  TextField,
-  InputLabel,
-} from "@mui/material";
+import React, { useState, useEffect } from 'react';
+import { useQuery } from '@apollo/client';
+import { FormControl, MenuItem, Select, Box, TextField, InputLabel } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
-import ProductMenu from "./product-menu/page";
-import {
-  validateRequiredField,
-  validateOnlyNumbers,
-} from "@/helpers/formValidation";
-import { MSButton } from "@/components/Shared/button/page";
 import Autocomplete from "@mui/material/Autocomplete";
-import CategoryPicker from "./category-picker/page";
+import Chip from '@mui/material/Chip';
+import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
+import { MSButton } from "@/components/Shared/button/page";
+import ProductMenu from "./product-menu/page";
+import Color from "./color/page";
+import { GET_WEIGHTS } from '@/graphql/queries/weight';
+import CategoryPicker from './category-picker/page';
 
-interface FormErrors {
-  brandName: string;
-  styleNo: string;
-  category: string;
-  description: string;
-  productWeight: string;
-  hsnCode: string;
-  tags: string;
+interface WeightOption {
+  id: string;
+  name: string;
+  unit: string;
+  value: number;
+  status: string;
+}
+
+interface WeightData {
+  weights: WeightOption[];
+}
+
+interface ChipData {
+  [key: number]: string;
 }
 
 const AddProduct: React.FC = () => {
@@ -40,25 +40,31 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
-    tags: "",
+    tags: {} as ChipData,
   });
 
-  const [errors, setErrors] = useState<FormErrors>({
+  const [errors, setErrors] = useState({
     brandName: "",
     styleNo: "",
     category: "",
     description: "",
     productWeight: "",
     hsnCode: "",
-    tags: "",
   });
 
+  const { loading, error, data } = useQuery<WeightData>(GET_WEIGHTS);
+  const [weightOptions, setWeightOptions] = useState<WeightOption[]>([]);
+
   useEffect(() => {
-    const existingFormData = JSON.parse(
-      localStorage.getItem("formData") || "{}"
-    );
-    setFormData(existingFormData);
-  }, []);
+    if (data && data.weights) {
+      setWeightOptions(data.weights);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    const combinedFormData = { ...formData };
+    localStorage.setItem("formData", JSON.stringify(combinedFormData));
+  }, [formData]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -98,20 +104,17 @@ const AddProduct: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const newErrors: FormErrors = {
+    const newErrors = {
       brandName: validateRequiredField(formData.brandName),
       styleNo: validateOnlyNumbers(formData.styleNo),
       category: validateRequiredField(formData.category),
       description: validateRequiredField(formData.description),
       productWeight: validateRequiredField(formData.productWeight),
       hsnCode: validateOnlyNumbers(formData.hsnCode),
-      tags: validateRequiredField(formData.tags),
     };
     setErrors(newErrors);
-    if (Object.values(newErrors).every((error) => !error)) {
-      const combinedFormData = { ...formData };
-      localStorage.setItem("formData", JSON.stringify(combinedFormData));
-      window.location.href = "/seller/add-product/variants";
+    if (Object.values(newErrors).every(error => !error)) {
+      window.location.href = "/seller/add-product/size/";
     }
   };
   function handleCategoryOnClick() {
@@ -119,6 +122,35 @@ const AddProduct: React.FC = () => {
 
     setCategoryModal(true);
   }
+
+  const handleInputKeyDownChips = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const chipValue = (event.target as HTMLInputElement).value.trim();
+      if (chipValue !== '') {
+        const index = Object.keys(formData.tags).length;
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          tags: {
+            ...prevFormData.tags,
+            [index]: chipValue,
+          }
+        }));
+        (event.target as HTMLInputElement).value = '';
+      }
+    }
+  };
+
+  const handleDeleteChip = (indexToDelete: number) => () => {
+    setFormData((prevFormData) => {
+      const updatedChips = { ...prevFormData.tags };
+      delete updatedChips[indexToDelete];
+      return {
+        ...prevFormData,
+        tags: updatedChips,
+      };
+    });
+  };
 
   return (
     <div className="flex mt-5">
@@ -171,7 +203,6 @@ const AddProduct: React.FC = () => {
                     ...prevFormData,
                     category: newValue || ""
                   }));
-                  localStorage.setItem("category", newValue || "");
                 }}
                 renderInput={(params) => (
                   <TextField
@@ -226,9 +257,11 @@ const AddProduct: React.FC = () => {
                     <MenuItem disabled value="">
                       <p>Select product weight</p>
                     </MenuItem>
-                    <MenuItem value={10}>Ten</MenuItem>
-                    <MenuItem value={20}>Twenty</MenuItem>
-                    <MenuItem value={30}>Thirty</MenuItem>
+                    {weightOptions.map((option) => (
+                      <MenuItem key={option.id} value={option.value}>
+                        {option.name} 
+                      </MenuItem>
+                    ))}
                   </Select>
                 </FormControl>
                 {errors.productWeight && (
@@ -247,95 +280,27 @@ const AddProduct: React.FC = () => {
                 error={!!errors.hsnCode}
                 helperText={errors.hsnCode}
               />
-
-              <TextField
-                label="Tags"
-                variant="outlined"
-                className="mt-2"
-                type="text"
-                required
-                name="tags"
-                value={formData.tags}
-                onChange={handleInputChange}
-                error={!!errors.tags}
-                helperText={errors.tags}
-              />
-            </div>
-            <div style={{ boxShadow: "0px 4px 15px 0px #00000040" }}>
-              <div className="p-10">
-                <h2 className="text-lg font-semibold">Product Media</h2>
-                <div className="mt-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-5">
-                  <div
-                    className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg"
-                    style={{ height: "96", width: "96" }}
-                  >
-                    <span className="mt-2 text-sm text-gray-500">
-                      Upload Image
-                    </span>
-                  </div>
-                  <div
-                    className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg"
-                    style={{ height: "96", width: "96" }}
-                  >
-                    <span className="mt-2 text-sm text-gray-500">
-                      Add Video
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap space-x-2">
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012677751557_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
+              <div>
+                <TextField
+                  fullWidth
+                  label="Tags"
+                  variant="outlined"
+                  onKeyDown={handleInputKeyDownChips}
+                />
+                <div style={{ marginTop: '1rem' }}>
+                  {Object.entries(formData.tags).map(([index, chip]) => (
+                    <Chip
+                      key={index}
+                      label={chip}
+                      onDelete={handleDeleteChip(Number(index))}
+                      style={{ marginRight: '0.5rem', marginBottom: '0.5rem' }}
                     />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012658516322_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17017249985009_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012707305278_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://cdn.myshopyglam.com/products/5_17060229773202_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
+
+            <Color formData={formData} setFormData={setFormData} />
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
               text="Next"
@@ -346,8 +311,10 @@ const AddProduct: React.FC = () => {
       </div>
     </div>
   );
-};
+}
+
 export default AddProduct;
+
 
 const top100Films = [
   { title: "The Shawshank Redemption", year: 1994 },
