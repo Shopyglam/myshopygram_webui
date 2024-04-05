@@ -29,7 +29,8 @@ const PriceControl: React.FC = () => {
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setSizeData(existingFormData.pricecontrol || []);
+    const priceControlData = existingFormData.pricecontrol || []; // Ensure it's an array
+    setSizeData(priceControlData);
   }, []);
 
   const handleTextFieldChange = (
@@ -61,7 +62,7 @@ const PriceControl: React.FC = () => {
         }
         return item;
       });
-      return newData as SizeData[];
+      return newData;
     });
   };
 
@@ -105,7 +106,6 @@ const PriceControl: React.FC = () => {
                 </TableCell>
                 <TableCell>
                   <FormControl fullWidth>
-                    {/* <InputLabel>GST</InputLabel> */}
                     <Select value={sizeItem.GST} onChange={(e) => handleSelectChange(e, index)}>
                       <MenuItem disabled value="">
                         <p>Select GST</p>

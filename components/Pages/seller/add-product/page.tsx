@@ -23,6 +23,10 @@ interface WeightData {
   weights: WeightOption[];
 }
 
+interface ChipData {
+  [key: number]: string;
+}
+
 const AddProduct: React.FC = () => {
   const [formData, setFormData] = useState({
     brandName: "",
@@ -32,6 +36,7 @@ const AddProduct: React.FC = () => {
     productWeight: "",
     hsnCode: "",
     tags: "",
+    chips: {} as ChipData,
   });
 
   const [errors, setErrors] = useState({
@@ -52,6 +57,11 @@ const AddProduct: React.FC = () => {
       setWeightOptions(data.weights);
     }
   }, [data]);
+
+  useEffect(() => {
+    const combinedFormData = { ...formData };
+    localStorage.setItem("formData", JSON.stringify(combinedFormData));
+  }, [formData]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -100,36 +110,37 @@ const AddProduct: React.FC = () => {
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every(error => !error)) {
-      const combinedFormData = { ...formData };
-      localStorage.setItem("formData", JSON.stringify(combinedFormData));
       window.location.href = "/seller/add-product/size/";
     }
-  };
-
-  const handleAutoSubmit = () => {
-    const combinedFormData = { ...formData };
-    localStorage.setItem("formData", JSON.stringify(combinedFormData));
-  };
-
-  const [inputValue, setInputValue] = useState<string>('');
-  const [chips, setChips] = useState<string[]>([]);
-
-  const handleInputChangeChips = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue(event.target.value);
   };
 
   const handleInputKeyDownChips = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
       event.preventDefault();
-      if (inputValue.trim() !== '') {
-        setChips([...chips, inputValue.trim()]);
-        setInputValue('');
+      const chipValue = (event.target as HTMLInputElement).value.trim();
+      if (chipValue !== '') {
+        const index = Object.keys(formData.chips).length;
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          chips: {
+            ...prevFormData.chips,
+            [index]: chipValue,
+          }
+        }));
+        (event.target as HTMLInputElement).value = '';
       }
     }
   };
 
-  const handleDeleteChip = (chipToDelete: string) => () => {
-    setChips(chips.filter(chip => chip !== chipToDelete));
+  const handleDeleteChip = (indexToDelete: number) => () => {
+    setFormData((prevFormData) => {
+      const updatedChips = { ...prevFormData.chips };
+      delete updatedChips[indexToDelete];
+      return {
+        ...prevFormData,
+        chips: updatedChips,
+      };
+    });
   };
 
   return (
@@ -153,7 +164,6 @@ const AddProduct: React.FC = () => {
                   name="brandName"
                   value={formData.brandName}
                   onChange={handleInputChange}
-                  onBlur={handleAutoSubmit}
                   error={!!errors.brandName}
                   helperText={errors.brandName}
                 />
@@ -167,7 +177,6 @@ const AddProduct: React.FC = () => {
                   name="styleNo"
                   value={formData.styleNo}
                   onChange={handleInputChange}
-                  onBlur={handleAutoSubmit}
                   error={!!errors.styleNo}
                   helperText={errors.styleNo}
                 />
@@ -182,7 +191,6 @@ const AddProduct: React.FC = () => {
                     ...prevFormData,
                     category: newValue || ""
                   }));
-                  // localStorage.setItem("category", newValue || "");
                 }}
                 renderInput={(params) => (
                   <TextField
@@ -193,7 +201,6 @@ const AddProduct: React.FC = () => {
                     name="category"
                     value={formData.category}
                     onChange={handleInputChange}
-                    onBlur={handleAutoSubmit}
                     error={!!errors.category}
                     helperText={errors.category}
                   />
@@ -209,7 +216,6 @@ const AddProduct: React.FC = () => {
                   name="description"
                   value={formData.description}
                   onChange={handleInputChange}
-                  onBlur={handleAutoSubmit}
                   error={!!errors.description}
                   helperText={errors.description}
                 />
@@ -221,7 +227,6 @@ const AddProduct: React.FC = () => {
                     label="Product Weight"
                     value={formData.productWeight}
                     onChange={handleSelectChange}
-                    onBlur={handleAutoSubmit}
                   >
                     <MenuItem disabled value="">
                       <p>Select product weight</p>
@@ -246,7 +251,6 @@ const AddProduct: React.FC = () => {
                 variant="outlined"
                 value={formData.hsnCode}
                 onChange={handleInputChange}
-                onBlur={handleAutoSubmit}
                 error={!!errors.hsnCode}
                 helperText={errors.hsnCode}
               />
@@ -260,100 +264,29 @@ const AddProduct: React.FC = () => {
                 name="tags"
                 value={formData.tags}
                 onChange={handleInputChange}
-                onBlur={handleAutoSubmit}
                 error={!!errors.tags}
                 helperText={errors.tags}
               />
               <div>
                 <TextField
                   fullWidth
-                  label="Add Chips"
+                  label="Chip"
                   variant="outlined"
-                  value={inputValue}
-                  onChange={handleInputChangeChips}
                   onKeyDown={handleInputKeyDownChips}
                 />
                 <div style={{ marginTop: '1rem' }}>
-                  {chips.map(chip => (
+                  {Object.entries(formData.chips).map(([index, chip]) => (
                     <Chip
-                      key={chip}
+                      key={index}
                       label={chip}
-                      onDelete={handleDeleteChip(chip)}
+                      onDelete={handleDeleteChip(Number(index))}
                       style={{ marginRight: '0.5rem', marginBottom: '0.5rem' }}
                     />
                   ))}
                 </div>
               </div>
             </div>
-           
-              {/* <div className="p-10">
-                <h2 className="text-lg font-semibold">Product Media</h2>
-              
-                <div className="mt-4 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-5">
-                  <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
-                    <span className="mt-2 text-sm text-gray-500">
-                      Upload Image
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg" style={{ height: "96", width: "96" }}>
-                    <span className="mt-2 text-sm text-gray-500">Add Video</span>
-                  </div>
-                  <div className="flex flex-wrap space-x-2">
-                  <div className="flex flex-wrap space-x-2">
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012677751557_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012658516322_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17017249985009_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012707305278_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                    <img
-                      alt="Product media"
-                      className="rounded-lg"
-                      height="96"
-                      src="https://cdn.myshopyglam.com/products/5_17060229773202_shopygram_image.webp"
-                      style={{
-                        objectFit: "cover",
-                      }}
-                      width="96"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div> */}
+
             <Color formData={formData} setFormData={setFormData} />
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
@@ -368,7 +301,6 @@ const AddProduct: React.FC = () => {
 }
 
 export default AddProduct;
-
 
 
 const top100Films = [
