@@ -4,74 +4,101 @@ import 'cropperjs/dist/cropper.css';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 
 const ImageUpload: React.FC = () => {
-    const [images, setImages] = useState<(Blob | null)[]>([]);
-    const [croppedImages, setCroppedImages] = useState<Array<string | ArrayBuffer | null>>([]);
-    const [currentImageIndex, setCurrentImageIndex] = useState<number | null>(null);
-    const [cropper, setCropper] = useState<any>(null);
+    const [images, setImages] = useState<File[]>([]);
+    const [croppedImages, setCroppedImages] = useState<string[]>([]);
+    const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
     const [openDialog, setOpenDialog] = useState<boolean>(false);
+    const [cropper, setCropper] = useState<Cropper | null>(null);
 
     const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        const reader = new FileReader();
-        reader.onload = () => {
-            if (file) {
-                setImages([...images, file]);
-                setCurrentImageIndex(images.length);
-                setOpenDialog(true);
-            }
-        };
-        if (file) {
-            reader.readAsDataURL(file);
+        const files = event.target.files;
+        if (files) {
+            const newImages = Array.from(files);
+            setImages(newImages);
+            setCurrentImageIndex(0); 
+            setOpenDialog(true);
+        }
+    };
+
+    const handleNextImage = () => {
+        if (currentImageIndex < images.length - 1) {
+            setCurrentImageIndex(prevIndex => prevIndex + 1);
+        } else {
+            setOpenDialog(false); 
+            handleUpload();
         }
     };
 
     const handleCrop = () => {
-        if (typeof cropper !== 'undefined' && currentImageIndex !== null) {
-            const croppedImage = cropper.getCroppedCanvas().toDataURL();
-            setCroppedImages([...croppedImages, croppedImage]);
+        if (cropper && images[currentImageIndex]) {
+            const croppedCanvas = cropper.getCroppedCanvas();
+            if (croppedCanvas) {
+                const croppedImage = croppedCanvas.toDataURL();
+                setCroppedImages(prevCroppedImages => [...prevCroppedImages, croppedImage]);
+                handleNextImage(); 
+            }
         }
+    };
+
+    const handleDialogClose = () => {
         setOpenDialog(false);
+        setCroppedImages([]);
+    };
+
+    const handleCropperInit = (cropper: Cropper) => {
+        setCropper(cropper);
+    };
+
+    const handleUpload = () => {
+        console.log("Uploaded images:");
+        images.forEach(image => {
+            console.log(image.name);
+        });
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', }}>
-            <label htmlFor="image-upload" style={{ marginBottom: '20px' }}>
-                <input id="image-upload" type="file" accept="image/*" onChange={handleImageUpload} style={{ display: 'none' }} multiple />
-                <Button variant="contained" component="span">
-                    Select Image
-                </Button>
-            </label>
-            <div style={{ display: 'flex', flexWrap: 'wrap', }}>
-                {croppedImages.map((croppedImage, index) => (
-                    <div key={index} style={{ marginTop: '20px', marginRight: '10px' }}>
-                        <img
-                            src={croppedImage as string}
-                            alt={`Cropped Image ${index + 1}`}
-                            style={{ maxWidth: '100%', maxHeight: '137px', borderRadius: '12px' }}
-                        />
-
-                    </div>
-                ))}
-            </div>
-            <Dialog open={openDialog} onClose={() => setOpenDialog(false)} fullWidth maxWidth="md">
+        <div>
+            <Button component="label" className='w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center'>
+                Upload Image
+                <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    hidden
+                    multiple={true}
+                />
+            </Button>
+            <Dialog open={openDialog} onClose={handleDialogClose} fullWidth maxWidth="md">
                 <DialogTitle>Crop Image</DialogTitle>
                 <DialogContent>
-                    {images[currentImageIndex ?? 0] && (
-                        <Cropper
-                            style={{ height: 400, width: '100%' }}
-                            aspectRatio={16 / 12}
-                            src={images[currentImageIndex ?? 0] ? URL.createObjectURL(images[currentImageIndex ?? 0] as Blob) : ''}
-                            onInitialized={(instance) => {
-                                setCropper(instance);
-                            }}
-                        />
+                    {images.length > 0 && (
+                        <div>
+                            <Cropper
+                                style={{ height: 400, width: '100%' }}
+                                aspectRatio={1} 
+                                src={URL.createObjectURL(images[currentImageIndex])}
+                                onInitialized={handleCropperInit}
+                            />
+                            <Button onClick={handleNextImage}>Next Image</Button>
+                        </div>
                     )}
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
+                    <Button onClick={handleDialogClose}>Cancel</Button>
                     <Button onClick={handleCrop}>Crop</Button>
                 </DialogActions>
             </Dialog>
+            <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+                {croppedImages.map((image, index) => (
+                    <div key={index} style={{ marginTop: '20px', marginRight: '10px' }}>
+                        <img
+                            src={image}
+                            alt={`Cropped Image ${index + 1}`}
+                            style={{ maxWidth: '100px', maxHeight: '100px', borderRadius: '12px' }}
+                        />
+                    </div>
+                ))}
+            </div>
         </div>
     );
 };
