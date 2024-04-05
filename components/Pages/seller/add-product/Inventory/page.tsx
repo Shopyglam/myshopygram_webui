@@ -137,12 +137,12 @@ const Inventorys: React.FC = () => {
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setSelectedSizes(existingFormData.pricecontrol || []);
+    setSelectedSizes(existingFormData.pricecontrol || {});
   }, []);
 
   const updateLocalStorage = (updatedSelectedSizes: SelectedSizes) => {
     setSelectedSizes(updatedSelectedSizes);
-    const updatedFormData = { ...JSON.parse(localStorage.getItem("formData") || "{}"), pricecontrol: sizeData };
+    const updatedFormData = { ...JSON.parse(localStorage.getItem("formData") || "{}"), pricecontrol: updatedSelectedSizes };
     localStorage.setItem('formData', JSON.stringify(updatedFormData));
   };
 
@@ -154,7 +154,6 @@ const Inventorys: React.FC = () => {
         count: (sizeData[size]?.count || 0) + 1
       }
     };
-    setSelectedSizes(updatedSelectedSizes);
     updateLocalStorage(updatedSelectedSizes);
   };
 
@@ -166,7 +165,6 @@ const Inventorys: React.FC = () => {
         count: Math.max((sizeData[size]?.count || 0) - 1, 0)
       }
     };
-    setSelectedSizes(updatedSelectedSizes);
     updateLocalStorage(updatedSelectedSizes);
   };
 
@@ -180,7 +178,7 @@ const Inventorys: React.FC = () => {
               <div className="text-sm">{size}</div>
               <div className="flex space-x-2">
                 <Button className="bg-gray-200 text-black" onClick={() => handleDecrement(size)}>-</Button>
-                <div className="px-4 py-2 text-sm border">{data.count}</div>
+                <div className="px-4 py-2 text-sm border">{data.count !== undefined ? data.count : 0}</div>
                 <Button className="bg-gray-200 text-black" onClick={() => handleIncrement(size)}>+</Button>
               </div>
             </div>

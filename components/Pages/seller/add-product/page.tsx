@@ -35,8 +35,7 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
-    tags: "",
-    chips: {} as ChipData,
+    tags: {} as ChipData,
   });
 
   const [errors, setErrors] = useState({
@@ -46,7 +45,6 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
-    tags: "",
   });
 
   const { loading, error, data } = useQuery<WeightData>(GET_WEIGHTS);
@@ -106,7 +104,6 @@ const AddProduct: React.FC = () => {
       description: validateRequiredField(formData.description),
       productWeight: validateRequiredField(formData.productWeight),
       hsnCode: validateOnlyNumbers(formData.hsnCode),
-      tags: validateRequiredField(formData.tags),
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every(error => !error)) {
@@ -119,11 +116,11 @@ const AddProduct: React.FC = () => {
       event.preventDefault();
       const chipValue = (event.target as HTMLInputElement).value.trim();
       if (chipValue !== '') {
-        const index = Object.keys(formData.chips).length;
+        const index = Object.keys(formData.tags).length;
         setFormData((prevFormData) => ({
           ...prevFormData,
-          chips: {
-            ...prevFormData.chips,
+          tags: {
+            ...prevFormData.tags,
             [index]: chipValue,
           }
         }));
@@ -134,11 +131,11 @@ const AddProduct: React.FC = () => {
 
   const handleDeleteChip = (indexToDelete: number) => () => {
     setFormData((prevFormData) => {
-      const updatedChips = { ...prevFormData.chips };
+      const updatedChips = { ...prevFormData.tags };
       delete updatedChips[indexToDelete];
       return {
         ...prevFormData,
-        chips: updatedChips,
+        tags: updatedChips,
       };
     });
   };
@@ -254,28 +251,15 @@ const AddProduct: React.FC = () => {
                 error={!!errors.hsnCode}
                 helperText={errors.hsnCode}
               />
-
-              <TextField
-                label="Tags"
-                variant="outlined"
-                className="mt-2"
-                type="text"
-                required
-                name="tags"
-                value={formData.tags}
-                onChange={handleInputChange}
-                error={!!errors.tags}
-                helperText={errors.tags}
-              />
               <div>
                 <TextField
                   fullWidth
-                  label="Chip"
+                  label="Tags"
                   variant="outlined"
                   onKeyDown={handleInputKeyDownChips}
                 />
                 <div style={{ marginTop: '1rem' }}>
-                  {Object.entries(formData.chips).map(([index, chip]) => (
+                  {Object.entries(formData.tags).map(([index, chip]) => (
                     <Chip
                       key={index}
                       label={chip}
