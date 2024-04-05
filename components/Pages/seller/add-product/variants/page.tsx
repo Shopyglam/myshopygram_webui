@@ -14,6 +14,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
+import ImageUpload from "../image-upload/page";
 
 interface FormErrors {
   MRP: string | null;
@@ -321,22 +322,11 @@ const Variants: React.FC = () => {
         </div>
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
+          <ImageUpload/>
           <div className="flex space-x-2">
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
+            {/* <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center"> */}
               {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
+            {/* </div> */}
           </div>
         </div>
         <Grid container spacing={2} className="py-12 justify-end">
