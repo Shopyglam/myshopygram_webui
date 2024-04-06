@@ -1,5 +1,4 @@
 "use client"
-// pages/index.tsx
 import React, { useEffect, useState } from 'react';
 import { Dialog, DialogTitle, DialogContent, TextField, Button, Typography } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
@@ -12,23 +11,18 @@ const IndexPage: React.FC = () => {
   const [subSubCategory, setSubSubCategory] = useState<string | null>(null);
   const [selectedOptions, setSelectedOptions] = useState<string>('');
 
-  // Define dynamic options
   const [superCategoryOptions, setSuperCategoryOptions] = useState<string[]>([]);
   const [categoryOptions, setCategoryOptions] = useState<string[]>([]);
   const [subCategoryOptions, setSubCategoryOptions] = useState<string[]>([]);
   const [subSubCategoryOptions, setSubSubCategoryOptions] = useState<string[]>([]);
 
-  // Function to fetch dynamic options
   const fetchOptions = async () => {
-    // Fetch options from API or any other source
-    // For demonstration, setting some dummy options
     setSuperCategoryOptions(['Men Fashion', 'Women Fashion', 'Kids Fashion']);
     setCategoryOptions(['Western Wear', 'Ethnic Wear', 'Casual Wear']);
     setSubCategoryOptions(['Cord Set', 'Denim', 'Tracksuits']);
     setSubSubCategoryOptions(['Jackets', 'T-shirts', 'Shorts']);
   };
 
-  // Fetch options when component mounts
   useEffect(() => {
     fetchOptions();
   }, []);
@@ -76,11 +70,10 @@ const IndexPage: React.FC = () => {
     console.log('SubCategory:', subCategory);
     console.log('SubSubCategory:', subSubCategory);
     
-    // Combine selected options into a single string
     const combinedOptions = `${superCategory || ''} > ${category || ''} > ${subCategory || ''} > ${subSubCategory || ''}`;
     setSelectedOptions(combinedOptions);
     
-    handleClose(); // Close dialog box after submitting
+    handleClose();
   };
 
   const isAllOptionsSelected = superCategory && category && subCategory && subSubCategory;
