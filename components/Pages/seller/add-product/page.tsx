@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@apollo/client';
-import { FormControl, MenuItem, Select, Box, TextField, InputLabel } from "@mui/material";
+import { FormControl, MenuItem, Select, Box, TextField, InputLabel, Button } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import Autocomplete from "@mui/material/Autocomplete";
 import Chip from '@mui/material/Chip';
@@ -10,6 +10,7 @@ import { MSButton } from "@/components/Shared/button/page";
 import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
 import { GET_WEIGHTS } from '@/graphql/queries/weight';
+import Category from './category/page';
 
 interface WeightOption {
   id: string;
@@ -36,6 +37,7 @@ const AddProduct: React.FC = () => {
     productWeight: "",
     hsnCode: "",
     tags: {} as ChipData,
+    new: ""
   });
 
   const [errors, setErrors] = useState({
@@ -45,11 +47,14 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
+    new: ""
   });
+
 
   const { loading, error, data } = useQuery<WeightData>(GET_WEIGHTS);
   const [weightOptions, setWeightOptions] = useState<WeightOption[]>([]);
-
+  const [newModal, setNewModal] = useState<boolean>(false);
+  const [selectedOptions, setSelectedOptions] = useState<string>('');
   useEffect(() => {
     if (data && data.weights) {
       setWeightOptions(data.weights);
@@ -104,6 +109,7 @@ const AddProduct: React.FC = () => {
       description: validateRequiredField(formData.description),
       productWeight: validateRequiredField(formData.productWeight),
       hsnCode: validateOnlyNumbers(formData.hsnCode),
+      new: validateRequiredField(formData.new)
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every(error => !error)) {
@@ -140,6 +146,24 @@ const AddProduct: React.FC = () => {
     });
   };
 
+  const handlenewOnClick = () => {
+    setNewModal(true);
+  };
+
+  const closeModal = () => {
+    setNewModal(false);
+  };
+  const handleOpenModal = () => {
+    setNewModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setNewModal(false);
+  };
+
+  const handleSelectedOptions = (options: string) => {
+    setSelectedOptions(options);
+  };
   return (
     <div className="flex mt-5">
       <div className="w-1/3 mr-4" style={{ boxShadow: "0px 4px 15px 0px #00000040", height: "260px" }}>
@@ -178,8 +202,24 @@ const AddProduct: React.FC = () => {
                   helperText={errors.styleNo}
                 />
               </div>
-
-              <Autocomplete
+              <div>
+                <TextField
+                  required
+                  label="Category"
+                  name="Category"
+                  aria-readonly
+                  fullWidth
+                  value={selectedOptions}
+                  InputProps={{
+                    readOnly: true,
+                  }}
+                  onClick={handleOpenModal}
+                />
+                {newModal && (
+                  <Category open={newModal} onClose={handleCloseModal} onSelectedOptions={handleSelectedOptions} />
+                )}
+              </div>
+              {/* <Autocomplete
                 id="category-autocomplete"
                 options={top100Films.map((option) => option.title)}
                 value={formData.category}
@@ -202,7 +242,7 @@ const AddProduct: React.FC = () => {
                     helperText={errors.category}
                   />
                 )}
-              />
+              /> */}
 
               <div className="grid grid-cols-2 gap-4">
                 <TextField
@@ -230,7 +270,7 @@ const AddProduct: React.FC = () => {
                     </MenuItem>
                     {weightOptions.map((option) => (
                       <MenuItem key={option.id} value={option.value}>
-                        {option.name} 
+                        {option.name}
                       </MenuItem>
                     ))}
                   </Select>
@@ -269,6 +309,9 @@ const AddProduct: React.FC = () => {
                   ))}
                 </div>
               </div>
+
+
+
             </div>
 
             <Color formData={formData} setFormData={setFormData} />
@@ -285,6 +328,7 @@ const AddProduct: React.FC = () => {
 }
 
 export default AddProduct;
+
 
 
 const top100Films = [
