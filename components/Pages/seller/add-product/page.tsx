@@ -216,33 +216,11 @@ const AddProduct: React.FC = () => {
                   onClick={handleOpenModal}
                 />
                 {newModal && (
-                  <Category open={newModal} onClose={handleCloseModal} onSelectedOptions={handleSelectedOptions} />
+                  <Category open={newModal} onClose={handleCloseModal} onSelectedOptions={handleSelectedOptions} onSelect={function (option: { category: string; subcategory: string; }): void {
+                    throw new Error('Function not implemented.');
+                  } } />
                 )}
               </div>
-              {/* <Autocomplete
-                id="category-autocomplete"
-                options={top100Films.map((option) => option.title)}
-                value={formData.category}
-                onChange={(event, newValue) => {
-                  setFormData((prevFormData) => ({
-                    ...prevFormData,
-                    category: newValue || ""
-                  }));
-                }}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    variant="outlined"
-                    required
-                    label="Category"
-                    name="category"
-                    value={formData.category}
-                    onChange={handleInputChange}
-                    error={!!errors.category}
-                    helperText={errors.category}
-                  />
-                )}
-              /> */}
 
               <div className="grid grid-cols-2 gap-4">
                 <TextField

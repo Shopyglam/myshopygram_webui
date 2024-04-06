@@ -6,7 +6,17 @@ interface NewPickerDialogProps {
   open: boolean;
   onClose: () => void;
   onSelectedOptions: (options: string) => void;
+  onSelect: (option: { category: string; subcategory: string }) => void;
 }
+interface Option {
+  category: string;
+  subcategory: string;
+}
+
+const options: Option[] = [
+  { category: 'Sports Shoes', subcategory: 'Women Fashion > Footwear > Sports Shoes & Floaters > Sports Shoes' },
+  { category: 'Casual Shoes', subcategory: 'Men Fashion > Footwear > Shoes > Casual Shoes' },
+];
 
 const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOptions }) => {
   const [superCategory, setSuperCategory] = useState<string | null>(null);
@@ -21,7 +31,7 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   const [isFirstDivVisible, setIsFirstDivVisible] = useState(true);
   const [isSecondDivVisible, setIsSecondDivVisible] = useState(true);
   const [isDivClicked, setIsDivClicked] = useState(false);
-
+  const [newCategory, setnewCategory] = React.useState<Option | null>(null);
   const [categories, setcategoriesOptions] = useState<string[]>([]);
   const fetchOptions = async () => {
     setSuperCategoryOptions(['Men Fashion', 'Women Fashion', 'Kids Fashion']);
@@ -30,7 +40,11 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     setSubSubCategoryOptions(['Jackets', 'T-shirts', 'Shorts']);
     setcategoriesOptions(['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5', 'Option 6'])
   };
-
+  const handlenewCategoryChange = (event: React.ChangeEvent<{}>, newValue: Option | null) => {
+    const New = `${newCategory}`;
+    setnewCategory(newValue);
+    setSelectedOptions(New);
+  };
   useEffect(() => {
     fetchOptions();
   }, []);
@@ -78,10 +92,17 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
             <DialogContent>
               <Autocomplete
                 className='mt-5'
-                value={selectedOptions}
-                onChange={(event, newValue) => setSelectedOptions(newValue ?? '')}
-                options={categories}
-                renderInput={(params) => <TextField {...params} label="Category" />}
+                value={newCategory}
+                onChange={handlenewCategoryChange}
+                options={options}
+                getOptionLabel={(option) => option.subcategory}
+                renderInput={(params) => <TextField {...params} label="SuperCategory" />}
+                renderOption={(props, option) => (
+                  <li {...props}>
+                    <div>{option.category}</div>
+                    <div style={{ fontSize: 12, color: 'gray' }}>{option.subcategory}</div>
+                  </li>
+                )}
               />
             </DialogContent>
 
