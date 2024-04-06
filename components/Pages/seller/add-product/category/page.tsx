@@ -20,11 +20,14 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   const [subCategoryOptions, setSubCategoryOptions] = useState<string[]>([]);
   const [subSubCategoryOptions, setSubSubCategoryOptions] = useState<string[]>([]);
 
+
+  const [categories, setcategoriesOptions] = useState<string[]>([]);
   const fetchOptions = async () => {
     setSuperCategoryOptions(['Men Fashion', 'Women Fashion', 'Kids Fashion']);
     setCategoryOptions(['Western Wear', 'Ethnic Wear', 'Casual Wear']);
     setSubCategoryOptions(['Cord Set', 'Denim', 'Tracksuits']);
     setSubSubCategoryOptions(['Jackets', 'T-shirts', 'Shorts']);
+    setcategoriesOptions(['Option 1', 'Option 2', 'Option 3','Option 4', 'Option 5', 'Option 6'])
   };
 
   useEffect(() => {
@@ -32,20 +35,21 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   }, []);
 
   const handleSuperCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setSuperCategory(newValue);
+    setSuperCategory(newValue || '');
   };
 
   const handleCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setCategory(newValue);
+    setCategory(newValue || ''); 
   };
 
   const handleSubCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setSubCategory(newValue);
+    setSubCategory(newValue || '');
   };
 
   const handleSubSubCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setSubSubCategory(newValue);
+    setSubSubCategory(newValue || '');
   };
+
 
   const handleSubmit = () => {
     const combinedOptions = `${superCategory || ''} > ${category || ''} > ${subCategory || ''} > ${subSubCategory || ''}`;
@@ -57,8 +61,21 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   const isAllOptionsSelected = superCategory && category && subCategory && subSubCategory;
 
   return (
-    <Dialog open={open} onClose={onClose}>
+    <Dialog open={open} onClose={onClose} fullWidth>
       <DialogTitle>Select Categories</DialogTitle>
+
+      <DialogContent>
+        <Autocomplete
+        className='mt-5'
+          value={selectedOptions}
+          onChange={(event, newValue) => setSelectedOptions(newValue ?? '')}
+          options={categories}
+          renderInput={(params) => <TextField {...params} label="Category" />}
+        />
+      </DialogContent>
+
+      <h2 className='text-center'>OR</h2>
+
       <DialogContent>
         {superCategory && <p className='mt-5'>SuperCategory: {superCategory}</p>}
         {category && <p className='mt-5'>Category: {category}</p>}
@@ -104,6 +121,8 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
           </Button>
         )}
       </DialogContent>
+
+
     </Dialog>
   );
 };
