@@ -1,30 +1,292 @@
-import { PlusIcon } from "@/components/Shared/MUI-icons/page";
+"use client"
+import { useEffect, useState } from "react";
+import { Grid, TextField, Box, FormControl, Select, MenuItem, SelectChangeEvent, InputLabel, Button } from "@mui/material";
+import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
-import Inputs from "@/components/Shared/input/page";
-import { Button, Grid, Input, Link } from "@mui/material";
+import Accordion from '@mui/material/Accordion';
+import AccordionSummary from '@mui/material/AccordionSummary';
+import AccordionDetails from '@mui/material/AccordionDetails';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableRow from '@mui/material/TableRow';
+import Paper from '@mui/material/Paper';
+import { styled } from '@mui/material/styles';
+import ImageUpload from "../image-upload/page";
 
-export default function Variants() {
+interface FormErrors {
+  MRP: string | null;
+  sellingPrice: string | null;
+  transferPrice: string | null;
+  GST: string | null;
+  selectedColor: string | null;
+}
+
+const StyledTableCell = styled(TableCell)(({ theme }) => ({
+  [`&.${tableCellClasses.head}`]: {
+    backgroundColor: theme.palette.common.black,
+    color: theme.palette.common.white,
+  },
+  [`&.${tableCellClasses.body}`]: {
+    fontSize: 14,
+  },
+}));
+
+const StyledTableRow = styled(TableRow)(({ theme }) => ({
+  '&:nth-of-type(odd)': {
+    backgroundColor: theme.palette.action.hover,
+  },
+  '&:last-child td, &:last-child th': {
+    border: 0,
+  },
+}));
+
+function createData(
+  name: string,
+  calories: string,
+) {
+  return { name, calories };
+}
+
+const rows = [
+  createData('Commision', "₹280.00",),
+  createData('Fixed Fee', "₹20.00"),
+  createData('PCC', "₹70.00",),
+  createData('Delivery Charges', "100.00"),
+  createData('GST', "₹66.60"),
+  createData('TCS', "₹33.33"),
+  createData('TDS', "₹33.33"),
+];
+
+const Variants: React.FC = () => {
+  const [formData, setFormData] = useState({
+    MRP: "",
+    sellingPrice: "",
+    transferPrice: "",
+    GST: "",
+    selectedColor: "",
+    TDS: "",
+    TCS: "", 
+    GSTOnPlatformCharges: "",
+    netPayout: "", 
+  });
+
+  const [errors, setErrors] = useState<FormErrors>({
+    MRP: null,
+    sellingPrice: null,
+    transferPrice: null,
+    GST: null,
+    selectedColor: null
+  });
+
+  useEffect(() => {
+    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      ...existingFormData
+    }));
+  }, []);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value
+    }));
+    if (name === "MRP" || name === "GST") {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        [name]: validateOnlyNumbers(value)
+      }));
+    } else {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        [name]: validateRequiredField(value)
+      }));
+    }
+    if (name === "sellingPrice") {
+      calculateTransferPrice(formData.MRP, value, formData.GST);
+    }
+  };
+
+  const handleSelectChange = (event: SelectChangeEvent<string>) => {
+    const { name, value } = event.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value
+    }));
+    if (name === "GST") {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        [name]: validateRequiredField(value)
+      }));
+    }
+    calculateTransferPrice(formData.MRP, formData.sellingPrice, value);
+  };
+
+  const calculateTransferPrice = (mrp: string, sellingPrice: string, gst: string) => {
+    const transferPrice = parseFloat(sellingPrice);
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      transferPrice: transferPrice.toFixed(2)
+    }));
+    calculateNetPayout(transferPrice);
+  };
+
+  const calculateNetPayout = (transferPrice: number) => {
+    const TDS = 0.01 * parseFloat(formData.MRP);
+    const TCS = 0.01 * parseFloat(formData.MRP);
+    const GSTOnPlatformCharges = 0.01 * parseFloat(formData.MRP);
+    const netPayout = parseFloat(formData.sellingPrice) + TDS + TCS + GSTOnPlatformCharges;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      TDS: TDS.toFixed(2),
+      TCS: TCS.toFixed(2),
+      GSTOnPlatformCharges: GSTOnPlatformCharges.toFixed(2),
+      netPayout: netPayout.toFixed(2)
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const newErrors: FormErrors = {
+      MRP: validateRequiredField(formData.MRP),
+      sellingPrice: validateRequiredField(formData.sellingPrice),
+      transferPrice: validateRequiredField(formData.transferPrice),
+      GST: validateRequiredField(formData.GST),
+      selectedColor: null
+    };
+    setErrors(newErrors);
+    if (Object.values(newErrors).every((error) => !error)) {
+      const pricecontrol
+        = {
+        MRP: parseInt(formData.MRP),
+        sellingPrice: parseInt(formData.sellingPrice),
+        GST: parseInt(formData.GST)
+      };
+
+      const combinedFormData = {
+        ...JSON.parse(localStorage.getItem("formData") || "{}"),
+        MRP: parseInt(formData.MRP),
+        sellingPrice: parseInt(formData.sellingPrice),
+        transferPrice: parseInt(formData.transferPrice),
+        GST: parseInt(formData.GST),
+        pricecontrol: pricecontrol
+
+      };
+      setFormData(combinedFormData as any);
+      localStorage.setItem("formData", JSON.stringify(combinedFormData));
+      window.location.href = "/seller/add-product/";
+    }
+  };
+
+
   return (
-    <>
-      <div className="my-8">
-        <div className="flex justify-between mb-4">
-          <Inputs text="MRP" placeholder="MRP" className="w-full mx-2" />
-          <Inputs
-            text="Selling Price"
-            placeholder="Selling Price"
+    <div className="my-8">
+      <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
+      <form onSubmit={handleSubmit}>
+        <div className="grid grid-cols-2 gap-4">
+          <TextField
+            required
+            label="MRP"
+            variant="outlined"
             className="w-full mx-2"
+            onChange={handleInputChange}
+            value={formData.MRP}
+            name="MRP"
+            error={!!errors.MRP}
+            helperText={errors.MRP}
+          />
+          <TextField
+            required
+            label="Selling Price"
+            variant="outlined"
+            className="w-full mx-2"
+            onChange={handleInputChange}
+            value={formData.sellingPrice}
+            name="sellingPrice"
+            error={!!errors.sellingPrice}
+            helperText={errors.sellingPrice}
           />
         </div>
-        <div className="flex justify-between mb-4">
-          <Inputs
-            text="Transfer Price"
-            placeholder="Transfer Price"
+        <div className="grid grid-cols-2 gap-4 mt-2">
+          <TextField
+            required
+            label="Transfer Price"
+            variant="outlined"
             className="w-full mx-2"
+            onChange={handleInputChange}
+            value={formData.transferPrice}
+            name="transferPrice"
+            error={!!errors.transferPrice}
+            helperText={errors.transferPrice}
+            disabled
           />
-          <Inputs text="GST" placeholder="GST" className="w-full mx-2" />
+          <Box>
+            <FormControl fullWidth>
+              <InputLabel id="demo-simple-select-label">GST *</InputLabel>
+              <Select
+                labelId="demo-simple-select-placeholder"
+                id="demo-simple-select"
+                label="GST *"
+                value={formData.GST}
+                onChange={handleSelectChange}
+                displayEmpty
+                renderValue={(selected) => {
+                  return selected as string;
+                }}
+                inputProps={{ "aria-label": "Without label" }}
+                name="GST"
+              >
+                <MenuItem disabled value="">
+                  <p>Select GST</p>
+                </MenuItem>
+                <MenuItem value={5}>5%</MenuItem>
+                <MenuItem value={12}>12%</MenuItem>
+                <MenuItem value={18}>18%</MenuItem>
+                <MenuItem value={28}>28%</MenuItem>
+              </Select>
+            </FormControl>
+            {errors.GST && (
+              <p className="text-red-500">{errors.GST}</p>
+            )}
+          </Box>
         </div>
-        <div className="text-right text-sm text-blue-600 mb-4">
-          <Link href="#">View Price Breakdown</Link>
+        <div className="mt-2 mb-5">
+          <Accordion>
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon
+                className="text-white"
+              />}
+              aria-controls="panel1-content"
+              id="panel1-header"
+              className="bg-red-950 text-white rounded-lg"
+            >
+              Price Breakdown
+            </AccordionSummary>
+            <AccordionDetails>
+              <TableContainer component={Paper}>
+                <Table aria-label="customized table">
+                  <TableBody>
+                    {rows.map((row) => (
+                      <StyledTableRow key={row.name}>
+                        <StyledTableCell component="th" scope="row">
+                          {row.name}
+                        </StyledTableCell>
+                        <StyledTableCell align="right" >{row.calories}</StyledTableCell>
+                      </StyledTableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
+                  <p className="ml-4 mt-3">TRANSFER PRICE</p>
+                  <p className="mr-3 mt-3">₹{formData.transferPrice}</p>
+                </div>
+              </TableContainer>
+            </AccordionDetails>
+          </Accordion>
         </div>
         <div className="border mb-4 text-center">
           <div className="font-semibold text-lg py-4 bgSoftPeach">
@@ -33,51 +295,48 @@ export default function Variants() {
           <div className="p-4">
             <div className="flex justify-between mb-1">
               <span>CASH</span>
-              <span>₹98.99</span>
+              <span>₹{formData.sellingPrice}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TDS</span>
-              <span>₹1.90</span>
+              <span>₹{formData.TDS}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TCS</span>
-              <span>₹1.90</span>
+              <span>₹{formData.TCS}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>GST ON Platform Charges</span>
-              <span>₹7.20</span>
+              <span>₹{formData.GSTOnPlatformCharges}</span>
             </div>
           </div>
           <div className="bgPurple py-4">
             <div className="px-4 flex justify-between font-semibold text-lg">
               <span>NET PAYOUT</span>
-              <span>₹104.70</span>
+              <span>₹{formData.netPayout}</span>
             </div>
           </div>
         </div>
-
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
+          <ImageUpload/>
           <div className="flex space-x-2">
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-              {/* <PlusIcon className="text-gray-400" /> */}
-            </div>
           </div>
+          {/* <div className="flex space-x-2">
+            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
+            </div>
+            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
+            </div>
+            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
+            </div>
+            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
+            </div>
+            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
+            </div>
+          </div> */}
         </div>
         <Grid container spacing={2} className="py-12 justify-end">
           <Grid item xs={4}>
@@ -90,11 +349,13 @@ export default function Variants() {
             <MSButton
               text="Done"
               className="bgPurple rounded-full w-full"
-              //   onClick={submitForm}
+              type="submit"
             />
           </Grid>
         </Grid>
-      </div>
-    </>
+      </form>
+    </div>
   );
 }
+
+export default Variants;
