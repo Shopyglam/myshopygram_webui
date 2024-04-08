@@ -18,6 +18,12 @@ const ImageUpload: React.FC = () => {
             const uniqueNewImages = newImages.filter(newImage => !images.some(image => image.name === newImage.name));
             const remainingSlots = 5 - images.length;
             const limitedImages = uniqueNewImages.slice(0, remainingSlots);
+
+            const duplicates = newImages.filter(newImage => images.some(image => image.name === newImage.name));
+            if (duplicates.length > 0) {
+                window.alert(`You have already uploaded this image.`);
+            }
+
             setImages(prevImages => [...prevImages, ...limitedImages]);
             setCurrentImageIndex(0);
             setOpenDialog(true);
@@ -30,6 +36,7 @@ const ImageUpload: React.FC = () => {
     const handleNextImage = () => {
         if (currentImageIndex < images.length - 1) {
             setCurrentImageIndex(prevIndex => prevIndex + 1);
+            setOpenDialog(true);
         } else {
             setOpenDialog(false);
             handleUpload();
@@ -41,8 +48,13 @@ const ImageUpload: React.FC = () => {
             const croppedCanvas = cropper.getCroppedCanvas();
             if (croppedCanvas) {
                 const croppedImage = croppedCanvas.toDataURL();
-                setCroppedImages(prevCroppedImages => [...prevCroppedImages, croppedImage]);
+                setCroppedImages(prevCroppedImages => {
+                    const updatedCroppedImages = [...prevCroppedImages];
+                    updatedCroppedImages[currentImageIndex] = croppedImage;
+                    return updatedCroppedImages;
+                });
                 handleNextImage();
+                handleUpload();
             }
         }
     };
@@ -58,8 +70,8 @@ const ImageUpload: React.FC = () => {
 
     const handleUpload = () => {
         console.log("Uploaded images:");
-        images.forEach(image => {
-            console.log(image.name);
+        croppedImages.forEach(image => {
+            console.log(image);
         });
     };
 
