@@ -9,13 +9,15 @@ interface NewPickerDialogProps {
   onSelect: (option: { category: string; subcategory: string }) => void;
 }
 interface Option {
-  category: string;
-  subcategory: string;
+  label: string;
+  path: string;
 }
 
 const options: Option[] = [
-  { category: 'Sports Shoes', subcategory: 'Women Fashion > Footwear > Sports Shoes & Floaters > Sports Shoes' },
-  { category: 'Casual Shoes', subcategory: 'Men Fashion > Footwear > Shoes > Casual Shoes' },
+  { label: 'Towel, Bathrobes & Showercaps', path: 'Kids & Toys > Accessories > Unisex > Towel, Bathrobes & Showercaps' },
+  { label: 'Shower Curtains', path: 'Home & Kitchen > Curtains > Shower Curtains > Shower Curtains' },
+  { label: 'Kitchen Towels', path: 'Home & Kitchen > Kitchen > Kitchen Towels' },
+  { label: 'Bath Towels', path: 'Bathroom > Towels > Bath Towels' }
 ];
 
 const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOptions }) => {
@@ -33,6 +35,8 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   const [isDivClicked, setIsDivClicked] = useState(false);
   const [newCategory, setnewCategory] = React.useState<Option | null>(null);
   const [categories, setcategoriesOptions] = useState<string[]>([]);
+  const [value, setValue] = useState<Option | null>(null);
+  const [inputValue, setInputValue] = useState('');
   const fetchOptions = async () => {
     setSuperCategoryOptions(['Men Fashion', 'Women Fashion', 'Kids Fashion']);
     setCategoryOptions(['Western Wear', 'Ethnic Wear', 'Casual Wear']);
@@ -91,19 +95,29 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
           <div onClick={handleFirstDivClick}>
             <DialogContent>
               <Autocomplete
-                className='mt-5'
-                value={newCategory}
-                onChange={handlenewCategoryChange}
+                value={value}
+                onChange={(event: React.ChangeEvent<{}>, newValue: Option | null) => {
+                  setValue(newValue);
+                  if (newValue) {
+                    onSelectedOptions(newValue.path);
+                    onClose();
+                  }
+                }}
+                inputValue={inputValue}
+                onInputChange={(event, newInputValue) => {
+                  setInputValue(newInputValue);
+                }}
                 options={options}
-                getOptionLabel={(option) => option.subcategory}
-                renderInput={(params) => <TextField {...params} label="SuperCategory" />}
+                getOptionLabel={(option) => option.path}
+                renderInput={(params) => <TextField {...params} label="Search" variant="outlined" />}
                 renderOption={(props, option) => (
                   <li {...props}>
-                    <div>{option.category}</div>
-                    <div style={{ fontSize: 12, color: 'gray' }}>{option.subcategory}</div>
+                    {option.label}
+                    <small>{option.path}</small>
                   </li>
                 )}
               />
+
             </DialogContent>
 
           </div>
@@ -153,19 +167,13 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                 />
               )}
               {isAllOptionsSelected && (
-                <Button variant="contained" onClick={handleSubmit}>
-                  Submit
-                </Button>
+                <Button variant="outlined" onClick={handleSubmit} className='mt-5'>Outlined</Button>
               )}
             </DialogContent>
 
           </div>
         )}
       </div>
-
-
-
-
     </Dialog>
   );
 };
