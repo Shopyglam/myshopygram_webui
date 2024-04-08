@@ -94,28 +94,30 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
         {isFirstDivVisible && (
           <div onClick={handleFirstDivClick}>
             <DialogContent>
-            <Autocomplete
-            value={value}
-            onChange={(event: React.ChangeEvent<{}>, newValue: Option | null) => {
-              setValue(newValue);
-              if (newValue) {
-                onSelectedOptions(newValue.path);
-              }
-            }}
-            inputValue={inputValue}
-            onInputChange={(event, newInputValue) => {
-              setInputValue(newInputValue);
-            }}
-            options={options}
-            getOptionLabel={(option) => option.path}
-            renderInput={(params) => <TextField {...params} label="Search" variant="outlined"  />}
-            renderOption={(props, option) => (
-              <li {...props}>
-                {option.label}
-                <small>{option.path}</small>
-              </li>
-            )}
-          />
+              <Autocomplete
+                value={value}
+                onChange={(event: React.ChangeEvent<{}>, newValue: Option | null) => {
+                  setValue(newValue);
+                  if (newValue) {
+                    onSelectedOptions(newValue.path);
+                    onClose();
+                  }
+                }}
+                inputValue={inputValue}
+                onInputChange={(event, newInputValue) => {
+                  setInputValue(newInputValue);
+                }}
+                options={options}
+                getOptionLabel={(option) => option.path}
+                renderInput={(params) => <TextField {...params} label="Search" variant="outlined" />}
+                renderOption={(props, option) => (
+                  <li {...props}>
+                    {option.label}
+                    <small>{option.path}</small>
+                  </li>
+                )}
+              />
+
             </DialogContent>
 
           </div>
