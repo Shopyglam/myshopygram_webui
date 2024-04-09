@@ -1,3 +1,4 @@
+"use client"
 import React, { useState, ChangeEvent, FormEvent } from "react";
 import SubHeader from "../../components/Shared/subheader/page";
 import Inputs from "../../components/Shared/input/page";
