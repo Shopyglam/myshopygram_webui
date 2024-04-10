@@ -83,7 +83,7 @@ const filterOptions = createFilterOptions({
   stringify: (option: any) => option.label,
 });
 
-const ExamplePage: React.FC = () => {
+const PaymentType: React.FC = () => {
 
   const [formData, setFormData] = useState({
     cardNumber: '',
@@ -238,5 +238,5 @@ const ExamplePage: React.FC = () => {
   );
 };
 
-export default ExamplePage;
+export default PaymentType;
 
