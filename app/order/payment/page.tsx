@@ -47,10 +47,11 @@ import { MSButton } from '@/components/Shared/button/page';
 import upi from '../../../public/icons/upi.png'
 import card from '../../../public/icons/card.png'
 import net from '../../../public/icons/net.png'
+import cod from '../../../public/icons/cod.png'
 import { validateOnlyNumbers, validateRequiredField } from '@/helpers/formValidation';
 import Accordion from '@/components/Shared/Accordion/page';
 import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
-import { FormControl, Radio, RadioGroup,  } from '@mui/material';
+import { FormControl, Radio, RadioGroup, } from '@mui/material';
 
 
 const StyledContainer = styled(Container)(({ theme }) => ({
@@ -71,17 +72,19 @@ const QRCodeContainer = styled(Grid)(({ theme }) => ({
 const TextFieldContainer = styled(Grid)(({ theme }) => ({
   marginBottom: theme.spacing(2),
 }));
-
 const netBankingOptions = [
   { label: 'Option 1 Net Banking', value: 'option1_net', bank: 'Bank 1', logo: '/images/bank1.png' },
   { label: 'Option 2 Net Banking', value: 'option2_net', bank: 'Bank 2', logo: '/images/bank2.png' },
   { label: 'Option 3 Net Banking', value: 'option3_net', bank: 'Bank 3', logo: '/images/bank3.png' },
+  // Adding an option with a bank image
+  { label: 'Option with Bank Image', value: 'option_img', bank: 'Bank with Image', logo: '/images/bank_image.png' },
 ];
-
 
 const filterOptions = createFilterOptions({
   stringify: (option: any) => option.label,
 });
+
+
 
 const PaymentType: React.FC = () => {
 
@@ -157,8 +160,7 @@ const PaymentType: React.FC = () => {
         </StyledContainer>
       </Accordion>
 
-
-      <Accordion title="Credit & Debit card" imageSrc={card.src}>
+      <Accordion title="Credit Card" imageSrc={card.src}>
         <div className='text-center '>
           <p>Enter Card Details</p>
           <form onSubmit={handleSubmit}>
@@ -203,35 +205,103 @@ const PaymentType: React.FC = () => {
         </div>
       </Accordion>
 
-
-      <Accordion title="Net Banking" imageSrc={net.src} >
-      <div>
-      <Autocomplete
-        value={selectedOption}
-        onChange={(event, newValue) => {
-          setSelectedOption(newValue);
-        }}
-        filterOptions={filterOptions}
-        options={netBankingOptions}
-        getOptionLabel={(option) => option.label}
-        renderOption={(props, option) => (
-          <li {...props}>
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Typography>{option.bank}</Typography>
-              <Typography style={{ marginLeft: '10px' }}>{option.label}</Typography>
+      <Accordion title="Debit Card" imageSrc={card.src}>
+        <div className='text-center '>
+          <p>Enter Card Details</p>
+          <form onSubmit={handleSubmit}>
+            <div className='flex mt-5 justify-center'>
+              <Inputs
+                label="Card Number"
+                name="cardNumber"
+                value={formData.cardNumber}
+                onChange={handleChange}
+                className="w-80"
+              />
+              <Inputs
+                label="MM/YY"
+                name="expirationDate"
+                value={formData.expirationDate}
+                onChange={handleChange}
+                className='w-32 ml-4'
+              />
             </div>
-          </li>
-        )}
-        renderInput={(params) => <TextField {...params} label="Net Banking Options" />}
-      />
-      <FormControl component="fieldset">
-        <RadioGroup aria-label="net-banking-options" name="net-banking-options" value={selectedOption} onChange={handleOptionChange}>
-          {netBankingOptions.map((option) => (
-            <FormControlLabel key={option.value} value={option.value} control={<Radio />} label={option.label} />
-          ))}
-        </RadioGroup>
-      </FormControl>
-    </div>
+            <div className='flex mt-4 justify-center'>
+              <Inputs
+                label="Card Holder Name"
+                name="cardHolderName"
+                value={formData.cardHolderName}
+                onChange={handleChange}
+                className="w-80"
+              />
+              <Inputs
+                label="CVV"
+                name="cvv"
+                value={formData.cvv}
+                onChange={handleChange}
+                className="w-32 ml-4"
+              />
+            </div>
+            <MSButton
+              type="submit"
+              className='mt-5 '
+              text="Submit"
+            />
+          </form>
+        </div>
+      </Accordion>
+
+      {/* <Accordion title="Net Banking" imageSrc={net.src} >
+        <div>
+
+          <Autocomplete
+            value={selectedOption}
+            onChange={(event, newValue) => {
+              setSelectedOption(newValue);
+            }}
+            filterOptions={filterOptions}
+            options={netBankingOptions}
+            getOptionLabel={(option) => option.label}
+            renderOption={(props, option) => (
+              <li {...props}>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <img src={option.logo} alt={option.bank} style={{ width: '30px', height: '30px', marginRight: '10px', borderRadius: '50%' }} />
+                  <Typography>{option.bank}</Typography>
+                  <Typography style={{ marginLeft: '10px' }}>{option.label}</Typography>
+                </div>
+              </li>
+            )}
+            renderInput={(params) => <TextField {...params} label="Net Banking Options" />}
+          />
+          <FormControl component="fieldset">
+            <RadioGroup aria-label="net-banking-options" name="net-banking-options" value={selectedOption} onChange={handleOptionChange}>
+              {netBankingOptions.map((option) => (
+                <FormControlLabel
+                  key={option.value}
+                  value={option.value}
+                  control={<Radio />}
+                  label={
+                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                      <img src={option.logo} alt={option.bank} style={{ width: '30px', height: '30px', borderRadius: '50%', marginRight: '10px' }} />
+                      <Typography>{option.bank}</Typography>
+                      <Typography style={{ marginLeft: '10px' }}>{option.label}</Typography>
+                    </div>
+                  }
+                />
+              ))}
+            </RadioGroup>
+          </FormControl>
+        </div>
+
+      </Accordion> */}
+
+      <Accordion title="Cash on Delivery" imageSrc={cod.src}>
+        <div className='text-center'>
+          <MSButton
+            type="submit"
+            className='mt-5 '
+            text="Next"
+          />
+        </div>
 
       </Accordion>
     </div>
