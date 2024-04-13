@@ -72,17 +72,16 @@ const QRCodeContainer = styled(Grid)(({ theme }) => ({
 const TextFieldContainer = styled(Grid)(({ theme }) => ({
   marginBottom: theme.spacing(2),
 }));
-const netBankingOptions = [
-  { label: 'Option 1 Net Banking', value: 'option1_net', bank: 'Bank 1', logo: '/images/bank1.png' },
-  { label: 'Option 2 Net Banking', value: 'option2_net', bank: 'Bank 2', logo: '/images/bank2.png' },
-  { label: 'Option 3 Net Banking', value: 'option3_net', bank: 'Bank 3', logo: '/images/bank3.png' },
-  // Adding an option with a bank image
-  { label: 'Option with Bank Image', value: 'option_img', bank: 'Bank with Image', logo: '/images/bank_image.png' },
-];
+// const netBankingOptions = [
+//   { label: 'Option 1 Net Banking', value: 'option1_net', bank: 'Bank 1', logo: '/images/bank1.png' },
+//   { label: 'Option 2 Net Banking', value: 'option2_net', bank: 'Bank 2', logo: '/images/bank2.png' },
+//   { label: 'Option 3 Net Banking', value: 'option3_net', bank: 'Bank 3', logo: '/images/bank3.png' },
+//   { label: 'Option with Bank Image', value: 'option_img', bank: 'Bank with Image', logo: '/images/bank_image.png' },
+// ];
 
-const filterOptions = createFilterOptions({
-  stringify: (option: any) => option.label,
-});
+// const filterOptions = createFilterOptions({
+//   stringify: (option: any) => option.label,
+// });
 
 
 
