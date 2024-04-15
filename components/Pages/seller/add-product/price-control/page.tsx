@@ -29,7 +29,7 @@ const PriceControl: React.FC = () => {
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
-    const priceControlData = existingFormData.pricecontrol || []; // Ensure it's an array
+    const priceControlData = existingFormData.pricecontrol || [];
     setSizeData(priceControlData);
   }, []);
 
@@ -67,6 +67,7 @@ const PriceControl: React.FC = () => {
   };
 
   const handleSaveButtonClick = () => {
+    // Save data to localStorage
     const updatedFormData = { ...JSON.parse(localStorage.getItem("formData") || "{}"), pricecontrol: sizeData };
     localStorage.setItem("formData", JSON.stringify(updatedFormData));
     console.log("Form data saved");
@@ -87,7 +88,8 @@ const PriceControl: React.FC = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {sizeData.map((sizeItem, index) => (
+            {/* {sizeData.map((sizeItem, index) => ( */}
+            {Array.isArray(sizeData) && sizeData.map((sizeItem, index) => (
               <TableRow key={index}>
                 <TableCell>{sizeItem.Size}</TableCell>
                 <TableCell>

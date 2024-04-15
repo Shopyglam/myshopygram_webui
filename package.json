@@ -28,6 +28,7 @@
     "dotenv": "^16.4.5",
     "graphql": "^16.8.1",
     "next": "13.4",
+    "qrcode.react": "^3.1.0",
     "react": "^18.2.0",
     "react-bootstrap": "^2.9.0",
     "react-cropper": "^2.3.3",

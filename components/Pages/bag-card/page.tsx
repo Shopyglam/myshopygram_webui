@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Card from "@mui/material/Card";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
@@ -10,6 +10,7 @@ import locationicon from "../../../public/icons/Address vector.png";
 import OrderDetailsCard from "../../Shared/order-details-card/page";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useRouter } from "next/navigation";
+import OrderDialog from "./size";
 
 interface DynamicUserOrderProps {
   orderStatus?: number;
@@ -37,8 +38,8 @@ export default function BagCard({
   deleteIcon = trashIcons.src,
   brandName = "Order",
   description = "The Good Product",
-  size = "XL",
-  quantity = "10",
+  // size = "XL",
+  // quantity = "10",
   MRP = "1896",
   sellingPrice = "1896",
   discount = "00",
@@ -46,12 +47,33 @@ export default function BagCard({
   soldName = "shopyglam",
   deliveryDate = "01 jan 2024",
   manageOrder = "Move to Wishlist",
-  onCardClick = () => {},
-  onTrackOrderClick = () => {},
+  onCardClick = () => { },
+  onTrackOrderClick = () => { },
   wishlistIcon = wishlisticon.src,
   locationIcon = locationicon.src,
 }) {
   const router = useRouter();
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [size, setSize] = useState("30"); // Set default size to "30"
+  const [quantity, setQuantity] = useState("1");
+
+  const handleOpenDialog = () => {
+    setDialogOpen(true);
+  };
+
+  const handleCloseDialog = () => {
+    setDialogOpen(false);
+  };
+
+  const handleQuantityIncrease = () => {
+    setQuantity((prevQuantity) => String(parseInt(prevQuantity) + 1));
+  };
+
+  const handleQuantityDecrease = () => {
+    if (parseInt(quantity) > 1) {
+      setQuantity((prevQuantity) => String(parseInt(prevQuantity) - 1));
+    }
+  };
   return (
     <>
       {/* <Grid className="inline-flex w-full mt-4"  > */}
@@ -101,18 +123,29 @@ export default function BagCard({
                           </span>
                         </p>
                         <p className="my-2 font-medium">{description}</p>
-                        <p className="my-2">
-                          <span
-                            className={`${styles.SizeBorder} cursor-pointer`}
-                          >
-                            Size {size} <KeyboardArrowDownIcon />{" "}
-                          </span>
-                          <span
-                            className={`${styles.SizeBorder} ml-2 cursor-pointer`}
-                          >
-                            Qty {quantity} <KeyboardArrowDownIcon />
-                          </span>
-                        </p>
+                        <div className="flex">
+                          <p className="my-2" onClick={handleOpenDialog}>
+                            <span className={`${styles.SizeBorder} cursor-pointer`}>
+                              Size {size} <KeyboardArrowDownIcon />
+                            </span>
+                          </p>
+                          <p className="my-2" onClick={handleOpenDialog}>
+                            <span className={`${styles.SizeBorder} ml-2 cursor-pointer`}>
+                              Qty {quantity} <KeyboardArrowDownIcon />
+                            </span>
+                          </p>
+                        </div>
+
+                        <OrderDialog
+                          open={dialogOpen}
+                          onClose={handleCloseDialog}
+                          size={size}
+                          quantity={quantity}
+                          onSizeSelect={(selectedSize) => setSize(selectedSize)}
+                          onQuantityIncrease={handleQuantityIncrease}
+                          onQuantityDecrease={handleQuantityDecrease}
+                        />
+
                         {/* <p className="my-1">
                           <span className="text-xs">
                             <span>
