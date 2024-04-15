@@ -12,6 +12,10 @@ import SubHeader from '../../../Shared/subheader/page';
 import { contact_us, useIsMobile } from '../../../../core/constant';
 import Textareas from '@/components/Shared/textarea/page';
 import { Button, Grid } from '@mui/material';
+import { useMutation } from '@apollo/client';
+import { CONTACT_UP_MUTATION } from '@/graphql/mutations/contactUs';
+import { contactUs } from '@/services/contactUp';
+import client from '@/appolloClient';
 
 
 const Contactus = () => {
@@ -43,6 +47,7 @@ const Contactus = () => {
       name: nameError,
     }));
   };
+
 
   const handleMessageChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(event.target.value);
@@ -86,26 +91,27 @@ const Contactus = () => {
   };
 
 
-
+  const [contactUpMutation] = useMutation(CONTACT_UP_MUTATION,{
+    client,
+  }); 
   const handleFormSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    let formData={
+      name,
+      phonenumber,
+      email,
+      message,
+    }
+      const updateUser = contactUs(formData, contactUpMutation);
+      console.log(updateUser);
+      
   };
-  
   const isMobile = useIsMobile();
   
   return (
     <>
       <SubHeader title={contact_us} />
-      {/* <nav className="header-nav">
-      </nav> */}
       {!isMobile ?<div className=" mx-auto p-6 bg-white shadow-lg rounded-lg flex mt-6" >
-        {/* <div className="text-center m-2">
-          Thank you for your interest in
-          <i className="text-blue-500">Shopyglam!</i>.We're always here to help
-          you with any queries you may have. You can contact us in the following
-          ways:
-        </div> */}
-
         <form onSubmit={handleFormSubmit} className={styles.dashboard}>
           <Inputs
             type="text"
@@ -136,17 +142,9 @@ const Contactus = () => {
           />
           {emailTouched && errors.email && <p className='msRedColor'>{errors.email}</p>}
           <br /><br />
-          <Textareas label='Message' className={`${styles.input} ${styles.inputField}`} rows={5}/>
+          <Textareas label='Message' className={`${styles.input} ${styles.inputField}`} rows={5} onChange={(e: ChangeEvent<HTMLInputElement>) => handleMessageChange(e)}/>
           <br /><br />
           <MSButton  type="submit"  className={`${styles.subButton} bgPirple`} text="Submit"/>
-          {/* <Button
-            variant="contained"
-            type="submit"
-            className={`${styles.subButton} darkBgColor`}
-            endIcon={<SendIcon />}
-          >
-            Submit
-          </Button> */}
         </form>
         <div className="flex flex-col w-full lg:w-1/2 space-y-4 my-10">
         <h3 className="font-semibold">Brainbots Digital Pvt.Ltd</h3>
@@ -159,7 +157,6 @@ const Contactus = () => {
         <div className="align-items-center text-center">
           <InstagramIcon className="text-black-600" />
           <TwitterIcon className="text-black-600" />
-          {/* <FileQuestionIcon className="text-gray-600" /> */}
         </div>
         <p className='text-center'>Thank you for Choosing Shopyglam! We appreciate your business and look forward to serving you.</p>
       </div>
@@ -226,13 +223,11 @@ const Contactus = () => {
               FL 1608, Floor 16, B Wing, Khan Tower, Aqsa Masjid Rd,Opp 24Carat,Jogeshwari(W), Mumbai, Mumbai City, Maharashtra, India, 400102
             </Grid>
             <Grid item xs={1}>
-              {/* <PhoneIcon href="tel:+918169565911" /> */}
             </Grid>
             <Grid item xs={11}>
               <a title="Give me a call">+918169565911</a>
             </Grid>
             <Grid item xs={1}>
-              {/* <EmailIcon /> */}
             </Grid>
             <Grid item xs={11}>
               <a href="support@myshopyglam.com" title="Send me an email">
@@ -257,7 +252,6 @@ const Contactus = () => {
             <InstagramIcon fontSize="large" />
           </a>
           <a href="/" target="_blank" className={styles.socialMediaIconContainer}>
-            {/* <HelpSharpIcon fontSize="large" /> */}
           </a>
         </div>
         <p className="text-center">

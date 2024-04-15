@@ -15,9 +15,9 @@ import { BottomDrawer } from '../../Shared/drawer/page';
 import { FOLLOWING, LIKES, WISHLIST, USER_PROFILE } from '../../../core/routes';
 import ListItems from '../../Shared/list-Item/page';
 import { EditIcon } from '../../Shared/MUI-icons/page';
-// import { User_Me_Query } from '@/graphql/queries';
-import { useMutation, useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client";
 import { User_Me_Query } from '@/graphql/queries/users';
+import { User_Following_Query } from '@/graphql/queries/userFollowing';
 
 const Accordion = styled((props: AccordionProps) => (
     <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -34,6 +34,8 @@ const Accordion = styled((props: AccordionProps) => (
 export default function MyAccount() {
     const { loading, error, data } = useQuery(User_Me_Query);
     console.log(data?.GetCurrentUser);
+    const { loading:loadings, error:errors, data:datas } = useQuery(User_Following_Query);
+    console.log(datas);
     const router = useRouter();
     const navigate = (path: string) => {
         router.push(path);
