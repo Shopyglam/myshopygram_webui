@@ -9,7 +9,7 @@ import {
 } from "../../../../../helpers/formValidation";
 import { FormControl, Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
-import { bankDetail } from "../../../../../core/constant";
+import { bankDetail, useIsMobile } from "../../../../../core/constant";
 import Inputs from "@/components/Shared/input/page";
 import { MSButton } from "@/components/Shared/button/page";
 import SubHeader from "@/components/Shared/subheader/page";
@@ -20,6 +20,7 @@ import client from "@/appolloClient";
 import { bank_detail } from "@/services/bankDeatil";
 
 export default function BackDetails() {
+  const isMobile=useIsMobile();
   useEffect(() => {
     const sellerInfo = localStorage.getItem("sellerInfo");
     if (sellerInfo) {
@@ -105,14 +106,16 @@ export default function BackDetails() {
     <>
       <SubHeader title={bankDetail} />
       <div className="flex h-screen mt-5">
-        <img
-          alt="Shopping illustration"
-          className="w-1/3"
-          src="https://cdn.myshopyglam.com/asset/0_17096436456126_shopygram_image.webp"
-          style={{
-            height: "100%",
-          }}
-        />
+        {isMobile ? '' :
+           <img
+           alt="Shopping illustration"
+           className="w-1/3"
+           src="https://cdn.myshopyglam.com/asset/0_17096436456126_shopygram_image.webp"
+           style={{
+             height: "100%",
+           }}
+         />}
+     
         <div>
           <div className="my-8">
             <Steppers />
@@ -194,13 +197,13 @@ export default function BackDetails() {
               </Grid>
             </form>
             <Grid container spacing={2} className="py-12 justify-end">
-              <Grid item xs={4}>
+              <Grid item xs={isMobile ? 12:4}>
                 <MSButton
                   text="Skip"
                   className="bgSoftPeach textPurple rounded-full w-full"
                 />
               </Grid>
-              <Grid item xs={4}>
+              <Grid item xs={isMobile ? 12:4}>
                 <MSButton
                   text="Next"
                   className="bgPurple rounded-full w-full"

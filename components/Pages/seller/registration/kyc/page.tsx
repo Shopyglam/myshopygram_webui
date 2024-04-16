@@ -9,19 +9,20 @@ import {
   validateNumberLimit,
   validateStringNumber,
   validateRequiredField,
-} from "../../../../../helpers/formValidation"; 
-import Textareas from "../../../../Shared/textarea/page"; 
-import { useRouter } from "next/navigation"; 
-import { BANKDETAIL } from "../../../../../core/routes"; 
-import { Kyc } from "../../../../../core/constant"; 
-import { Grid } from "@mui/material"; 
-import Steppers from "@/components/Shared/stepper/page"; 
-import client from "@/appolloClient"; 
-import { Seller_Kyc_MUTATION } from "@/graphql/mutations/sellerInfo"; 
-import { useMutation } from "@apollo/client"; 
-import { addKyc } from "@/services/kyc"; 
+} from "../../../../../helpers/formValidation";
+import Textareas from "../../../../Shared/textarea/page";
+import { useRouter } from "next/navigation";
+import { BANKDETAIL } from "../../../../../core/routes";
+import { Kyc, useIsMobile } from "../../../../../core/constant";
+import { Grid } from "@mui/material";
+import Steppers from "@/components/Shared/stepper/page";
+import client from "@/appolloClient";
+import { Seller_Kyc_MUTATION } from "@/graphql/mutations/sellerInfo";
+import { useMutation } from "@apollo/client";
+import { addKyc } from "@/services/kyc";
 
 export default function KYC() {
+  const isMobile=useIsMobile();
   let aadharCardFrontLink: any = "";
   let aadharCardBackLink: any = "";
   let panCardFrontLink: any = "";
@@ -141,14 +142,16 @@ async function submitForm() {
     <>
       <SubHeader title={Kyc} />
       <div className="flex mt-5">
-        <img
+      {isMobile ? '' :   
+      <img
           alt="Shopping illustration"
           className="w-1/3"
           src="https://cdn.myshopyglam.com/asset/0_17096192115426_shopygram_image.webp"
           style={{
             height: "100%",
           }}
-        />
+        />}
+      
 
         <div>
           <div className="my-8"> 
@@ -259,13 +262,13 @@ async function submitForm() {
               </Grid>
             </Grid> 
             <Grid container spacing={2} className="py-12 justify-end">
-              <Grid item xs={4}>
+              <Grid item  xs={isMobile ? 12:4}>
                 <MSButton
                   text="Skip"
                   className="bgSoftPeach textPurple rounded-full w-full"
                 />
               </Grid>
-              <Grid item xs={4}>
+              <Grid item xs={isMobile ? 12:4}>
                 <MSButton
                   text="Next"
                   className="bgPurple rounded-full w-full"
