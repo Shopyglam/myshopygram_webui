@@ -79,7 +79,7 @@ export default function PickAddress() {
   return (
     <>
       <SubHeader title={pickupAddress}/>
-      <form onSubmit={handleSubmit} className="mt-4 w-full ">
+      <form onSubmit={handleSubmit} className="mt-4 w-full px-4">
         <FormControl className="w-full">
           <Inputs
             label="Company Name*"
