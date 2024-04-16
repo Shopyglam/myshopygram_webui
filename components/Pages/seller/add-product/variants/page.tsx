@@ -324,6 +324,9 @@ const Variants: React.FC = () => {
           <div className="font-semibold mb-2">Images (max. 5)</div>
           <ImageUpload/>
           <div className="flex space-x-2">
+            {/* <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center"> */}
+              {/* <PlusIcon className="text-gray-400" /> */}
+            {/* </div> */}
           </div>
           {/* <div className="flex space-x-2">
             <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">

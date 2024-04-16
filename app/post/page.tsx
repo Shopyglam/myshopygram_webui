@@ -1,9 +1,10 @@
+"use client"
 import React, { useState, ChangeEvent, FormEvent } from "react";
 import SubHeader from "../../components/Shared/subheader/page";
 import Inputs from "../../components/Shared/input/page";
 import { MSButton } from "../../components/Shared/button/page";
 import { Chip, FormControl } from "@mui/material";
-import styles from "../.././pages/sample.module.scss";
+// import styles from "../.././pages/sample.module.scss";
 import {
   validateCharactersAllowed,
   validateRequiredField,
@@ -15,10 +16,10 @@ import { genPageMetadata } from "../seo";
 
 const pageTitle = "Post"
 
-export const metadata: Metadata = genPageMetadata({
-  title: pageTitle,
-  description: 'page description',
-})
+// export const metadata: Metadata = genPageMetadata({
+//   title: pageTitle,
+//   description: 'page description',
+// })
 interface FormData {
   caption: string;
   tags: string;
@@ -100,7 +101,7 @@ const AddPost: React.FC = () => {
         <FormControl className="w-full">
           <Inputs
             label="caption*"
-            className={`${styles.field} w-full`}
+            // className={`${styles.field} w-full`}
             onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange("caption", e.target.value)}
             variant="outlined"
             value={formData.caption}   />
@@ -110,7 +111,7 @@ const AddPost: React.FC = () => {
           <br />
           <Inputs
             label="tags*"
-            className={styles.field}
+            // className={styles.field}
 
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
               handleInputChange("tags", e.target.value)
@@ -132,7 +133,7 @@ const AddPost: React.FC = () => {
                 label="Fashion"
                 variant="outlined"
                 onDelete={handleDelete(tag)}
-                className={styles.chip} 
+                // className={styles.chip} 
               />
             ))}
           </div>
@@ -149,7 +150,7 @@ const AddPost: React.FC = () => {
           <br />
         </div>
         <MSButton
-          className={`${styles.subButton} w-full mt-5 rounded-full`}
+          className={` w-full mt-5 rounded-full`}
           text="Post"
           color="msSecondaryBgColor"
           disabled={

@@ -96,7 +96,7 @@ export default function ContentHeader(props: any) {
                 />
               </span>
             </div>
-            <div className={`flex-1 mx-4 ${styles.searchInput}`}>
+            <div className={`flex-1 mx-6 ${styles.searchInput}`}>
               <div className="relative">
                 <Searchs
                   text="Search..."
