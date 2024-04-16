@@ -25,8 +25,10 @@ import { User_Address_MUTATION } from "@/graphql/mutations/address";
 import { Get_Address_Pincode, Get_All_State } from "@/graphql/queries/address";
 import { File_Upload_MUTATION } from "@/graphql/mutations/fileUpload";
 import { fileUpload } from "@/services/fileUpload";
+import { useIsMobile } from '../../../../core/constant';
 
 export default function SellerRegistration() {
+  const isMobile=useIsMobile();
   const [sellerRegMutation] = useMutation(Seller_Reg_MUTATION, {
     client,
   });
@@ -204,6 +206,9 @@ export default function SellerRegistration() {
   return (
     <>
       <Header title={sellerRegister} />
+
+    {!isMobile ? 
+    <div>
       <div className="flex h-screen mt-5">
         <img
           alt="Shopping illustration"
@@ -378,6 +383,137 @@ export default function SellerRegistration() {
           </div>
         </div>
       </div>
-    </>
+    </div>
+    : 
+    <div className="px-2">
+    <input
+      type="file"
+      accept="image/*"
+      onChange={(e) => handleImageChange(e, "sellerImage")}
+      ref={fileInputRef1}
+      style={{ display: "none" }}
+    />
+    <Avatar
+      className={`${styles.avatar}`}
+      src={
+        sellerImage ? URL.createObjectURL(sellerImage) : "/broken-image.jpg"
+      }
+      onClick={() => handleAttachButtonClick("sellerImage")}
+    >
+      <CameraAltIcon />
+    </Avatar>
+    <form onSubmit={handleSubmit} className="mt-4 w-full ">
+      <FormControl className="w-full">
+        <Inputs
+          label="User Name*"
+          value={formData.username}
+          className={`${styles.field} w-full`}
+          onChange={(e) => handleInputChange("username", e.target.value)}
+          variant="outlined"
+        />
+
+        {userNameTouched && formErrors.username && (
+          <p className="msRedColor">{formErrors.username}</p>
+        )}
+        <br />
+        <Inputs
+          label="Shop name*"
+          value={formData.shopname}
+          className={styles.field}
+          onChange={(e) => handleInputChange("shopname", e.target.value)}
+          variant="outlined"
+        />
+        {userNameTouched && formErrors.shopname && (
+          <p className="msRedColor">{formErrors.shopname}</p>
+        )}
+        <br />
+        <Textareas
+          rows={3}
+          label="shop description*"
+          value={formData.message}
+          className={`w-full rounded-full`}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            handleInputChange("message", e.target.value)
+          }
+        />
+        {userNameTouched && formErrors.message && (
+          <p className="msRedColor">{formErrors.message}</p>
+        )}
+        <br />
+        <Inputs
+          label="Address*"
+          value={formData.Address}
+          onChange={(e) => handleInputChange("Address", e.target.value)}
+        />
+        {userNameTouched && formErrors.Address && (
+          <p className="msRedColor">{formErrors.Address}</p>
+        )}
+        <br />
+
+        <Inputs
+          label="Road*"
+          value={formData.Road}
+          onChange={(e) => handleInputChange("Road", e.target.value)}
+        />
+        {userNameTouched && formErrors.Road && (
+          <p className="msRedColor">{formErrors.Road}</p>
+        )}
+        <br />
+        <Inputs
+          label="Area*"
+          value={formData.Area}
+          onChange={(e) => handleInputChange("Area", e.target.value)}
+        />
+        {userNameTouched && formErrors.Area && (
+          <p className="msRedColor">{formErrors.Area}</p>
+        )}
+        <br />
+        <Inputs
+          label="Pincode"
+          value={formData.Pincode}
+          onChange={(e) => handleInputChange("Pincode", e.target.value)}
+        />
+        {userNameTouched && formErrors.Pincode && (
+          <p className="msRedColor">{formErrors.Pincode}</p>
+        )}
+        <br />
+        <Inputs
+          label="City*"
+          value={formData.city}
+          onChange={(e) => handleInputChange("city", e.target.value)}
+          required
+        />
+        {userNameTouched && formErrors.city && (
+          <p className="msRedColor">{formErrors.city}</p>
+        )}
+        <br />
+        <Inputs
+          label="State*"
+          value={formData.state}
+          onChange={(e) => handleInputChange("state", e.target.value)}
+        />
+        {userNameTouched && formErrors.state && (
+          <p className="msRedColor">{formErrors.state}</p>
+        )}
+        <br />
+      
+      </FormControl>
+      <MSButton
+        className={`${styles.subButton} w-full mt-5 rounded-full`}
+        text="Next"
+        color="msSecondaryBgColor"
+        // disabled={
+        //   Object.values(formData).some((value) => value.trim() === "") ||
+        //   !!Object.values(formErrors).find((error) => error)
+        // }
+        onClick={submitForm}
+        type="submit"
+      />
+    </form>
+    <br />
+    <br />
+    </div>
+    }
+  </>
   );
 }

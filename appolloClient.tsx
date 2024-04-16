@@ -12,26 +12,26 @@
 // export default client;
 
 
-// // import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
-// // import { setContext } from '@apollo/client/link/context';
+// import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
+// import { setContext } from '@apollo/client/link/context';
 
-// // const httpLink = createHttpLink({
-// //   uri: 'http://localhost:3001/graphql', 
-// // });
+// const httpLink = createHttpLink({
+//   uri: 'http://localhost:3001/graphql', 
+// });
 
 
 
-// // const client = new ApolloClient({
-// //   link: (httpLink),
-// //   cache: new InMemoryCache(),
-// // });
-// // export default client;
+// const client = new ApolloClient({
+//   link: (httpLink),
+//   cache: new InMemoryCache(),
+// });
+// export default client;
 
 import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 
 const httpLink = createHttpLink({
-  uri: 'http://localhost:3001/graphql', // Replace with your GraphQL server endpoint
+  uri: process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT!, // Replace with your GraphQL server endpoint
 });
 
 const authLink = setContext((_, { headers }) => {

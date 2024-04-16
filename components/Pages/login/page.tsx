@@ -140,24 +140,24 @@ export default function Logins() {
           </p>
         </div>
       ) : (
-        <div className="shadow flex my-10">
+        <div className="shadow flex my-10" style={{height:'70%',alignItems:'center'}}>
             <img
               alt="Shopping illustration"
-              className="self-end w-1/3"
+              className="self-end sm:w-1/2 md:w-1/3 lg:w-1/3 xl:w-1/4"
               style={{
-                height: "100%",
-                width:'75%'
+                height: "60%",
+                maxWidth: "100%",
               }}
               src="https://cdn.myshopyglam.com/asset/0_17115355514743_shopygram_image.webp"
             />
 
-            <div className="flex flex-col items-center justify-center w-full mx-6">
+            <div className="flex flex-col items-center justify-center w-full lg:mx-32 xl:mx-32 sm:mx-20 md:mx-20">
               <div className="w-full">
                 <h2 className="text-3xl font-semibold mb-10 textPurple text-center">
                   Log IN
                 </h2>
                 <div className="flex flex-col space-y-6">
-                  <div className="flex space-x-2">
+                  <div className="flex space-x-4">
                     <Inputs
                       className="w-full rounded-full" // Add your custom class for input styling
                       text="Number"
@@ -174,7 +174,7 @@ export default function Logins() {
                               width="30px"
                               className="m-0 p-0"
                             />{" "}
-                            &nbsp; +91 &nbsp;{" "}
+                            &nbsp; +91 &nbsp;&nbsp;{" "}
                           </InputAdornment>
                         ),
                       }}
