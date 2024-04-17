@@ -2,8 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { MSButton } from "@/components/Shared/button/page";
 import Inputs from "@/components/Shared/input/page";
-import IconButtons from "@/components/Shared/icon-button/page";
 import { validateRequiredField, validateEmail, validateNumberLimit, validateOnlyNumbers, validateCharactersLimit } from '../../../../helpers/formValidation';
+import SubHeader from "@/components/Shared/subheader/page";
+import { addPost } from "@/core/constant";
+import CameraAltIcon from '@mui/icons-material/CameraAlt';
+import style from './style.module.css'
+import Textareas from "@/components/Shared/textarea/page";
 
 export default function UploadPost() {
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
@@ -11,14 +15,23 @@ export default function UploadPost() {
   const [tagInput, setTagInput] = useState("");
   const [enteredTags, setEnteredTags] = useState<string[]>([]);
   const tagInputRef = useRef<HTMLInputElement>(null); // Create a ref for the tag input field
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleRemoveImage = (indexToRemove: number) => {
     const updatedImages = [...uploadedImages];
     updatedImages.splice(indexToRemove, 1); // Remove the image at the specified index
     setUploadedImages(updatedImages);
     if (updatedImages.length < 6) {
-      setShowUploadButton(true); // Show the upload button if the number of images becomes less than 6
+      setShowUploadButton(true); // Show the upload button if the number of images becomes less than 5
     }
+  };
+  const post = () => {
+    const postData = {
+      images: uploadedImages,
+      caption: formData.caption,
+      tags: enteredTags,
+    };
+    console.log("Post Data:", postData);
   };
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -26,6 +39,10 @@ export default function UploadPost() {
     if (files) {
       const urls: string[] = [];
       for (let i = 0; i < files.length; i++) {
+        if (i >= 5) {
+          alert("You can upload a maximum of 5 images.");
+          break; 
+        }
         const file = files[i];
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -35,10 +52,10 @@ export default function UploadPost() {
               window.alert("You've already uploaded this image.");
             } else {
               urls.push(imageUrl);
-              if (urls.length === files.length) {
+              if (urls.length === Math.min(5, files.length)) {
                 const newImages = [...uploadedImages, ...urls];
-                setUploadedImages(newImages);
-                if (newImages.length >= 6) {
+                setUploadedImages(newImages.slice(0, 5));
+                if (newImages.length >= 5) {
                   setShowUploadButton(false);
                 }
               }
@@ -67,7 +84,6 @@ export default function UploadPost() {
   }, [enteredTags]);
 
   useEffect(() => {
-    console.log('TAGS', enteredTags);
   }, [enteredTags]);
 
   const handleRemoveTag = (indexToRemove: number) => {
@@ -101,22 +117,32 @@ export default function UploadPost() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.caption && !formErrors.tagInput) {
-      console.log(formData);
     }
   }
+  const handleAddNewImage = () => {
+    if (uploadedImages.length >= 5) {
+      alert("You can upload a maximum of 5 images.");
+    } else {
+      if (fileInputRef.current) {
+        fileInputRef.current.click();
+      }
+    }
+  };
+
   return (
-    <div className="my-8 p-6 border rounded-lg">
-      <h1 className="text-xl font-semibold mb-6">Manage Product</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h2 className="font-medium mb-4">Post Images</h2>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="border-dashed border-2 border-gray-300 rounded-lg p-6 flex justify-center items-center">
-              <label htmlFor="imageUpload" className="flex items-center cursor-pointer">
-                <IconButtons className="h-12 w-12 text-gray-500" />
-                <span className="text-gray-500 ml-2">Select From Desktop</span>
+    <div className="grid gap-6">
+      <SubHeader title={addPost} />
+      <div className={`border rounded-lg pb-10 ${style.postWrap}`}>
+        <div className="m-auto w-3/4 my-8 p-4 border-2 rounded-lg border-gray-500 ">
+          <h1 className="text-xl font-semibold mb-6">Image or Video</h1>
+          <div className="grid lg:grid-cols-2 gap-4">
+            <div className="border-dashed border w-16 h-24 border-gray-600 rounded-lg flex justify-center items-center">
+              <label htmlFor="imageUpload" className="items-center text-center cursor-pointer">
+                <CameraAltIcon className="text-gray-500" />
+                <p className="text-gray-500 ml-2 fs-11">Upload Image</p>
                 {showUploadButton && (
                   <input
+                    ref={fileInputRef}
                     id="imageUpload"
                     type="file"
                     accept="image/*"
@@ -127,27 +153,34 @@ export default function UploadPost() {
                 )}
               </label>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-5 gap-4">
               {uploadedImages.map((imageUrl, index) => (
-                <div key={index} className="border-dashed border-2 border-gray-300 rounded-lg relative">
+                <div key={index} className="relative">
                   <span className="absolute top-0 right-0 cursor-pointer textDarkRed" onClick={() => handleRemoveImage(index)}>
                     &#x2716;
                   </span>
-                  <img src={imageUrl} alt={`uploaded_${index}`} />
+                  <img src={imageUrl} alt={`uploaded_${index}`} className="h-full w-full object-cover border rounded-lg border-gray-500" />
                 </div>
               ))}
             </div>
+            <div className="my-6">
+              <MSButton
+                className="bgPurple mt-2 w-3/6 p-0 h-10"
+                text="Add New image"
+                onClick={handleAddNewImage}
+              />
+            </div>
           </div>
         </div>
-        <div>
-          <h2 className="font-medium mb-4">Post description</h2>
+        <div className={`w-3/4 m-auto ${style.dataWidth}`}>
           <div className="flex flex-col space-y-4">
-            <Inputs
+            <Textareas
+              rows={3}
               label="Caption"
-              placeholder="Caption"
+              placeholder="Caption Type here..."
               value={formData.caption}
-              required
               onChange={(e) => handleInputChange("caption", e.target.value)}
+              className="mb-10"
             />
             {reasonTouched && formErrors.caption && (
               <p className="msRedColor">{formErrors.caption}</p>
@@ -155,8 +188,8 @@ export default function UploadPost() {
 
             <div className="flex">
               <Inputs
-                label="Tags"
-                placeholder="Tags"
+                label="Tag"
+                placeholder="Add Tags..."
                 value={formData.tagInput}
                 required
                 onChange={(e) => {
@@ -169,7 +202,8 @@ export default function UploadPost() {
 
               {tagInput.trim() !== "" && !formErrors.tagInput && (
                 <MSButton
-                  className="bgPurple rounded-full mt-2 ml-2"
+                  className="rounded-full ml-2 m-auto"
+                  color="bgRedMaroon"
                   text="Add"
                   onClick={handleAddTag}
                 />
@@ -190,18 +224,34 @@ export default function UploadPost() {
               ))}
             </div>
           </div>
-          <div className="mt-5 flex justify-between flex-wrap">
+          <div className="mt-10 mb-7 grid lg:grid-cols-2 gap-4">
+          <MSButton
+            className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold"
+            text="Add Link"
+            disabled={!!formErrors.caption || !!formErrors.tagInput}
+          />
+          <MSButton
+            className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold"
+            text="Link Product"
+            disabled={!!formErrors.caption || !!formErrors.tagInput} 
+          />
+          <MSButton
+            className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold"
+            text="Link Group"
+            disabled={!!formErrors.caption || !!formErrors.tagInput} 
+          />
+          <MSButton
+            className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold"
+            text="Add & Link New product"
+            disabled={!!formErrors.caption || !!formErrors.tagInput} 
+          />
+          </div>
+          <div className="w-3/12">
             <MSButton
-              className="msSecondaryBgColor rounded-full w-full mt-2"
-              text="Add Link"
-            />
-            <MSButton
-              className="msSecondaryBgColor rounded-full w-full mt-2"
-              text="Link Product"
-            />
-            <MSButton
-              className="msSecondaryBgColor rounded-full w-full mt-2"
-              text="Link Group"
+              className="msSecondaryBgColor w-full mt-2 p-0 h-10"
+              text="Post"
+              color="bgRedMaroon"
+              onClick={post}
             />
           </div>
         </div>

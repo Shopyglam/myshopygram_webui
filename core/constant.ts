@@ -45,6 +45,7 @@ export const pickupAddressList = 'Pickup Address List';
 export const bankDetail = 'Bank Detail';
 export const Kyc = 'KYC';
 export const sellerRegister = 'Register as a Seller';
+export const addPost = 'Add Post';
 
 //  Other Pages
 
