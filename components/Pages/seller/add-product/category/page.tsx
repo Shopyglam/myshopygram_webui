@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Dialog, DialogTitle, DialogContent, TextField, Button } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
 import { GET_SUBSUBCATEGORY } from '@/graphql/queries/categorysearch';
-import { useLazyQuery } from '@apollo/client';
+import { useLazyQuery, useQuery } from '@apollo/client';
+import { GET_CATEGORIES, GET_CATEGORIES_BY_PARENT_ID } from '@/graphql/queries/categorypath';
 
 interface NewPickerDialogProps {
   open: boolean;
@@ -15,60 +16,30 @@ interface Option {
   path: string;
 }
 
+interface Category {
+  parentName: string;
+  parentId: string;
+}
+
+interface Subcategory {
+  id: string;
+  name: string;
+  description: string;
+}
 const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOptions }) => {
-  const [superCategory, setSuperCategory] = useState<string | null>(null);
-  const [category, setCategory] = useState<string | null>(null);
-  const [subCategory, setSubCategory] = useState<string | null>(null);
-  const [subSubCategory, setSubSubCategory] = useState<string | null>(null);
-  const [selectedOptions, setSelectedOptions] = useState<string>('');
-  const [superCategoryOptions, setSuperCategoryOptions] = useState<string[]>([]);
-  const [categoryOptions, setCategoryOptions] = useState<string[]>([]);
-  const [subCategoryOptions, setSubCategoryOptions] = useState<string[]>([]);
-  const [subSubCategoryOptions, setSubSubCategoryOptions] = useState<string[]>([]);
+
   const [isFirstDivVisible, setIsFirstDivVisible] = useState(true);
   const [isSecondDivVisible, setIsSecondDivVisible] = useState(true);
   const [isDivClicked, setIsDivClicked] = useState(false);
   const [newCategory, setnewCategory] = React.useState<Option | null>(null);
-  const [categories, setcategoriesOptions] = useState<string[]>([]);
-  const fetchOptions = async () => {
-    setSuperCategoryOptions(['Men Fashion', 'Women Fashion', 'Kids Fashion']);
-    setCategoryOptions(['Western Wear', 'Ethnic Wear', 'Casual Wear']);
-    setSubCategoryOptions(['Cord Set', 'Denim', 'Tracksuits']);
-    setSubSubCategoryOptions(['Jackets', 'T-shirts', 'Shorts']);
-    setcategoriesOptions(['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5', 'Option 6'])
-  };
+
   const handlenewCategoryChange = (event: React.ChangeEvent<{}>, newValue: Option | null) => {
     const New = `${newCategory}`;
     setnewCategory(newValue);
-    setSelectedOptions(New);
-  };
-  useEffect(() => {
-    fetchOptions();
-  }, []);
 
-  const handleSuperCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setSuperCategory(newValue || '');
-  };
-
-  const handleCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setCategory(newValue || '');
-  };
-
-  const handleSubCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setSubCategory(newValue || '');
-  };
-
-  const handleSubSubCategoryChange = (event: React.ChangeEvent<{}>, newValue: string | null) => {
-    setSubSubCategory(newValue || '');
   };
 
 
-  const handleSubmit = () => {
-    const combinedOptions = `${superCategory || ''} > ${category || ''} > ${subCategory || ''} > ${subSubCategory || ''}`;
-    setSelectedOptions(combinedOptions);
-    onSelectedOptions(combinedOptions);
-    onClose();
-  };
   const handleFirstDivClick = () => {
     setIsSecondDivVisible(false);
     setIsDivClicked(true);
@@ -78,7 +49,6 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     setIsFirstDivVisible(false);
     setIsDivClicked(true);
   };
-  const isAllOptionsSelected = superCategory && category && subCategory && subSubCategory;
   const [value, setValue] = useState<Option | null>(null);
   const [inputValue, setInputValue] = useState('');
   const [options, setOptions] = useState<Option[]>([]);
@@ -96,6 +66,26 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
 
   const handleSearch = (inputValue: string) => {
     searchBySubsubcategory({ variables: { subsubcategoryName: inputValue } });
+  };
+
+  const [selectedParentId, setSelectedParentId] = useState<string | null>(null);
+
+  // Fetching categories
+  const { data: categoriesData, loading: categoriesLoading, error: categoriesError } = useQuery<{ categories: Category[] }>(GET_CATEGORIES);
+
+  // Fetching categories by parent ID
+  const { data: categoriesByParentIdData, loading: categoriesByParentIdLoading, error: categoriesByParentIdError } = useQuery<{ categoriesByParentId: Subcategory[] }>(GET_CATEGORIES_BY_PARENT_ID, {
+    variables: { parentId: selectedParentId || "" },
+    skip: !selectedParentId,
+  });
+
+  // Function to handle parent category selection
+  const handleParentCategoryChange = (event: React.SyntheticEvent<Element, Event>, value: Category | null) => {
+    if (value) {
+      setSelectedParentId(value.parentId);
+    } else {
+      setSelectedParentId(null);
+    }
   };
   return (
     <Dialog open={open} onClose={onClose} fullWidth>
@@ -139,46 +129,23 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
         {isSecondDivVisible && (
           <div onClick={handleSecondDivClick}>
             <DialogContent>
-              {superCategory && <p className='mt-5'>SuperCategory: {superCategory}</p>}
-              {category && <p className='mt-5'>Category: {category}</p>}
-              {subCategory && <p className='mt-5'>SubCategory: {subCategory}</p>}
-              {subSubCategory && <p className='mt-5'>SubSubCategory: {subSubCategory}</p>}
               <Autocomplete
-                className='mt-5'
-                value={superCategory}
-                onChange={handleSuperCategoryChange}
-                options={superCategoryOptions}
-                renderInput={(params) => <TextField {...params} label="SuperCategory" />}
+                id="parent-category-autocomplete"
+                options={categoriesData?.categories || []}
+                getOptionLabel={(option) => option.parentName}
+                onChange={handleParentCategoryChange}
+                loading={categoriesLoading}
+                renderInput={(params) => <TextField {...params} label="Parent" variant="outlined" />}
               />
-              {superCategory && (
+              {selectedParentId && (
                 <Autocomplete
+                  id="subcategory-autocomplete"
                   className='mt-5'
-                  value={category}
-                  onChange={handleCategoryChange}
-                  options={categoryOptions}
-                  renderInput={(params) => <TextField {...params} label="Category" />}
+                  options={categoriesByParentIdData?.categoriesByParentId || []}
+                  getOptionLabel={(option) => option.name}
+                  loading={categoriesByParentIdLoading}
+                  renderInput={(params) => <TextField {...params} label="Subcategory" variant="outlined" />}
                 />
-              )}
-              {category && (
-                <Autocomplete
-                  className='mt-5'
-                  value={subCategory}
-                  onChange={handleSubCategoryChange}
-                  options={subCategoryOptions}
-                  renderInput={(params) => <TextField {...params} label="SubCategory" />}
-                />
-              )}
-              {subCategory && (
-                <Autocomplete
-                  className='mt-5'
-                  value={subSubCategory}
-                  onChange={handleSubSubCategoryChange}
-                  options={subSubCategoryOptions}
-                  renderInput={(params) => <TextField {...params} label="SubSubCategory" />}
-                />
-              )}
-              {isAllOptionsSelected && (
-                <Button variant="outlined" onClick={handleSubmit} className='mt-5'>Outlined</Button>
               )}
             </DialogContent>
 
