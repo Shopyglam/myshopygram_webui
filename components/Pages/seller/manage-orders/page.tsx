@@ -5,10 +5,12 @@ import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import SubHeader from "../../../Shared/subheader/page";
 import { manageOrders, useIsMobile } from "../../../../core/constant";
-import { Badge, Button, Link, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
+import { Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import OrderCard from "@/components/Shared/seller-order-card/page";
 import style from './style.module.css';
 import { MSButton } from "@/components/Shared/button/page";
+import DashboardSideBar from "@/components/Shared/dashboards/page";
+import { sellerDashboardPage } from "@/core/navigationConstants";
 
 export function ManageOrders() {
   const [value, setValue] = React.useState(0);
@@ -250,10 +252,8 @@ export function ManageOrders() {
       ) : (
         <div className="min-h-screen mt-5">
           <div className="flex flex-col md:flex-row">
-            <nav>
-              <div className={style.nav}>
-                {/* Dashboard */}
-              </div>
+            <nav className="mr-4">
+              <DashboardSideBar tabsAndPathData={sellerDashboardPage} />
             </nav>
             <div className={`overflow-hidden ${style.paymentData}`}>
               <div className="flex space-x-2 bgLightGray">

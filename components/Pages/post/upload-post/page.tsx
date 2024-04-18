@@ -8,6 +8,8 @@ import { addPost } from "@/core/constant";
 import CameraAltIcon from '@mui/icons-material/CameraAlt';
 import style from './style.module.css'
 import Textareas from "@/components/Shared/textarea/page";
+import DashboardSideBar from "@/components/Shared/dashboards/page";
+import { sellerDashboardPage } from "@/core/navigationConstants";
 
 export default function UploadPost() {
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
@@ -132,7 +134,11 @@ export default function UploadPost() {
   return (
     <div className="grid gap-6">
       <SubHeader title={addPost} />
-      <div className={`border rounded-lg pb-10 ${style.postWrap}`}>
+     <div className="flex flex-col md:flex-row ">
+        <nav className="mr-4">
+            <DashboardSideBar tabsAndPathData={sellerDashboardPage} />
+        </nav>
+      <div className={`border rounded-lg pb-10 w-full ${style.postWrap}`}>
         <div className="m-auto w-3/4 my-8 p-4 border-2 rounded-lg border-gray-500 ">
           <h1 className="text-xl font-semibold mb-6">Image or Video</h1>
           <div className="grid lg:grid-cols-2 gap-4">
@@ -255,6 +261,7 @@ export default function UploadPost() {
             />
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
