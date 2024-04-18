@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Dialog, DialogTitle, DialogContent, TextField, Button } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
+import { GET_SUBSUBCATEGORY } from '@/graphql/queries/categorysearch';
+import { useLazyQuery } from '@apollo/client';
 
 interface NewPickerDialogProps {
   open: boolean;
@@ -86,7 +88,24 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     setIsDivClicked(true);
   };
   const isAllOptionsSelected = superCategory && category && subCategory && subSubCategory;
+  // const [value, setValue] = useState<Option | null>(null);
+  // const [inputValue, setInputValue] = useState('');
+  const [options, setOptions] = useState<Option[]>([]);
+  const [searchBySubsubcategory, { loading, error, data }] = useLazyQuery(GET_SUBSUBCATEGORY);
 
+  useEffect(() => {
+    if (data && data.searchBySubsubcategory) {
+      const newOptions = data.searchBySubsubcategory.map((item: any) => ({
+        label: item.subsubcategoryName,
+        path: item.path,
+      }));
+      setOptions(newOptions);
+    }
+  }, [data]);
+
+  const handleSearch = (inputValue: string) => {
+    searchBySubsubcategory({ variables: { subsubcategoryName: inputValue } });
+  };
   return (
     <Dialog open={open} onClose={onClose} fullWidth>
       <DialogTitle>Select Categories</DialogTitle>
@@ -106,16 +125,12 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                 inputValue={inputValue}
                 onInputChange={(event, newInputValue) => {
                   setInputValue(newInputValue);
+                  handleSearch(newInputValue);
                 }}
                 options={options}
-                getOptionLabel={(option) => option.path}
+                getOptionLabel={(option) => option.label}
                 renderInput={(params) => <TextField {...params} label="Search" variant="outlined" />}
-                renderOption={(props, option) => (
-                  <li {...props}>
-                    {option.label}
-                    <small>{option.path}</small>
-                  </li>
-                )}
+                loading={loading}
               />
 
             </DialogContent>
