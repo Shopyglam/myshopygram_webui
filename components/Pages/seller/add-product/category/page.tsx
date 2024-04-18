@@ -15,13 +15,6 @@ interface Option {
   path: string;
 }
 
-const options: Option[] = [
-  { label: 'Towel, Bathrobes & Showercaps', path: 'Kids & Toys > Accessories > Unisex > Towel, Bathrobes & Showercaps' },
-  { label: 'Shower Curtains', path: 'Home & Kitchen > Curtains > Shower Curtains > Shower Curtains' },
-  { label: 'Kitchen Towels', path: 'Home & Kitchen > Kitchen > Kitchen Towels' },
-  { label: 'Bath Towels', path: 'Bathroom > Towels > Bath Towels' }
-];
-
 const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOptions }) => {
   const [superCategory, setSuperCategory] = useState<string | null>(null);
   const [category, setCategory] = useState<string | null>(null);
@@ -37,8 +30,6 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   const [isDivClicked, setIsDivClicked] = useState(false);
   const [newCategory, setnewCategory] = React.useState<Option | null>(null);
   const [categories, setcategoriesOptions] = useState<string[]>([]);
-  const [value, setValue] = useState<Option | null>(null);
-  const [inputValue, setInputValue] = useState('');
   const fetchOptions = async () => {
     setSuperCategoryOptions(['Men Fashion', 'Women Fashion', 'Kids Fashion']);
     setCategoryOptions(['Western Wear', 'Ethnic Wear', 'Casual Wear']);
@@ -88,8 +79,8 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     setIsDivClicked(true);
   };
   const isAllOptionsSelected = superCategory && category && subCategory && subSubCategory;
-  // const [value, setValue] = useState<Option | null>(null);
-  // const [inputValue, setInputValue] = useState('');
+  const [value, setValue] = useState<Option | null>(null);
+  const [inputValue, setInputValue] = useState('');
   const [options, setOptions] = useState<Option[]>([]);
   const [searchBySubsubcategory, { loading, error, data }] = useLazyQuery(GET_SUBSUBCATEGORY);
 
@@ -131,8 +122,13 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                 getOptionLabel={(option) => option.label}
                 renderInput={(params) => <TextField {...params} label="Search" variant="outlined" />}
                 loading={loading}
+                renderOption={(props, option) => (
+                  <span {...props} className='block mt-5 px-3'>
+                    <p>{option.label}</p>
+                    <p><small>{option.path}</small></p>
+                  </span>
+                )}
               />
-
             </DialogContent>
 
           </div>
