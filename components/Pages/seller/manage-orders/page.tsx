@@ -4,46 +4,41 @@ import Box from "@mui/material/Box";
 import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import SubHeader from "../../../Shared/subheader/page";
-import { manageOrders } from "../../../../core/constant";
-import { Badge, Button } from "@mui/material";
+import { manageOrders, useIsMobile } from "../../../../core/constant";
+import { Badge, Button, Link, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import OrderCard from "@/components/Shared/seller-order-card/page";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@mui/material";
+import style from './style.module.css';
 import { MSButton } from "@/components/Shared/button/page";
 
 export function ManageOrders() {
-  // const [value, setValue] = React.useState(0);
+  const [value, setValue] = React.useState(0);
+  const isMobile = useIsMobile();
 
-  // interface OrderLabels {
-  //   id: string;
-  //   label: string;
-  // }
+  interface OrderLabels {
+    id: string;
+    label: string;
+  }
 
-  // const ordersTabs: OrderLabels[] = [
-  //   { id: "1", label: "All" },
-  //   { id: "2", label: "Ordered" },
-  //   { id: "3", label: "Accepted" },
-  //   { id: "4", label: "Ready" },
-  //   { id: "5", label: "Shipped" },
-  //   { id: "6", label: "Delivered" },
-  //   { id: "7", label: "Cancelled" },
-  //   { id: "8", label: "Failed" },
-  //   { id: "9", label: "Undelivered" },
-  //   { id: "10", label: "Return Requested" },
-  //   { id: "11", label: "Return Approved" },
-  //   { id: "12", label: "Return Shipped" },
-  //   { id: "13", label: "Return Received" },
-  //   { id: "14", label: "Refunded" },
-  // ];
+  const ordersTabs: OrderLabels[] = [
+    { id: "1", label: "All" },
+    { id: "2", label: "Ordered" },
+    { id: "3", label: "Accepted" },
+    { id: "4", label: "Ready" },
+    { id: "5", label: "Shipped" },
+    { id: "6", label: "Delivered" },
+    { id: "7", label: "Cancelled" },
+    { id: "8", label: "Failed" },
+    { id: "9", label: "Undelivered" },
+    { id: "10", label: "Return Requested" },
+    { id: "11", label: "Return Approved" },
+    { id: "12", label: "Return Shipped" },
+    { id: "13", label: "Return Received" },
+    { id: "14", label: "Refunded" },
+  ];
 
-  // const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-  //   setValue(newValue);
-  // };
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
 
   // const renderTabContent = () => {
   //   const selectedTab = ordersTabs[value];
@@ -198,47 +193,158 @@ export function ManageOrders() {
 
   return (
     <>
-      <SubHeader title="Manage Order" />
-      <div className="p-1 mt-5 shadow">
-        <div className="flex items-center justify-between border-b p-4 msBgGrayColor">
-          {topTable.map((x) => (
-            <p>{x}</p>
-          ))}
+      <SubHeader title={manageOrders} />
+      {isMobile ? (
+        <div>
+          <Box
+            sx={{
+              flexGrow: 1,
+              width: "100%",
+            }}
+          >
+            <Tabs
+              value={value}
+              onChange={handleChange}
+              variant="scrollable"
+              scrollButtons
+              aria-label="visible arrows tabs example"
+              sx={{
+                [`& .${tabsClasses.scrollButtons}`]: {
+                  "&.Mui-disabled": { opacity: 0.2 },
+                },
+              }}
+            >
+              {ordersTabs.map((tab) => (
+                <Tab
+                  key={tab.id}
+                  label={tab.label}
+                  className="pl-1 pr-5 normal-case"
+                  sx={{
+                    color: 'inherit',
+                    "&.Mui-selected": {
+                      color: "red", // Change active tab color to red
+                    },
+                  }}
+                />
+              ))}
+            </Tabs>
+            {/* {renderTabContent()} */}
+          </Box>
+          <OrderCard
+            orderNumber="7848-571813-1069"
+            status="FAILED"
+            date="13/02/24"
+            productName="Anarkali Kurti"
+            styleNo="#S318185922"
+            size="L"
+            quantity={0}
+            price={443}
+            discount={77.84}
+            carrier="Xpressbees"
+            imageUrl="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16958082453010_shopygram_image.jpg"
+            expiresBy="15/02/24"
+          />
+
         </div>
-        {/* <div className="mt-4 mb-6">
-      <h2 className="text-lg font-medium">Total Commissions</h2>
-    </div> */}
-        <Table className={`w-full my-5`}>
-          <TableHead>
-            <TableRow className="text-center bgSoftPeach">
-            {tableRowData.map((x) => (
-            <TableCell className="fs-16 textPurple">{x}</TableCell>
-          ))}
-              
-              {/* <TableCell className="fs-16 textPurple">Order No</TableCell>
-              <TableCell className="fs-16 textPurple">Commission</TableCell>
-              <TableCell className="fs-16 textPurple">Earning</TableCell> */}
-            </TableRow>
-          </TableHead>
-          <TableBody className="w-full">
-            {commissions.map((data, index) => (
-              <TableRow key={index}>
-                 <TableCell className="fs-16"></TableCell>
-                <TableCell className="fs-16">{data.SKU_ID}</TableCell>
-                <TableCell className="fs-16">{data.System_ID}</TableCell>
-                <TableCell className="fs-16">{data.Brand}</TableCell>
-                <TableCell className="fs-16">{data.Color}</TableCell>
-                <TableCell className="fs-16">{data.Size}</TableCell>
-                <TableCell className="fs-16">{data.QTY}</TableCell>
-                <TableCell className="fs-16">{data.S_P}</TableCell>
-                <TableCell className="fs-16">{data.Expire_date}</TableCell>
-                <TableCell className="fs-16">{data.Status}</TableCell>
-                <TableCell className="fs-16"> <MSButton text="Accept"/></TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+
+      ) : (
+        <div className="min-h-screen mt-5">
+          <div className="flex flex-col md:flex-row">
+            <nav>
+              <div className={style.nav}>
+                {/* Dashboard */}
+              </div>
+            </nav>
+            <div className={`overflow-hidden ${style.paymentData}`}>
+              <div className="flex space-x-2 bgLightGray">
+                <Box
+                  sx={{
+                    flexGrow: 1,
+                    width: "100%",
+                  }}
+                >
+                  <Tabs
+                    value={value}
+                    onChange={handleChange}
+                    variant="scrollable"
+                    scrollButtons
+                    aria-label="visible arrows tabs example"
+                    sx={{
+                      [`& .${tabsClasses.scrollButtons}`]: {
+                        "&.Mui-disabled": { opacity: 0.2 },
+                      },
+                    }}
+                  >
+                    {ordersTabs.map((tab) => (
+                      <Tab
+                        key={tab.id}
+                        label={tab.label}
+                        className="pl-1 pr-5 normal-case fs-13 py-0"
+                      />
+                    ))}
+                  </Tabs>
+                </Box>
+              </div>
+              <div className="overflow-x-auto">
+                <Table className={`mx-1 my-2 ${style.tableWidth}`}>
+                  <TableHead>
+                    <TableRow className="bgBlushPink">
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Product details</TableCell>
+                      <TableCell className="fs-12 textPurple  font-semibold px-2 py-3  text-center">SKU ID</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">System ID</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Brand</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Color</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Size</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">QTY</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">S.P</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Expire date</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Status</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Action</TableCell>
+                    </TableRow>
+                  </TableHead>
+
+                  <TableBody>
+                    <TableRow className="border-red-600">
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder} ${style.borderLeftNone}`}>
+                        <div className="flex items-center space-x-2">
+                          <img
+                            alt="Product"
+                            className="h-12 w-10 rounded"
+                            src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012707305278_shopygram_image.webp"
+                            style={{
+                              aspectRatio: "50/50",
+                              objectFit: "cover",
+                            }}
+                          />
+                          <div>
+                            <div className="fs-11"> <span className="font-semibold">Order ID</span> : 4844458</div>
+                            <div className="fs-11"> <span className="font-semibold">Style No</span> : 4844458</div>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>4844458589</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>4844458589</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>Krockers</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>Black</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>8</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>50</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>3500</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>25/06/24</TableCell>
+                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>Breached</TableCell>
+                      <TableCell className={`px-2 py-2 fs-11  borderBlushPink ${style.tableBodyBorder} ${style.borderRightNone}`}>
+                        <div className="flex flex-col space-y-1.5 ">
+                          <MSButton text="Accept" color="bgRedMaroon" size="small" className="h-5 fs-11 px-4 font-medium" />
+                          <MSButton text="Reject" size="small"  className="h-5 msCardBgColor fs-11 px-4 text-black font-semibold" />
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

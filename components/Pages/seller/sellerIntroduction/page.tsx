@@ -137,16 +137,24 @@ export default function SellerIntroduction(props: any) {
                         </Container>
                     </AppBar>
                     <div className={`${styles.discData} bgBlushPink`} >
-                        <Box sx={{ flexGrow: 1, padding: '12px' }}>
-                            <Grid container spacing={3}>
-                                <Grid item xs={5.3}>
-                                    <div className=' mx-2'>
+                        <Box sx={{ flexGrow: 1, padding: '0px 12px', paddingTop:'12px'}}>
+                            <Grid container spacing={3} className="mt-0">
+                                <Grid item xs={5.4}>
+                                    <div className='mx-2'>
                                         <p className={`${styles.introHead} textPurple font-semibold`}>
                                             {introHeader}
                                         </p>
                                         <p className='fs-13 italic font-semibold my-8'>
                                             {introSubHeader}
                                         </p>
+                                        <div className="text-center">
+                                            <MSButton
+                                               text='Start Selling'
+                                               color="bgRedMaroon"
+                                               className="fs-15 px-10 h-9 font-semibold"
+                                               
+                                            />
+                                        </div>
                                         <div className='text-center mt-2'>
                                             <p className='font-bold fs-16'>
                                                 Download app
@@ -158,7 +166,7 @@ export default function SellerIntroduction(props: any) {
                                         </div>
                                     </div>
                                 </Grid>
-                                <Grid item xs={6.7} className={styles.intHeadImg}>
+                                <Grid item xs={6.6} className={styles.intHeadImg}>
                                     <div className="">
                                         <img src={introHead.src} className='rounded-3xl' />
                                     </div>
