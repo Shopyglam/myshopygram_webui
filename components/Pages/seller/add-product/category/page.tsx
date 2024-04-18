@@ -31,14 +31,11 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   const [isFirstDivVisible, setIsFirstDivVisible] = useState(true);
   const [isSecondDivVisible, setIsSecondDivVisible] = useState(true);
   const [isDivClicked, setIsDivClicked] = useState(false);
-  const [newCategory, setnewCategory] = React.useState<Option | null>(null);
+  const [newCategory, setNewCategory] = useState<Option | null>(null);
 
-  const handlenewCategoryChange = (event: React.ChangeEvent<{}>, newValue: Option | null) => {
-    const New = `${newCategory}`;
-    setnewCategory(newValue);
-
+  const handleNewCategoryChange = (event: React.ChangeEvent<{}>, newValue: Option | null) => {
+    setNewCategory(newValue);
   };
-
 
   const handleFirstDivClick = () => {
     setIsSecondDivVisible(false);
@@ -49,6 +46,7 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     setIsFirstDivVisible(false);
     setIsDivClicked(true);
   };
+
   const [value, setValue] = useState<Option | null>(null);
   const [inputValue, setInputValue] = useState('');
   const [options, setOptions] = useState<Option[]>([]);
@@ -87,10 +85,11 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
       setSelectedParentId(null);
     }
   };
+
   return (
     <Dialog open={open} onClose={onClose} fullWidth>
       <DialogTitle>Select Categories</DialogTitle>
-      <div >
+      <div>
         {isFirstDivVisible && (
           <div onClick={handleFirstDivClick}>
             <DialogContent>
@@ -120,7 +119,6 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                 )}
               />
             </DialogContent>
-
           </div>
         )}
 
@@ -143,12 +141,18 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                   className='mt-5'
                   options={categoriesByParentIdData?.categoriesByParentId || []}
                   getOptionLabel={(option) => option.name}
+                  onChange={(event, newValue) => {
+                    if (newValue) {
+                      onSelectedOptions( newValue.name);
+                      onClose();
+                    }
+                  }}
+                  
                   loading={categoriesByParentIdLoading}
                   renderInput={(params) => <TextField {...params} label="Subcategory" variant="outlined" />}
                 />
               )}
             </DialogContent>
-
           </div>
         )}
       </div>
