@@ -371,7 +371,7 @@ export default function SellerRegistration() {
                     color="msSecondaryBgColor"
                     // disabled={
                     //   Object.values(formData).some(
-                    //     (value) => value.trim() === ""
+                    //     (value:any) => value.trim() === ""
                     //   ) || !!Object.values(formErrors).find((error) => error)
                     // }
                     onClick={submitForm}
@@ -503,7 +503,7 @@ export default function SellerRegistration() {
         text="Next"
         color="msSecondaryBgColor"
         // disabled={
-        //   Object.values(formData).some((value) => value.trim() === "") ||
+        //   Object.values(formData).some((value:any) => value.trim() === "") ||
         //   !!Object.values(formErrors).find((error) => error)
         // }
         onClick={submitForm}

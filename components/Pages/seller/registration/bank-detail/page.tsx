@@ -208,6 +208,10 @@ export default function BackDetails() {
                   text="Next"
                   className="bgPurple rounded-full w-full"
                   onClick={submitForm}
+                  disabled={
+                    Object.values(formData).some((value:any) => value.trim() === "") ||
+                    !!Object.values(formErrors).find((error) => error)
+                  }
                 />
               </Grid>
             </Grid>

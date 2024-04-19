@@ -4,6 +4,8 @@ import SubHeader from "../../../../Shared/subheader/page";
 import { useState } from "react";
 import supportData from "../../../../../data/support.json"
 import { support } from "../../../../../core/constant";
+import { Support_pin_MUTATION } from "@/graphql/mutations/supportPin";
+import { useMutation } from "@apollo/client";
 
 type DataItem = {
   title: string;
@@ -15,13 +17,22 @@ interface Data {
 }
 
 const Support = () => {
+  const [supportMutation, { data, loading, error }] = useMutation(Support_pin_MUTATION);
 
-  const generateRandomNumber = () => {
+  const generateRandomNumber = async () => {
+    try {
+      const { data } = await supportMutation();
+    } catch (error) {
+      console.error("Error:", error);
+    }
   };
 
   if (!supportData || !Array.isArray(supportData)) {
     return <div>No data available</div>;
   }
+
+
+  
   return (
     <>
       <SubHeader title={support}/>

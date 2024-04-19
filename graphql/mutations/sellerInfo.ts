@@ -25,3 +25,10 @@ mutation SaveBank($bankDetails: BankDetails!) {
   }
 `;
 
+
+export const Seller_Follower_MUTATION = gql`
+mutation Follow($id: Float!) {
+  follow(id: $id)
+}
+`;
+

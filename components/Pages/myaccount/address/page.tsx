@@ -70,7 +70,6 @@ export default function Address() {
 
   // function setAddressValue(dataWithId: any) {
   //   console.log(dataWithId);
-
   // }
 
   const [myData, setMyData] = useState(false);
@@ -145,7 +144,6 @@ export default function Address() {
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    console.log(formData);
     const addAddresss = addAddress(formData, UserAddressMutation);
   }
 
