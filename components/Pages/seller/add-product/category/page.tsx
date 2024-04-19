@@ -68,16 +68,13 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
 
   const [selectedParentId, setSelectedParentId] = useState<string | null>(null);
 
-  // Fetching categories
   const { data: categoriesData, loading: categoriesLoading, error: categoriesError } = useQuery<{ categories: Category[] }>(GET_CATEGORIES);
 
-  // Fetching categories by parent ID
   const { data: categoriesByParentIdData, loading: categoriesByParentIdLoading, error: categoriesByParentIdError } = useQuery<{ categoriesByParentId: Subcategory[] }>(GET_CATEGORIES_BY_PARENT_ID, {
     variables: { parentId: selectedParentId || "" },
     skip: !selectedParentId,
   });
 
-  // Function to handle parent category selection
   const handleParentCategoryChange = (event: React.SyntheticEvent<Element, Event>, value: Category | null) => {
     if (value) {
       setSelectedParentId(value.parentId);
@@ -133,7 +130,7 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                 getOptionLabel={(option) => option.parentName}
                 onChange={handleParentCategoryChange}
                 loading={categoriesLoading}
-                renderInput={(params) => <TextField {...params} label="Parent" variant="outlined" />}
+                renderInput={(params) => <TextField {...params} label="Super Category" variant="outlined" />}
               />
               {selectedParentId && (
                 <Autocomplete
@@ -149,7 +146,7 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                   }}
                   
                   loading={categoriesByParentIdLoading}
-                  renderInput={(params) => <TextField {...params} label="Subcategory" variant="outlined" />}
+                  renderInput={(params) => <TextField {...params} label="Category" variant="outlined" />}
                 />
               )}
             </DialogContent>
