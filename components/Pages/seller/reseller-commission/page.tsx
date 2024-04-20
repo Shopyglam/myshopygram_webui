@@ -1,15 +1,12 @@
 "use client";
-
 import SubHeader from "@/components/Shared/subheader/page";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@mui/material";
+import { Table, TableBody, TableCell, TableHead,TableRow,} from "@mui/material";
+import Layouts from '@/components/Pages/seller/Layouts'
+import WebSubHeader from "@/components/Shared/webSubHeader/page";
+import { useIsMobile } from "@/core/constant";
 
 export default function ResellerCommission() {
+  const isMobile = useIsMobile();
   const commissions = [
     {
       orderNumber: "7843-111681-3569",
@@ -37,8 +34,8 @@ export default function ResellerCommission() {
   );
 
   return (
-    <>
-    <SubHeader title="Affiliate Commission"/>
+    <Layouts>
+      {!isMobile ? <WebSubHeader title={'Affiliate Commission'} /> : <SubHeader title={'Affiliate Commission'}/>}
       <div className="p-6">
         <div className="flex items-center justify-between border-b p-4 msBgGrayColor">
           <h1 className="text-xl font-semibold textPurple">Total</h1>
@@ -70,6 +67,6 @@ export default function ResellerCommission() {
           </TableBody>
         </Table>
       </div>
-    </>
+    </Layouts>
   );
 }

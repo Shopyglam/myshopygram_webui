@@ -13,10 +13,13 @@ import {
   validateOnlyNumbers,
   validateRequiredField,
 } from "../../../../helpers/formValidation";
-import { pickupAddress } from "../../../../core/constant";
+import { pickupAddress, useIsMobile } from "../../../../core/constant";
 import SubHeader from "../../../Shared/subheader/page";
+import Layouts from '@/components/Pages/seller/Layouts'
+import WebSubHeader from "@/components/Shared/webSubHeader/page";
 
 export default function PickAddress() {
+  const isMobile = useIsMobile();
   const [myData, setMyData] = useState(false);
   const [userNameTouched, setUserNameTouched] = useState(false);
   const [formData, setFormData] = useState({
@@ -75,10 +78,10 @@ export default function PickAddress() {
     }
     setFormErrors({ ...formErrors, [key]: errorMessage });
   };
-  function handleSubmit() {}
+  function handleSubmit() { }
   return (
-    <>
-      <SubHeader title={pickupAddress}/>
+    <Layouts>
+      {!isMobile ? <WebSubHeader title={pickupAddress} /> : <SubHeader title={pickupAddress} />}
       <form onSubmit={handleSubmit} className="mt-4 w-full px-4">
         <FormControl className="w-full">
           <Inputs
@@ -161,6 +164,6 @@ export default function PickAddress() {
       </form>
       <br />
       <br />
-    </>
+    </Layouts>
   );
 }

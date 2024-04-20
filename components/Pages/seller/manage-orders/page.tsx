@@ -9,8 +9,8 @@ import { Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material"
 import OrderCard from "@/components/Shared/seller-order-card/page";
 import style from './style.module.css';
 import { MSButton } from "@/components/Shared/button/page";
-import DashboardSideBar from "@/components/Shared/dashboards/page";
-import { sellerDashboardPage } from "@/core/navigationConstants";
+import Layouts from '@/components/Pages/seller/Layouts'
+import WebSubHeader from "@/components/Shared/webSubHeader/page";
 
 export function ManageOrders() {
   const [value, setValue] = React.useState(0);
@@ -42,42 +42,42 @@ export function ManageOrders() {
     setValue(newValue);
   };
 
-  // const renderTabContent = () => {
-  //   const selectedTab = ordersTabs[value];
+  const renderTabContent = () => {
+    const selectedTab = ordersTabs[value];
 
-  //   switch (selectedTab?.id) {
-  //     case "1":
-  //       return <div>0000000</div>;
-  //     case "2":
-  //       return <div>1111111</div>;
-  //     case "3":
-  //       return <div>2222222</div>;
-  //     case "4":
-  //       return <div>3333333</div>;
-  //     case "5":
-  //       return <div>4444444</div>;
-  //     case "6":
-  //       return <div>5555555</div>;
-  //     case "7":
-  //       return <div>6666666</div>;
-  //     case "8":
-  //       return <div>7777777</div>;
-  //     case "9":
-  //       return <div>8888888</div>;
-  //     case "10":
-  //       return <div>9999999</div>;
-  //     case "11":
-  //       return <div>1010101</div>;
-  //     case "12":
-  //       return <div>11.11.11</div>;
-  //     case "13":
-  //       return <div>12121212</div>;
-  //     case "14":
-  //       return <div>13131313</div>;
-  //     default:
-  //       return null;
-  //   }
-  // };
+    switch (selectedTab?.id) {
+      case "1":
+        return <div>0000000</div>;
+      case "2":
+        return <div>1111111</div>;
+      case "3":
+        return <div>2222222</div>;
+      case "4":
+        return <div>3333333</div>;
+      case "5":
+        return <div>4444444</div>;
+      case "6":
+        return <div>5555555</div>;
+      case "7":
+        return <div>6666666</div>;
+      case "8":
+        return <div>7777777</div>;
+      case "9":
+        return <div>8888888</div>;
+      case "10":
+        return <div>9999999</div>;
+      case "11":
+        return <div>1010101</div>;
+      case "12":
+        return <div>11.11.11</div>;
+      case "13":
+        return <div>12121212</div>;
+      case "14":
+        return <div>13131313</div>;
+      default:
+        return null;
+    }
+  };
 
   // <>
   //   <SubHeader title={manageOrders} />
@@ -130,11 +130,11 @@ export function ManageOrders() {
       System_ID: "4844458589",
       Brand: "Krockers",
       Color: "Black",
-      Size:"8",
-      QTY:'50',
-      S_P:'3500',
-      Expire_date:'25/06/24',
-      Status:'Breached',
+      Size: "8",
+      QTY: '50',
+      S_P: '3500',
+      Expire_date: '25/06/24',
+      Status: 'Breached',
       // Action
     },
     {
@@ -142,11 +142,11 @@ export function ManageOrders() {
       System_ID: "4844458589",
       Brand: "Krockers",
       Color: "Black",
-      Size:"8",
-      QTY:'50',
-      S_P:'3500',
-      Expire_date:'25/06/24',
-      Status:'Breached',
+      Size: "8",
+      QTY: '50',
+      S_P: '3500',
+      Expire_date: '25/06/24',
+      Status: 'Breached',
       // Action
     },
     {
@@ -154,11 +154,11 @@ export function ManageOrders() {
       System_ID: "4844458589",
       Brand: "Krockers",
       Color: "Black",
-      Size:"8",
-      QTY:'50',
-      S_P:'3500',
-      Expire_date:'25/06/24',
-      Status:'Breached',
+      Size: "8",
+      QTY: '50',
+      S_P: '3500',
+      Expire_date: '25/06/24',
+      Status: 'Breached',
       // Action
     },
   ];
@@ -194,10 +194,10 @@ export function ManageOrders() {
   // );
 
   return (
-    <>
-      <SubHeader title={manageOrders} />
+    <Layouts>
       {isMobile ? (
         <div>
+          <SubHeader title={manageOrders} />
           <Box
             sx={{
               flexGrow: 1,
@@ -224,13 +224,13 @@ export function ManageOrders() {
                   sx={{
                     color: 'inherit',
                     "&.Mui-selected": {
-                      color: "red", // Change active tab color to red
+                      color: "#7D2C42", 
                     },
                   }}
                 />
               ))}
             </Tabs>
-            {/* {renderTabContent()} */}
+            {renderTabContent()}
           </Box>
           <OrderCard
             orderNumber="7848-571813-1069"
@@ -246,21 +246,17 @@ export function ManageOrders() {
             imageUrl="https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/25_16958082453010_shopygram_image.jpg"
             expiresBy="15/02/24"
           />
-
         </div>
-
       ) : (
-        <div className="min-h-screen mt-5">
+        <div className={`overflow-x-hidden`}>
+          <WebSubHeader title={manageOrders} />
           <div className="flex flex-col md:flex-row">
-            <nav className="mr-4">
-              <DashboardSideBar tabsAndPathData={sellerDashboardPage} />
-            </nav>
             <div className={`overflow-hidden ${style.paymentData}`}>
               <div className="flex space-x-2 bgLightGray">
                 <Box
                   sx={{
                     flexGrow: 1,
-                    width: "100%",
+                     width: "100%",
                   }}
                 >
                   <Tabs
@@ -280,12 +276,18 @@ export function ManageOrders() {
                         key={tab.id}
                         label={tab.label}
                         className="pl-1 pr-5 normal-case fs-13 py-0"
+                        sx={{
+                          color: 'inherit',
+                          "&.Mui-selected": {
+                            color: "#7D2C42", 
+                          },
+                        }}
                       />
                     ))}
                   </Tabs>
                 </Box>
               </div>
-              <div className="overflow-x-auto">
+              <div >
                 <Table className={`mx-1 my-2 ${style.tableWidth}`}>
                   <TableHead>
                     <TableRow className="bgBlushPink">
@@ -334,7 +336,7 @@ export function ManageOrders() {
                       <TableCell className={`px-2 py-2 fs-11  borderBlushPink ${style.tableBodyBorder} ${style.borderRightNone}`}>
                         <div className="flex flex-col space-y-1.5 ">
                           <MSButton text="Accept" color="bgRedMaroon" size="small" className="h-5 fs-11 px-4 font-medium" />
-                          <MSButton text="Reject" size="small"  className="h-5 msCardBgColor fs-11 px-4 text-black font-semibold" />
+                          <MSButton text="Reject" size="small" className="h-5 msCardBgColor fs-11 px-4 text-black font-semibold" />
                         </div>
                       </TableCell>
                     </TableRow>
@@ -345,7 +347,7 @@ export function ManageOrders() {
           </div>
         </div>
       )}
-    </>
+    </Layouts>
   );
 }
 

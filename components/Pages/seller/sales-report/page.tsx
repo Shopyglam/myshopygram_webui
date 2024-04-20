@@ -1,29 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
-import {
-  Button,
-  Card,
-  CardContent,
-  Select,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@mui/material";
+import { Table, Card, CardContent, TableBody, TableCell, TableHead, TableRow, } from "@mui/material";
 import { MSButton } from "@/components/Shared/button/page";
 import Dropdowns from "@/components/Shared/dropdown/page";
 import Header from "@/components/Shared/header/page";
 import SubHeader from "@/components/Shared/subheader/page";
+import Layouts from '@/components/Pages/seller/Layouts'
+import WebSubHeader from "@/components/Shared/webSubHeader/page";
+import { useIsMobile } from "@/core/constant";
 
 const SalesReport = () => {
+  const isMobile = useIsMobile();
   const salesData = [
-    { id: 1, label: "Today's", value: "₹ 0", color:'#b88675' },
-    { id: 2, label: "Weekly", value: "₹ 0", color:'red'},
-    { id: 3, label: "Monthly", value: "₹ 1841", color:'pink'},
-    { id: 4, label: "Annual", value: "₹ 2257", color:'red'},
+    { id: 1, label: "Today's", value: "₹ 0", color: '#b88675' },
+    { id: 2, label: "Weekly", value: "₹ 0", color: 'red' },
+    { id: 3, label: "Monthly", value: "₹ 1841", color: 'pink' },
+    { id: 4, label: "Annual", value: "₹ 2257", color: 'red' },
     { id: 5, label: "Sales", },
-    { id: 6, label: "Returns",}
+    { id: 6, label: "Returns", }
   ];
 
   const tableData = [
@@ -48,47 +41,47 @@ const SalesReport = () => {
   ];
 
   return (
-    <div>
-     <SubHeader title="Sales Report"/>
-
-    <div className="p-4">
-       <div className="flex justify-between mb-6">
-        <div className="flex space-x-4">
-          <MSButton text="Sales" className="bgLightGray iconColor h-10"/>
-          <MSButton text="Returns" className="bgLightGray iconColor h-10"/>
-        </div>
-        <div>
-        <span>Filter by :</span> 
-        <Dropdowns />
-        </div>
-      </div>
-      <div className="grid grid-cols-4 gap-4 mb-6">
-        <Card className="col-span-1 bgLightGray">
-          <CardContent className="text-center">
-            <div className="text-sm">Todays</div>
-            <div className="text-2xl font-semibold">Rs 354</div>
-          </CardContent>
-        </Card>
-        <Card className="col-span-1 bgLightGray">
-          <CardContent className="text-center">
-            <div className="text-sm">Monthly</div>
-            <div className="text-2xl font-semibold">Rs 5,487</div>
-          </CardContent>
-        </Card>
-        <Card className="col-span-1 bgLightGray">
-          <CardContent className="text-center">
-            <div className="text-sm">Weekly</div>
-            <div className="text-2xl font-semibold">Rs 1,254</div>
-          </CardContent>
-        </Card>
-        <Card className="col-span-1 bgLightGray">
-          <CardContent className="text-center">
-            <div className="text-sm">Annual</div>
-            <div className="text-2xl font-semibold">Rs 58,445</div>
-          </CardContent>
-        </Card>
-      </div>
-      {/* <div className="flex">
+    <Layouts>
+      <div>
+        {!isMobile ? <WebSubHeader title={"Sales Report"} /> : <SubHeader title={"Sales Report"} />}
+        <div className="p-4">
+          <div className="flex justify-between mb-6">
+            <div className="flex space-x-4">
+              <MSButton text="Sales" className="bgLightGray iconColor h-10" />
+              <MSButton text="Returns" className="bgLightGray iconColor h-10" />
+            </div>
+            <div>
+              <span>Filter by :</span>
+              <Dropdowns />
+            </div>
+          </div>
+          <div className="grid grid-cols-4 gap-4 mb-6">
+            <Card className="col-span-1 bgLightGray">
+              <CardContent className="text-center">
+                <div className="text-sm">Todays</div>
+                <div className="text-2xl font-semibold">Rs 354</div>
+              </CardContent>
+            </Card>
+            <Card className="col-span-1 bgLightGray">
+              <CardContent className="text-center">
+                <div className="text-sm">Monthly</div>
+                <div className="text-2xl font-semibold">Rs 5,487</div>
+              </CardContent>
+            </Card>
+            <Card className="col-span-1 bgLightGray">
+              <CardContent className="text-center">
+                <div className="text-sm">Weekly</div>
+                <div className="text-2xl font-semibold">Rs 1,254</div>
+              </CardContent>
+            </Card>
+            <Card className="col-span-1 bgLightGray">
+              <CardContent className="text-center">
+                <div className="text-sm">Annual</div>
+                <div className="text-2xl font-semibold">Rs 58,445</div>
+              </CardContent>
+            </Card>
+          </div>
+          {/* <div className="flex">
         <ChevronLeftIcon className="text-gray-600" />
         <h1 className="font-semibold fs-20">Sales Report</h1>
         <div className="flex items-center space-x-2 float-right">
@@ -96,7 +89,7 @@ const SalesReport = () => {
           <MoreVerticalIcon className="text-gray-600" />
         </div>
       </div> */}
-      {/* <div className="mt-4 grid grid-cols-2 gap-4">
+          {/* <div className="mt-4 grid grid-cols-2 gap-4">
         {salesData.map((item) => (
           <Card
             key={item.id}
@@ -112,31 +105,31 @@ const SalesReport = () => {
           </Card>
         ))}
       </div> */}
-      {/* <div className="mt-4 flex justify-between border-t border-b py-2">
+          {/* <div className="mt-4 flex justify-between border-t border-b py-2">
         <h2 className="text-lg font-semibold">Sales</h2>
         <h2 className="text-lg font-semibold">Returns</h2>
       </div> */}
-      <Table className={`w-full}`}>
-        <TableHead className="bgSoftPeach">
-          <TableRow className="text-center">
-            <TableCell className="fs-16">Order Number</TableCell>
-            <TableCell className="fs-16">Date</TableCell>
-            <TableCell className="fs-16">Amount</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody className="w-full">
-          {tableData.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell className="fs-16">{row.orderNumber}</TableCell>
-              <TableCell className="fs-16">{row.date}</TableCell>
-              <TableCell className="fs-16">{row.amount}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
-    </div>
-
+          <Table className={`w-full}`}>
+            <TableHead className="bgSoftPeach">
+              <TableRow className="text-center">
+                <TableCell className="fs-16">Order Number</TableCell>
+                <TableCell className="fs-16">Date</TableCell>
+                <TableCell className="fs-16">Amount</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody className="w-full">
+              {tableData.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="fs-16">{row.orderNumber}</TableCell>
+                  <TableCell className="fs-16">{row.date}</TableCell>
+                  <TableCell className="fs-16">{row.amount}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </div>
+    </Layouts>
   );
 };
 
