@@ -9,3 +9,23 @@ export const GET_SUBSUBCATEGORY = gql`
     }
   }
 `;
+export const GET_CATEGORIES = gql`
+  query {
+    categories {
+      parentName
+      parentId
+    }
+  }
+`;
+
+export const GET_CATEGORIES_BY_PARENT_ID = gql`
+  query GetCategoriesByParentId($parentId: String!) {
+    categoriesByParentId(parentId: $parentId) {
+      id
+      name
+      description
+      parentId
+      parentName
+    }
+  }
+`;
