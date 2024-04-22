@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import type { Metadata } from "next";
 import {
   Divider,
@@ -38,31 +38,29 @@ const followersData = [
   // Add more user data as needed
 ];
 
-
-
 export default function Following() {
   const [isFollowing, setIsFollowing] = useState(false);
   // Seller_All_Follower_MUTATION
-const { loading, error, data } = useQuery(Seller_All_Follower_MUTATION);
-console.log(data?.findFollowes);
-
+  const { loading, error, data } = useQuery(Seller_All_Follower_MUTATION);
+  console.log(data?.findFollowes);
 
   // // call following api post api
   const [SellerfollowMutation] = useMutation(Seller_Follower_MUTATION, {
     client,
   });
-  const handleFollowClick = (index:any) => {
+  const handleFollowClick = (index: any) => {
     // Create a copy of the followersData array
     const updatedFollowersData = [...followersData];
     // Toggle the isFollowing status of the clicked follower
-    updatedFollowersData[index].isFollowing = !updatedFollowersData[index].isFollowing;
+    updatedFollowersData[index].isFollowing =
+      !updatedFollowersData[index].isFollowing;
     // Update the followersData state with the modified array
     // setFollowersData(updatedFollowersData);
-    
+
     // Perform any other actions you want to do when a follow button is clicked,
     // such as making an API call to update the follow status on the server.
   };
-  
+
   return (
     <div>
       <SubHeader title={followersPage} />
@@ -74,20 +72,19 @@ console.log(data?.findFollowes);
         </div>
         <hr />
         <div className="divide-y divide-gray-200">
-        {followersData.map((follower, index) => (
-  <div key={index} className="flex items-center justify-between py-3">
-    <div className="flex items-center">
-      <Avatar>{/* Add avatar content */}</Avatar>
-      <span className="ml-3">{follower.username}</span>
-    </div> 
-    <MSButton 
-      className={`bgPirple rounded-full ${styles.fbtn}`}  
-      onClick={() => handleFollowClick(index)}  
-      text={follower.isFollowing ? "Following" : "Follow"}
-    />
-  </div>
-))}
-
+          {followersData.map((follower, index) => (
+            <div key={index} className="flex items-center justify-between py-3">
+              <div className="flex items-center">
+                <Avatar>{/* Add avatar content */}</Avatar>
+                <span className="ml-3">{follower.username}</span>
+              </div>
+              <MSButton
+                className={`bgPirple rounded-full ${styles.fbtn}`}
+                onClick={() => handleFollowClick(index)}
+                text={follower.isFollowing ? "Following" : "Follow"}
+              />
+            </div>
+          ))}
         </div>
       </div>
     </div>

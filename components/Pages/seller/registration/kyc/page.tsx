@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { BANKDETAIL } from "../../../../../core/routes";
 import { Kyc, useIsMobile } from "../../../../../core/constant";
 import { Grid } from "@mui/material";
-import Steppers from "@/components/Shared/stepper/page";
+// import Steppers from "@/components/Shared/stepper/page";
 import client from "@/appolloClient";
 import { Seller_Kyc_MUTATION } from "@/graphql/mutations/sellerInfo";
 import { useMutation } from "@apollo/client";
@@ -159,9 +159,9 @@ async function submitForm() {
       
 
         <div>
-          <div className="my-8"> 
+          {/* <div className="my-8"> 
             <Steppers />
-          </div>
+          </div> */}
           <div
             className="px-2 ml-3"
             style={{ boxShadow: "0px 4px 15px 0px #00000040" }}

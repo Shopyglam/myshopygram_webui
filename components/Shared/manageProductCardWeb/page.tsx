@@ -1,225 +1,153 @@
 "use client";
 import {
-  Avatar,
-  Badge,
   Button,
-  Switch,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
+  Tab,
+  Tabs,
 } from "@mui/material";
 import { MSButton } from "../button/page";
-import style from "./style.module.css";
-export default function ManageProductCardWeb() {
+import { Product_Query } from "@/graphql/queries/product";
+import { useQuery } from "@apollo/client";
+import React from "react";
+// import TabsButton from "../tabs/page";
+// import style from "./style.module.css";
+
+
+
+interface Product {
+  brand: string;
+  description: string;
+  price: number;
+  discountedPrice: number;
+  discountPercentage: number;
+  views: number;
+  sold: number;
+  returnRate: number;
+  rating: number;
+  commission: number;
+  styleNo:string;
+  Category:string;
+}
+
+export default function ManageProductCardWeb({ brand,
+  description,
+  price,
+  discountedPrice,
+  discountPercentage,
+  views,
+  sold,
+  returnRate,
+  rating,
+  commission,styleNo,Category}: Product) {
   const currentUrl = window.location.pathname;
 
-  // Sample product data
-  const products = [
-    {
-      styleNo: "#4844458",
-      productName: "Black Mat With Boosted Sound",
-      Description: "black Mat with Boosted sound black Mat with Boosted sound",
-      brandName: "Krockers",
-      sizes: 8,
-      quantity: 14,
-      colors: 5,
-      status: "Promote",
-      action: "Active",
-      img: "https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012629979155_shopygram_image.webp",
-    },
-    {
-      styleNo: "#4844458",
-      productName: "Black Mat With Boosted Sound",
-      Description: "black Mat with Boosted sound black Mat with Boosted sound",
-      brandName: "Krockers",
-      sizes: 8,
-      quantity: 14,
-      colors: 5,
-      status: "Promote",
-      action: "Deactive",
-      img: "https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012629979155_shopygram_image.webp",
-    },
-    // Add more product objects as needed
-  ];
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+//call product get api 
+
+  const { loading, error, data } = useQuery(Product_Query);
+console.log(data?.addresses);
+console.log(description);
 
   return (
-    // <div className="container my-8 ">
-    //   <h1 className="text-2xl font-semibold mb-6">Manage Product</h1>
-    //   <div className="overflow-x-auto shadow rounded-lg">
-    //     <Table style={{ border: " 1px solid lightgray", borderRadius: "10px" }}>
-    //       <TableHead className="font-semibold mb-3">
-    //         <TableRow className="bgSoftPeach ">
-    //           <TableCell>Style No</TableCell>
-    //           <TableCell>Product</TableCell>
-    //           <TableCell>Description</TableCell>
-    //           <TableCell>Brand Name</TableCell>
-    //           <TableCell>Sizes</TableCell>
-    //           <TableCell>QTY</TableCell>
-    //           <TableCell>Colors</TableCell>
-    //           <TableCell>Promote</TableCell>
-    //           <TableCell>Action</TableCell>
-    //           <TableCell className={`${style.tableHeader} textPurple fs-15`}></TableCell>
-    //         </TableRow>
-    //       </TableHead>
-    //       <TableHead className="font-semibold my-3 "></TableHead>
-    //       <TableBody
-    //         style={{ border: " 1px solid lightgray", borderRadius: "10px" }}
-    //       >
-
-    //         {products.map((product, index) => (
-    //           <TableRow key={index}>
-    //             <TableCell>
-    //               <div className="flex items-center space-x-3">
-    //                 <div>
-    //                   <div className="font-medium">{`Style no ${product.styleNo}`}</div>
-    //                   {/* <div className="text-sm text-gray-500">{product.productName}</div> */}
-    //                 </div>
-    //               </div>
-    //             </TableCell>
-    //             <TableCell>
-    //               <img
-    //                 src={product.img}
-    //                 alt="product.productName"
-    //                 style={{
-    //                   height: "70px",
-    //                   marginRight: "10px",
-    //                   borderRadius: "5px",
-    //                 }}
-    //               />
-    //               {/* {product.productName} */}
-    //             </TableCell>
-    //             <TableCell>{product.Description}</TableCell>
-    //             <TableCell>{product.brandName}</TableCell>
-    //             <TableCell>{product.sizes}</TableCell>
-    //             <TableCell>{product.quantity}</TableCell>
-    //             <TableCell>{product.colors}</TableCell>
-    //             <TableCell>
-    //               {/* <Badge>{product.status}</Badge> */}
-    //               <Switch id="promote-3" defaultChecked color="secondary" />
-    //             </TableCell>
-    //             <TableCell>
-    //               {/* {product.action} */}
-    //               <Switch id="promote-3" />
-    //             </TableCell>
-    //             <TableCell>
-    //               {currentUrl == "/seller/manage-products" ? (
-    //                 <MSButton text="Edit" className="bg-none" />
-    //               ) : (
-    //                 <MSButton text="Update" className="bg-none" />
-    //               )}
-    //             </TableCell>
-    //           </TableRow>
-    //         ))}
-    //       </TableBody>
-    //     </Table>
-    //   </div>
-    // </div>
-    <div className="flex flex-col items-center my-8">
-      <div className="overflow-x-auto w-full p-2">
-        <Table>
-          <TableHead
-            className={`border-none bgBlushPink shadow-cyan-500/50 ${style.tableHeadShadow}`}
-          >
-            <TableRow>
-              <TableCell
-                className={`${style.tableHeader} textPurple text-center fs-15`}
-              >
-                Style No
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                Product
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                Description
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                Brand Name
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                Sizes
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                QTY
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                Colors
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                Promote
-              </TableCell>
-              <TableCell className={`${style.tableHeader} textPurple fs-15`}>
-                Action
-              </TableCell>
-              <TableCell
-                className={`${style.tableHeader} textPurple fs-15`}
-              ></TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            <TableRow className="border-none">
-              <TableCell className="border-none"> </TableCell>
-            </TableRow>
-          </TableBody>
-          <TableBody className={style.tableBody}>
-            {products.map((product, index) => (
-              <TableRow key={index} className={style.rowHeight}>
-                <TableCell className={`text-center fs-13 ${style.tableHeader}`}>
-                  {product.styleNo}
-                </TableCell>
-                <TableCell className={style.tableHeader}>
-                  <div className={`${style.orderData} grid-cols-2`}>
-                    <img
-                      alt="Product"
-                      className={style.orderImgAlign}
-                      src={product.img}
-                    />
-                    {/* <div>
-                            <p className='fs-13 font-semibold'>{product.Description}</p>
-                            <p className='fs-13 mediumGray'>{product.brandName}</p>
-                          </div> */}
-                  </div>
-                </TableCell>
-                <TableCell className={`${style.tableHeader} fs-13`}>
-                  {" "}
-                  {product.Description}
-                </TableCell>
-                <TableCell className={`${style.tableHeader} fs-13`}>
-                  {product.brandName}
-                </TableCell>
-                <TableCell className={`${style.tableHeader} fs-13`}>
-                  {product.sizes}
-                </TableCell>
-                <TableCell className={`${style.tableHeader} fs-13`}>
-                  {product.quantity}
-                </TableCell>
-                <TableCell className={`${style.tableHeader} fs-13`}>
-                  {product.colors}
-                </TableCell>
-                <TableCell className={`${style.tableHeader} fs-13`}>
-                  {" "}
-                  <Switch id="promote-3" defaultChecked color="secondary" />
-                </TableCell>
-                <TableCell className={`${style.tableHeader} fs-13`}>
-                  <Switch id="promote-3" defaultChecked color="secondary" />
-                </TableCell>
-                <TableCell className={`${style.tableHeader}`}>
-                  <TableCell>
-                    {currentUrl == "/seller/manage-products" ? (
-                      //  <MSButton text="Edit" className="bg-none" />
-                      <p className="msBlueColor">Edit</p>
-                    ) : (
-                      //  <MSButton text="Update" className="bg-none" />
-                      <p className="textGreen">Update</p>
-                    )}
-                  </TableCell>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+    <>
+    <Tabs value={value} onChange={handleChange} centered>
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+      </Tabs>
+    <div className=" rounded-lg p-4 shadow inline-block space-x-2 w-full sm:w-1/2 md:w-1/2 lg:w-1/2 xl:w-1/2 px-2">
+        <div className="flex">
+          <img
+            alt="Product"
+            className="rounded mr-4"
+            height="80"
+            src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012485214871_shopygram_image.webp"
+            style={{
+              aspectRatio: "80/80",
+              objectFit: "cover",
+            }}
+            width="80"
+          />
+          <div>
+          <h3 className="text-lg">Style No: {styleNo}</h3>
+            <h3 className="text-lg">Brand: {brand}</h3>
+            <h3 className="text-lg">Category: {Category}</h3>
+            <p className="text-sm text-gray-600">{description}</p>
+            {/* <div className="flex items-baseline mt-2">
+              <span className="text-xl font-semibold text-red-600">
+                ₹{price}
+              </span>
+              <span className="text-sm text-gray-500 line-through ml-2">
+                ₹{discountedPrice}
+              </span>
+              <span className="ml-2 bg-red-200 text-red-600 text-xs font-semibold px-2.5 py-0.5 rounded">
+                {discountPercentage}% Off
+              </span>
+            </div> */}
+          </div>
+        </div>
+        <div className="border-t border-gray-200 mt-4 pt-4">
+          <div className="flex justify-between">
+            <div className="text-center">
+              <p className="text-lg font-semibold">{views}</p>
+              <p className="text-xs text-gray-500">View</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{sold}</p>
+              <p className="text-xs text-gray-500">Sold</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{returnRate}%</p>
+              <p className="text-xs text-gray-500">Return</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{rating}</p>
+              <p className="text-xs text-gray-500">Rating</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{commission}%</p>
+              <p className="text-xs text-gray-500">Comm</p>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-gray-200 mt-4 pt-4">
+          <div className="flex justify-between">
+            <div className="text-center">
+              <p className="text-lg font-semibold">{views}</p>
+              <p className="text-xs text-gray-500">View</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{sold}</p>
+              <p className="text-xs text-gray-500">Sold</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{returnRate}%</p>
+              <p className="text-xs text-gray-500">Return</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{rating}</p>
+              <p className="text-xs text-gray-500">Rating</p>
+            </div>
+            <div className="text-center">
+              <p className="text-lg font-semibold">{commission}%</p>
+              <p className="text-xs text-gray-500">Comm</p>
+            </div>
+          </div>
+        </div>
+        <div className="flex mt-4 space-x-4">
+          <MSButton className="bgLightGray w-full iconColor" text="Unpromote"/>
+          <MSButton className="w-full bgLightGray iconColor" text="Post"/>
+          <MSButton className="w-full bgLightGray iconColor" text="Activate"/>
+          {/* <Button >
+          Unpromote
+          </Button>
+          <Button className="w-full bgLightGray iconColor">Post</Button>
+          <Button className="w-full bgLightGray iconColor">Activate</Button> */}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

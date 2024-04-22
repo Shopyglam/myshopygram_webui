@@ -59,6 +59,7 @@ const ManageProductCard: React.FC<DynamicUserOrderProps> = ({
     return (
         <>
             <Card className="fs-14">
+                ssss
                 <div onClick={goToProductDetail}>
                     <Box sx={{ flexGrow: 1 }}>
                         <Grid container spacing={2}>

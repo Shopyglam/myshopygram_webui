@@ -148,7 +148,7 @@
 }
 
 .bgLightGray{
-  background-color: #EAEAEA;
+  background-color: #EAEAEA !important;
 }
 
 .bgPurple{
@@ -233,7 +233,7 @@
 }
 
 .iconColor {
-  color: black;
+  color: black !important;
 }
 
 .css-bzv0vy-MuiPaper-root-MuiDrawer-paper{

@@ -16,7 +16,7 @@ import { MSButton } from "../../../Shared/button/page";
 import Textareas from "../../../Shared/textarea/page";
 import { useRouter } from "next/navigation";
 import { sellerRegister } from "../../../../core/constant";
-import Steppers from "@/components/Shared/stepper/page";
+// import Steppers from "@/components/Shared/stepper/page";
 import client from "@/appolloClient";
 import { useMutation, useQuery } from "@apollo/client";
 import { Seller_Reg_MUTATION } from "@/graphql/mutations/sellerInfo";
@@ -28,7 +28,7 @@ import { fileUpload } from "@/services/fileUpload";
 import { useIsMobile } from '../../../../core/constant';
 
 export default function SellerRegistration() {
-  const isMobile=useIsMobile();
+  const isMobile:any=useIsMobile();
   const [sellerRegMutation] = useMutation(Seller_Reg_MUTATION, {
     client,
   });
@@ -224,7 +224,7 @@ export default function SellerRegistration() {
         />
         <div>
           <div className="my-8">
-            <Steppers />
+            {/* <Steppers /> */}
           </div>
           <div
             className="px-2 ml-3"
@@ -255,12 +255,31 @@ export default function SellerRegistration() {
                     </Avatar>
                     <div>
                       <MSButton
+                        onClick={() => handleAttachButtonClick("sellerImage")}
                         text="add picture"
                         className="mt-5 rounded-full bgSoftPeach textPurple"
                       />
                     </div>
                   </div>
-
+                  <Inputs
+                    label="Road*"
+                    value={formData.Road}
+                    onChange={(e) => handleInputChange("Road", e.target.value)}
+                    className="w-full mt-9"
+                  />
+                  {userNameTouched && formErrors.Road && (
+                    <p className="msRedColor">{formErrors.Road}</p>
+                  )}
+                  <br />
+                  <Inputs
+                    label="Area*"
+                    value={formData.Area}
+                    className="w-full mt-10"
+                    onChange={(e) => handleInputChange("Area", e.target.value)}
+                  />
+                  {userNameTouched && formErrors.Area && (
+                    <p className="msRedColor">{formErrors.Area}</p>
+                  )}
                   <Textareas
                     rows={5}
                     label="shop description*"
@@ -286,7 +305,37 @@ export default function SellerRegistration() {
                     <p className="msRedColor">{formErrors.Address}</p>
                   )}
 
+                  {/* <Inputs
+                    label="User Name*"
+                    value={formData.username}
+                    className={`${styles.field} w-full !mt-10`}
+                    onChange={(e) =>
+                      handleInputChange("username", e.target.value)
+                    }
+                    variant="outlined"
+                  />
+
+                  {userNameTouched && formErrors.username && (
+                    <p className="msRedColor">{formErrors.username}</p>
+                  )}
+                  <br />
                   <Inputs
+                    label="Shop name*"
+                    value={formData.shopname}
+                    className={`${styles.field} !mt-10`}
+                    onChange={(e) =>
+                      handleInputChange("shopname", e.target.value)
+                    }
+                    variant="outlined"
+                  />
+                  {userNameTouched && formErrors.shopname && (
+                    <p className="msRedColor">{formErrors.shopname}</p>
+                  )} */}
+                </Grid>
+
+                <Grid item xs={6} className="w-full">
+
+                    <Inputs
                     label="User Name*"
                     value={formData.username}
                     className={`${styles.field} w-full !mt-10`}
@@ -312,10 +361,7 @@ export default function SellerRegistration() {
                   {userNameTouched && formErrors.shopname && (
                     <p className="msRedColor">{formErrors.shopname}</p>
                   )}
-                </Grid>
-
-                <Grid item xs={6} className="w-full">
-                  <Inputs
+                  {/* <Inputs
                     label="Road*"
                     value={formData.Road}
                     onChange={(e) => handleInputChange("Road", e.target.value)}
@@ -333,7 +379,7 @@ export default function SellerRegistration() {
                   />
                   {userNameTouched && formErrors.Area && (
                     <p className="msRedColor">{formErrors.Area}</p>
-                  )}
+                  )} */}
                   <Inputs
                     label="Pincode"
                     value={formData.Pincode}
@@ -368,7 +414,7 @@ export default function SellerRegistration() {
                   <MSButton
                     className={`${styles.subButton} w-full mt-12 rounded-full`}
                     text="Next"
-                    color="msSecondaryBgColor"
+                    color="bgRedMaroon"
                     // disabled={
                     //   Object.values(formData).some(
                     //     (value:any) => value.trim() === ""
