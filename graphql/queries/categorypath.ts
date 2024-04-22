@@ -1,19 +1,23 @@
 import { gql } from '@apollo/client';
 
 export const GET_CATEGORIES = gql`
-query GetCategories {
-  categories {
-    parentName
-    parentId
+  query GetCategories {
+    categories {
+      parentName
+      parentId
+      hasProduct
+    }
   }
-}
 `;
+
 export const GET_CATEGORIES_BY_PARENT_ID = gql`
-  query categoriesByParentId($parentId: String!) {
-    categoriesByParentId(parentId: $parentId) {
+  query GetCategoriesByParentId($parentId: String!, $hasProduct: Int!) {
+    categoriesByParentId(parentId: $parentId, hasProduct: $hasProduct) {
       id
       name
-      description
+      type
+      parentId
+      hasProduct
     }
   }
 `;
