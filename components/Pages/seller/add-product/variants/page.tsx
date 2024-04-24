@@ -15,6 +15,9 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import ImageUpload from "../image-upload/page";
+import { useApolloClient, useQuery } from "@apollo/client";
+import { GET_TAXES } from "@/graphql/queries/tax";
+import { client2 } from "@/appolloClient";
 
 interface FormErrors {
   MRP: string | null;
@@ -60,6 +63,21 @@ const rows = [
   createData('TDS', "₹33.33"),
 ];
 
+interface Tax {
+  id: string;
+  childtaxId: string;
+  taxName: string;
+  childTaxes: string;
+  taxComputation: string;
+  taxAmount: number;
+  fiscalPositioning: string;
+  active: boolean;
+  isVisibleToVendor: boolean;
+}
+
+interface TaxesData {
+  taxes: Tax[];
+}
 const Variants: React.FC = () => {
   const [formData, setFormData] = useState({
     MRP: "",
@@ -68,9 +86,9 @@ const Variants: React.FC = () => {
     GST: "",
     selectedColor: "",
     TDS: "",
-    TCS: "", 
+    TCS: "",
     GSTOnPlatformCharges: "",
-    netPayout: "", 
+    netPayout: "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({
@@ -182,7 +200,12 @@ const Variants: React.FC = () => {
     }
   };
 
+  const client = useApolloClient();
 
+  const { loading, error, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
   return (
     <div className="my-8">
       <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
@@ -322,10 +345,10 @@ const Variants: React.FC = () => {
         </div>
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
-          <ImageUpload/>
+          <ImageUpload />
           <div className="flex space-x-2">
             {/* <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center"> */}
-              {/* <PlusIcon className="text-gray-400" /> */}
+            {/* <PlusIcon className="text-gray-400" /> */}
             {/* </div> */}
           </div>
           {/* <div className="flex space-x-2">

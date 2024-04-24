@@ -12,20 +12,27 @@
 // export default client;
 
 
+// apolloClients.ts
 import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
-import { setContext } from '@apollo/client/link/context';
 
-const httpLink = createHttpLink({
+const httpLink1 = createHttpLink({
   uri: 'http://localhost:3001/graphql', 
 });
 
+const httpLink2 = createHttpLink({
+  uri: 'http://localhost:3006/graphql', 
+});
 
-
-const client = new ApolloClient({
-  link: (httpLink),
+export const client = new ApolloClient({
+  link: httpLink1,
   cache: new InMemoryCache(),
 });
-export default client;
+
+export const client2 = new ApolloClient({
+  link: httpLink2,
+  cache: new InMemoryCache(),
+});
+
 
 // import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 // import { setContext } from '@apollo/client/link/context';
