@@ -17,19 +17,3 @@ export const GET_CATEGORIES = gql`
     }
   }
 `;
-
-// export const GET_CATEGORIES_BY_PARENT_ID = gql`
-//   query GetCategoriesByParentId($parentId: String!) {
-//     categoriesByParentId(parentId: $parentId) {
-//       id
-//       name
-//       description
-//       parentId
-//       parentName
-//       fixedFeelessThanEq500
-//       fixedFeelessThanEq1000
-//       fixedFeegreaterThanEq1000
-//       platformCommision
-//     }
-//   }
-// `;
