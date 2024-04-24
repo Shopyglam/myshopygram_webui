@@ -6,6 +6,10 @@ export const GET_CATEGORIES = gql`
       parentName
       parentId
       hasProduct
+      fixedFeelessThanEq500
+      fixedFeelessThanEq1000
+      fixedFeegreaterThanEq1000
+      platformCommision
     }
   }
 `;

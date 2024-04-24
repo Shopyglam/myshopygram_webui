@@ -15,9 +15,10 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import ImageUpload from "../image-upload/page";
-import { useApolloClient, useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client";
 import { GET_TAXES } from "@/graphql/queries/tax";
-import { client2 } from "@/appolloClient";
+import { GET_CATEGORIES } from "@/graphql/queries/categorypath";
+import { client, client2 } from "@/appolloClient";
 
 interface FormErrors {
   MRP: string | null;
@@ -25,6 +26,14 @@ interface FormErrors {
   transferPrice: string | null;
   GST: string | null;
   selectedColor: string | null;
+}
+interface FixedFee {
+  fixedFeelessThanEq500: number;
+  fixedFeelessThanEq1000: number;
+  fixedFeegreaterThanEq1000: number;
+}
+interface SellingPriceData {
+  sellingPrice: number;
 }
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -54,9 +63,9 @@ function createData(
 }
 
 const rows = [
-  createData('Commision', "₹280.00",),
+  createData('Commision', "₹280.00"),
   createData('Fixed Fee', "₹20.00"),
-  createData('PCC', "₹70.00",),
+  createData('PCC', "₹70.00"),
   createData('Delivery Charges', "100.00"),
   createData('GST', "₹66.60"),
   createData('TCS', "₹33.33"),
@@ -78,7 +87,80 @@ interface Tax {
 interface TaxesData {
   taxes: Tax[];
 }
+interface Category {
+  parentName: string;
+  parentId: string;
+  hasProduct: boolean;
+  fixedFeelessThanEq500: number;
+  fixedFeelessThanEq1000: number;
+  fixedFeegreaterThanEq1000: number;
+  platformCommision:number;
+}
+
+interface CategoriesData {
+  categories: Category[];
+}
+interface ProductForm {
+  get(field: string): { value: number };
+}
+
+interface Commission {
+  platform: number;
+}
+
 const Variants: React.FC = () => {
+  
+  const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_CATEGORIES, { client: client });
+  const { loading: taxesLoading, error: taxesError, data: taxesData } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
+
+
+
+  const [fixedFeelessThanEq500, setFixedFeelessThanEq500] = useState<number>(0);
+  const [fixedFeelessThanEq1000, setFixedFeelessThanEq1000] = useState<number>(0);
+  const [fixedFeegreaterThanEq1000, setFixedFeegreaterThanEq1000] = useState<number>(0);
+  const [sellingPrice, setSellingPrice] = useState<number>(0);
+  const [fixedFeeValue, setFixedFeeValue] = useState<number>(0);
+  const [TP_PC_SP, setTP_PC_SP] = useState<number>(0);
+  useEffect(() => {
+    if (categoriesData && categoriesData.categories.length > 0) {
+      const { fixedFeelessThanEq500, fixedFeelessThanEq1000, fixedFeegreaterThanEq1000 } = categoriesData.categories[0]; // Assuming there's only one category
+      setFixedFeeValue(fixedFee());
+    }
+  }, [categoriesData]);
+  const fixedFee = (): number => {
+    const sellingPriceData = getSellingPrice().sellingPrice;
+    const fixedFeeData = getFixedFee();
+  
+    if (sellingPriceData >= 1000) {
+      return fixedFeeData.fixedFeegreaterThanEq1000;
+    } else if (sellingPriceData >= 500 && sellingPriceData < 1000) {
+      return fixedFeeData.fixedFeelessThanEq1000;
+    } else {
+      return fixedFeeData.fixedFeelessThanEq500;
+    }
+  };
+  const getFixedFee = (): FixedFee => {
+    return {
+      fixedFeelessThanEq500: 0, 
+      fixedFeelessThanEq1000: 0, 
+      fixedFeegreaterThanEq1000: 0
+    };
+  };
+  const getSellingPrice = (): SellingPriceData => {
+    return {
+      sellingPrice: 0 
+    };
+  };
+  useEffect(() => {
+    if (categoriesData && categoriesData.categories.length > 0) {
+      const { fixedFeelessThanEq500, fixedFeelessThanEq1000, fixedFeegreaterThanEq1000 } = categoriesData.categories[0]; // Assuming there's only one category
+      setFixedFeelessThanEq500(fixedFeelessThanEq500 || 0);
+      setFixedFeelessThanEq1000(fixedFeelessThanEq1000 || 0);
+      setFixedFeegreaterThanEq1000(fixedFeegreaterThanEq1000 || 0);
+    }
+  }, [categoriesData]);
+
+  
   const [formData, setFormData] = useState({
     MRP: "",
     sellingPrice: "",
@@ -86,9 +168,9 @@ const Variants: React.FC = () => {
     GST: "",
     selectedColor: "",
     TDS: "",
-    TCS: "",
+    TCS: "", 
     GSTOnPlatformCharges: "",
-    netPayout: "",
+    netPayout: "", 
   });
 
   const [errors, setErrors] = useState<FormErrors>({
@@ -98,6 +180,24 @@ const Variants: React.FC = () => {
     GST: null,
     selectedColor: null
   });
+
+  useEffect(() => {
+    if (categoriesData) {
+      if (sellingPrice >= 1000) {
+        setFixedFeeValue(
+          categoriesData.categories[0]?.fixedFeegreaterThanEq1000 || 0
+        );
+      } else if (sellingPrice >= 500 && sellingPrice < 1000) {
+        setFixedFeeValue(
+          categoriesData.categories[0]?.fixedFeelessThanEq1000 || 0
+        );
+      } else {
+        setFixedFeeValue(
+          categoriesData.categories[0]?.fixedFeelessThanEq500 || 0
+        );
+      }
+    }
+  }, [sellingPrice, categoriesData]);
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
@@ -167,6 +267,8 @@ const Variants: React.FC = () => {
     }));
   };
 
+
+  
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const newErrors: FormErrors = {
@@ -176,10 +278,10 @@ const Variants: React.FC = () => {
       GST: validateRequiredField(formData.GST),
       selectedColor: null
     };
+
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
-      const pricecontrol
-        = {
+      const pricecontrol = {
         MRP: parseInt(formData.MRP),
         sellingPrice: parseInt(formData.sellingPrice),
         GST: parseInt(formData.GST)
@@ -196,18 +298,28 @@ const Variants: React.FC = () => {
       };
       setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
-      window.location.href = "/seller/add-product/";
     }
   };
+  if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
+  if (categoriesError || taxesError) return <p>Error</p>;
 
-  const client = useApolloClient();
-
-  const { loading, error, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
-
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
   return (
     <div className="my-8">
+      {categoriesData && categoriesData.categories.length > 0 && (
+        <div>
+          {categoriesData.categories.map((category, index) => (
+            <div key={index}>
+              <p> {category.parentName}</p>
+              <p>{category.parentId}</p>
+              <p>{category.hasProduct ? 'Yes' : 'No'}</p>
+              <p>{category.fixedFeelessThanEq500}</p>
+              <p>{category.fixedFeelessThanEq1000}</p>
+              <p>{category.fixedFeegreaterThanEq1000}</p>
+              <p>{category.platformCommision}</p>
+            </div>
+          ))}
+        </div>
+      )}
       <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
@@ -345,10 +457,10 @@ const Variants: React.FC = () => {
         </div>
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
-          <ImageUpload />
+          <ImageUpload/>
           <div className="flex space-x-2">
             {/* <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center"> */}
-            {/* <PlusIcon className="text-gray-400" /> */}
+              {/* <PlusIcon className="text-gray-400" /> */}
             {/* </div> */}
           </div>
           {/* <div className="flex space-x-2">
