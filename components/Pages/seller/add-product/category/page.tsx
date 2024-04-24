@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Dialog, DialogTitle, DialogContent, TextField, Button } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
-import { GET_SUBSUBCATEGORY } from '@/graphql/queries/categorysearch';
+import {  GET_SUBSUBCATEGORY } from '@/graphql/queries/categorysearch';
 import { useLazyQuery, useQuery } from '@apollo/client';
-import { GET_CATEGORIES, GET_CATEGORIES_BY_PARENT_ID } from '@/graphql/queries/categorypath';
+import { GET_CATEGORIES, GET_CATEGORIES_BY_PARENT_ID, } from '@/graphql/queries/categorypath';
 
 interface NewPickerDialogProps {
   open: boolean;

@@ -27,13 +27,11 @@ interface FormErrors {
   GST: string | null;
   selectedColor: string | null;
 }
+
 interface FixedFee {
   fixedFeelessThanEq500: number;
   fixedFeelessThanEq1000: number;
   fixedFeegreaterThanEq1000: number;
-}
-interface SellingPriceData {
-  sellingPrice: number;
 }
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -118,9 +116,11 @@ const Variants: React.FC = () => {
   const [fixedFeelessThanEq500, setFixedFeelessThanEq500] = useState<number>(0);
   const [fixedFeelessThanEq1000, setFixedFeelessThanEq1000] = useState<number>(0);
   const [fixedFeegreaterThanEq1000, setFixedFeegreaterThanEq1000] = useState<number>(0);
-  const [sellingPrice, setSellingPrice] = useState<number>(0);
+  const [sellingPrice, setSellingPrice] = useState<string>("");
   const [fixedFeeValue, setFixedFeeValue] = useState<number>(0);
   const [TP_PC_SP, setTP_PC_SP] = useState<number>(0);
+  const [platformCommision, setPlatformCommision] = useState<number>(0);
+
   useEffect(() => {
     if (categoriesData && categoriesData.categories.length > 0) {
       const { fixedFeelessThanEq500, fixedFeelessThanEq1000, fixedFeegreaterThanEq1000 } = categoriesData.categories[0]; // Assuming there's only one category
@@ -128,7 +128,7 @@ const Variants: React.FC = () => {
     }
   }, [categoriesData]);
   const fixedFee = (): number => {
-    const sellingPriceData = getSellingPrice().sellingPrice;
+    const sellingPriceData = parseFloat(sellingPrice);
     const fixedFeeData = getFixedFee();
   
     if (sellingPriceData >= 1000) {
@@ -144,11 +144,6 @@ const Variants: React.FC = () => {
       fixedFeelessThanEq500: 0, 
       fixedFeelessThanEq1000: 0, 
       fixedFeegreaterThanEq1000: 0
-    };
-  };
-  const getSellingPrice = (): SellingPriceData => {
-    return {
-      sellingPrice: 0 
     };
   };
   useEffect(() => {
@@ -180,14 +175,25 @@ const Variants: React.FC = () => {
     GST: null,
     selectedColor: null
   });
+  useEffect(() => {
+    const platformCommisionValue = 0.1;
+    setPlatformCommision(platformCommisionValue);
+  }, []);
 
   useEffect(() => {
+    const tp_pc_sp = platformCommision * parseFloat(sellingPrice);
+    console.log('tp_pc_sp',tp_pc_sp)
+    setTP_PC_SP(tp_pc_sp);
+  }, [sellingPrice, platformCommision]);
+
+  
+  useEffect(() => {
     if (categoriesData) {
-      if (sellingPrice >= 1000) {
+      if (parseFloat(sellingPrice) >= 1000) {
         setFixedFeeValue(
           categoriesData.categories[0]?.fixedFeegreaterThanEq1000 || 0
         );
-      } else if (sellingPrice >= 500 && sellingPrice < 1000) {
+      } else if (parseFloat(sellingPrice) >= 500 && parseFloat(sellingPrice) < 1000) {
         setFixedFeeValue(
           categoriesData.categories[0]?.fixedFeelessThanEq1000 || 0
         );
@@ -225,7 +231,8 @@ const Variants: React.FC = () => {
       }));
     }
     if (name === "sellingPrice") {
-      calculateTransferPrice(formData.MRP, value, formData.GST);
+      setSellingPrice(value);
+      // calculateTransferPrice(formData.MRP, value, formData.GST);
     }
   };
 
@@ -267,7 +274,6 @@ const Variants: React.FC = () => {
     }));
   };
 
-
   
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -306,7 +312,7 @@ const Variants: React.FC = () => {
   return (
     <div className="my-8">
       {categoriesData && categoriesData.categories.length > 0 && (
-        <div>
+        <div className="flex">
           {categoriesData.categories.map((category, index) => (
             <div key={index}>
               <p> {category.parentName}</p>
