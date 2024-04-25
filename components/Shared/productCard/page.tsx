@@ -61,23 +61,28 @@ interface Product {
         </div>
         <div className="border-t border-gray-200 mt-4 pt-4">
           <div className="flex justify-between">
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{views}</p>
               <p className="text-xs text-gray-500">View</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{sold}</p>
               <p className="text-xs text-gray-500">Sold</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{returnRate}%</p>
               <p className="text-xs text-gray-500">Return</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{rating}</p>
               <p className="text-xs text-gray-500">Rating</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{commission}%</p>
               <p className="text-xs text-gray-500">Comm</p>
             </div>

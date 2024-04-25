@@ -171,6 +171,10 @@
   background-color:#F3E8E8;
 }
 
+.borderBlushPink{
+  border-color:#F3E8E8;
+}
+
 .bgPinkishRed{
   background-color: var(--ms-pinkishRed);
 }

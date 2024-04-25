@@ -5,11 +5,11 @@ import {
   Tabs,
 } from "@mui/material";
 import { MSButton } from "../button/page";
-import { Product_Query } from "@/graphql/queries/product";
+import { Active_Product_Query, InActive_Product_Query, Promoted_Product_Query } from "@/graphql/queries/product";
 import { useQuery } from "@apollo/client";
-import React from "react";
+import React, { useState } from "react";
 // import TabsButton from "../tabs/page";
-// import style from "./style.module.css";
+import style from "./style.module.css";
 
 
 
@@ -41,23 +41,48 @@ export default function ManageProductCardWeb({ brand,
   const currentUrl = window.location.pathname;
 
   const [value, setValue] = React.useState(0);
+  const [productData, setProductData] = useState<any>(null);
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    console.log(newValue);
     setValue(newValue);
   };
-//call product get api 
+  // Fetch active products
+  const { loading: activeLoading, error: activeError, data: activeData } = useQuery(Active_Product_Query);
 
-  const { loading, error, data } = useQuery(Product_Query);
-console.log(data?.addresses);
-console.log(description);
+  // Fetch inactive products
+  const { loading: inActiveLoading, error: inActiveError, data: inActiveData } = useQuery(InActive_Product_Query);
+
+  // Fetch promoted products
+  const { loading: promotedLoading, error: promotedError, data: promotedData } = useQuery(Promoted_Product_Query);
+
+  // Update productData based on tab selection
+  React.useEffect(() => {
+    if (value === 0) {
+      setProductData(activeData);
+    } else if (value === 1) {
+      setProductData(inActiveData);
+    } else if (value === 2) {
+      setProductData(promotedData);
+    }
+  }, [value, activeData, inActiveData, promotedData]);
 
   return (
     <>
-    <Tabs value={value} onChange={handleChange} centered>
-        <Tab label="Item One" />
-        <Tab label="Item Two" />
-        <Tab label="Item Three" />
+     <div className={style.tabsContainer}>
+      <Tabs   variant="fullWidth"
+                        value={value}
+                        onChange={handleChange}
+                        aria-label="full width tabs example">
+        <Tab label="Active" />
+        <Tab label="In Active" />
+        <Tab label="Promoted" />
       </Tabs>
+    </div>
+
+
+
+
     <div className=" rounded-lg p-4 shadow inline-block space-x-2 w-full sm:w-1/2 md:w-1/2 lg:w-1/2 xl:w-1/2 px-2">
         <div className="flex">
           <img
@@ -76,34 +101,27 @@ console.log(description);
             <h3 className="text-lg">Brand: {brand}</h3>
             <h3 className="text-lg">Category: {Category}</h3>
             <p className="text-sm text-gray-600">{description}</p>
-            {/* <div className="flex items-baseline mt-2">
-              <span className="text-xl font-semibold text-red-600">
-                ₹{price}
-              </span>
-              <span className="text-sm text-gray-500 line-through ml-2">
-                ₹{discountedPrice}
-              </span>
-              <span className="ml-2 bg-red-200 text-red-600 text-xs font-semibold px-2.5 py-0.5 rounded">
-                {discountPercentage}% Off
-              </span>
-            </div> */}
           </div>
         </div>
-        <div className="border-t border-gray-200 mt-4 pt-4">
+        <div className="border-gray-200 mt-4 pt-4">
           <div className="flex justify-between">
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{views}</p>
               <p className="text-xs text-gray-500">View</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{sold}</p>
               <p className="text-xs text-gray-500">Sold</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{returnRate}%</p>
               <p className="text-xs text-gray-500">Return</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{rating}</p>
               <p className="text-xs text-gray-500">Rating</p>
             </div>
@@ -114,20 +132,24 @@ console.log(description);
           </div>
         </div>
         <div className="border-t border-gray-200 mt-4 pt-4">
-          <div className="flex justify-between">
-            <div className="text-center">
+          <div className="flex justify-between" >
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{views}</p>
               <p className="text-xs text-gray-500">View</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{sold}</p>
               <p className="text-xs text-gray-500">Sold</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{returnRate}%</p>
               <p className="text-xs text-gray-500">Return</p>
             </div>
-            <div className="text-center">
+            <div className="text-center" style={{   padding: '0px 15px',
+    borderRight: '1px solid lightgray'}}>
               <p className="text-lg font-semibold">{rating}</p>
               <p className="text-xs text-gray-500">Rating</p>
             </div>

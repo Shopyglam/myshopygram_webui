@@ -1,3 +1,4 @@
+'use client'
 import React from 'react';
 import SubHeader from '../../../Shared/subheader/page';
 import Box from '@mui/material/Box';
@@ -7,12 +8,15 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import { payments } from '../../../../core/constant';
+import { payments, useIsMobile } from '../../../../core/constant';
 import style from './style.module.css';
+import Layouts from '@/components/Pages/seller/Layouts'
+import WebSubHeader from '@/components/Shared/webSubHeader/page';
 
 const goToOrderDetail = () => { };
 
 const SellerPayment = () => {
+    const isMobile = useIsMobile();
     const paymentsData = [
         {
             date: '28 Oct 23',
@@ -59,9 +63,9 @@ const SellerPayment = () => {
     ];
 
     return (
-        <>
-            <SubHeader title={payments} />
-            <div className={`border my-5 w-4/5 m-auto rounded-lg ${style.paymentData}`}>
+        <Layouts>
+            {!isMobile ? <WebSubHeader title={payments} /> : <SubHeader title={payments} />}
+            <div className={`border my-5 rounded-lg ${style.paymentData}`}>
                 <div className='fs-14 p-5'>
                     <div className='bgBlushPink'>
                         <Box sx={{ flexGrow: 1 }}>
@@ -93,17 +97,17 @@ const SellerPayment = () => {
                         <TableBody>
                             {paymentsData.map((payment, index) => (
                                 <TableRow key={index}>
-                                     <TableCell className="border-none">{index + 1}</TableCell>
+                                    <TableCell className="border-none">{index + 1}</TableCell>
                                     <TableCell className="border-none">{payment.date}</TableCell>
                                     <TableCell className="border-none">{payment.type}</TableCell>
                                     <TableCell className="border-none">{payment.order}</TableCell>
                                     <TableCell className="border-none">
                                         &#8377; {payment.amount}
-                                            {payment.paymentStatus === 1 ? (
-                                                <span className='text-[#82B096]'>&nbsp;Cr</span>
-                                            ) : (
-                                                <span className='text-red-600'>&nbsp;Dr</span>
-                                            )}
+                                        {payment.paymentStatus === 1 ? (
+                                            <span className='text-[#82B096]'>&nbsp;Cr</span>
+                                        ) : (
+                                            <span className='text-red-600'>&nbsp;Dr</span>
+                                        )}
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -111,7 +115,7 @@ const SellerPayment = () => {
                     </Table>
                 </div>
             </div>
-        </>
+        </Layouts>
     );
 };
 

@@ -116,7 +116,7 @@ export default function SellerRegistration() {
     // formData.append('file', file);
     // console.log(formData);
     
-  const sendFile= await fileUpload(file,5,FileUoloadMutation);
+  const sendFile= await fileUpload(file,1,FileUoloadMutation);
 
     if (file) {
       setSellerImage(file);

@@ -3,9 +3,11 @@ import dynamic from 'next/dynamic';
 import styles from './style.module.css'
 import { DynamicFabButton } from '../../../Shared/fabButton/page';
 import { manageProduct } from '../../../../core/constant';
-import {PlusIcon} from '../../../Shared/MUI-icons/page';
+import { PlusIcon } from '../../../Shared/MUI-icons/page';
 import ManageProductCardWeb from '../../../Shared/manageProductCardWeb/page';
 import { useIsMobile } from '../../../../core/constant';
+import Layouts from '@/components/Pages/seller/Layouts'
+import WebSubHeader from '@/components/Shared/webSubHeader/page';
 
 const ManageProductCard = dynamic(() => import("../../../Shared/manageProductCard/page"), { ssr: false });
 const TabsButton = dynamic(() => import("../../../Shared/tabs/page"), { ssr: false });
@@ -44,25 +46,17 @@ const products = [
 ];
 
 export const ManageProducts = () => {
-  const isMobile=useIsMobile();
-  const goToAddProduct = ()=>{}
+  const isMobile = useIsMobile();
+  const goToAddProduct = () => { }
   return (
-    <div>
+    <Layouts>
       <div>
         <SubHeader title={manageProduct} />
         { products.map((product, index) => (
         <ManageProductCardWeb key={index} {...product} />
       ))}
       </div>
-      <div>
-        <DynamicFabButton
-          iconName={<PlusIcon />}
-          color="msSecondaryBgColor"
-          className="fabStyle"
-          onClick={goToAddProduct} />
-      </div>
-    </div>
-
+    </Layouts>
   );
 }
 

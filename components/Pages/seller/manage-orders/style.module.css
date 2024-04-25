@@ -1,0 +1,15 @@
+.paymentData {
+    box-shadow: 0 0 6px 6px rgba(214, 214, 214, 0.5);
+}
+
+.tableBodyBorder{
+    border-width: 3px;
+    text-align: center;
+    
+}
+.borderLeftNone{
+    border-left: none;
+}
+.borderRightNone{
+    border-right: none;
+}
