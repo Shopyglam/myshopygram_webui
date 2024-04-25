@@ -14,7 +14,7 @@ import { MSButton } from "../../components/Shared/button/page";
 // } from "../../graphql/mutation";
 import { useMutation } from "@apollo/client";
 import { useRouter } from "next/navigation";
-import client from "../../appolloClient";
+import {client0} from "../../appolloClient";
 import { verifyOtps } from "../../services/verifyOtp";
 import { userReg } from "../../services/userRegister";
 import { User_REGISTER_MUTATION } from "@/graphql/mutations/users";
@@ -36,13 +36,9 @@ export default function Otps(props: otpDynamicData) {
   };
 
   // const [sendOtpMutation] = useMutation(Verify_Otp_MUTATION);
-  const [registerFirstUserMutation] = useMutation(User_REGISTER_MUTATION, {
-    client,
-  });
+  const [registerFirstUserMutation] = useMutation(User_REGISTER_MUTATION, { client: client0 })
 
-  const [verifyOtpMutation] = useMutation(Verify_Otp_MUTATION, {
-    client,
-  });
+  const [verifyOtpMutation] = useMutation (Verify_Otp_MUTATION, { client: client0 })
   const handleSubmit = async () => {
     let apicall = verifyOtps(props.phoneNumber, otp, verifyOtpMutation);
     apicall.then((x) => {

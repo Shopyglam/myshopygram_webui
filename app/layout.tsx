@@ -13,7 +13,7 @@ import HeartLike from "../public/icons/like.svg";
 import { FONT_COLOR, FONT_FAMILY } from "@/core/constant" ;
 import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
-import client from "../appolloClient";
+import {client }from "../appolloClient";
 import shape1 from "../public/icons/shape (1).svg";
 import shape4 from "../public/icons/shape (4).svg";
 import Search from "../public/icons/Search.svg";

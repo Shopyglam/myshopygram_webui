@@ -15,6 +15,10 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import ImageUpload from "../image-upload/page";
+import { useQuery } from "@apollo/client";
+import { GET_TAXES } from "@/graphql/queries/tax";
+import { GET_CATEGORIES } from "@/graphql/queries/categorypath";
+import { client, client2 } from "@/appolloClient";
 
 interface FormErrors {
   MRP: string | null;
@@ -22,6 +26,46 @@ interface FormErrors {
   transferPrice: string | null;
   GST: string | null;
   selectedColor: string | null;
+}
+
+interface FixedFee {
+  fixedFeelessThanEq500: number;
+  fixedFeelessThanEq1000: number;
+  fixedFeegreaterThanEq1000: number;
+}
+
+interface Tax {
+  id: string;
+  childtaxId: string;
+  taxName: string;
+  childTaxes: string;
+  taxComputation: string;
+  taxAmount: number;
+  fiscalPositioning: string;
+  active: boolean;
+  isVisibleToVendor: boolean;
+}
+
+interface TaxesData {
+  taxes: Tax[];
+}
+
+interface Category {
+  parentName: string;
+  parentId: string;
+  hasProduct: boolean;
+  fixedFeelessThanEq500: number;
+  fixedFeelessThanEq1000: number;
+  fixedFeegreaterThanEq1000: number;
+  platformCommision: number;
+}
+
+interface CategoriesData {
+  categories: Category[];
+}
+
+interface ProductForm {
+  get(field: string): { value: number };
 }
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -51,9 +95,9 @@ function createData(
 }
 
 const rows = [
-  createData('Commision', "₹280.00",),
+  createData('Commision', "₹280.00"),
   createData('Fixed Fee', "₹20.00"),
-  createData('PCC', "₹70.00",),
+  createData('PCC', "₹70.00"),
   createData('Delivery Charges', "100.00"),
   createData('GST', "₹66.60"),
   createData('TCS', "₹33.33"),
@@ -61,6 +105,18 @@ const rows = [
 ];
 
 const Variants: React.FC = () => {
+
+  const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_CATEGORIES, { client: client });
+  const { loading: taxesLoading, error: taxesError, data: taxesData } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
+
+  const [fixedFeelessThanEq500, setFixedFeelessThanEq500] = useState<number>(0);
+  const [fixedFeelessThanEq1000, setFixedFeelessThanEq1000] = useState<number>(0);
+  const [fixedFeegreaterThanEq1000, setFixedFeegreaterThanEq1000] = useState<number>(0);
+  const [sellingPrice, setSellingPrice] = useState<string>("");
+  const [fixedFeeValue, setFixedFeeValue] = useState<number>(0);
+  const [platformCommision, setPlatformCommision] = useState<number>(0);
+  const [storedPlatformCommision, setStoredPlatformCommision] = useState<any>(null);
+  const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
   const [formData, setFormData] = useState({
     MRP: "",
     sellingPrice: "",
@@ -68,9 +124,9 @@ const Variants: React.FC = () => {
     GST: "",
     selectedColor: "",
     TDS: "",
-    TCS: "", 
+    TCS: "",
     GSTOnPlatformCharges: "",
-    netPayout: "", 
+    netPayout: "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({
@@ -82,11 +138,68 @@ const Variants: React.FC = () => {
   });
 
   useEffect(() => {
+    if (categoriesData && categoriesData.categories.length > 0) {
+      const { fixedFeelessThanEq500, fixedFeelessThanEq1000, fixedFeegreaterThanEq1000 } = categoriesData.categories[0]; // Assuming there's only one category
+      setFixedFeeValue(fixedFee());
+    }
+  }, [categoriesData]);
+
+  const fixedFee = (): number => {
+    const sellingPriceData = parseFloat(sellingPrice);
+    const fixedFeeData = getFixedFee();
+
+    if (sellingPriceData >= 1000) {
+      return fixedFeeData.fixedFeegreaterThanEq1000;
+    } else if (sellingPriceData >= 500 && sellingPriceData < 1000) {
+      return fixedFeeData.fixedFeelessThanEq1000;
+    } else {
+      return fixedFeeData.fixedFeelessThanEq500;
+    }
+  };
+
+  const getFixedFee = (): FixedFee => {
+    return {
+      fixedFeelessThanEq500: 0,
+      fixedFeelessThanEq1000: 0,
+      fixedFeegreaterThanEq1000: 0
+    };
+  };
+
+  useEffect(() => {
+    if (categoriesData && categoriesData.categories.length > 0) {
+      const { fixedFeelessThanEq500, fixedFeelessThanEq1000, fixedFeegreaterThanEq1000 } = categoriesData.categories[0]; // Assuming there's only one category
+      setFixedFeelessThanEq500(fixedFeelessThanEq500 || 0);
+      setFixedFeelessThanEq1000(fixedFeelessThanEq1000 || 0);
+      setFixedFeegreaterThanEq1000(fixedFeegreaterThanEq1000 || 0);
+    }
+  }, [categoriesData]);
+
+  useEffect(() => {
+    if (categoriesData) {
+      if (parseFloat(sellingPrice) >= 1000) {
+        setFixedFeeValue(
+          categoriesData.categories[0]?.fixedFeegreaterThanEq1000 || 0
+        );
+      } else if (parseFloat(sellingPrice) >= 500 && parseFloat(sellingPrice) < 1000) {
+        setFixedFeeValue(
+          categoriesData.categories[0]?.fixedFeelessThanEq1000 || 0
+        );
+      } else {
+        setFixedFeeValue(
+          categoriesData.categories[0]?.fixedFeelessThanEq500 || 0
+        );
+      }
+    }
+  }, [sellingPrice, categoriesData]);
+
+  useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
     setFormData((prevFormData) => ({
       ...prevFormData,
       ...existingFormData
     }));
+    const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -107,7 +220,7 @@ const Variants: React.FC = () => {
       }));
     }
     if (name === "sellingPrice") {
-      calculateTransferPrice(formData.MRP, value, formData.GST);
+      setSellingPrice(value);
     }
   };
 
@@ -158,10 +271,10 @@ const Variants: React.FC = () => {
       GST: validateRequiredField(formData.GST),
       selectedColor: null
     };
+
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
-      const pricecontrol
-        = {
+      const pricecontrol = {
         MRP: parseInt(formData.MRP),
         sellingPrice: parseInt(formData.sellingPrice),
         GST: parseInt(formData.GST)
@@ -174,14 +287,51 @@ const Variants: React.FC = () => {
         transferPrice: parseInt(formData.transferPrice),
         GST: parseInt(formData.GST),
         pricecontrol: pricecontrol
-
       };
       setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
-      window.location.href = "/seller/add-product/";
     }
   };
 
+  useEffect(() => {
+    const tp_pc_sp = storedPlatformCommision * parseFloat(sellingPrice);
+    setTpPcSpValue(tp_pc_sp);
+  }, [sellingPrice, storedPlatformCommision]);
+
+  const calculation = (data?: number) => {
+    if (!data) {
+      data = 0;
+    }
+    const PCC = (parseFloat(sellingPrice) * 2) / 100;
+    const TDSPrice = parseFloat(sellingPrice) / (100 + data);
+    const TCSPrice = parseFloat(sellingPrice) / (100 + data);
+    const fixedFeeValue = fixedFee();
+    const GSTPrice = 0.01 * parseFloat(formData.MRP);
+    const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - fixedFeeValue - PCC - GSTPrice - TDSPrice - TCSPrice;
+    let passTotalPrice: number | null;
+    if (totalPrice < 0) {
+      passTotalPrice = null;
+    } else {
+      passTotalPrice = totalPrice;
+    }
+    console.log("PCC:", PCC);
+    console.log("TDSPrice:", TDSPrice);
+    console.log("TCSPrice:", TCSPrice);
+    console.log("fixedFeeValue:", fixedFeeValue);
+    console.log("GSTPrice:", GSTPrice);
+    console.log("totalPrice:", totalPrice);
+    console.log("passTotalPrice:", passTotalPrice);
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
+    }));
+  };
+
+
+
+  if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
+  if (categoriesError || taxesError) return <p>Error</p>;
 
   return (
     <div className="my-8">
@@ -322,10 +472,10 @@ const Variants: React.FC = () => {
         </div>
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
-          <ImageUpload/>
+          <ImageUpload />
           <div className="flex space-x-2">
             {/* <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center"> */}
-              {/* <PlusIcon className="text-gray-400" /> */}
+            {/* <PlusIcon className="text-gray-400" /> */}
             {/* </div> */}
           </div>
           {/* <div className="flex space-x-2">

@@ -11,6 +11,7 @@ import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
 import { GET_WEIGHTS } from '@/graphql/queries/weight';
 import Category from './category/page';
+import { client } from '@/appolloClient';
 
 interface WeightOption {
   id: string;
@@ -51,7 +52,7 @@ const AddProduct: React.FC = () => {
     new: ""
   });
 
-  const { loading, error, data } = useQuery<WeightData>(GET_WEIGHTS);
+  const { loading, error, data } = useQuery<WeightData>(GET_WEIGHTS, { client: client });
   const [weightOptions, setWeightOptions] = useState<WeightOption[]>([]);
   const [newModal, setNewModal] = useState<boolean>(false);
   const [selectedOptions, setSelectedOptions] = useState<string>('');
