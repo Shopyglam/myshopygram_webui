@@ -15,6 +15,10 @@
 // apolloClients.ts
 import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 
+const httpLink = createHttpLink({
+  uri: 'http://localhost:3000/graphql', 
+});
+
 const httpLink1 = createHttpLink({
   uri: 'http://localhost:3001/graphql', 
 });
@@ -23,6 +27,10 @@ const httpLink2 = createHttpLink({
   uri: 'http://localhost:3006/graphql', 
 });
 
+export const client0 = new ApolloClient({
+  link: httpLink,
+  cache: new InMemoryCache(),
+});
 export const client = new ApolloClient({
   link: httpLink1,
   cache: new InMemoryCache(),

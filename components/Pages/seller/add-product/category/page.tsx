@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Dialog, DialogTitle, DialogContent, TextField, Button } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
-import {  GET_SUBSUBCATEGORY } from '@/graphql/queries/categorysearch';
+import { GET_SUBSUBCATEGORY } from '@/graphql/queries/categorysearch';
 import { useLazyQuery, useQuery } from '@apollo/client';
 import { GET_CATEGORIES, GET_CATEGORIES_BY_PARENT_ID, } from '@/graphql/queries/categorypath';
 
@@ -22,6 +22,7 @@ interface Category {
   parentName: string;
   parentId: string;
   hasProduct: boolean;
+  platformCommision: number
 }
 const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOptions }) => {
 
@@ -83,7 +84,7 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     variables: { parentId: category?.parentId || '' },
     skip: true,
   });
-  
+
   const { loading: subSubCategoriesLoading, data: subSubCategoriesData, refetch: refetchSubSubCategories } = useQuery(GET_CATEGORIES_BY_PARENT_ID, {
     variables: { parentId: subCategory?.parentId || '' },
     skip: true,
@@ -104,6 +105,7 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
         });
     }
   }, [superCategory, categoriesLoading, refetchCategories]);
+  console.log("Platform Commission", superCategory)
 
   useEffect(() => {
     if (category && !subCategoriesLoading) {
@@ -125,7 +127,32 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     }
   }, [subCategory, subSubCategoriesLoading, refetchSubSubCategories]);
 
+  const [formData, setFormData] = useState<{
+    superCategory: Category | null;
+  }>({
+    superCategory: null,
+  });
 
+  useEffect(() => {
+    const savedFormData = localStorage.getItem('formData');
+    if (savedFormData) {
+      setFormData(JSON.parse(savedFormData));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('formData', JSON.stringify(formData));
+  }, [formData]);
+  const handleSuperCategoryChange = (newValue: Category | null) => {
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      superCategory: newValue,
+    }));
+    setSuperCategory(newValue);
+    setCategory(null);
+    setSubCategory(null);
+    setSubSubCategory(null);
+  };
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth>
@@ -170,15 +197,10 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
             <DialogContent>
               <div>
                 <Autocomplete
-                  className='mt-5'
+                  className="mt-5"
                   options={superCategoryOptions}
                   value={superCategory}
-                  onChange={(event, newValue) => {
-                    setSuperCategory(newValue);
-                    setCategory(null);
-                    setSubCategory(null);
-                    setSubSubCategory(null);
-                  }}
+                  onChange={(event, newValue) => handleSuperCategoryChange(newValue)}
                   getOptionLabel={(option) => option.parentName}
                   renderInput={(params) => <TextField {...params} label="Super Category" />}
                 />
