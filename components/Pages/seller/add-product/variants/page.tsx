@@ -117,6 +117,7 @@ const Variants: React.FC = () => {
   const [platformCommision, setPlatformCommision] = useState<number>(0);
   const [storedPlatformCommision, setStoredPlatformCommision] = useState<any>(null);
   const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
+  const [PCCValue, setPCCValue] = useState<number>(0);
   const [formData, setFormData] = useState({
     MRP: "",
     sellingPrice: "",
@@ -295,38 +296,43 @@ const Variants: React.FC = () => {
 
   useEffect(() => {
     const tp_pc_sp = storedPlatformCommision * parseFloat(sellingPrice);
+    console.log("tp_pc_sp", tp_pc_sp)
     setTpPcSpValue(tp_pc_sp);
   }, [sellingPrice, storedPlatformCommision]);
-
-  const calculation = (data?: number) => {
-    if (!data) {
-      data = 0;
-    }
-    const PCC = (parseFloat(sellingPrice) * 2) / 100;
-    const TDSPrice = parseFloat(sellingPrice) / (100 + data);
-    const TCSPrice = parseFloat(sellingPrice) / (100 + data);
-    const fixedFeeValue = fixedFee();
-    const GSTPrice = 0.01 * parseFloat(formData.MRP);
-    const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - fixedFeeValue - PCC - GSTPrice - TDSPrice - TCSPrice;
-    let passTotalPrice: number | null;
-    if (totalPrice < 0) {
-      passTotalPrice = null;
-    } else {
-      passTotalPrice = totalPrice;
-    }
-    console.log("PCC:", PCC);
-    console.log("TDSPrice:", TDSPrice);
-    console.log("TCSPrice:", TCSPrice);
-    console.log("fixedFeeValue:", fixedFeeValue);
-    console.log("GSTPrice:", GSTPrice);
-    console.log("totalPrice:", totalPrice);
-    console.log("passTotalPrice:", passTotalPrice);
-
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
-    }));
-  };
+  useEffect(() => {
+    const calculateValues = (data?: number) => { 
+      if (!data) {
+        data = 0;
+      }
+      const PCC = (parseFloat(sellingPrice) * 2) / 100;
+      const TDSPrice = parseFloat(sellingPrice) / (100 + data);
+      const TCSPrice = parseFloat(sellingPrice) / (100 + data);
+      const fixedFeeValue = fixedFee();
+      const GSTPrice = 0.01 * parseFloat(formData.MRP);
+      const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - fixedFeeValue - PCC - GSTPrice - TDSPrice - TCSPrice;
+      let passTotalPrice: number | null;
+      if (totalPrice < 0) {
+        passTotalPrice = null;
+      } else {
+        passTotalPrice = totalPrice;
+      }
+      console.log("TDSPrice:", TDSPrice);
+      console.log("TCSPrice:", TCSPrice);
+      console.log("fixedFeeValue:", fixedFeeValue);
+      console.log("GSTPrice:", GSTPrice);
+      console.log("totalPrice:", totalPrice);
+      console.log("passTotalPrice:", passTotalPrice);
+  
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
+      }));
+      setPCCValue(PCC); // Update PCCValue state
+    };
+  
+    calculateValues(); // Call calculateValues without data if it's not passed from external source
+  }, [sellingPrice, tpPcSpValue, formData.MRP]);
+  
 
 
 
@@ -335,6 +341,7 @@ const Variants: React.FC = () => {
 
   return (
     <div className="my-8">
+      <p> sdfs{PCCValue}</p>
       <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
