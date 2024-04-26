@@ -116,6 +116,7 @@ const Variants: React.FC = () => {
   const [fixedFeeValue, setFixedFeeValue] = useState<number>(0);
   const [platformCommision, setPlatformCommision] = useState<number>(0);
   const [storedPlatformCommision, setStoredPlatformCommision] = useState<any>(null);
+  const [getweight, setweight] = useState<any>(null);
   const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
   const [PCCValue, setPCCValue] = useState<number>(0);
   const [formData, setFormData] = useState({
@@ -201,6 +202,16 @@ const Variants: React.FC = () => {
     }));
     const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
     setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
+  }, []);
+
+  useEffect(() => {
+    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      ...existingFormData
+    }));
+    const getweight = JSON.parse(localStorage.getItem("formData") || "{}");
+    setweight(getweight.productWeight);
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -300,7 +311,7 @@ const Variants: React.FC = () => {
     setTpPcSpValue(tp_pc_sp);
   }, [sellingPrice, storedPlatformCommision]);
   useEffect(() => {
-    const calculateValues = (data?: number) => { 
+    const calculateValues = (data?: number) => {
       if (!data) {
         data = 0;
       }
@@ -316,23 +327,23 @@ const Variants: React.FC = () => {
       } else {
         passTotalPrice = totalPrice;
       }
-      console.log("TDSPrice:", TDSPrice);
+      console.log("TDSP:", TDSPrice);
       console.log("TCSPrice:", TCSPrice);
       console.log("fixedFeeValue:", fixedFeeValue);
       console.log("GSTPrice:", GSTPrice);
       console.log("totalPrice:", totalPrice);
       console.log("passTotalPrice:", passTotalPrice);
-  
+
       setFormData((prevFormData) => ({
         ...prevFormData,
         transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
       }));
       setPCCValue(PCC); // Update PCCValue state
     };
-  
+
     calculateValues(); // Call calculateValues without data if it's not passed from external source
   }, [sellingPrice, tpPcSpValue, formData.MRP]);
-  
+
 
 
 
