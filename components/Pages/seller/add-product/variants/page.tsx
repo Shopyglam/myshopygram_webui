@@ -93,22 +93,11 @@ function createData(
 ) {
   return { name, calories };
 }
-
-const rows = [
-  createData('Commision', "₹280.00"),
-  createData('Fixed Fee', "₹20.00"),
-  createData('PCC', "₹70.00"),
-  createData('Delivery Charges', "100.00"),
-  createData('GST', "₹66.60"),
-  createData('TCS', "₹33.33"),
-  createData('TDS', "₹33.33"),
-];
-
 const Variants: React.FC = () => {
 
   const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_CATEGORIES, { client: client });
   const { loading: taxesLoading, error: taxesError, data: taxesData } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
-
+  console.log("Tax", taxesData)
   const [fixedFeelessThanEq500, setFixedFeelessThanEq500] = useState<number>(0);
   const [fixedFeelessThanEq1000, setFixedFeelessThanEq1000] = useState<number>(0);
   const [fixedFeegreaterThanEq1000, setFixedFeegreaterThanEq1000] = useState<number>(0);
@@ -436,18 +425,34 @@ const Variants: React.FC = () => {
             </AccordionSummary>
             <AccordionDetails>
               <TableContainer component={Paper}>
-                <Table aria-label="customized table">
-                  <TableBody>
-                    {rows.map((row) => (
-                      <StyledTableRow key={row.name}>
-                        <StyledTableCell component="th" scope="row">
-                          {row.name}
-                        </StyledTableCell>
-                        <StyledTableCell align="right" >{row.calories}</StyledTableCell>
-                      </StyledTableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                <div className="flex justify-between mt-2">
+                  <p>Commision</p>
+                  <p>00.00</p>
+                </div>
+                <div className="flex justify-between mt-2">
+                  <p>Fixed Fee</p>
+                  <p>00.00</p>
+                </div>
+                <div className="flex justify-between mt-2">
+                  <p>PCC</p>
+                  <p>{PCCValue}</p>
+                </div>
+                <div className="flex justify-between mt-2">
+                  <p>Delivery Charges</p>
+                  <p>00.00</p>
+                </div>
+                <div className="flex justify-between mt-2">
+                  <p>GST</p>
+                  <p>00.00</p>
+                </div>
+                <div className="flex justify-between mt-2">
+                  <p>TCS</p>
+                  <p>00.00</p>
+                </div>
+                <div className="flex justify-between mt-2">
+                  <p>TDS</p>
+                  <p>{ }</p>
+                </div>
                 <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
                   <p className="ml-4 mt-3">TRANSFER PRICE</p>
                   <p className="mr-3 mt-3">₹{formData.transferPrice}</p>
