@@ -93,11 +93,13 @@ function createData(
 ) {
   return { name, calories };
 }
+
 const Variants: React.FC = () => {
 
   const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_CATEGORIES, { client: client });
-  const { loading: taxesLoading, error: taxesError, data: taxesData } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
-  console.log("Tax", taxesData)
+  const { loading: taxesLoading, error: taxesError, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
+  const [tax, setax] = useState<Tax[]>([]);
+  console.log("Tax", tax)
   const [fixedFeelessThanEq500, setFixedFeelessThanEq500] = useState<number>(0);
   const [fixedFeelessThanEq1000, setFixedFeelessThanEq1000] = useState<number>(0);
   const [fixedFeegreaterThanEq1000, setFixedFeegreaterThanEq1000] = useState<number>(0);
@@ -108,6 +110,8 @@ const Variants: React.FC = () => {
   const [getweight, setweight] = useState<any>(null);
   const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
   const [PCCValue, setPCCValue] = useState<number>(0);
+  const [taxAmounts, setTaxAmounts] = useState<number[]>([]);
+
   const [formData, setFormData] = useState({
     MRP: "",
     sellingPrice: "",
@@ -119,7 +123,17 @@ const Variants: React.FC = () => {
     GSTOnPlatformCharges: "",
     netPayout: "",
   });
-
+  useEffect(() => {
+    if (data && data.taxes) {
+      setax(data.taxes);
+    }
+  }, [data]);
+  useEffect(() => {
+    if (data && data.taxes) {
+      const amounts = data.taxes.map((item: Tax) => item.taxAmount);
+      setTaxAmounts(amounts);
+    }
+  }, [data]);
   const [errors, setErrors] = useState<FormErrors>({
     MRP: null,
     sellingPrice: null,
@@ -342,6 +356,16 @@ const Variants: React.FC = () => {
   return (
     <div className="my-8">
       <p> sdfs{PCCValue}</p>
+      {/* <div>
+        {tax.map((item) => (
+          <p key={item.id}>{item.taxName}: {item.taxAmount}</p>
+        ))}
+      </div> */}
+      {/* <div>
+        {taxAmounts.map((amount, index) => (
+          <p key={index}>Tax Amount {index + 1}: {amount}</p>
+        ))}
+      </div> */}
       <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
