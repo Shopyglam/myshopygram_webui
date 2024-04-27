@@ -99,13 +99,10 @@ const Variants: React.FC = () => {
   const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_CATEGORIES, { client: client });
   const { loading: taxesLoading, error: taxesError, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
   const [tax, setax] = useState<Tax[]>([]);
-  const [fixedFeelessThanEq500, setFixedFeelessThanEq500] = useState<number>(0);
-  const [fixedFeelessThanEq1000, setFixedFeelessThanEq1000] = useState<number>(0);
-  const [fixedFeegreaterThanEq1000, setFixedFeegreaterThanEq1000] = useState<number>(0);
   const [sellingPrice, setSellingPrice] = useState<string>("");
   const [fixedFeeValue, setFixedFeeValue] = useState<number>(0);
-  const [platformCommision, setPlatformCommision] = useState<number>(0);
   const [storedPlatformCommision, setStoredPlatformCommision] = useState<any>(null);
+  const [storedfixedFee, setStoredfixedFee] = useState<any>(null);
   const [getweight, setweight] = useState<any>(null);
   const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
   const [PCCValue, setPCCValue] = useState<number>(0);
@@ -144,61 +141,8 @@ const Variants: React.FC = () => {
     GST: null,
     selectedColor: null
   });
+ 
 
-  useEffect(() => {
-    if (categoriesData && categoriesData.categories.length > 0) {
-      const { fixedFeelessThanEq500, fixedFeelessThanEq1000, fixedFeegreaterThanEq1000 } = categoriesData.categories[0]; // Assuming there's only one category
-      setFixedFeeValue(fixedFee());
-    }
-  }, [categoriesData]);
-
-  const fixedFee = (): number => {
-    const sellingPriceData = parseFloat(sellingPrice);
-    const fixedFeeData = getFixedFee();
-
-    if (sellingPriceData >= 1000) {
-      return fixedFeeData.fixedFeegreaterThanEq1000;
-    } else if (sellingPriceData >= 500 && sellingPriceData < 1000) {
-      return fixedFeeData.fixedFeelessThanEq1000;
-    } else {
-      return fixedFeeData.fixedFeelessThanEq500;
-    }
-  };
-
-  const getFixedFee = (): FixedFee => {
-    return {
-      fixedFeelessThanEq500: 0,
-      fixedFeelessThanEq1000: 0,
-      fixedFeegreaterThanEq1000: 0
-    };
-  };
-
-  useEffect(() => {
-    if (categoriesData && categoriesData.categories.length > 0) {
-      const { fixedFeelessThanEq500, fixedFeelessThanEq1000, fixedFeegreaterThanEq1000 } = categoriesData.categories[0]; // Assuming there's only one category
-      setFixedFeelessThanEq500(fixedFeelessThanEq500 || 0);
-      setFixedFeelessThanEq1000(fixedFeelessThanEq1000 || 0);
-      setFixedFeegreaterThanEq1000(fixedFeegreaterThanEq1000 || 0);
-    }
-  }, [categoriesData]);
-
-  useEffect(() => {
-    if (categoriesData) {
-      if (parseFloat(sellingPrice) >= 1000) {
-        setFixedFeeValue(
-          categoriesData.categories[0]?.fixedFeegreaterThanEq1000 || 0
-        );
-      } else if (parseFloat(sellingPrice) >= 500 && parseFloat(sellingPrice) < 1000) {
-        setFixedFeeValue(
-          categoriesData.categories[0]?.fixedFeelessThanEq1000 || 0
-        );
-      } else {
-        setFixedFeeValue(
-          categoriesData.categories[0]?.fixedFeelessThanEq500 || 0
-        );
-      }
-    }
-  }, [sellingPrice, categoriesData]);
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
@@ -209,6 +153,15 @@ const Variants: React.FC = () => {
     const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
     setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
   }, []);
+
+// fixedFee
+
+  useEffect(() => {
+    const storedfixedFeeData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredfixedFee(storedfixedFeeData.superCategory.fixedFeegreaterThanEq1000);
+  }, []);
+
+
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
@@ -322,7 +275,7 @@ const Variants: React.FC = () => {
       const TDSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
       console.log("taxAmount",taxAmount)
       const TCSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-      const fixedFeeValue = fixedFee();
+      // const fixedFeeValue = fixedFee();
       const GSTPrice = 0.01 * parseFloat(formData.MRP);
       const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - fixedFeeValue - PCC - GSTPrice - TDSPrice - TCSPrice;
       let passTotalPrice: number | null;
@@ -509,7 +462,7 @@ const Variants: React.FC = () => {
                 </div>
                 <div className="flex justify-between mt-2">
                   <p>Fixed Fee</p>
-                  <p>00.00</p>
+                  <p>{storedfixedFee}</p>
                 </div>
                 <div className="flex justify-between mt-2">
                   <p>PCC</p>
