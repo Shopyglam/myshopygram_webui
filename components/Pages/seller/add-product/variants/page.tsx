@@ -47,7 +47,9 @@ interface Tax {
 interface TaxesData {
   taxes: Tax[];
 }
-
+interface Weight {
+  weightValue: number;
+}
 interface Category {
   parentName: string;
   parentId: string;
@@ -108,7 +110,7 @@ const Variants: React.FC = () => {
   const [TCSPrice, setTCSPrice] = useState<number>(0);
   const [TDSPrice, setTDSPrice] = useState<number>(0);
   const [getgst, setGetGST] = useState<number>(0);
-
+  const [deliveryCharges, setDeliveryCharges] = useState<number>(0);
   const [PCCValue, setPCCValue] = useState<number>(0);
 
   const [GSTPrice, setGSTPrice] = useState<number>(0);
@@ -157,6 +159,46 @@ const Variants: React.FC = () => {
     setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
   }, []);
 
+  //Weight
+
+  useEffect(() => {
+    const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
+  }, []);
+
+  const weights: Weight[] = [
+    { weightValue: 499 },
+    { weightValue: 999 },
+    { weightValue: 1499 },
+    { weightValue: 1999 },
+    { weightValue: 2499 },
+    { weightValue: 2999 },
+    { weightValue: 3499 },
+    { weightValue: 3999 },
+    { weightValue: 4499 },
+    { weightValue: 4999 },
+  ];
+  const deliveryChargesMapping: { [key: number]: number } = {
+    499: 50,
+    999: 100,
+    1499: 150,
+    1999: 200,
+    2499: 250,
+    2999: 300,
+    3499: 350,
+    3999: 400,
+    4499: 450,
+    4999: 500,
+  };
+
+  useEffect(() => {
+    if (getweight) {
+      const weightValue = getweight;
+      console.log("ecffef", weightValue)
+      const charges = deliveryChargesMapping[weightValue] || 0;
+      setDeliveryCharges(charges);
+    }
+  }, [getweight]);
   // fixedFee
 
   useEffect(() => {
@@ -175,6 +217,9 @@ const Variants: React.FC = () => {
     const getweight = JSON.parse(localStorage.getItem("formData") || "{}");
     setweight(getweight.productWeight);
   }, []);
+
+
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -290,11 +335,11 @@ const Variants: React.FC = () => {
       setTDSPrice(calculatedTDSPrice);
       setTCSPrice(calculatedTCSPrice);
     };
-  
+
     const sumTaxAmounts = taxAmounts.reduce((acc, curr) => acc + curr, 0);
     calculateValues(sumTaxAmounts);
   }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
-  
+
 
   useEffect(() => {
     const getgstValue = tpPcSpValue + storedfixedFee + PCCValue;
@@ -313,7 +358,7 @@ const Variants: React.FC = () => {
       } else {
         passTotalPrice = totalPrice;
       }
-  
+      console.log("getweight", getweight)
       setFormData((prevFormData) => ({
         ...prevFormData,
         transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
@@ -440,7 +485,7 @@ const Variants: React.FC = () => {
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Delivery Charges</p>
-                  <p>00.00</p>
+                  <p>{deliveryCharges}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>GST</p>
