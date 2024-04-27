@@ -7,8 +7,6 @@ import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
@@ -104,6 +102,13 @@ const Variants: React.FC = () => {
   const [storedfixedFee, setStoredfixedFee] = useState<any>(null);
   const [getweight, setweight] = useState<any>(null);
   const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
+  const [commission, setCommission] = useState<{ platform: number }>({ platform: 0 });
+  const [platformCommission, setPlatformCommission] = useState<number>(0);
+  const [calculatedGSTPrice, setCalculatedGSTPrice] = useState<number>(0);
+  const [TCSPrice, setTCSPrice] = useState<number>(0);
+  const [TDSPrice, setTDSPrice] = useState<number>(0);
+  const [getgst, setGetGST] = useState<number>(0);
+
   const [PCCValue, setPCCValue] = useState<number>(0);
 
   const [GSTPrice, setGSTPrice] = useState<number>(0);
@@ -150,7 +155,6 @@ const Variants: React.FC = () => {
     }));
     const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
     setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
-    console.log("+++",storedPlatformCommision)
   }, []);
 
   // fixedFee
@@ -264,16 +268,42 @@ const Variants: React.FC = () => {
   };
 
   useEffect(() => {
-    const tp_pc_sp = storedPlatformCommision * parseFloat(sellingPrice);
+    const calculatedPlatformCommission = (storedPlatformCommision * 1) / 100;
+    setPlatformCommission(calculatedPlatformCommission);
+    console.log("calculatedPlatformCommission", calculatedPlatformCommission)
+    const tp_pc_sp = calculatedPlatformCommission * parseFloat(sellingPrice);
     console.log("tp_pc_sp", tp_pc_sp)
     setTpPcSpValue(tp_pc_sp);
-  }, [sellingPrice, storedPlatformCommision]);
+  }, [sellingPrice, commission.platform]);
+
+  useEffect(() => {
+    const calculatedGSTPriceValue = (getgst * 18) / 100;
+    const formattedGSTPrice = parseFloat(calculatedGSTPriceValue.toFixed(2));
+    setCalculatedGSTPrice(formattedGSTPrice);
+  }, [getgst]);
+
+  useEffect(() => {
+    const calculateValues = (taxAmount: number = 0) => {
+      const PCC = (parseFloat(sellingPrice) * 2) / 100;
+      const calculatedTDSPrice = parseFloat((parseFloat(sellingPrice) / (100 + taxAmount)).toFixed(2));
+      const calculatedTCSPrice = parseFloat((parseFloat(sellingPrice) / (100 + taxAmount)).toFixed(2));
+      setTDSPrice(calculatedTDSPrice);
+      setTCSPrice(calculatedTCSPrice);
+    };
   
+    const sumTaxAmounts = taxAmounts.reduce((acc, curr) => acc + curr, 0);
+    calculateValues(sumTaxAmounts);
+  }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
+  
+
+  useEffect(() => {
+    const getgstValue = tpPcSpValue + storedfixedFee + PCCValue;
+    setGetGST(getgstValue);
+  }, [tpPcSpValue, storedfixedFee, PCCValue]);
   useEffect(() => {
     const calculateValues = (taxAmount: number = 0) => {
       const PCC = (parseFloat(sellingPrice) * 2) / 100;
       const TDSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-      console.log("taxAmount", taxAmount)
       const TCSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
       const GSTPrice = 0.01 * parseFloat(formData.MRP);
       const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - storedfixedFee - PCC - getweight - GSTPrice - TDSPrice - TCSPrice;
@@ -283,14 +313,7 @@ const Variants: React.FC = () => {
       } else {
         passTotalPrice = totalPrice;
       }
-      console.log("getweight:", getweight);
-      console.log("TDSP:", TDSPrice);
-      console.log("TCSPrice:", TCSPrice);
-      console.log("fixedFeeValue:", storedfixedFee);
-      console.log("GSTPrice:", GSTPrice);
-      console.log("totalPrice:", totalPrice);
-      console.log("passTotalPrice:", passTotalPrice);
-
+  
       setFormData((prevFormData) => ({
         ...prevFormData,
         transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
@@ -313,7 +336,6 @@ const Variants: React.FC = () => {
     const calculatedGSTPrice = (getgst * 18) / 100;
     console.log("getgst===========>", getgst)
     setGSTPrice(calculatedGSTPrice);
-    console.log("calculatedGSTPrice===========>", calculatedGSTPrice)
   }, [tpPcSpValue, storedfixedFee, PCCValue]);
 
   if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
@@ -406,7 +428,7 @@ const Variants: React.FC = () => {
               <TableContainer component={Paper}>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Commision</p>
-                  <p>00.00</p>
+                  <p>{tpPcSpValue}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Fixed Fee</p>
@@ -422,15 +444,15 @@ const Variants: React.FC = () => {
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>GST</p>
-                  <p>00.00</p>
+                  <p>{calculatedGSTPrice}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>TCS</p>
-                  <p>00.00</p>
+                  <p>{TCSPrice}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>TDS</p>
-                  <p>{ }</p>
+                  <p>{TDSPrice}</p>
                 </div>
                 <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
                   <p className="ml-4 mt-3">TRANSFER PRICE</p>
@@ -452,17 +474,17 @@ const Variants: React.FC = () => {
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TDS</span>
-              <span>₹{formData.TDS}</span>
+              <span>₹{TDSPrice}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TCS</span>
-              <span>₹{formData.TCS}</span>
+              <span>₹{TCSPrice}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>GST ON Platform Charges</span>
-              <span>₹{formData.GSTOnPlatformCharges}</span>
+              <span>₹{calculatedGSTPrice}</span>
             </div>
           </div>
           <div className="bgPurple py-4">
