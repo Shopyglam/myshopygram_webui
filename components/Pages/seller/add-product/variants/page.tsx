@@ -100,14 +100,12 @@ const Variants: React.FC = () => {
   const { loading: taxesLoading, error: taxesError, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
   const [tax, setax] = useState<Tax[]>([]);
   const [sellingPrice, setSellingPrice] = useState<string>("");
-  const [fixedFeeValue, setFixedFeeValue] = useState<number>(0);
   const [storedPlatformCommision, setStoredPlatformCommision] = useState<any>(null);
   const [storedfixedFee, setStoredfixedFee] = useState<any>(null);
   const [getweight, setweight] = useState<any>(null);
   const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
   const [PCCValue, setPCCValue] = useState<number>(0);
 
-  // const [TP_PC_SP, setTP_PC_SP] = useState<number>(0);
   const [GSTPrice, setGSTPrice] = useState<number>(0);
 
   const [taxAmounts, setTaxAmounts] = useState<number[]>([]);
@@ -141,7 +139,7 @@ const Variants: React.FC = () => {
     GST: null,
     selectedColor: null
   });
- 
+
 
 
   useEffect(() => {
@@ -154,7 +152,7 @@ const Variants: React.FC = () => {
     setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
   }, []);
 
-// fixedFee
+  // fixedFee
 
   useEffect(() => {
     const storedfixedFeeData = JSON.parse(localStorage.getItem("formData") || "{}");
@@ -269,110 +267,59 @@ const Variants: React.FC = () => {
     console.log("tp_pc_sp", tp_pc_sp)
     setTpPcSpValue(tp_pc_sp);
   }, [sellingPrice, storedPlatformCommision]);
+  
   useEffect(() => {
     const calculateValues = (taxAmount: number = 0) => {
       const PCC = (parseFloat(sellingPrice) * 2) / 100;
       const TDSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-      console.log("taxAmount",taxAmount)
+      console.log("taxAmount", taxAmount)
       const TCSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-      // const fixedFeeValue = fixedFee();
       const GSTPrice = 0.01 * parseFloat(formData.MRP);
-      const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - fixedFeeValue - PCC - GSTPrice - TDSPrice - TCSPrice;
+      const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - storedfixedFee - PCC - GSTPrice - TDSPrice - TCSPrice;
       let passTotalPrice: number | null;
       if (totalPrice < 0) {
         passTotalPrice = null;
       } else {
         passTotalPrice = totalPrice;
       }
-  
+
       console.log("TDSP:", TDSPrice);
       console.log("TCSPrice:", TCSPrice);
-      console.log("fixedFeeValue:", fixedFeeValue);
+      console.log("fixedFeeValue:", storedfixedFee);
       console.log("GSTPrice:", GSTPrice);
       console.log("totalPrice:", totalPrice);
       console.log("passTotalPrice:", passTotalPrice);
-  
+
       setFormData((prevFormData) => ({
         ...prevFormData,
         transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
       }));
-      setPCCValue(PCC); // Update PCCValue state
+      setPCCValue(PCC);
     };
-  
-    // If you have multiple taxAmounts, you might want to calculate the sum or choose a specific taxAmount here
+
     const sumTaxAmounts = taxAmounts.reduce((acc, curr) => acc + curr, 0);
-    calculateValues(sumTaxAmounts); // Pass the sum of taxAmounts to the calculation function
+    calculateValues(sumTaxAmounts);
   }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
-  
 
-  // useEffect(() => {
-  //   const calculateValues = (taxAmount: number = 0) => {
-  //     const PCC = (parseFloat(sellingPrice) * 2) / 100;
-  //     const TDSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-  //     console.log("taxAmount", taxAmount)
-  //     const TCSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-  //     const fixedFeeValue = fixedFee();
-  //     const GSTPrice = 0.01 * parseFloat(formData.MRP);
-  //     const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - fixedFeeValue - PCC - GSTPrice - TDSPrice - TCSPrice;
-  //     let passTotalPrice: number | null;
-  //     if (totalPrice < 0) {
-  //       passTotalPrice = null;
-  //     } else {
-  //       passTotalPrice = totalPrice;
-  //     }
-  
-  //     console.log("TDSP:", TDSPrice);
-  //     console.log("TCSPrice:", TCSPrice);
-  //     console.log("fixedFeeValue:", fixedFeeValue);
-  //     console.log("GSTPrice:", GSTPrice);
-  //     console.log("totalPrice:", totalPrice);
-  //     console.log("passTotalPrice:", passTotalPrice);
-  
-  //     setFormData((prevFormData) => ({
-  //       ...prevFormData,
-  //       transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
-  //     }));
-  //     setPCCValue(PCC);
-  //   };
-  
-  
-  //   const firstTaxAmount = taxAmounts.length > 0 ? taxAmounts[0] : 0;
-  //   calculateValues(firstTaxAmount); 
-  // }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
-  
 
-  // const gstCalculation = () => {
-  //   const getgst = TP_PC_SP + fixedFeeValue + PCC;
-  //   const calculatedGSTPrice = (getgst * 18) / 100;
-  //   setGSTPrice(calculatedGSTPrice);
-  // };
 
   useEffect(() => {
-    const getgst = tpPcSpValue + fixedFeeValue + PCCValue;
-    console.log("tpPcSpValue===========>",tpPcSpValue)  
-    console.log("fixedFeeValue===========>",fixedFeeValue)  
-    console.log("PCCValue===========>",PCCValue)  
+    const getgst = tpPcSpValue + storedfixedFee + PCCValue;
+    console.log("tpPcSpValue===========>", tpPcSpValue)
+    console.log("fixedFeeValue===========>", storedfixedFee)
+    console.log("PCCValue===========>", PCCValue)
+    console.log("getgst===========>", getgst)
     const calculatedGSTPrice = (getgst * 18) / 100;
+    console.log("getgst===========>", getgst)
     setGSTPrice(calculatedGSTPrice);
-    console.log("GST===========>",calculatedGSTPrice)
-  }, [tpPcSpValue, fixedFeeValue, PCCValue]);
+    console.log("calculatedGSTPrice===========>", calculatedGSTPrice)
+  }, [tpPcSpValue, storedfixedFee, PCCValue]);
 
   if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
   if (categoriesError || taxesError) return <p>Error</p>;
 
   return (
     <div className="my-8">
-      <p> PCC=== {PCCValue}</p>
-      {/* <div>
-        {tax.map((item) => (
-          <p key={item.id}>{item.taxName}: {item.taxAmount}</p>
-        ))}
-      </div> */}
-      {/* <div>
-        {taxAmounts.map((amount, index) => (
-          <p key={index}>Tax Amount {index + 1}: {amount}</p>
-        ))}
-      </div> */}
       <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
