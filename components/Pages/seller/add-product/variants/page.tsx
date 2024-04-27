@@ -150,6 +150,7 @@ const Variants: React.FC = () => {
     }));
     const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
     setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
+    console.log("+++",storedPlatformCommision)
   }, []);
 
   // fixedFee
@@ -275,14 +276,14 @@ const Variants: React.FC = () => {
       console.log("taxAmount", taxAmount)
       const TCSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
       const GSTPrice = 0.01 * parseFloat(formData.MRP);
-      const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - storedfixedFee - PCC - GSTPrice - TDSPrice - TCSPrice;
+      const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - storedfixedFee - PCC - getweight - GSTPrice - TDSPrice - TCSPrice;
       let passTotalPrice: number | null;
       if (totalPrice < 0) {
         passTotalPrice = null;
       } else {
         passTotalPrice = totalPrice;
       }
-
+      console.log("getweight:", getweight);
       console.log("TDSP:", TDSPrice);
       console.log("TCSPrice:", TCSPrice);
       console.log("fixedFeeValue:", storedfixedFee);
@@ -403,31 +404,31 @@ const Variants: React.FC = () => {
             </AccordionSummary>
             <AccordionDetails>
               <TableContainer component={Paper}>
-                <div className="flex justify-between mt-2">
+                <div className="flex justify-between mt-2 px-3">
                   <p>Commision</p>
                   <p>00.00</p>
                 </div>
-                <div className="flex justify-between mt-2">
+                <div className="flex justify-between mt-2 px-3">
                   <p>Fixed Fee</p>
                   <p>{storedfixedFee}</p>
                 </div>
-                <div className="flex justify-between mt-2">
+                <div className="flex justify-between mt-2 px-3">
                   <p>PCC</p>
                   <p>{PCCValue}</p>
                 </div>
-                <div className="flex justify-between mt-2">
+                <div className="flex justify-between mt-2 px-3">
                   <p>Delivery Charges</p>
                   <p>00.00</p>
                 </div>
-                <div className="flex justify-between mt-2">
+                <div className="flex justify-between mt-2 px-3">
                   <p>GST</p>
                   <p>00.00</p>
                 </div>
-                <div className="flex justify-between mt-2">
+                <div className="flex justify-between mt-2 px-3">
                   <p>TCS</p>
                   <p>00.00</p>
                 </div>
-                <div className="flex justify-between mt-2">
+                <div className="flex justify-between mt-2 px-3">
                   <p>TDS</p>
                   <p>{ }</p>
                 </div>
