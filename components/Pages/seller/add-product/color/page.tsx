@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Autocomplete, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Checkbox, FormControlLabel, Paper, Button, DialogContentText, DialogContent, Dialog } from '@mui/material';
 import { gql, useQuery } from '@apollo/client';
 import { GET_COLORS } from '@/graphql/queries/color';
+import { client } from '@/appolloClient';
 
 interface ColorProps {
   formData: any;
@@ -19,7 +20,7 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
   const [selectedByAutocomplete, setSelectedByAutocomplete] = useState<any>(null);
   const [open, setOpen] = useState(false);
 
-  const { loading, error, data } = useQuery(GET_COLORS);
+  const { loading, error, data } = useQuery(GET_COLORS, { client: client });
 
   useEffect(() => {
     // Retrieve stored form data and initialize state

@@ -13,7 +13,7 @@ import {
   validateOnlyNumbers,
 } from "../../../helpers/formValidation";
 import { useMutation, gql } from "@apollo/client";
-import client from "../../../appolloClient";
+import {client0} from "../../../appolloClient";
 // import {REGISTER_USER_MUTATION,SEND_OTP_MUTATION} from '../../../graphql/mutation';
 import { checkPresentOrNot } from "../../../services/checkPresent";
 import { sendOtp } from "../../../services/sendOtp";
@@ -50,7 +50,7 @@ export default function Logins() {
 
   /// send otp api
 
-  const [sendOtpMutation] = useMutation(SEND_OTP_MUTATION);
+  const [sendOtpMutation] = useMutation(SEND_OTP_MUTATION, { client: client0 })
   const sendOtpsss = async () => {
     const sendOtps = sendOtp(phonenumber, sendOtpMutation);
     sendOtps.then((x) => {
@@ -59,10 +59,8 @@ export default function Logins() {
   };
 
   // prasent or not
-  const [checkPresentOrNotMutation] = useMutation(REGISTER_USER_MUTATION, {
-    client,
-  });
-  const submitNumber = async () => {
+  const [checkPresentOrNotMutation] = useMutation(REGISTER_USER_MUTATION, { client: client0 })
+  const submitNumber = async () => {            
     const checkUser = checkPresentOrNot(phonenumber, checkPresentOrNotMutation);
     checkUser.then((x) => {
       localStorage.setItem(

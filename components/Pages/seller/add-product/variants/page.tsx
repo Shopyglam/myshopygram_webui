@@ -7,14 +7,16 @@ import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
 import ImageUpload from "../image-upload/page";
+import { useQuery } from "@apollo/client";
+import { GET_TAXES } from "@/graphql/queries/tax";
+import { GET_CATEGORIES } from "@/graphql/queries/categorypath";
+import { client, client2 } from "@/appolloClient";
 
 interface FormErrors {
   MRP: string | null;
@@ -22,6 +24,48 @@ interface FormErrors {
   transferPrice: string | null;
   GST: string | null;
   selectedColor: string | null;
+}
+
+interface FixedFee {
+  fixedFeelessThanEq500: number;
+  fixedFeelessThanEq1000: number;
+  fixedFeegreaterThanEq1000: number;
+}
+
+interface Tax {
+  id: string;
+  childtaxId: string;
+  taxName: string;
+  childTaxes: string;
+  taxComputation: string;
+  taxAmount: number;
+  fiscalPositioning: string;
+  active: boolean;
+  isVisibleToVendor: boolean;
+}
+
+interface TaxesData {
+  taxes: Tax[];
+}
+interface Weight {
+  weightValue: number;
+}
+interface Category {
+  parentName: string;
+  parentId: string;
+  hasProduct: boolean;
+  fixedFeelessThanEq500: number;
+  fixedFeelessThanEq1000: number;
+  fixedFeegreaterThanEq1000: number;
+  platformCommision: number;
+}
+
+interface CategoriesData {
+  categories: Category[];
+}
+
+interface ProductForm {
+  get(field: string): { value: number };
 }
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -50,17 +94,29 @@ function createData(
   return { name, calories };
 }
 
-const rows = [
-  createData('Commision', "₹280.00",),
-  createData('Fixed Fee', "₹20.00"),
-  createData('PCC', "₹70.00",),
-  createData('Delivery Charges', "100.00"),
-  createData('GST', "₹66.60"),
-  createData('TCS', "₹33.33"),
-  createData('TDS', "₹33.33"),
-];
-
 const Variants: React.FC = () => {
+
+  const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_CATEGORIES, { client: client });
+  const { loading: taxesLoading, error: taxesError, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
+  const [tax, setax] = useState<Tax[]>([]);
+  const [sellingPrice, setSellingPrice] = useState<string>("");
+  const [storedPlatformCommision, setStoredPlatformCommision] = useState<any>(null);
+  const [storedfixedFee, setStoredfixedFee] = useState<any>(null);
+  const [getweight, setweight] = useState<any>(null);
+  const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
+  const [commission, setCommission] = useState<{ platform: number }>({ platform: 0 });
+  const [platformCommission, setPlatformCommission] = useState<number>(0);
+  const [calculatedGSTPrice, setCalculatedGSTPrice] = useState<number>(0);
+  const [TCSPrice, setTCSPrice] = useState<number>(0);
+  const [TDSPrice, setTDSPrice] = useState<number>(0);
+  const [getgst, setGetGST] = useState<number>(0);
+  const [deliveryCharges, setDeliveryCharges] = useState<number>(0);
+  const [PCCValue, setPCCValue] = useState<number>(0);
+
+  const [GSTPrice, setGSTPrice] = useState<number>(0);
+
+  const [taxAmounts, setTaxAmounts] = useState<number[]>([]);
+
   const [formData, setFormData] = useState({
     MRP: "",
     sellingPrice: "",
@@ -68,11 +124,21 @@ const Variants: React.FC = () => {
     GST: "",
     selectedColor: "",
     TDS: "",
-    TCS: "", 
+    TCS: "",
     GSTOnPlatformCharges: "",
-    netPayout: "", 
+    netPayout: "",
   });
-
+  useEffect(() => {
+    if (data && data.taxes) {
+      setax(data.taxes);
+    }
+  }, [data]);
+  useEffect(() => {
+    if (data && data.taxes) {
+      const amounts = data.taxes.map((item: Tax) => item.taxAmount);
+      setTaxAmounts(amounts);
+    }
+  }, [data]);
   const [errors, setErrors] = useState<FormErrors>({
     MRP: null,
     sellingPrice: null,
@@ -81,13 +147,79 @@ const Variants: React.FC = () => {
     selectedColor: null
   });
 
+
+
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
     setFormData((prevFormData) => ({
       ...prevFormData,
       ...existingFormData
     }));
+    const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
   }, []);
+
+  //Weight
+
+  useEffect(() => {
+    const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
+  }, []);
+
+  const weights: Weight[] = [
+    { weightValue: 499 },
+    { weightValue: 999 },
+    { weightValue: 1499 },
+    { weightValue: 1999 },
+    { weightValue: 2499 },
+    { weightValue: 2999 },
+    { weightValue: 3499 },
+    { weightValue: 3999 },
+    { weightValue: 4499 },
+    { weightValue: 4999 },
+  ];
+  const deliveryChargesMapping: { [key: number]: number } = {
+    499: 50,
+    999: 100,
+    1499: 150,
+    1999: 200,
+    2499: 250,
+    2999: 300,
+    3499: 350,
+    3999: 400,
+    4499: 450,
+    4999: 500,
+  };
+
+  useEffect(() => {
+    if (getweight) {
+      const weightValue = getweight;
+      console.log("ecffef", weightValue)
+      const charges = deliveryChargesMapping[weightValue] || 0;
+      setDeliveryCharges(charges);
+    }
+  }, [getweight]);
+  // fixedFee
+
+  useEffect(() => {
+    const storedfixedFeeData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredfixedFee(storedfixedFeeData.superCategory.fixedFeegreaterThanEq1000);
+  }, []);
+
+
+
+  useEffect(() => {
+    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      ...existingFormData
+    }));
+    const getweight = JSON.parse(localStorage.getItem("formData") || "{}");
+    setweight(getweight.productWeight);
+  }, []);
+
+
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -107,7 +239,7 @@ const Variants: React.FC = () => {
       }));
     }
     if (name === "sellingPrice") {
-      calculateTransferPrice(formData.MRP, value, formData.GST);
+      setSellingPrice(value);
     }
   };
 
@@ -158,10 +290,10 @@ const Variants: React.FC = () => {
       GST: validateRequiredField(formData.GST),
       selectedColor: null
     };
+
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
-      const pricecontrol
-        = {
+      const pricecontrol = {
         MRP: parseInt(formData.MRP),
         sellingPrice: parseInt(formData.sellingPrice),
         GST: parseInt(formData.GST)
@@ -174,14 +306,85 @@ const Variants: React.FC = () => {
         transferPrice: parseInt(formData.transferPrice),
         GST: parseInt(formData.GST),
         pricecontrol: pricecontrol
-
       };
       setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
-      window.location.href = "/seller/add-product/";
     }
   };
 
+  useEffect(() => {
+    const calculatedPlatformCommission = (storedPlatformCommision * 1) / 100;
+    setPlatformCommission(calculatedPlatformCommission);
+    console.log("calculatedPlatformCommission", calculatedPlatformCommission)
+    const tp_pc_sp = calculatedPlatformCommission * parseFloat(sellingPrice);
+    console.log("tp_pc_sp", tp_pc_sp)
+    setTpPcSpValue(tp_pc_sp);
+  }, [sellingPrice, commission.platform]);
+
+  useEffect(() => {
+    const calculatedGSTPriceValue = (getgst * 18) / 100;
+    const formattedGSTPrice = parseFloat(calculatedGSTPriceValue.toFixed(2));
+    setCalculatedGSTPrice(formattedGSTPrice);
+  }, [getgst]);
+
+  useEffect(() => {
+    const calculateValues = (taxAmount: number = 0) => {
+      const PCC = (parseFloat(sellingPrice) * 2) / 100;
+      const calculatedTDSPrice = parseFloat((parseFloat(sellingPrice) / (100 + taxAmount)).toFixed(2));
+      const calculatedTCSPrice = parseFloat((parseFloat(sellingPrice) / (100 + taxAmount)).toFixed(2));
+      setTDSPrice(calculatedTDSPrice);
+      setTCSPrice(calculatedTCSPrice);
+    };
+
+    const sumTaxAmounts = taxAmounts.reduce((acc, curr) => acc + curr, 0);
+    calculateValues(sumTaxAmounts);
+  }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
+
+
+  useEffect(() => {
+    const getgstValue = tpPcSpValue + storedfixedFee + PCCValue;
+    setGetGST(getgstValue);
+  }, [tpPcSpValue, storedfixedFee, PCCValue]);
+  useEffect(() => {
+    const calculateValues = (taxAmount: number = 0) => {
+      const PCC = (parseFloat(sellingPrice) * 2) / 100;
+      const TDSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
+      const TCSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
+      const GSTPrice = 0.01 * parseFloat(formData.MRP);
+      const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - storedfixedFee - PCC - getweight - GSTPrice - TDSPrice - TCSPrice;
+      let passTotalPrice: number | null;
+      if (totalPrice < 0) {
+        passTotalPrice = null;
+      } else {
+        passTotalPrice = totalPrice;
+      }
+      console.log("getweight", getweight)
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
+      }));
+      setPCCValue(PCC);
+    };
+
+    const sumTaxAmounts = taxAmounts.reduce((acc, curr) => acc + curr, 0);
+    calculateValues(sumTaxAmounts);
+  }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
+
+
+
+  useEffect(() => {
+    const getgst = tpPcSpValue + storedfixedFee + PCCValue;
+    console.log("tpPcSpValue===========>", tpPcSpValue)
+    console.log("fixedFeeValue===========>", storedfixedFee)
+    console.log("PCCValue===========>", PCCValue)
+    console.log("getgst===========>", getgst)
+    const calculatedGSTPrice = (getgst * 18) / 100;
+    console.log("getgst===========>", getgst)
+    setGSTPrice(calculatedGSTPrice);
+  }, [tpPcSpValue, storedfixedFee, PCCValue]);
+
+  if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
+  if (categoriesError || taxesError) return <p>Error</p>;
 
   return (
     <div className="my-8">
@@ -268,18 +471,34 @@ const Variants: React.FC = () => {
             </AccordionSummary>
             <AccordionDetails>
               <TableContainer component={Paper}>
-                <Table aria-label="customized table">
-                  <TableBody>
-                    {rows.map((row) => (
-                      <StyledTableRow key={row.name}>
-                        <StyledTableCell component="th" scope="row">
-                          {row.name}
-                        </StyledTableCell>
-                        <StyledTableCell align="right" >{row.calories}</StyledTableCell>
-                      </StyledTableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                <div className="flex justify-between mt-2 px-3">
+                  <p>Commision</p>
+                  <p>{tpPcSpValue}</p>
+                </div>
+                <div className="flex justify-between mt-2 px-3">
+                  <p>Fixed Fee</p>
+                  <p>{storedfixedFee}</p>
+                </div>
+                <div className="flex justify-between mt-2 px-3">
+                  <p>PCC</p>
+                  <p>{PCCValue}</p>
+                </div>
+                <div className="flex justify-between mt-2 px-3">
+                  <p>Delivery Charges</p>
+                  <p>{deliveryCharges}</p>
+                </div>
+                <div className="flex justify-between mt-2 px-3">
+                  <p>GST</p>
+                  <p>{calculatedGSTPrice}</p>
+                </div>
+                <div className="flex justify-between mt-2 px-3">
+                  <p>TCS</p>
+                  <p>{TCSPrice}</p>
+                </div>
+                <div className="flex justify-between mt-2 px-3">
+                  <p>TDS</p>
+                  <p>{TDSPrice}</p>
+                </div>
                 <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
                   <p className="ml-4 mt-3">TRANSFER PRICE</p>
                   <p className="mr-3 mt-3">₹{formData.transferPrice}</p>
@@ -300,17 +519,17 @@ const Variants: React.FC = () => {
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TDS</span>
-              <span>₹{formData.TDS}</span>
+              <span>₹{TDSPrice}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TCS</span>
-              <span>₹{formData.TCS}</span>
+              <span>₹{TCSPrice}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>GST ON Platform Charges</span>
-              <span>₹{formData.GSTOnPlatformCharges}</span>
+              <span>₹{calculatedGSTPrice}</span>
             </div>
           </div>
           <div className="bgPurple py-4">
@@ -322,10 +541,10 @@ const Variants: React.FC = () => {
         </div>
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
-          <ImageUpload/>
+          <ImageUpload />
           <div className="flex space-x-2">
             {/* <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center"> */}
-              {/* <PlusIcon className="text-gray-400" /> */}
+            {/* <PlusIcon className="text-gray-400" /> */}
             {/* </div> */}
           </div>
           {/* <div className="flex space-x-2">
