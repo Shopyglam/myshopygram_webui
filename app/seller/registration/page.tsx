@@ -1,5 +1,6 @@
 import { genPageMetadata } from '@/app/seo';
 import SellerRegistration from '@/components/Pages/seller/registration/page';
+import StepperExample from '@/components/Shared/stepper/page';
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
@@ -13,7 +14,7 @@ export const metadata: Metadata = genPageMetadata({
 export default function page() {
   return (
     <div>
-      <SellerRegistration/>
+        <StepperExample/>
     </div>
   )
 }

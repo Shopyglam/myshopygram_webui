@@ -2,10 +2,10 @@
   padding: 50px 0px 8px 0px;
   margin-top: 16px;
 
-  .scrollhorizontal {
+  /* .scrollhorizontal {
     display: flex;
     overflow: hidden;
-  }
+  } */
   .scrollitem {
     text-align: center;
     margin-right: 16px;

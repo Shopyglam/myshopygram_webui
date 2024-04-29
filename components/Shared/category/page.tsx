@@ -5,6 +5,7 @@ import Styles from "../category/style.module.css";
 import { Grid } from "@mui/material";
 import leftIcon from '../../../public/icons/arrow-left-circle-fill.svg'
 import RightIcon from '../../../public/icons/arrow-right-circle-fill.svg'
+import { useIsMobile } from "@/core/constant";
 
 interface CategoryData {
   sellerImageUrl: string;
@@ -17,6 +18,7 @@ interface CategoryListProps {
 }
 
 const CategoryList: React.FC<CategoryListProps> = ({ categorydata = [] }) => {
+  const isMobile=useIsMobile();
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [showLeftButton, setShowLeftButton] = useState(false);
   const [showRightButton, setShowRightButton] = useState(false);
@@ -51,15 +53,15 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata = [] }) => {
   return (
     <div className={Styles.storyList}>
       <Grid container>
-        <Grid item xs={0.2}>
+      {isMobile ? '' :  <Grid item xs={0.2}>
           {showLeftButton && (
             <button onClick={() => handleScroll("left")} style={{ marginTop: '35px' }}>
               <img src={leftIcon.src} alt="left" width="50px" height="50px" />
             </button>
           )}
-        </Grid>
+        </Grid>}
         <Grid item xs={11.6}>
-          <div className={Styles.scrollhorizontal} ref={scrollContainerRef} onScroll={updateScrollButtonsVisibility}>
+          <div style={isMobile ? { display: 'flex', overflowX: 'scroll' } : {display: 'flex', overflowX: 'hidden' }} ref={scrollContainerRef} onScroll={updateScrollButtonsVisibility}>
             {categorydata.map((itemdata, index) => (
               <div className={Styles.scrollitem} key={index}>
                 <div className="item-avatar">
@@ -86,13 +88,13 @@ const CategoryList: React.FC<CategoryListProps> = ({ categorydata = [] }) => {
             ))}
           </div>
         </Grid>
-        <Grid item xs={0.2}>
+        {isMobile ? '' :   <Grid item xs={0.2}>
           {showRightButton && (
             <button onClick={() => handleScroll("right")} style={{ marginTop: '35px' }}>
               <img src={RightIcon.src} alt="right" width="50px" height="50px" />
             </button>
           )}
-        </Grid>
+        </Grid>}
       </Grid>
     </div>
   );

@@ -34,6 +34,7 @@ import Categrory from '../public/icons/W-Categrory.svg'
 import Like from '../public/icons/W-Like.svg'
 import Bag from '../public/icons/W-Bag.svg'
 import ShopygramLogo from "../public/icons/shopyglamLogo.svg";
+import { useEffect, useState } from "react";
 // export const metadata: Metadata = genPageMetadata({
 //   title: 'Home page',
 //   description: 'page description',
@@ -104,6 +105,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const [currentUrl, setCurrentUrl] = useState('');
+
+  useEffect(() => {
+    setCurrentUrl(window.location.pathname);
+  }, []);
+  // const currentUrl = window.location.href;
+  console.log(currentUrl);
+  
   return (
     <html lang="en">
       <Head>
@@ -117,9 +126,9 @@ export default function RootLayout({
           <div className="header">
             <ContentHeader headerData={headerData}/>
           </div>
-          <div style={{marginBottom:'50px'}}>
+         { currentUrl == '/'? <div style={{marginBottom:'50px'}}>
           <Header headerData={headerData} logo={ShopygramLogo.src} />
-          </div>
+          </div> : ''}
           <ApolloProvider client={client}>
           <main className="mainContent min-h-screen w-4/5 m-auto">
             {children}

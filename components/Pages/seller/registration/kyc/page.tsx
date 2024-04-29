@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { BANKDETAIL } from "../../../../../core/routes";
 import { Kyc, useIsMobile } from "../../../../../core/constant";
 import { Grid } from "@mui/material";
-import Steppers from "@/components/Shared/stepper/page";
+// import Steppers from "@/components/Shared/stepper/page";
 import client from "@/appolloClient";
 import { Seller_Kyc_MUTATION } from "@/graphql/mutations/sellerInfo";
 import { useMutation } from "@apollo/client";
@@ -40,10 +40,10 @@ export default function KYC() {
         gstAddress: parsedSellerInfo.kycDetails.gstAddress || "",
         // Assuming you have URLs for the attached images in your kycDetails
         // If not, you need to adjust this part accordingly
-        // aadharFront: parsedSellerInfo.kycDetails.aadharCardFront || "",
-        // aadharBack: parsedSellerInfo.kycDetails.aadharCardBack || "",
-        // panFront: parsedSellerInfo.kycDetails.panCardFront || "",
-        // panBack: parsedSellerInfo.kycDetails.panCardBack || "",
+        aadharFront: parsedSellerInfo.kycDetails.aadharCardFront || "",
+        aadharBack: parsedSellerInfo.kycDetails.aadharCardBack || "",
+        panFront: parsedSellerInfo.kycDetails.panCardFront || "",
+        panBack: parsedSellerInfo.kycDetails.panCardBack || "",
       });
       
       aadharCardFrontLink = parsedSellerInfo.kycDetails.aadharCardFront;
@@ -71,6 +71,11 @@ export default function KYC() {
     pan: "",
     gstNumber: "",
     gstAddress: "",
+    aadharFront:"",
+    aadharBack:"",
+    panFront:"",
+    panBack:"",
+
   });
   const [formErrors, setFormErrors] = useState({
     aadhar: "",
@@ -154,9 +159,9 @@ async function submitForm() {
       
 
         <div>
-          <div className="my-8"> 
+          {/* <div className="my-8"> 
             <Steppers />
-          </div>
+          </div> */}
           <div
             className="px-2 ml-3"
             style={{ boxShadow: "0px 4px 15px 0px #00000040" }}
@@ -273,6 +278,10 @@ async function submitForm() {
                   text="Next"
                   className="bgPurple rounded-full w-full"
                   onClick={submitForm}
+                  disabled={
+                    Object.values(kycForm).some((value:any) => value.trim() === "") ||
+                    !!Object.values(formErrors).find((error) => error)
+                  }
                 />
               </Grid>
             </Grid>

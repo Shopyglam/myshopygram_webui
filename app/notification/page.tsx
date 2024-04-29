@@ -11,6 +11,7 @@ import Avatar from "@mui/material/Avatar";
 import { notification } from "../../core/constant";
 import { Metadata } from "next";
 import { genPageMetadata } from "../seo";
+import StepperExample from "@/components/Shared/stepper/page";
 
 const pageTitle = "Notifications";
 
@@ -75,6 +76,8 @@ export default function Notification() {
         ))}
         <hr />
       </List>
+
+      <StepperExample/>
     </>
   );
 }

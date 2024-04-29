@@ -13,7 +13,7 @@ import { bankDetail, useIsMobile } from "../../../../../core/constant";
 import Inputs from "@/components/Shared/input/page";
 import { MSButton } from "@/components/Shared/button/page";
 import SubHeader from "@/components/Shared/subheader/page";
-import Steppers from "@/components/Shared/stepper/page";
+// import Steppers from "@/components/Shared/stepper/page";
 import { Seller_Bank_Detail_MUTATION } from "@/graphql/mutations/sellerInfo";
 import { useMutation } from "@apollo/client";
 import client from "@/appolloClient";
@@ -117,9 +117,9 @@ export default function BackDetails() {
          />}
      
         <div>
-          <div className="my-8">
+          {/* <div className="my-8">
             <Steppers />
-          </div>
+          </div> */}
           <div
             className="px-2 ml-3 w-full"
             style={{ boxShadow: "0px 4px 15px 0px #00000040" }}
@@ -208,6 +208,10 @@ export default function BackDetails() {
                   text="Next"
                   className="bgPurple rounded-full w-full"
                   onClick={submitForm}
+                  disabled={
+                    Object.values(formData).some((value:any) => value.trim() === "") ||
+                    !!Object.values(formErrors).find((error) => error)
+                  }
                 />
               </Grid>
             </Grid>
