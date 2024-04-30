@@ -144,7 +144,7 @@ const Contactus = () => {
           <br /><br />
           <Textareas label='Message' className={`${styles.input} ${styles.inputField}`} rows={5} onChange={(e: ChangeEvent<HTMLInputElement>) => handleMessageChange(e)}/>
           <br /><br />
-          <MSButton  type="submit"  className={`${styles.subButton} bgPirple`} text="Submit"/>
+          <MSButton  type="submit"  className={`${styles.subButton} bgPurple`} text="Submit"/>
         </form>
         <div className="flex flex-col w-full lg:w-1/2 space-y-4 my-10">
         <h3 className="font-semibold">Brainbots Digital Pvt.Ltd</h3>
@@ -206,14 +206,16 @@ const Contactus = () => {
             className={styles.input}
           />
           <br /><br />
-          <Button
+          {/* <Button
             variant="contained"
             type="submit"
             className={`${styles.subButton} bgPirple`}
             // endIcon={<SendIcon />}
           >
-            Submit
-          </Button>
+            
+          </Button> */}
+          <MSButton text="Submit"  type="submit"
+            className={`${styles.subButton} bgPurple`}/>
         </form>
         <br />
         <div>

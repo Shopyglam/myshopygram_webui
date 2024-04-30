@@ -139,7 +139,7 @@ const UserPayment = () => {
                 <div>
                     <SubHeader title={accountPayments} />
                     <div className={`border my-5 w-4/5 m-auto rounded-lg ${style.paymentData}`}>
-                        <div className='fs-14 p-5'>
+                        <div className='fs-14'>
                             <div className='bgBlushPink'>
                                 <Box sx={{ flexGrow: 1 }}>
                                     <Grid container className='py-2 px-8 leading-7 ' >

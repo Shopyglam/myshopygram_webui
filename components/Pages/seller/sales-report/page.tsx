@@ -51,9 +51,9 @@ const SalesReport = () => {
               <MSButton text="Returns" className="bgLightGray iconColor h-10" />
             </div>
             <div>
-              <span>Filter by :</span>
-              <Dropdowns />
-            </div>
+    <span style={{display: 'inline-block'}}>Filter by :</span>
+    <span style={{display: 'inline-block'}} className="mx-4 w-full"><Dropdowns  className="w-full"/></span>
+</div>
           </div>
           <div className="grid grid-cols-4 gap-4 mb-6">
             <Card className="col-span-1 bgLightGray">

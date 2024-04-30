@@ -1,3 +1,10 @@
 .paymentData {
     box-shadow: 0 0 3px 3px rgba(214, 214, 214, 0.5);
 }
+
+.order_details {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Avatar from "@mui/material/Avatar";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
-import style from './style.module.css'
+import style from "./style.module.css";
 import MasonryImageList from "../../../Shared/post-cards/page";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
@@ -15,18 +15,19 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { DynamicFabButton } from "../../../Shared/fabButton/page";
 import { ScrollDialogg } from "../../../Shared/group-dialog/page";
 import { ResellerCard } from "../../../Shared/reseller-card/page";
-import Searchs from '../../search/page'
+import Searchs from "../../search/page";
 import FilterPage from "@/app/seller/shop/filter/page";
 import CategoryList from "@/components/Shared/category/page";
 import CollectionList from "@/components/Shared/grid-collection/page";
 import { WishlistCard } from "../../../Shared/wishlist-card/page";
+import Share from "@/components/Shared/share/page";
 
 const ManageProductCard = dynamic(
   () => import("../../../Shared/manageProductCard/page"),
   { ssr: false }
 );
 
-const Shoppage: React.FC = () => {
+const ShopPage: React.FC = () => {
   let datas = [
     {
       sellerImageUrl: [
@@ -280,15 +281,16 @@ const Shoppage: React.FC = () => {
             >
               <Grid container className="text-center mb-5">
                 <Grid item xs={4} onClick={gotToProductList}>
-                <strong>105</strong><br />
-                 <p className="fs-14">Products</p> 
+                  <strong>105</strong>
+                  <br />
+                  <p className="fs-14">Products</p>
                 </Grid>
                 <Grid item xs={4} onClick={gotToPostList}>
-                   <strong>102</strong> <br />
+                  <strong>102</strong> <br />
                   <p className="fs-14">Post</p>
                 </Grid>
                 <Grid item xs={4} onClick={gotToFollowers}>
-                   <strong>98</strong> <br />
+                  <strong>98</strong> <br />
                   <p className="fs-14">Followers</p>
                 </Grid>
               </Grid>
@@ -314,9 +316,20 @@ const Shoppage: React.FC = () => {
             width: "29px",
           }}
         >
-          <img
+          {/* <img
             src="https://cdn.myshopyglam.com/asset/0_17091023945095_shopygram_image.webp"
             alt="share"
+          /> */}
+          <Share
+            path="abcd"
+            shareButtons={
+              <img
+                src="https://cdn.myshopyglam.com/asset/0_17091023945095_shopygram_image.webp"
+                alt="share"
+                width="30px"
+                className="mt-2"
+              />
+            }
           />
         </div>
       </div>
@@ -385,6 +398,6 @@ const Shoppage: React.FC = () => {
   );
 };
 
-export default Shoppage;
+export default ShopPage;
 
 // export default Shoppage;

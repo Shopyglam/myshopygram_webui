@@ -1,5 +1,5 @@
 import { genPageMetadata } from '@/app/seo';
-import Shoppage from '@/components/Pages/seller/shop/page'
+import ShopPage from '@/components/Pages/seller/shop/page'
 import { siteMetadata } from '@/data/siteMetadata';
 import { Metadata } from 'next'
 import React from 'react'
@@ -14,7 +14,7 @@ export const metadata: Metadata = genPageMetadata({
 export default function page() {
   return (
     <div>
-      <Shoppage/>
+      <ShopPage/>
     </div>
   )
 }
