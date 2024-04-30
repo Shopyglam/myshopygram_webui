@@ -52,9 +52,9 @@ export const ManageProducts = () => {
     <Layouts>
       <div>
         <SubHeader title={manageProduct} />
-        { products.map((product, index) => (
-        <ManageProductCardWeb key={index} {...product} />
-      ))}
+        {/* { products.map((product, index) => ( */}
+        <ManageProductCardWeb/>
+      {/* ))} */}
       </div>
     </Layouts>
   );

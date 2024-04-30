@@ -238,7 +238,7 @@ export default function SellerRegistration() {
               style={{ display: "none" }}
             />
 
-            <form onSubmit={handleSubmit} className="p-8 w-full ">
+            <form onSubmit={handleSubmit} className="p-4 w-full ">
               <Grid container spacing={2}>
                 <Grid item xs={6}>
                   <div className="flex items-center justify-between">

@@ -18,7 +18,7 @@ const WebSubHeader: React.FC<HeaderProps> = ({ title = "Page Title" }: HeaderPro
                 <Typography variant="h6" className='font-bold flex'>
                     {title}
                 </Typography>
-                <div className={`flex-1 text-center`}>
+                <div className={`flex-1 ml-20`}>
                     <Searchs
                         text="Search..."
                         size="large"

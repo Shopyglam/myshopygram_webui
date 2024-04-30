@@ -1,38 +1,75 @@
 import { gql } from "@apollo/client";
 
 export const Active_Product_Query = gql`
-query MyActiveProducts {
-    myActiveProducts {
-      id
-      name
-      description
-      price
+query MyActiveProducts($token: String!) {
+    myActiveproducts(token: $token) {
       status
+      name
+      sellerId
+      category
+      platformCommission
+      thirdpartyproduct
+      description
+      styleno
+      hsnCode
+      weight
+      reviews
+      tags
+      connectedpost
+      affiliateCommission
+      returnperiod
+      promoted
+      id
+
     }
   }
 `;
 
 export const InActive_Product_Query = gql`
-query MyInactiveProducts {
-  myInactiveProducts {
-    id
-    name
-    description
-    price
+query MyInactiveProducts($token: String!){
+  myInactiveproducts (token: $token) {
     status
-    # Add other fields you want to fetch for each product
+      name
+      sellerId
+      category
+      platformCommission
+      thirdpartyproduct
+      description
+      styleno
+      hsnCode
+      weight
+      reviews
+      tags
+      connectedpost
+      affiliateCommission
+      returnperiod
+      promoted
+      id
   }
 }
 `;
 
 
 export const Promoted_Product_Query = gql`
-query {
-  myPromotedproducts {
-    id
+query  MyPromotedproducts($token: String!){
+  myPromotedproducts (token: $token){
+    status
     name
+    sellerId
+    category
+    platformCommission
+    thirdpartyproduct
     description
-    price
+    styleno
+    hsnCode
+    weight
+    reviews
+    tags
+    connectedpost
+    affiliateCommission
+    returnperiod
+    promoted
+    id
   }
 }
 `;

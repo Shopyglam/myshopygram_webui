@@ -130,7 +130,7 @@ export default function RootLayout({
           <Header headerData={headerData} logo={ShopygramLogo.src} />
           </div> : ''}
           <ApolloProvider client={client}>
-          <main className="mainContent min-h-screen w-4/5 m-auto">
+          <main className="mainContent min-h-screen sm:w-full lg:w-4/5 m-auto">
             {children}
           </main>
           </ApolloProvider>
