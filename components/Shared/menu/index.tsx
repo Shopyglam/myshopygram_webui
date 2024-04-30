@@ -30,7 +30,7 @@ export default function AccountMenu(props: any) {
         router.push("/notification");
         break;
       case "Seller Login":
-        router.push("/notification");
+        router.push("/login");
         break;
       case "Settings":
         router.push("/Settings");

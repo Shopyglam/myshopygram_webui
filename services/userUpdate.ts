@@ -12,7 +12,7 @@ export const userUpdates = async (
         lastName: userData.lastname,
         dateOfBirth: userData.DateOfBirth,
         userImage: "",
-        gender: 2,
+        gender: userData.gender,
       },
     },
     // context: {

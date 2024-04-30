@@ -76,11 +76,17 @@ export default function UserProfile() {
   const fileInputRef1 = useRef<HTMLInputElement | null>(null);
   const [userImage, setUserImage] = useState<File | null>(null);
 
-  const handleInputChange = (key: string, value: string, limit?: number) => {
+  const handleInputChange = (key: string, value: any, limit?: number) => {
     setUserNameTouched(true);
     setFormData((prevData) => ({ ...prevData, [key]: value }));
     console.log(formData);
-
+  if(key ==='gender'){
+    let parsedValue = parseInt(value, 10); 
+    setFormData({
+      ...formData,
+      [key]: parsedValue,
+    });
+  }
     let errorMessage = "";
 
     if (key === "username") {
@@ -134,8 +140,6 @@ export default function UserProfile() {
   };
 
   const Submit = async () => {
-    console.log(formData);
-
     const updateUser = userUpdates(formData, userEditMutation);
     updateUser.then((x) => {});
   };
@@ -151,7 +155,6 @@ export default function UserProfile() {
         dateOfBirth,
         gender,
       } = data?.GetCurrentUser;
-
       setFormData({
         username: userName,
         firstname: firstName,
@@ -163,7 +166,6 @@ export default function UserProfile() {
       });
     }
   }, [data]);
-
   return (
     <div>
       {isMobile ? (
@@ -260,6 +262,7 @@ export default function UserProfile() {
                 <Inputs
                   placeholder="Birth Date"
                   label="Date Of Birth YYYY-MM-DD"
+                  value={formData.DateOfBirth}
                   onChange={(e) =>
                     handleInputChange("DateOfBirth", e.target.value)
                   }
@@ -280,19 +283,19 @@ export default function UserProfile() {
                     aria-labelledby="demo-controlled-radio-buttons-group"
                     name="controlled-radio-buttons-group"
                     className="contents"
-                    // value={value}
+                    value={formData.gender}
                     onChange={(e) =>
                       handleInputChange("gender", e.target.value)
                     }
                   >
                     <FormControlLabel
-                      value="female"
+                      value={2}
                       control={<Radio />}
                       label="Female"
                     />
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <FormControlLabel
-                      value="male"
+                      value={1}
                       control={<Radio />}
                       label="Male"
                     />
@@ -455,36 +458,34 @@ export default function UserProfile() {
 
                   {/* <br /> */}
                   <div className="mb-4 w-full">
-                    <FormLabel
-                      id="demo-controlled-radio-buttons-group"
-                      className="!m-2"
-                    >
-                      Gender :
-                    </FormLabel>{" "}
-                    <br />
-                    <div className="justify-between px-4">
+                    <FormControl>
+                      <FormLabel id="demo-controlled-radio-buttons-group">
+                        Gender
+                      </FormLabel>
                       <RadioGroup
                         aria-labelledby="demo-controlled-radio-buttons-group"
                         name="controlled-radio-buttons-group"
-                        className="!contents flex p-4"
                         value={formData.gender}
                         onChange={(e) =>
                           handleInputChange("gender", e.target.value)
                         }
                       >
-                        <FormControlLabel
-                          value={1}
-                          control={<Radio />}
-                          label="Male"
-                        />
+                        <div className="inline-block justify-between">
                         <FormControlLabel
                           value={2}
                           control={<Radio />}
                           label="Female"
-                          className="px-4"
+                          // className="mx-2"
                         />
+                        <FormControlLabel
+                          value={1}
+                          control={<Radio />}
+                          label="Male"
+                          className="mx-4"
+                        />
+                        </div>
                       </RadioGroup>
-                    </div>
+                    </FormControl>
                   </div>
                 </div>
               </FormControl>

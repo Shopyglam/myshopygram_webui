@@ -18,7 +18,8 @@ import {client0} from "../../appolloClient";
 import { verifyOtps } from "../../services/verifyOtp";
 import { userReg } from "../../services/userRegister";
 import { User_REGISTER_MUTATION } from "@/graphql/mutations/users";
-import { Verify_Otp_MUTATION } from "@/graphql/mutations/authUser";
+import { SEND_OTP_MUTATION, Verify_Otp_MUTATION } from "@/graphql/mutations/authUser";
+import { sendOtp } from "@/services/sendOtp";
 interface otpDynamicData {
   open?: boolean;
   onClose?: () => void;
@@ -62,6 +63,8 @@ export default function Otps(props: otpDynamicData) {
   const [time, setTime] = useState(30);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
   useEffect(() => {
+    console.log('hii');
+    
     let interval: any;
     if (isTimerRunning) {
       interval = setInterval(() => {
@@ -79,7 +82,15 @@ export default function Otps(props: otpDynamicData) {
     return () => clearInterval(interval);
   }, [isTimerRunning]);
 
+
+// resend otp api call
+  const [sendOtpMutation] = useMutation(SEND_OTP_MUTATION);
   const toggleTimer = () => {
+    const sendOtps = sendOtp(props.phoneNumber, sendOtpMutation);
+    sendOtps.then((x) => {
+      console.log(x);
+    });
+
     setTime(30); // Reset the timer to 30 seconds
     setIsTimerRunning((prevState) => !prevState);
   };
@@ -129,7 +140,7 @@ export default function Otps(props: otpDynamicData) {
             <strong>Enter the 5-digit code</strong>
           </h3>
           <div className="mb-2">
-            <span>Sent to +91-{props.phoneNumber}</span>
+            <span>Send to +91-{props.phoneNumber}</span>
             &nbsp;
             <a
               className={`${styles.customAnchor} msSecondaryColor`}
@@ -156,31 +167,35 @@ export default function Otps(props: otpDynamicData) {
               justifyContent: "center",
             }}
           />
-          <div className="mt-10 text-center align-items-center justify-center">
+          <div className="my-5">
             {isTimerRunning ? (
               <p className="ion-text-left">
                 You Can Resend OTP in: <strong>{time}</strong> Seconds
               </p>
             ) : (
-              <a
-                className="custom-anchor ion-margin-horizontal msSecondaryTextColor"
-                onClick={toggleTimer}
+              <div
+                className="msSecondaryTextColor"
+                // onClick={toggleTimer}
               >
-                Resend Code
-              </a>
+                Resend OTP   <span onClick={toggleTimer} style={{color:'#7D2C42', cursor: 'pointer', border: '1px solid rgba(49, 115, 227, 0.2)', padding: '8px 6px', borderRadius: '6px'}}>via SMS</span> or <span style={{color:' #7D2C42', cursor: 'pointer', border: '1px solid rgba(49, 115, 227, 0.2)', padding: '8px 6px', borderRadius: '6px'}} onClick={toggleTimer}>via <img src="https://cdn.myshopyglam.com/asset/0_17131743072719_shopygram_image.webp" alt="whatsapp-icon" height="15px" style={{marginTop: '-2px', marginLeft: '3px',height:'15px',display: 'inline-block'}}/></span>
+              </div>
             )}
           </div>
 
           <br />
+          <div className="mx-5" style={{    justifyContent: 'center',
+    display: 'flex'}}>
           <MSButton
             size="large"
             variant="contained"
-            color="msSecondaryBgColor"
-            className={`${styles.customBtn} w-96 rounded-full ml-3`}
+            color="bgRedMaroon"
+            className={`${styles.customBtn} w-full rounded-full text-center align-item-center justify-center `}
             text="Verify number"
             onClick={handleSubmit}
             disabled={!isOtpValid}
           />
+          </div>
+         
         </Box>
       </Modal>
       {/* </Box> */}

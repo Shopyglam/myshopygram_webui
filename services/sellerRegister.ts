@@ -11,8 +11,9 @@ export const sellerReg = async (formData:any,sellerRegMutation:any) => {
               road: formData.Road,
               area: formData.Area,
               pincode:40069 ,//formData.Pincode,
-              city: formData.city,
-              stateId: formData.id,
+              city:'mumbai', //formData.city,
+              stateId:  1,//formData.id,
+              flatNo:"501 j wing"
             //   connectlink: 1234567890
             }
           },

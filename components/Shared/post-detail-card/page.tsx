@@ -21,6 +21,10 @@ import "swiper/swiper-bundle.css";
 import { useIsMobile } from "@/core/constant";
 import PostCard from "../post-cards/page";
 import Share from "@/components/Shared/share/page";
+import client from "@/appolloClient";
+import { useMutation } from "@apollo/client";
+import { Seller_Follower_MUTATION } from "@/graphql/mutations/sellerInfo";
+import { sellerFollowers } from "@/services/sellerFollower";
 
 // export const metadata: Metadata = {
 //   title: "Post Detail page page",
@@ -43,26 +47,29 @@ export default function PostDetailCard({
   itemData = [],
   settingdatad = [],
 }: any) {
+  const [isFollowing, setIsFollowing] = useState(false);
   const isMobile = useIsMobile();
-
   const setCommentModalOpen = () => {
     console.log("Open Modal");
   };
+
+  // // call following api post api
+  const [SellerfollowMutation] = useMutation(Seller_Follower_MUTATION, {
+    client,
+  });
+  const handleFollowClick = () => {
+    const sellerFollow = sellerFollowers(1, SellerfollowMutation);
+    // Update UI to reflect follow status
+    setIsFollowing(true);
+  };
+
   return (
     <div className={`mb-10 ${styles.full_content}`}>
       {!isMobile ? (
         <div>
           <Grid container spacing={2} className="my-2">
             {/* Left Section */}
-            <Grid
-              item
-              xs={12}
-              sm={7}
-              md={7}
-              lg={7}
-              xl={7}
-              className="flex"
-            >
+            <Grid item xs={12} sm={7} md={7} lg={7} xl={7} className="flex">
               <Grid item xs={12} sm={6} md={6} lg={6} xl={6} className="pr-4">
                 {/* Image with icons */}
                 <div style={{ position: "relative" }}>
@@ -126,17 +133,11 @@ export default function PostDetailCard({
               </Grid>
             </Grid>
             {/* Right Section */}
-            <Grid
-              item
-              xs={12}
-              sm={5}
-              md={5}
-              lg={5}
-              xl={5}
-              className="px-4"
-            >
+            <Grid item xs={12} sm={5} md={5} lg={5} xl={5} className="px-4">
               {/* Card with header */}
-              <Card className={`mb-4 pl-3 ${styles.header} relative bgSoftPeach`}>
+              <Card
+                className={`mb-4 pl-3 ${styles.header} relative bgSoftPeach`}
+              >
                 <IconButton edge="start" color="inherit">
                   <ChevronLeftIcon className="text-3xl" />
                 </IconButton>
@@ -156,10 +157,10 @@ export default function PostDetailCard({
                 <div className=" absolute right-2">
                   <MSButton
                     size="small"
-                    // color="msSecondaryBgColor"
-                    text="Following"
-                    color="bgRedMaroon"
+                    text={isFollowing ? "Following" : "Follow"}
+                    color={isFollowing ? "bgRedMaroon" : "msSecondaryBgColor"}
                     className="rounded-2xl px-3.5 h-7 fs-12"
+                    onClick={handleFollowClick}
                   />
                   <IconButton aria-label="settings" className="h-7">
                     <BottomDrawer
@@ -274,13 +275,11 @@ export default function PostDetailCard({
               <button className="bg-white p-2 rounded-full">
                 <ChevronLeftIcon className="text-black" />
               </button>
-              <button className="bg-white p-2 rounded-full">
-              </button>
+              <button className="bg-white p-2 rounded-full"></button>
             </div>
           </div>
           <div className="px-3 py-2 space-y-4">
             <div className="flex items-center justify-between">
-             
               <p className="text-gray-600 mx-4">
                 Hair growth rollrMan Matters Derma Roller for Hair Growth, Beard
                 Growth | 0.5mm Titanium 540 Micro Needles (50 g) Material:

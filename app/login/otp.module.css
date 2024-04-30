@@ -45,8 +45,11 @@
 
 .customBtn {
   margin-top: 15px;
-  position: absolute;
-  bottom: 70px;
+  /* position: absolute;
+  bottom: 70px; */
+  align-items: center;
+  text-align: center;
+  justify-content: center;
 }
 .closeButton {
   float: right;
