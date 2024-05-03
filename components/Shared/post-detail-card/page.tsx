@@ -22,10 +22,12 @@ import { useIsMobile } from "@/core/constant";
 import PostCard from "../post-cards/page";
 import Share from "@/components/Shared/share/page";
 import client from "@/appolloClient";
-import { useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import { Seller_Follower_MUTATION } from "@/graphql/mutations/sellerInfo";
 import { sellerFollowers } from "@/services/sellerFollower";
-
+import SubHeader from "../subheader/page";
+import { Get_Post_With_Id_Query } from "@/graphql/queries/post";
+import { useRouter } from 'next/router';
 // export const metadata: Metadata = {
 //   title: "Post Detail page page",
 //   description: "This is post detail Page",
@@ -42,11 +44,19 @@ interface postDatas {
   title: string;
 }
 
-let abcd = true;
-export default function PostDetailCard({
+// let abcd = true;
+export default  function PostDetailCard({
   itemData = [],
   settingdatad = [],
 }: any) {
+   const [id ,setId]= useState(Number)
+   useEffect(()=>{
+    let parts = window.location.pathname.split("/");
+    let postId = Number (parts[parts.length - 1]);
+    setId(postId)
+   })
+ 
+
   const [isFollowing, setIsFollowing] = useState(false);
   const isMobile = useIsMobile();
   const setCommentModalOpen = () => {
@@ -62,6 +72,12 @@ export default function PostDetailCard({
     // Update UI to reflect follow status
     setIsFollowing(true);
   };
+  // let id ='3';
+  console.log(typeof id);
+  const { loading: postDataLoading, error: postDataError, data: postData } =  useQuery(Get_Post_With_Id_Query, {
+    variables: { id },
+  });
+
 
   return (
     <div className={`mb-10 ${styles.full_content}`}>
@@ -199,7 +215,9 @@ export default function PostDetailCard({
           </Grid>
         </div>
       ) : (
-        <div className=" mx-auto">
+        <div>
+      <SubHeader title="Post Detail" />
+        <div className="mx-auto mt-4">
           <div className={`mb-2.5 pl-3 ${styles.Mobileheader} relative`}>
             <IconButton edge="start" color="inherit">
               <ChevronLeftIcon className="text-3xl" />
@@ -295,6 +313,7 @@ export default function PostDetailCard({
               className="bgPirple w-full rounded-full fs-17"
             />
           </div>
+        </div>
         </div>
       )}
       <div className="mt-20">

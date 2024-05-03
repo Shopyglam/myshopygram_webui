@@ -6,10 +6,13 @@ import {
   InActive_Product_Query,
   Promoted_Product_Query,
 } from "@/graphql/queries/product";
-import { useQuery } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import React, { useState } from "react";
 // import TabsButton from "../tabs/page";
 import style from "./style.module.css";
+import { Promoted_Product_MUTATION, UnPromoted_Product_MUTATION } from "@/graphql/mutations/product";
+import client from "@/appolloClient";
+import { promotedProduct, unPromotedProduct } from "@/services/products";
 
 interface Product {
   brand: string;
@@ -63,6 +66,18 @@ export default function ManageProductCardWeb() {
   } = useQuery(Promoted_Product_Query, {
     variables: { token },
   });
+
+  // promoted up date api
+  // const [promotedProductMutation] = useMutation(Promoted_Product_MUTATION, {
+  //   client,
+  // });
+  // let promotedUpdate = promotedProduct(1,promotedProductMutation);
+
+  //  // unpromoted up date api
+  //  const [unPromotedProductMutation] = useMutation(UnPromoted_Product_MUTATION, {
+  //   client,
+  // });
+  // let unPromotedUpdate = unPromotedProduct(1,promotedProductMutation);
 
   // Update productData based on tab selection
   React.useEffect(() => {

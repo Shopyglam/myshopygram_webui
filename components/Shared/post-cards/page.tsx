@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
-import { Avatar, Card, CardHeader, IconButton } from "@mui/material";
+import { Avatar, Card, CardHeader, Grid, IconButton } from "@mui/material";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import styles from "../post-cards/style.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -12,6 +12,9 @@ import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import { BottomDrawer } from "../drawer/page";
 import FavoriteIcon from "@mui/icons-material/Favorite";
+import { MSButton } from "../button/page";
+import { useQuery } from "@apollo/client";
+import { Get_Following_Post_Query } from "@/graphql/queries/post";
 interface DynamicImageProps {
   imagesList?: any;
 }
@@ -36,6 +39,12 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   const router = useRouter();
   const currentPath = router.pathname;
   const [viewportWidth, setViewportWidth] = useState<number>();
+
+  const postTypesList = ["Following", "Trending", "For You"];
+  const [postType, setPostType] = useState("Trending");
+  function handlePostTypeChange(newValue: string) {
+    setPostType(newValue);
+  }
   useEffect(() => {
     setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
@@ -61,6 +70,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   ];
 
   function goToPostDetail() {
+      router.push(`/post-detail/${2}`)
     console.log('hii');
   }
 
@@ -70,12 +80,32 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
   const handleLikeClick = () => {
     // Toggle the state when the user clicks on the like button
     setIsLiked((prevIsLiked) => !prevIsLiked);
-    router.push(`/post-detail/${2}`)
-
   };
+
+  // console.log(typeof id);
+  let start=0;
+  let length=30;
+  let token =''
+  const { loading: postDataLoading, error: postDataError, data: postData } =  useQuery(Get_Following_Post_Query, {
+    variables: { start,length,token },
+  });
 
   return (
     <>
+      <Grid container spacing={2} className="my-10">
+        {postTypesList.map((type) => (
+          <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
+            <MSButton
+              className={`${styles.feedTabsBtn} ${postType === type ? styles.active : styles.inactive
+                } msBlackColor `}
+              color="msSecondaryBgColor"
+              text={type}
+              onClick={() => handlePostTypeChange(type)}
+            />
+          </Grid>
+        ))}
+      </Grid>
+      
       <ImageList
         variant="masonry"
         cols={columns}

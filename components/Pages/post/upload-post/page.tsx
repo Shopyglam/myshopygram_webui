@@ -10,8 +10,15 @@ import style from './style.module.css'
 import Textareas from "@/components/Shared/textarea/page";
 import DashboardSideBar from "@/components/Shared/dashboards/page";
 import { sellerDashboardPage } from "@/core/navigationConstants";
+import { useMutation } from "@apollo/client";
+import { Create_Post_MUTATION } from "@/graphql/mutations/post";
+import { client } from "@/appolloClient";
+import { CreatePost } from "@/services/createPost";
 
 export default function UploadPost() {
+  const [createPostMutation] = useMutation(Create_Post_MUTATION,{
+    client,
+  }); 
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const [showUploadButton, setShowUploadButton] = useState(true);
   const [tagInput, setTagInput] = useState("");
@@ -33,6 +40,9 @@ export default function UploadPost() {
       caption: formData.caption,
       tags: enteredTags,
     };
+    // create post api call
+    let token =''
+    let createPost = CreatePost(postData ,token ,createPostMutation);
     console.log("Post Data:", postData);
   };
 

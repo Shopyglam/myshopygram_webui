@@ -1,3 +1,5 @@
+import { GET_AFFILIATED_PRODUCTS } from "@/graphql/queries/product";
+import { useQuery } from "@apollo/client";
 import { Button } from "@mui/material";
 
 // ProductCard component that accepts props
@@ -28,6 +30,12 @@ interface Product {
     returnRate,
     rating,
     commission,}: Product) {
+
+      const { loading, error, data } = useQuery(GET_AFFILIATED_PRODUCTS, {
+        // variables: { token },
+      });
+
+      
   return (
     <>
     <div className=" rounded-lg p-4 shadow inline-block space-x-2 w-full sm:w-1/2 md:w-1/2 lg:w-1/2 xl:w-1/2 px-2">

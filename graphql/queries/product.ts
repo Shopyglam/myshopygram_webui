@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const Active_Product_Query = gql`
-query MyActiveProducts($token: String!) {
+  query MyActiveProducts($token: String!) {
     myActiveproducts(token: $token) {
       status
       name
@@ -20,15 +20,14 @@ query MyActiveProducts($token: String!) {
       returnperiod
       promoted
       id
-
     }
   }
 `;
 
 export const InActive_Product_Query = gql`
-query MyInactiveProducts($token: String!){
-  myInactiveproducts (token: $token) {
-    status
+  query MyInactiveProducts($token: String!) {
+    myInactiveproducts(token: $token) {
+      status
       name
       sellerId
       category
@@ -45,33 +44,48 @@ query MyInactiveProducts($token: String!){
       returnperiod
       promoted
       id
+    }
   }
-}
 `;
-
 
 export const Promoted_Product_Query = gql`
-query  MyPromotedproducts($token: String!){
-  myPromotedproducts (token: $token){
-    status
-    name
-    sellerId
-    category
-    platformCommission
-    thirdpartyproduct
-    description
-    styleno
-    hsnCode
-    weight
-    reviews
-    tags
-    connectedpost
-    affiliateCommission
-    returnperiod
-    promoted
-    id
+  query MyPromotedproducts($token: String!) {
+    myPromotedproducts(token: $token) {
+      status
+      name
+      sellerId
+      category
+      platformCommission
+      thirdpartyproduct
+      description
+      styleno
+      hsnCode
+      weight
+      reviews
+      tags
+      connectedpost
+      affiliateCommission
+      returnperiod
+      promoted
+      id
+    }
   }
+`;
+
+export const MyProduct_Query = gql`
+query  Myproducts($userId : String!){
+  myproducts(userId: $userId) {
+  id
+}
 }
 `;
 
 
+export const GET_AFFILIATED_PRODUCTS = gql`
+  query FindAffiliatedProducts($token: String!, $start: Int, $length: Int, $searchStr: String) {
+    findAffiliatedProducts(token: $token, start: $start, length: $length, searchStr: $searchStr) {
+      id
+      name
+    }
+  }
+`;

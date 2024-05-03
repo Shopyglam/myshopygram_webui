@@ -134,7 +134,7 @@ export default function RootLayout({
             {children}
           </main>
           </ApolloProvider>
-          <div className="p-9 px-36 footer">
+          <div className="p-9 footer">
             <FooterPage />
           </div>
           <BottomBar
