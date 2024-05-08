@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Autocomplete, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Checkbox, FormControlLabel, Paper, Button, DialogContentText, DialogContent, Dialog } from '@mui/material';
 import { gql, useQuery } from '@apollo/client';
 import { GET_COLORS } from '@/graphql/queries/color';
-import { client } from '@/appolloClient';
+import  client  from '@/appolloClient';
 
 interface ColorProps {
   formData: any;

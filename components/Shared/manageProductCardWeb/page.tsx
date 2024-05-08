@@ -11,8 +11,9 @@ import React, { useState } from "react";
 // import TabsButton from "../tabs/page";
 import style from "./style.module.css";
 import { Promoted_Product_MUTATION, UnPromoted_Product_MUTATION } from "@/graphql/mutations/product";
-import client from "@/appolloClient";
+// import client from "@/appolloClient";
 import { promotedProduct, unPromotedProduct } from "@/services/products";
+import { Token } from "@/services/auth";
 
 interface Product {
   brand: string;
@@ -29,7 +30,6 @@ interface Product {
   Category: string;
 }
 
-const token = localStorage.getItem("Token");
 export default function ManageProductCardWeb() {
   const currentUrl = window.location.pathname;
 
@@ -46,7 +46,7 @@ export default function ManageProductCardWeb() {
     error: activeError,
     data: activeData,
   } = useQuery(Active_Product_Query, {
-    variables: { token },
+    variables: { Token },
   });
 
   // Fetch inactive products
@@ -55,7 +55,7 @@ export default function ManageProductCardWeb() {
     error: inActiveError,
     data: inActiveData,
   } = useQuery(InActive_Product_Query, {
-    variables: { token },
+    variables: { Token },
   });
 
   // Fetch promoted products
@@ -64,7 +64,7 @@ export default function ManageProductCardWeb() {
     error: promotedError,
     data: promotedData,
   } = useQuery(Promoted_Product_Query, {
-    variables: { token },
+    variables: { Token },
   });
 
   // promoted up date api

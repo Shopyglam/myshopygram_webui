@@ -26,8 +26,12 @@ import { useMutation, useQuery } from "@apollo/client";
 import { Seller_Follower_MUTATION } from "@/graphql/mutations/sellerInfo";
 import { sellerFollowers } from "@/services/sellerFollower";
 import SubHeader from "../subheader/page";
-import { Get_Post_With_Id_Query } from "@/graphql/queries/post";
-import { useRouter } from 'next/router';
+import {
+  Get_Post_With_Id_Query,
+  Get_Similar_Mix_Post_Query,
+  Get_Similar_Post_Query,
+} from "@/graphql/queries/post";
+import { useRouter } from "next/router";
 // export const metadata: Metadata = {
 //   title: "Post Detail page page",
 //   description: "This is post detail Page",
@@ -45,17 +49,16 @@ interface postDatas {
 }
 
 // let abcd = true;
-export default  function PostDetailCard({
+export default function PostDetailCard({
   itemData = [],
   settingdatad = [],
 }: any) {
-   const [id ,setId]= useState(Number)
-   useEffect(()=>{
+  const [id, setId] = useState(Number);
+  useEffect(() => {
     let parts = window.location.pathname.split("/");
-    let postId = Number (parts[parts.length - 1]);
-    setId(postId)
-   })
- 
+    let postId = Number(parts[parts.length - 1]);
+    setId(postId);
+  });
 
   const [isFollowing, setIsFollowing] = useState(false);
   const isMobile = useIsMobile();
@@ -72,12 +75,38 @@ export default  function PostDetailCard({
     // Update UI to reflect follow status
     setIsFollowing(true);
   };
-  // let id ='3';
-  console.log(typeof id);
-  const { loading: postDataLoading, error: postDataError, data: postData } =  useQuery(Get_Post_With_Id_Query, {
-    variables: { id },
+
+  let start = 0;
+  let length = 30;
+  let sellerId = 2;
+  let categoriesId = 4;
+
+  // call post by id api  let id ='3';
+  const {
+    loading: postDataLoading,
+    error: postDataError,
+    data: postData,
+  } = useQuery(Get_Post_With_Id_Query, {
+    variables: { id, start, length, sellerId, categoriesId },
   });
 
+  // Get_Similar_Post_Query
+  const {
+    loading: SimilarDataLoading,
+    error: SimilarDataError,
+    data: SimilarData,
+  } = useQuery(Get_Similar_Post_Query, {
+    variables: { id, start, length, sellerId, categoriesId },
+  });
+
+  // Get_Similar_Post_Query mix
+  const {
+    loading: SimilarMixDataLoading,
+    error: SimilarMixDataError,
+    data: SimilarMixData,
+  } = useQuery(Get_Similar_Mix_Post_Query, {
+    variables: { id },
+  });
 
   return (
     <div className={`mb-10 ${styles.full_content}`}>
@@ -216,104 +245,104 @@ export default  function PostDetailCard({
         </div>
       ) : (
         <div>
-      <SubHeader title="Post Detail" />
-        <div className="mx-auto mt-4">
-          <div className={`mb-2.5 pl-3 ${styles.Mobileheader} relative`}>
-            <IconButton edge="start" color="inherit">
-              <ChevronLeftIcon className="text-3xl" />
-            </IconButton>
-            <div className="flex">
-              <div className="mr-1">
-                <Avatar
-                  src={itemData[0].img[0]}
-                  className={`${styles.userProfileImg}`}
-                />
-              </div>
-              <div className="m-auto">
-                <p className={`fs-15 font-medium oneLine`}>
-                  {"The Fancy Label"}
-                </p>
-              </div>
-            </div>
-            <div className=" absolute right-2">
-              <MSButton
-                size="small"
-                // color="msSecondaryBgColor"
-                text="Following"
-                className="rounded-2xl px-3.5 h-7 fs-10 bgPirple"
-              />
-              <IconButton aria-label="settings" className="h-7">
-                <BottomDrawer
-                  buttonName={<MoreVertOutlinedIcon />}
-                  tabsAndPathData={settingdatad}
-                  showIcon={false}
-                />
+          <SubHeader title="Post Detail" />
+          <div className="mx-auto mt-4">
+            <div className={`mb-2.5 pl-3 ${styles.Mobileheader} relative`}>
+              <IconButton edge="start" color="inherit">
+                <ChevronLeftIcon className="text-3xl" />
               </IconButton>
+              <div className="flex">
+                <div className="mr-1">
+                  <Avatar
+                    src={itemData[0].img[0]}
+                    className={`${styles.userProfileImg}`}
+                  />
+                </div>
+                <div className="m-auto">
+                  <p className={`fs-15 font-medium oneLine`}>
+                    {"The Fancy Label"}
+                  </p>
+                </div>
+              </div>
+              <div className=" absolute right-2">
+                <MSButton
+                  size="small"
+                  // color="msSecondaryBgColor"
+                  text="Following"
+                  className="rounded-2xl px-3.5 h-7 fs-10 bgPirple"
+                />
+                <IconButton aria-label="settings" className="h-7">
+                  <BottomDrawer
+                    buttonName={<MoreVertOutlinedIcon />}
+                    tabsAndPathData={settingdatad}
+                    showIcon={false}
+                  />
+                </IconButton>
+              </div>
             </div>
-          </div>
-          <div className="relative px-2">
-            <Swiper className="z-0 px-2">
-              {itemData[0].img?.map((y: string) => (
-                <SwiperSlide key={y}>
-                  <div
-                    style={{
-                      borderRadius: "12px",
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <img
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                      }}
-                      srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
-                      src={`${y}?w=248&fit=crop&auto=format`}
-                      alt={itemData.title}
-                      loading="lazy"
-                    />
+            <div className="relative px-2">
+              <Swiper className="z-0 px-2">
+                {itemData[0].img?.map((y: string) => (
+                  <SwiperSlide key={y}>
                     <div
                       style={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "100%",
-                        height: "100%",
-                        boxShadow:
-                          "inset 8px 0 12px -8px rgba(218 210 210), inset -8px 0 12px -8px rgba(218 210 210), inset 0 8px 12px -8px rgba(218 210 210)",
                         borderRadius: "12px",
+                        position: "relative",
+                        overflow: "hidden",
                       }}
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
-            <div className="absolute inset-0 flex items-center justify-between p-4">
-              <button className="bg-white p-2 rounded-full">
-                <ChevronLeftIcon className="text-black" />
-              </button>
-              <button className="bg-white p-2 rounded-full"></button>
+                    >
+                      <img
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                        srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                        src={`${y}?w=248&fit=crop&auto=format`}
+                        alt={itemData.title}
+                        loading="lazy"
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: 0,
+                          left: 0,
+                          width: "100%",
+                          height: "100%",
+                          boxShadow:
+                            "inset 8px 0 12px -8px rgba(218 210 210), inset -8px 0 12px -8px rgba(218 210 210), inset 0 8px 12px -8px rgba(218 210 210)",
+                          borderRadius: "12px",
+                        }}
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+              <div className="absolute inset-0 flex items-center justify-between p-4">
+                <button className="bg-white p-2 rounded-full">
+                  <ChevronLeftIcon className="text-black" />
+                </button>
+                <button className="bg-white p-2 rounded-full"></button>
+              </div>
+            </div>
+            <div className="px-3 py-2 space-y-4">
+              <div className="flex items-center justify-between">
+                <p className="text-gray-600 mx-4">
+                  Hair growth rollrMan Matters Derma Roller for Hair Growth,
+                  Beard Growth | 0.5mm Titanium 540 Micro Needles (50 g)
+                  Material: Plastic Net Quantity (N): 1 Sizes: Free Size (Length
+                  Size: 5 cm) Country of Origin: India
+                  <a className="text-blue-600" href="#">
+                    See less...
+                  </a>
+                </p>
+              </div>
+              <MSButton
+                text="Shop Now"
+                className="bgPirple w-full rounded-full fs-17"
+              />
             </div>
           </div>
-          <div className="px-3 py-2 space-y-4">
-            <div className="flex items-center justify-between">
-              <p className="text-gray-600 mx-4">
-                Hair growth rollrMan Matters Derma Roller for Hair Growth, Beard
-                Growth | 0.5mm Titanium 540 Micro Needles (50 g) Material:
-                Plastic Net Quantity (N): 1 Sizes: Free Size (Length Size: 5 cm)
-                Country of Origin: India
-                <a className="text-blue-600" href="#">
-                  See less...
-                </a>
-              </p>
-            </div>
-            <MSButton
-              text="Shop Now"
-              className="bgPirple w-full rounded-full fs-17"
-            />
-          </div>
-        </div>
         </div>
       )}
       <div className="mt-20">

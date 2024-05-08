@@ -52,10 +52,27 @@ export default function Dashboardseller() {
     router.push(FOLLOWERS);
   };
 
+  function getStatusText(status: any) {
+    switch (status) {
+      case "active":
+        return "Active";
+      case "inactive":
+        return "Inactive";
+      case "reject":
+        return "Reject";
+      case "unverified":
+        return "Unverified";
+      case "verified":
+        return "Verified";
+      default:
+        return "";
+    }
+  }
+
   return (
     <div>
       <h2 className={style.header}>
-        {dashboardPage} of 
+        {dashboardPage} of
         {data?.getSellerInfo?.basicInfo?.shopName}
       </h2>
       <div>
@@ -85,21 +102,21 @@ export default function Dashboardseller() {
       <div>
         <Box>
           <Grid container className={style.userName}>
-            <Grid item xs={10.9}>
-              <strong>@{data?.getSellerInfo.basicInfo.userName}</strong>
-              <MSButton
-                onClick={gotoAddProduct}
-                size="small"
-                className="ml-12"
-                text="verified"
-              />
+            <Grid item lg={10.2} md={10.5} sm={8.3} xs={8.9}>
+              <strong className="oneLine my-2">@{data?.getSellerInfo.basicInfo.userName}</strong>
             </Grid>
             <Grid
               item
               onClick={onEditProfile}
               xs={1.1}
-              className={style.topMenu}
+              className={style.editIcon}
             >
+              <MSButton
+                onClick={gotoAddProduct}
+                size="small"
+                className={`mx-5 ${getStatusText("active")}`}
+                text={getStatusText("active")}
+              />
               <EditIcon />
             </Grid>
           </Grid>
@@ -113,6 +130,7 @@ export default function Dashboardseller() {
                 onClick={gotoAddProduct}
                 size="medium"
                 className="w-full"
+                color="bgRedMaroon"
                 text="+Add Product"
               />
             </Grid>
@@ -120,6 +138,7 @@ export default function Dashboardseller() {
               <MSButton
                 onClick={gotoAddPost}
                 size="medium"
+                color="bgRedMaroon"
                 className="w-full"
                 text="+Add post"
               />
@@ -132,6 +151,7 @@ export default function Dashboardseller() {
               <MSButton
                 onClick={gotoAddProduct}
                 size="medium"
+                color="bgRedMaroon"
                 className="w-full"
                 text="Todays sale"
               />
@@ -140,6 +160,7 @@ export default function Dashboardseller() {
               <MSButton
                 onClick={gotoAddPost}
                 size="medium"
+                color="bgRedMaroon"
                 className="w-full bg-blue"
                 text="Product Sold"
               />

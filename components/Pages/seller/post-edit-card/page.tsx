@@ -12,6 +12,9 @@ import dynamic from "next/dynamic";
 import Layouts from '@/components/Pages/seller/Layouts'
 import WebSubHeader from "@/components/Shared/webSubHeader/page";
 import { useIsMobile } from "@/core/constant";
+import { Get_Own_Post_Query } from "@/graphql/queries/post";
+import { useQuery } from "@apollo/client";
+import { Token } from "@/services/auth";
 
 interface postList {
   img: string;
@@ -26,6 +29,17 @@ interface dynamicCard {
 
 export default function PostEditCard({ postList, postTabs }: dynamicCard) {
   const isMobile = useIsMobile();
+// post api call 
+
+  const {
+    loading: Loading,
+    error: Error,
+    data: data,
+  } = useQuery(Get_Own_Post_Query, {
+    variables: { Token },
+  });
+
+
   return (
     <Layouts>
       {!isMobile ? <WebSubHeader title={'Post List'} /> : <SubHeader title={'Post List'} />}
