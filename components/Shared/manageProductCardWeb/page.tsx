@@ -1,17 +1,15 @@
 "use client";
-import {
-  Button,
-  Tab,
-  Tabs,
-} from "@mui/material";
+import { Button, Tab, Tabs } from "@mui/material";
 import { MSButton } from "../button/page";
-import { Active_Product_Query, InActive_Product_Query, Promoted_Product_Query } from "@/graphql/queries/product";
+import {
+  Active_Product_Query,
+  InActive_Product_Query,
+  Promoted_Product_Query,
+} from "@/graphql/queries/product";
 import { useQuery } from "@apollo/client";
 import React, { useState } from "react";
 // import TabsButton from "../tabs/page";
 import style from "./style.module.css";
-
-
 
 interface Product {
   brand: string;
@@ -24,20 +22,12 @@ interface Product {
   returnRate: number;
   rating: number;
   commission: number;
-  styleNo:string;
-  Category:string;
+  styleNo: string;
+  Category: string;
 }
 
-export default function ManageProductCardWeb({ brand,
-  description,
-  price,
-  discountedPrice,
-  discountPercentage,
-  views,
-  sold,
-  returnRate,
-  rating,
-  commission,styleNo,Category}: Product) {
+const token = localStorage.getItem("Token");
+export default function ManageProductCardWeb() {
   const currentUrl = window.location.pathname;
 
   const [value, setValue] = React.useState(0);
@@ -48,127 +38,204 @@ export default function ManageProductCardWeb({ brand,
     setValue(newValue);
   };
   // Fetch active products
-  const { loading: activeLoading, error: activeError, data: activeData } = useQuery(Active_Product_Query);
+  const {
+    loading: activeLoading,
+    error: activeError,
+    data: activeData,
+  } = useQuery(Active_Product_Query, {
+    variables: { token },
+  });
 
   // Fetch inactive products
-  const { loading: inActiveLoading, error: inActiveError, data: inActiveData } = useQuery(InActive_Product_Query);
+  const {
+    loading: inActiveLoading,
+    error: inActiveError,
+    data: inActiveData,
+  } = useQuery(InActive_Product_Query, {
+    variables: { token },
+  });
 
   // Fetch promoted products
-  const { loading: promotedLoading, error: promotedError, data: promotedData } = useQuery(Promoted_Product_Query);
+  const {
+    loading: promotedLoading,
+    error: promotedError,
+    data: promotedData,
+  } = useQuery(Promoted_Product_Query, {
+    variables: { token },
+  });
 
   // Update productData based on tab selection
   React.useEffect(() => {
     if (value === 0) {
-      setProductData(activeData);
+     
+
+      setProductData(activeData?.myActiveproducts);
     } else if (value === 1) {
-      setProductData(inActiveData);
+      console.log("hiid");
+      setProductData(inActiveData?.myInactiveproducts);
     } else if (value === 2) {
-      setProductData(promotedData);
+      console.log("hii");
+      setProductData(promotedData?.myPromotedproducts);
     }
+    console.log(productData);
+    console.log("hii",activeData?.myActiveproducts);
   }, [value, activeData, inActiveData, promotedData]);
+
+  function gotToProduct(data:any): void {
+ console.log(data);
+
+  }
 
   return (
     <>
-     <div className={style.tabsContainer}>
-      <Tabs   variant="fullWidth"
-                        value={value}
-                        onChange={handleChange}
-                        aria-label="full width tabs example">
-        <Tab label="Active" />
-        <Tab label="In Active" />
-        <Tab label="Promoted" />
-      </Tabs>
-    </div>
-
-
-
-
-    <div className=" rounded-lg p-4 shadow inline-block space-x-2 w-full sm:w-1/2 md:w-1/2 lg:w-1/2 xl:w-1/2 px-2">
-        <div className="flex">
-          <img
-            alt="Product"
-            className="rounded mr-4"
-            height="80"
-            src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012485214871_shopygram_image.webp"
-            style={{
-              aspectRatio: "80/80",
-              objectFit: "cover",
-            }}
-            width="80"
-          />
-          <div>
-          <h3 className="text-lg">Style No: {styleNo}</h3>
-            <h3 className="text-lg">Brand: {brand}</h3>
-            <h3 className="text-lg">Category: {Category}</h3>
-            <p className="text-sm text-gray-600">{description}</p>
-          </div>
-        </div>
-        <div className="border-gray-200 mt-4 pt-4">
-          <div className="flex justify-between">
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{views}</p>
-              <p className="text-xs text-gray-500">View</p>
-            </div>
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{sold}</p>
-              <p className="text-xs text-gray-500">Sold</p>
-            </div>
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{returnRate}%</p>
-              <p className="text-xs text-gray-500">Return</p>
-            </div>
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{rating}</p>
-              <p className="text-xs text-gray-500">Rating</p>
-            </div>
-            <div className="text-center">
-              <p className="text-lg font-semibold">{commission}%</p>
-              <p className="text-xs text-gray-500">Comm</p>
+      <div className={style.tabsContainer}>
+        <Tabs
+          variant="fullWidth"
+          value={value}
+          onChange={handleChange}
+          aria-label="full width tabs example"
+        >
+          <Tab label="Active" />
+          <Tab label="In Active" />
+          <Tab label="Promoted" />
+        </Tabs>
+      </div>
+        <div className="justify-between">
+      {productData?.map((x:any,index:any) => (
+        <div className=" rounded-lg p-4 shadow inline-block space-x-2 w-full sm:w-1/2 md:w-1/2 lg:w-1/2 xl:w-1/2 px-4" key={index} onClick={()=>{gotToProduct(x)}}>
+          <div className="flex">
+            <img
+              alt="Product"
+              className="rounded mr-4"
+              height="80"
+              src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012485214871_shopygram_image.webp"
+              style={{
+                aspectRatio: "80/80",
+                objectFit: "cover",
+              }}
+              width="80"
+            />
+            <div>
+              <h3 className="text-lg">Style No: {x.styleno}</h3>
+              <h3 className="text-lg">Brand: {x.name}</h3>
+              <h3 className="text-lg">Category: {x.Category}</h3>
+              <p className="text-sm text-gray-600">{x.description}</p>
             </div>
           </div>
-        </div>
-        <div className="border-t border-gray-200 mt-4 pt-4">
-          <div className="flex justify-between" >
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{views}</p>
-              <p className="text-xs text-gray-500">View</p>
-            </div>
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{sold}</p>
-              <p className="text-xs text-gray-500">Sold</p>
-            </div>
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{returnRate}%</p>
-              <p className="text-xs text-gray-500">Return</p>
-            </div>
-            <div className="text-center" style={{   padding: '0px 15px',
-    borderRight: '1px solid lightgray'}}>
-              <p className="text-lg font-semibold">{rating}</p>
-              <p className="text-xs text-gray-500">Rating</p>
-            </div>
-            <div className="text-center">
-              <p className="text-lg font-semibold">{commission}%</p>
-              <p className="text-xs text-gray-500">Comm</p>
+          <div className="border-gray-200 mt-4 pt-4">
+            <div className="flex justify-between">
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{3}</p>
+                <p className="text-xs text-gray-500">Color</p>
+              </div>
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{6}</p>
+                <p className="text-xs text-gray-500">QTY</p>
+              </div>
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{5}%</p>
+                <p className="text-xs text-gray-500">Size</p>
+              </div>
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{305}</p>
+                <p className="text-xs text-gray-500">MRP</p>
+              </div>
+              <div className="text-center">
+                <p className="text-lg font-semibold">{20}%</p>
+                <p className="text-xs text-gray-500">SP</p>
+              </div>
             </div>
           </div>
+          <div className="border-t border-gray-200 mt-4 pt-4">
+            <div className="flex justify-between">
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{4}</p>
+                <p className="text-xs text-gray-500">View</p>
+              </div>
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{2}</p>
+                <p className="text-xs text-gray-500">Sold</p>
+              </div>
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{11}%</p>
+                <p className="text-xs text-gray-500">Return</p>
+              </div>
+              <div
+                className="text-center"
+                style={{
+                  padding: "0px 15px",
+                  borderRight: "1px solid lightgray",
+                }}
+              >
+                <p className="text-lg font-semibold">{2.3}</p>
+                <p className="text-xs text-gray-500">Rating</p>
+              </div>
+              <div className="text-center">
+                <p className="text-lg font-semibold">{30}%</p>
+                <p className="text-xs text-gray-500">Comm</p>
+              </div>
+            </div>
+          </div>
+          <div className="flex mt-4 space-x-4">
+            <MSButton
+              className="bgLightGray w-full iconColor"
+              text="Unpromote"
+            />
+            <MSButton className="w-full bgLightGray iconColor" text="Post" />
+            <MSButton
+              className="w-full bgLightGray iconColor"
+              text="Activate"
+            />
+            {/* <Button >
+        Unpromote
+        </Button>
+        <Button className="w-full bgLightGray iconColor">Post</Button>
+        <Button className="w-full bgLightGray iconColor">Activate</Button> */}
+          </div>
         </div>
-        <div className="flex mt-4 space-x-4">
-          <MSButton className="bgLightGray w-full iconColor" text="Unpromote"/>
-          <MSButton className="w-full bgLightGray iconColor" text="Post"/>
-          <MSButton className="w-full bgLightGray iconColor" text="Activate"/>
-          {/* <Button >
-          Unpromote
-          </Button>
-          <Button className="w-full bgLightGray iconColor">Post</Button>
-          <Button className="w-full bgLightGray iconColor">Activate</Button> */}
-        </div>
+      ))}
       </div>
     </>
   );

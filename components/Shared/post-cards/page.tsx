@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import { BottomDrawer } from "../drawer/page";
-
+import FavoriteIcon from "@mui/icons-material/Favorite";
 interface DynamicImageProps {
   imagesList?: any;
 }
@@ -60,6 +60,20 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
     },
   ];
 
+  function goToPostDetail() {
+    console.log('hii');
+  }
+
+
+  const [isLiked, setIsLiked] = useState(false); // State to track if the item is liked
+
+  const handleLikeClick = () => {
+    // Toggle the state when the user clicks on the like button
+    setIsLiked((prevIsLiked) => !prevIsLiked);
+    router.push(`/post-detail/${2}`)
+
+  };
+
   return (
     <>
       <ImageList
@@ -102,8 +116,8 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
               )}
             </div>
             <Swiper className="z-0 px-4">
-              {item?.img?.map((y: string) => (
-                <SwiperSlide key={y}>
+              {item?.img?.map((y: string,index:any) => (
+                <SwiperSlide key={index + 1} onClick={(e)=>{goToPostDetail()}}>
                   <div
                     style={{
                       borderRadius: "12px",
@@ -136,7 +150,17 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                     />
                   </div>
                   <div className={`${styles.bottomtoplefts}`}>
-                  <FavoriteBorderOutlinedIcon className="text-white mb-2 text-3xl" />
+                  {isLiked ? (
+              <FavoriteIcon
+                className="text-red-600 mb-2 text-3xl"
+                onClick={handleLikeClick} // Toggle the like state when clicked
+              />
+            ) : (
+              <FavoriteBorderOutlinedIcon
+                className="text-white mb-2 text-3xl"
+                onClick={handleLikeClick} // Toggle the like state when clicked
+              />
+            )}
                   </div>
                 </SwiperSlide>
               ))}

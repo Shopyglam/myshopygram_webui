@@ -49,9 +49,9 @@ export const ManageInventory = () => {
     <div>
     <div>
       <SubHeader title={manageInventory} />
-      { products.map((product, index) => (
-        <ManageProductCardWeb key={index} {...product} />
-      ))}
+      {/* { products.map((product, index) => ( */}
+        <ManageProductCardWeb />
+      {/* // ))} */}
     </div>
     
        <div>

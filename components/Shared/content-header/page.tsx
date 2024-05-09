@@ -85,7 +85,7 @@ export default function ContentHeader(props: any) {
           className={`bg-black p-1 ${styles.feedHeader} fixed top-0 w-full z-50`}
         >
           <div
-            className={`mx-auto flex justify-between ${styles.headerContent}`}
+            className={`mx-auto flex justify-between ${styles.headerContent} md:mx-10 `}
           >
             <div className="flex items-center space-x-4">
               <span className="font-bold text-xl">
