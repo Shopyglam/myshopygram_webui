@@ -20,6 +20,8 @@ export const Active_Product_Query = gql`
       returnperiod
       promoted
       id
+      stats
+      totalQty
     }
   }
 `;
@@ -44,6 +46,8 @@ export const InActive_Product_Query = gql`
       returnperiod
       promoted
       id
+      stats
+      totalQty
     }
   }
 `;
@@ -68,6 +72,8 @@ export const Promoted_Product_Query = gql`
       returnperiod
       promoted
       id
+      stats
+      totalQty
     }
   }
 `;
@@ -75,7 +81,25 @@ export const Promoted_Product_Query = gql`
 export const MyProduct_Query = gql`
 query  Myproducts($userId : String!){
   myproducts(userId: $userId) {
-  id
+    status
+    name
+    sellerId
+    category
+    platformCommission
+    thirdpartyproduct
+    description
+    styleno
+    hsnCode
+    weight
+    reviews
+    tags
+    connectedpost
+    affiliateCommission
+    returnperiod
+    promoted
+    id
+    stats
+    totalQty
 }
 }
 `;
@@ -84,8 +108,25 @@ query  Myproducts($userId : String!){
 export const GET_AFFILIATED_PRODUCTS = gql`
   query FindAffiliatedProducts($token: String!, $start: Int, $length: Int, $searchStr: String) {
     findAffiliatedProducts(token: $token, start: $start, length: $length, searchStr: $searchStr) {
-      id
+      status
       name
+      sellerId
+      category
+      platformCommission
+      thirdpartyproduct
+      description
+      styleno
+      hsnCode
+      weight
+      reviews
+      tags
+      connectedpost
+      affiliateCommission
+      returnperiod
+      promoted
+      id
+      stats
+      totalQty
     }
   }
 `;

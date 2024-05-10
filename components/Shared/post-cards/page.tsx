@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
-import { Avatar, Card, CardHeader, Grid, IconButton } from "@mui/material";
+import { Avatar, Card, CardHeader, Grid, IconButton,} from "@mui/material";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import styles from "../post-cards/style.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -13,40 +13,46 @@ import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlin
 import { BottomDrawer } from "../drawer/page";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import { MSButton } from "../button/page";
-import { useQuery } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import {
   Get_Following_Post_Query,
   Get_Recent_Post_Query,
+  Get_Trending_Post_Query,
 } from "@/graphql/queries/post";
-import { Token } from "@/services/auth";
-interface DynamicImageProps {
-  imagesList?: any;
-}
+import { getAuthToken } from "@/services/auth";
+import { Create_Post_Report_MUTATION } from "@/graphql/mutations/post";
+import client from "@/appolloClient";
+import { CreateReport } from "@/services/createPostReport";
+import Link from "next/link";
+// interface DynamicImageProps {
+//   imagesList?: any;
+// }
 
-interface imagesListdata {
-  id?: number;
-  img?: any;
-  title?: string;
-}
-const itemData = [
-  {
-    img: [
-      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-    ],
-    title: "Storage",
-    id: 1,
-  },
-];
+// interface imagesListdata {
+//   id?: number;
+//   img?: any;
+//   title?: string;
+// }
+// const itemData = [
+//   {
+//     img: [
+//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+//     ],
+//     title: "Storage",
+//     id: 1,
+//   },
+// ];
 
-export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
+export default function PostCard(imagesList: any) {
+  const token = getAuthToken();
   const router = useRouter();
   const currentPath = router.pathname;
   const [viewportWidth, setViewportWidth] = useState<number>();
 
   const postTypesList = ["Following", "Trending", "Recent"];
-  const [postType, setPostType] = useState("Trending");
-  const [productData, setProductData] = useState<any>(null);
+  const [postType, setPostType] = useState("Recent");
+  const [productData, setProductData] = useState<any>([]);
   function handlePostTypeChange(newValue: string) {
     setPostType(newValue);
   }
@@ -74,9 +80,8 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
     },
   ];
 
-  function goToPostDetail() {
-    router.push(`/post-detail/${2}`);
-    console.log("hii");
+  function goToPostDetail(data: any) {
+    router.push(`/post-detail/${data.postId}`);
   }
 
   const [isLiked, setIsLiked] = useState(false); // State to track if the item is liked
@@ -86,48 +91,91 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
     setIsLiked((prevIsLiked) => !prevIsLiked);
   };
 
-  // console.log(typeof id);
+  // api integrate  following / trending  / recent
   let start = 0;
   let length = 30;
-  // const { loading: Following_DataLoading, error: Following_DataError, data: Following_Data } =  useQuery(
-  //   postType === "Following"
-  //   ? Get_Following_Post_Query
-  //   : postType === "Recent"
-  //   ? Get_Recent_Post_Query
-  //   : Get_Recent_Post_Query, {
-  //   variables: { start,length,Token },
-  // });
 
-  // const { loading: RecentDataLoading, error: RecentDataError, data: RecentData } =  useQuery(Get_Recent_Post_Query, {
-  //   variables: { start,length },
-  // });
+  const {
+    loading: Following_DataLoading,
+    error: Following_DataError,
+    data: Following_Data,
+    refetch: refetchFollowingData,
+  } = useQuery(Get_Following_Post_Query, {
+    variables: { start, length, token },
+    skip: postType !== "Following",
+  });
 
-  // React.useEffect(() => {
-  //   const postData = postType === 'Trending' ? Following_Data : RecentData;
-  //   console.log(postData);
-  //   setProductData(postData);
-  // }, [Following_Data, RecentData]);
+  const {
+    loading: RecentDataLoading,
+    error: RecentDataError,
+    data: RecentData,
+    refetch: refetchRecentData,
+  } = useQuery(Get_Recent_Post_Query, {
+    variables: { start, length },
+    skip: postType !== "Recent",
+  });
 
+  const {
+    loading: TrendingDataLoading,
+    error: TrendingDataError,
+    data: TrendingData,
+    refetch: refetchTrendingData,
+  } = useQuery(Get_Trending_Post_Query, {
+    variables: { start, length },
+    skip: postType !== "Trending",
+  });
+
+  useEffect(() => {
+    // console.log(currentPath);
+    //   const postData = postType === "Following" ? Following_Data : RecentData;
+    //   console.log(postData);
+    //   // setProductData(postData.findRecentPosts ? postData.findRecentPosts : postData.findFollowingPosts);
+    //   setProductData(postData);
+    if (postType === "Trending") {
+      setProductData(TrendingData?.findRecentPosts);
+    } else if (postType === "Following") {
+      setProductData(Following_Data?.findFollowingPosts);
+      // setProductData(inActiveData?.myInactiveproducts);
+    } else if (postType === "Recent") {
+      setProductData(RecentData?.findRecentPosts);
+    }
+    const fetchDataFunction =
+      postType === "Following" ? refetchFollowingData : refetchRecentData;
+    fetchDataFunction();
+  }, [postType, refetchTrendingData, TrendingData, Following_Data, RecentData]);
+
+
+
+
+  // ERROR HANDEL
+
+  if (TrendingDataLoading || RecentDataLoading || Following_DataLoading) {
+    return <p>Loading...</p>;
+  }
+
+  if (TrendingDataError || RecentDataError || Following_DataError) {
+    return <p>Error fetching data.</p>;
+  }
   return (
     <>
-      {currentPath == "/" ? (
-        <Grid container spacing={2} className="my-10">
-          {postTypesList.map((type) => (
-            <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
-              <MSButton
-                className={`${styles.feedTabsBtn} ${
-                  postType === type ? styles.active : styles.inactive
-                } msBlackColor `}
-                color="msSecondaryBgColor"
-                text={type}
-                onClick={() => handlePostTypeChange(type)}
-              />
-            </Grid>
-          ))}
-        </Grid>
-      ) : (
+      {/* {currentPath == "/" ? ( */}
+      <Grid container spacing={2} className="my-10">
+        {postTypesList.map((type) => (
+          <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
+            <MSButton
+              className={`${styles.feedTabsBtn} ${
+                postType === type ? styles.active : styles.inactive
+              } msBlackColor `}
+              color="msSecondaryBgColor"
+              text={type}
+              onClick={() => handlePostTypeChange(type)}
+            />
+          </Grid>
+        ))}
+      </Grid>
+      {/* ) : (
         ""
-      )}
+      )} */}
 
       <ImageList
         variant="masonry"
@@ -135,23 +183,26 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
         gap={10}
         className={styles.feedCard}
       >
-        {imagesList.map((item: imagesListdata, index: number) => (
+        {productData?.map((item: any, index: number) => (
           <div key={index + 1}>
             <ImageListItem>
-              <div className="py-2">
+              <div className="py-1">
                 {currentPath !== "/search-explore" &&
                 currentPath !== "/introduction" ? (
                   <Card className={`${styles.profileCard} shadow-none`}>
+                     
                     <div className={styles.profileCard}>
                       <div></div>
+                      <Link href="/seller/shop">
                       <img
-                        src={`${item?.img[0]}`}
+                        src={`${item?.sellerImage}`}
                         alt="profile"
                         className={`${styles.avt_profile} inline-flex rounded-full`}
                       />
                       <span className="ml-3 fs-14 font-medium">
-                        abdul
+                        {item.shopName}
                       </span>
+                      </Link>
                       <IconButton
                         aria-label="settings"
                         className={`mr-0 float-right p-0 ${styles.moreVertOut}`}
@@ -160,6 +211,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                           buttonName={<MoreVertOutlinedIcon />}
                           tabsAndPathData={datad}
                           showIcon={false}
+                          postId={item.id}
                         />
                       </IconButton>
                     </div>
@@ -169,11 +221,11 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                 )}
               </div>
               <Swiper className="z-0 px-4">
-                {item?.img?.map((y: string, index: any) => (
+                {item?.postmedias?.map((y: any, index: any) => (
                   <SwiperSlide
                     key={index + 1}
-                    onClick={(e) => {
-                      goToPostDetail();
+                    onClick={(e: any) => {
+                      goToPostDetail(y);
                     }}
                   >
                     <div
@@ -189,9 +241,9 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
                           height: "100%",
                           objectFit: "cover",
                         }}
-                        srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
-                        src={`${y}?w=248&fit=crop&auto=format`}
-                        alt={item.title}
+                        srcSet={`${y.media}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                        src={`${y.media}?w=248&fit=crop&auto=format`}
+                        alt={item.caption}
                         loading="lazy"
                       />
                       <div
@@ -225,7 +277,7 @@ export default function PostCard({ imagesList = itemData }: DynamicImageProps) {
               </Swiper>
 
               {currentPath != "/search-explore" ? (
-                <p className="fs-11 mt-2 ml-2 oneLine">{item.title}</p>
+                <p className="fs-11 mt-2 ml-2 oneLine">{item.caption}</p>
               ) : (
                 ""
               )}

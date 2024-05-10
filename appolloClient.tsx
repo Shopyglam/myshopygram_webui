@@ -1,7 +1,10 @@
 import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 
+// const httpLink = createHttpLink({
+//   uri: 'http://localhost:3004/graphql'
+// });
 const httpLink = createHttpLink({
-  uri: 'http://localhost:3001/graphql',
+  uri: 'http://localhost:3004/graphql', 
 });
 
 const client = new ApolloClient({

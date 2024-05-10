@@ -32,6 +32,7 @@ import {
   Get_Similar_Post_Query,
 } from "@/graphql/queries/post";
 import { useRouter } from "next/router";
+import Swipers from "../swipers/page";
 // export const metadata: Metadata = {
 //   title: "Post Detail page page",
 //   description: "This is post detail Page",
@@ -58,7 +59,7 @@ export default function PostDetailCard({
     let parts = window.location.pathname.split("/");
     let postId = Number(parts[parts.length - 1]);
     setId(postId);
-  });
+  },[]);
 
   const [isFollowing, setIsFollowing] = useState(false);
   const isMobile = useIsMobile();
@@ -76,9 +77,10 @@ export default function PostDetailCard({
     setIsFollowing(true);
   };
 
+
   let start = 0;
   let length = 30;
-  let sellerId = 2;
+  let sellerId = 1;
   let categoriesId = 4;
 
   // call post by id api  let id ='3';
@@ -87,8 +89,10 @@ export default function PostDetailCard({
     error: postDataError,
     data: postData,
   } = useQuery(Get_Post_With_Id_Query, {
-    variables: { id, start, length, sellerId, categoriesId },
+    variables: { id, start, length, sellerId, categoriesId },skip: !id,
   });
+  console.log(postData?.getPost?.caption);
+  
 
   // Get_Similar_Post_Query
   const {
@@ -96,7 +100,7 @@ export default function PostDetailCard({
     error: SimilarDataError,
     data: SimilarData,
   } = useQuery(Get_Similar_Post_Query, {
-    variables: { id, start, length, sellerId, categoriesId },
+    variables: { id, start, length, sellerId, categoriesId },skip: !id,
   });
 
   // Get_Similar_Post_Query mix
@@ -105,8 +109,17 @@ export default function PostDetailCard({
     error: SimilarMixDataError,
     data: SimilarMixData,
   } = useQuery(Get_Similar_Mix_Post_Query, {
-    variables: { id },
+    variables: { id, start, length, sellerId, categoriesId },skip: !id,
   });
+
+
+  if (postDataLoading || SimilarDataLoading || SimilarMixDataLoading) {
+    return <p>Loading...</p>;
+  }
+
+  if (postDataError || SimilarDataError) {
+    return <p>Error fetching data.</p>;
+  }
 
   return (
     <div className={`mb-10 ${styles.full_content}`}>
@@ -221,12 +234,13 @@ export default function PostDetailCard({
               <div className={`${styles.descriptionContain}`}>
                 <h1 className="font-bold mb-3 fs-16">JENNI KAYNE</h1>
                 <p className="text-justify fs-13">
+                  {postData?.getPost?.caption}
                   {/* Description text */}
-                  Material: 100% cotton for softness and breathability Fisherman
+                  {/* Material: 100% cotton for softness and breathability Fisherman
                   knit pattern for a classic, rugged look Versatile crew
                   neckline and relaxed fit for easy layering Ribbed cuffs and
                   hem for a secure and comfortable fit Timeless design suitable
-                  for various occasions
+                  for various occasions */}
                 </p>
                 {/* Price */}
                 <h3 className={`font-normal mt-3 fs-24 ${styles.productPrice}`}>
@@ -328,10 +342,11 @@ export default function PostDetailCard({
             <div className="px-3 py-2 space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-gray-600 mx-4">
-                  Hair growth rollrMan Matters Derma Roller for Hair Growth,
+                  {/* Hair growth rollrMan Matters Derma Roller for Hair Growth,
                   Beard Growth | 0.5mm Titanium 540 Micro Needles (50 g)
                   Material: Plastic Net Quantity (N): 1 Sizes: Free Size (Length
-                  Size: 5 cm) Country of Origin: India
+                  Size: 5 cm) Country of Origin: India */}
+                  {postData?.getPost?.caption}
                   <a className="text-blue-600" href="#">
                     See less...
                   </a>
@@ -363,7 +378,8 @@ export default function PostDetailCard({
           <p className={`${styles.subtitle} fs-40`}>{"abdul"}</p>
         </div>
       </div>
-      <PostCard imagesList={itemData} />
+      <Swipers imagesList={itemData}/>
+      {/* <PostCard imagesList={itemData} /> */}
       <div>
         <h4
           className={`text-center ${styles.hrLines}`}
@@ -372,7 +388,8 @@ export default function PostDetailCard({
           <p className={`${styles.text} fs-24`}>Similar</p>
         </h4>
       </div>
-      <PostCard imagesList={itemData} />
+      <Swipers imagesList={itemData}/>
+      {/* <PostCard imagesList={itemData} /> */}
     </div>
   );
 }

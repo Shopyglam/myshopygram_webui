@@ -13,7 +13,7 @@ import style from "./style.module.css";
 import { Promoted_Product_MUTATION, UnPromoted_Product_MUTATION } from "@/graphql/mutations/product";
 // import client from "@/appolloClient";
 import { promotedProduct, unPromotedProduct } from "@/services/products";
-import { Token } from "@/services/auth";
+import { getAuthToken } from "@/services/auth";
 
 interface Product {
   brand: string;
@@ -31,6 +31,7 @@ interface Product {
 }
 
 export default function ManageProductCardWeb() {
+  const token=getAuthToken();
   const currentUrl = window.location.pathname;
 
   const [value, setValue] = React.useState(0);
@@ -40,13 +41,16 @@ export default function ManageProductCardWeb() {
     console.log(newValue);
     setValue(newValue);
   };
+  
+  console.log(token );
+  
   // Fetch active products
   const {
     loading: activeLoading,
     error: activeError,
     data: activeData,
   } = useQuery(Active_Product_Query, {
-    variables: { Token },
+    variables: { token  },
   });
 
   // Fetch inactive products
@@ -55,7 +59,7 @@ export default function ManageProductCardWeb() {
     error: inActiveError,
     data: inActiveData,
   } = useQuery(InActive_Product_Query, {
-    variables: { Token },
+    variables: { token },
   });
 
   // Fetch promoted products
@@ -64,7 +68,7 @@ export default function ManageProductCardWeb() {
     error: promotedError,
     data: promotedData,
   } = useQuery(Promoted_Product_Query, {
-    variables: { Token },
+    variables: { token  },
   });
 
   // promoted up date api
@@ -133,7 +137,7 @@ export default function ManageProductCardWeb() {
             <div>
               <h3 className="text-lg">Style No: {x.styleno}</h3>
               <h3 className="text-lg">Brand: {x.name}</h3>
-              <h3 className="text-lg">Category: {x.Category}</h3>
+              <h3 className="text-lg">Category: {x.category.categorypath}</h3>
               <p className="text-sm text-gray-600">{x.description}</p>
             </div>
           </div>
@@ -194,7 +198,7 @@ export default function ManageProductCardWeb() {
                   borderRight: "1px solid lightgray",
                 }}
               >
-                <p className="text-lg font-semibold">{4}</p>
+                <p className="text-lg font-semibold">{x.stats.view}</p>
                 <p className="text-xs text-gray-500">View</p>
               </div>
               <div
@@ -204,7 +208,7 @@ export default function ManageProductCardWeb() {
                   borderRight: "1px solid lightgray",
                 }}
               >
-                <p className="text-lg font-semibold">{2}</p>
+                <p className="text-lg font-semibold">{x.stats.sold}</p>
                 <p className="text-xs text-gray-500">Sold</p>
               </div>
               <div
@@ -214,7 +218,7 @@ export default function ManageProductCardWeb() {
                   borderRight: "1px solid lightgray",
                 }}
               >
-                <p className="text-lg font-semibold">{11}%</p>
+                <p className="text-lg font-semibold">{x.stats.return }%</p>
                 <p className="text-xs text-gray-500">Return</p>
               </div>
               <div
@@ -228,7 +232,7 @@ export default function ManageProductCardWeb() {
                 <p className="text-xs text-gray-500">Rating</p>
               </div>
               <div className="text-center">
-                <p className="text-lg font-semibold">{30}%</p>
+                <p className="text-lg font-semibold">{x.platformCommission}%</p>
                 <p className="text-xs text-gray-500">Comm</p>
               </div>
             </div>

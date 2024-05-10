@@ -27,6 +27,9 @@ import { Seller_Follower_MUTATION } from "@/graphql/mutations/sellerInfo";
 import client from "@/appolloClient";
 import { sellerFollowers } from "@/services/sellerFollower";
 import { MyProduct_Query } from "@/graphql/queries/product";
+import Swipers from "@/components/Shared/swipers/page";
+import { Get_My_Post_Query } from "@/graphql/queries/post";
+import { getAuthToken } from "@/services/auth";
 const ManageProductCard = dynamic(
   () => import("../../../Shared/manageProductCard/page"),
   { ssr: false }
@@ -192,19 +195,20 @@ const itemData = [
 ];
 
 const ShopPage: React.FC = () => {
+  const token = getAuthToken();
   // Fetch seller api
   const { loading, error, data } = useQuery(Get_Seller_Info);
   console.log(data?.getSellerInfo);
 
-      // // call following api post api
-      const [SellerfollowMutation] = useMutation(Seller_Follower_MUTATION, {
-        client,
-      });
-      // const handleFollowClick = () => {
-      //   const sellerFollow = sellerFollowers(1, SellerfollowMutation);
-      //   // Update UI to reflect follow status
-      //   setIsFollowing(true);
-      // };
+  // // call following api post api
+  const [SellerfollowMutation] = useMutation(Seller_Follower_MUTATION, {
+    client,
+  });
+  // const handleFollowClick = () => {
+  //   const sellerFollow = sellerFollowers(1, SellerfollowMutation);
+  //   // Update UI to reflect follow status
+  //   setIsFollowing(true);
+  // };
 
   const [isFollowing, setIsFollowing] = useState(false);
   const [open, setOpen] = React.useState(false);
@@ -226,10 +230,10 @@ const ShopPage: React.FC = () => {
   // const [buttonType, setButtonType] = useState("Follow");
 
   const handleButtonTypeChange = () => {
-    console.log('kkk');
-    
-       const sellerFollow = sellerFollowers(1, SellerfollowMutation);
-        setIsFollowing(true);
+    console.log("kkk");
+
+    const sellerFollow = sellerFollowers(1, SellerfollowMutation);
+    setIsFollowing(true);
   };
 
   // Floating button
@@ -254,17 +258,14 @@ const ShopPage: React.FC = () => {
       //  logic fr handleclick
     };
 
-
- 
-
     // // Fetch my products api
-    let ids='1';
+    let ids = "1";
     const {
       loading: promotedLoading,
       error: promotedError,
       data: promotedData,
-    } = useQuery(MyProduct_Query,{
-      variables: { ids},
+    } = useQuery(MyProduct_Query, {
+      variables: { ids },
     });
 
     return (
@@ -276,6 +277,17 @@ const ShopPage: React.FC = () => {
       )
     );
   };
+
+  const {
+    loading: PostDataLoading,
+    error: PostDataError,
+    data: PostData,
+    refetch: refetchPostData,
+  } = useQuery(Get_My_Post_Query, {
+    variables: { token },
+  });
+
+  console.log(PostData);
 
   return (
     <>
@@ -328,9 +340,7 @@ const ShopPage: React.FC = () => {
                 </Grid>
               </Grid>
               <MSButton
-                className={`${
-                  isFollowing ? styles.active : styles.inactive
-                }
+                className={`${isFollowing ? styles.active : styles.inactive}
                    rounded-full 
                    ${style.FollowBtn}
                    `}
@@ -423,7 +433,8 @@ const ShopPage: React.FC = () => {
           </div>
         </div>
         <div>
-          <MasonryImageList imagesList={itemData} />
+          {/* <MasonryImageList imagesList={itemData} /> */}
+          <Swipers imagesList={PostData?.getMyPosts} />
         </div>
       </div>
       <br />

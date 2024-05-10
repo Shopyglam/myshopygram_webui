@@ -5,5 +5,4 @@ export function getAuthToken() {
          
          return Token;
     }
-    console.log('kkk');
 }

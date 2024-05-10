@@ -12,6 +12,7 @@
 }
 .feedCard{
     overflow: hidden;
+    padding-bottom: 10px;
 }
 
 .moreVertOut{
