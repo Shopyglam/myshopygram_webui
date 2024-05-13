@@ -248,7 +248,8 @@
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-  width: 100%;
+  width: 98%;
+  display: block;
 }
 
 @media (max-width: 767px) {
@@ -272,4 +273,25 @@
 
 .custom-button:hover {
   /* background-color: initial  !important; */
+}
+
+
+.Active{
+  background-color: green !important;
+}
+
+.Inactive{
+  background-color: gray;
+}
+
+.Reject{
+  background-color: red;
+}
+
+.Unverified{
+  background-color: yellow;
+}
+
+.Verified{
+  background-color: blue;
 }

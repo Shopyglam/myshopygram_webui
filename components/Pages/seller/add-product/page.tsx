@@ -11,7 +11,7 @@ import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
 import { GET_WEIGHTS } from '@/graphql/queries/weight';
 import Category from './category/page';
-import { client } from '@/appolloClient';
+import  client  from '@/appolloClient';
 
 interface WeightOption {
   id: string;

@@ -25,9 +25,17 @@
     align-items: center;
     justify-content: center;
 }
+.editIcon {
+    text-align: center;
+    display: flex;
+    font-size: 13px;
+    align-items: center;
+    justify-content: center;
+    /* margin-left: 85%; */
+}
 .userName {
     padding-left: 16px;
-    margin: 15px 0px;
+    margin: 8px 0px;
 }
 .topography {
     margin: 0px;
@@ -37,3 +45,5 @@
     padding: 0px 16px;
     height: 50px;
 }
+
+

@@ -29,20 +29,6 @@ const products = [
     commission: 10,
     Category:'Shirt'
   },
-  // {
-  //   brand: "Another Brand",
-  //   styleNo:'S1234345',
-  //   description: "Another product description...",
-  //   price: 250,
-  //   discountedPrice: 400,
-  //   discountPercentage: 40,
-  //   views: 300,
-  //   sold: 20,
-  //   returnRate: 5,
-  //   rating: 4,
-  //   commission: 12,
-  //   Category:'T-Shirt'
-  // },
 ];
 
 export const ManageProducts = () => {
