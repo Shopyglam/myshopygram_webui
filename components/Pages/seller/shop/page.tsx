@@ -21,172 +21,196 @@ import CategoryList from "@/components/Shared/category/page";
 import CollectionList from "@/components/Shared/grid-collection/page";
 import { WishlistCard } from "../../../Shared/wishlist-card/page";
 import Share from "@/components/Shared/share/page";
-
+import { useMutation, useQuery } from "@apollo/client";
+import { Get_Seller_Info } from "@/graphql/queries/sellerInfo";
+import { Seller_Follower_MUTATION } from "@/graphql/mutations/sellerInfo";
+import client from "@/appolloClient";
+import { sellerFollowers } from "@/services/sellerFollower";
+import { MyProduct_Query } from "@/graphql/queries/product";
+import Swipers from "@/components/Shared/swipers/page";
+import { Get_My_Post_Query } from "@/graphql/queries/post";
+import { getAuthToken } from "@/services/auth";
 const ManageProductCard = dynamic(
   () => import("../../../Shared/manageProductCard/page"),
   { ssr: false }
 );
 
+let datas = [
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "collection1",
+    count: 1,
+  },
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "collection2",
+    count: 2,
+  },
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "collection3",
+    count: 3,
+  },
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "Legging",
+    count: 4,
+  },
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "Maternity",
+    count: 5,
+  },
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "Sarees",
+    count: 6,
+  },
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "Winter Wear",
+    count: 7,
+  },
+  {
+    sellerImageUrl: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
+    ],
+    sellerName: "Anarkali set",
+    count: 8,
+  },
+];
+
+const itemData = [
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 1,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 2,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 3,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 4,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 5,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 6,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 7,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 8,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 9,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Storage",
+    id: 10,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Candle",
+    id: 11,
+  },
+  {
+    img: [
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+      "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+    ],
+    title: "Coffee table",
+    id: 12,
+  },
+];
+
 const ShopPage: React.FC = () => {
-  let datas = [
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "collection1",
-      count: 1,
-    },
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "collection2",
-      count: 2,
-    },
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "collection3",
-      count: 3,
-    },
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "Legging",
-      count: 4,
-    },
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "Maternity",
-      count: 5,
-    },
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "Sarees",
-      count: 6,
-    },
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "Winter Wear",
-      count: 7,
-    },
-    {
-      sellerImageUrl: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/111_16983895536557_shopygram_image.webp",
-      ],
-      sellerName: "Anarkali set",
-      count: 8,
-    },
-  ];
+  const token = getAuthToken();
+  // Fetch seller api
+  const { loading, error, data } = useQuery(Get_Seller_Info);
+  console.log(data?.getSellerInfo);
 
-  const itemData = [
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 1,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 2,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 3,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 4,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 5,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 6,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 7,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 8,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 9,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Storage",
-      id: 10,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Candle",
-      id: 11,
-    },
-    {
-      img: [
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-        "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      ],
-      title: "Coffee table",
-      id: 12,
-    },
-  ];
+  // // call following api post api
+  const [SellerfollowMutation] = useMutation(Seller_Follower_MUTATION, {
+    client,
+  });
+  // const handleFollowClick = () => {
+  //   const sellerFollow = sellerFollowers(1, SellerfollowMutation);
+  //   // Update UI to reflect follow status
+  //   setIsFollowing(true);
+  // };
 
+  const [isFollowing, setIsFollowing] = useState(false);
   const [open, setOpen] = React.useState(false);
   const [scroll, setScroll] = React.useState<DialogProps["scroll"]>("paper");
 
@@ -203,13 +227,13 @@ const ShopPage: React.FC = () => {
     console.log("clicked");
   };
 
-  const [buttonType, setButtonType] = useState("Follow");
+  // const [buttonType, setButtonType] = useState("Follow");
 
   const handleButtonTypeChange = () => {
-    // Toggle between "Follow" and "Unfollow"
-    setButtonType((prevType) =>
-      prevType === "Follow" ? "Unfollow" : "Follow"
-    );
+    console.log("kkk");
+
+    const sellerFollow = sellerFollowers(1, SellerfollowMutation);
+    setIsFollowing(true);
   };
 
   // Floating button
@@ -234,6 +258,16 @@ const ShopPage: React.FC = () => {
       //  logic fr handleclick
     };
 
+    // // Fetch my products api
+    let ids = "1";
+    const {
+      loading: promotedLoading,
+      error: promotedError,
+      data: promotedData,
+    } = useQuery(MyProduct_Query, {
+      variables: { ids },
+    });
+
     return (
       isVisible && (
         <div className="fabStyle" onClick={handleClick}>
@@ -243,6 +277,17 @@ const ShopPage: React.FC = () => {
       )
     );
   };
+
+  const {
+    loading: PostDataLoading,
+    error: PostDataError,
+    data: PostData,
+    refetch: refetchPostData,
+  } = useQuery(Get_My_Post_Query, {
+    variables: { token },
+  });
+
+  console.log(PostData);
 
   return (
     <>
@@ -295,14 +340,12 @@ const ShopPage: React.FC = () => {
                 </Grid>
               </Grid>
               <MSButton
-                className={`${
-                  buttonType === "Follow" ? styles.active : styles.inactive
-                }
+                className={`${isFollowing ? styles.active : styles.inactive}
                    rounded-full 
                    ${style.FollowBtn}
                    `}
                 color="msSecondaryBgColor"
-                text={buttonType}
+                text={isFollowing ? "Following" : "Follow"}
                 onClick={handleButtonTypeChange}
               />
             </div>
@@ -390,7 +433,8 @@ const ShopPage: React.FC = () => {
           </div>
         </div>
         <div>
-          <MasonryImageList imagesList={itemData} />
+          {/* <MasonryImageList imagesList={itemData} /> */}
+          <Swipers imagesList={PostData?.getMyPosts} />
         </div>
       </div>
       <br />

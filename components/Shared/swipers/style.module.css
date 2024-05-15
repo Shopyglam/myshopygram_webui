@@ -1,0 +1,49 @@
+.profileCard{
+    /* padding: 5px 0px 0px 0px; */
+    box-shadow: none;
+    margin: 2px !important;
+}
+
+.avt_profile{
+    width: 27.06px;
+    height: 27.06px;
+    /* margin: 0px; */
+    margin-left: 10px;
+}
+.feedCard{
+    overflow: hidden;
+}
+
+.moreVertOut{
+height: 30px
+}
+
+.bottomtoplefts {
+    position: fixed;
+    bottom: 1%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    cursor: pointer;
+    right: 5%;
+  }
+
+  .active {
+    background-color:#7D2C42 !important;
+    color: white;
+  }
+  .inactive {
+    background: #F1DEE3 !important;
+    color: black;
+  }
+  
+  .feedTabsBtn{
+    box-shadow: none !important;
+    border-radius: 30px !important;
+    /* margin: 5px 20px 5px 0px !important; */
+    height: 42.24px !important;
+    width: 100% !important;
+  
+  /* padding-right: 30px !important; */
+  
+  }

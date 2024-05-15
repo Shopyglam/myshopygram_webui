@@ -1,45 +1,48 @@
-// import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
-
-// const httpLink = createHttpLink({
-//   uri: process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT!,
-// });
-
-// const client = new ApolloClient({
-//   link: httpLink,
-//   cache: new InMemoryCache(),
-// });
-
-// export default client;
-
-
-// apolloClients.ts
 import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 
+// const httpLink = createHttpLink({
+//   uri: 'http://localhost:3004/graphql'
+// });
 const httpLink = createHttpLink({
-  uri: 'http://localhost:3000/graphql', 
+  uri: 'http://localhost:3004/graphql', 
 });
 
-const httpLink1 = createHttpLink({
-  uri: 'http://localhost:3001/graphql', 
-});
-
-const httpLink2 = createHttpLink({
-  uri: 'http://localhost:3006/graphql', 
-});
-
-export const client0 = new ApolloClient({
+const client = new ApolloClient({
   link: httpLink,
   cache: new InMemoryCache(),
 });
-export const client = new ApolloClient({
-  link: httpLink1,
-  cache: new InMemoryCache(),
-});
 
-export const client2 = new ApolloClient({
-  link: httpLink2,
-  cache: new InMemoryCache(),
-});
+export default client;
+
+
+// apolloClients.ts
+// import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
+
+// const httpLink = createHttpLink({
+//   uri: 'http://localhost:3000/graphql', 
+// });
+
+// const httpLink1 = createHttpLink({
+//   uri: 'http://localhost:3001/graphql', 
+// });
+
+// const httpLink2 = createHttpLink({
+//   uri: 'http://localhost:3006/graphql', 
+// });
+
+// export const client0 = new ApolloClient({
+//   link: httpLink,
+//   cache: new InMemoryCache(),
+// });
+// export const client = new ApolloClient({
+//   link: httpLink1,
+//   cache: new InMemoryCache(),
+// });
+
+// export const client2 = new ApolloClient({
+//   link: httpLink2,
+//   cache: new InMemoryCache(),
+// });
 
 
 // import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
@@ -68,3 +71,5 @@ export const client2 = new ApolloClient({
 // });
 
 // export default client;
+
+

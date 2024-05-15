@@ -189,16 +189,16 @@ let storyData = [
   },
 ];
 const MainPage: React.FC = () => {
-  const postTypesList = ["Following", "Trending", "For You"];
-  const [postType, setPostType] = useState("Trending");
-  function handlePostTypeChange(newValue: string) {
-    setPostType(newValue);
-  }
+  // const postTypesList = ["Following", "Trending", "For You"];
+  // const [postType, setPostType] = useState("Trending");
+  // function handlePostTypeChange(newValue: string) {
+  //   setPostType(newValue);
+  // }
   return (
     <main className="px-1">
       <CategoryList categorydata={storyData} />
       <StoryList storydata={storyData} />
-      <Grid container spacing={2} className="my-10">
+      {/* <Grid container spacing={2} className="my-10">
         {postTypesList.map((type) => (
           <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
             <MSButton
@@ -210,7 +210,7 @@ const MainPage: React.FC = () => {
             />
           </Grid>
         ))}
-      </Grid>
+      </Grid> */}
 
       <PostCard imagesList={data} />
 

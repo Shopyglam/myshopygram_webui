@@ -22,10 +22,17 @@ import { useIsMobile } from "@/core/constant";
 import PostCard from "../post-cards/page";
 import Share from "@/components/Shared/share/page";
 import client from "@/appolloClient";
-import { useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import { Seller_Follower_MUTATION } from "@/graphql/mutations/sellerInfo";
 import { sellerFollowers } from "@/services/sellerFollower";
-
+import SubHeader from "../subheader/page";
+import {
+  Get_Post_With_Id_Query,
+  Get_Similar_Mix_Post_Query,
+  Get_Similar_Post_Query,
+} from "@/graphql/queries/post";
+import { useRouter } from "next/router";
+import Swipers from "../swipers/page";
 // export const metadata: Metadata = {
 //   title: "Post Detail page page",
 //   description: "This is post detail Page",
@@ -42,11 +49,18 @@ interface postDatas {
   title: string;
 }
 
-let abcd = true;
+// let abcd = true;
 export default function PostDetailCard({
   itemData = [],
   settingdatad = [],
 }: any) {
+  const [id, setId] = useState(Number);
+  useEffect(() => {
+    let parts = window.location.pathname.split("/");
+    let postId = Number(parts[parts.length - 1]);
+    setId(postId);
+  },[]);
+
   const [isFollowing, setIsFollowing] = useState(false);
   const isMobile = useIsMobile();
   const setCommentModalOpen = () => {
@@ -62,6 +76,50 @@ export default function PostDetailCard({
     // Update UI to reflect follow status
     setIsFollowing(true);
   };
+
+
+  let start = 0;
+  let length = 30;
+  let sellerId = 1;
+  let categoriesId = 4;
+
+  // call post by id api  let id ='3';
+  const {
+    loading: postDataLoading,
+    error: postDataError,
+    data: postData,
+  } = useQuery(Get_Post_With_Id_Query, {
+    variables: { id, start, length, sellerId, categoriesId },skip: !id,
+  });
+  console.log(postData?.getPost?.caption);
+  
+
+  // Get_Similar_Post_Query
+  const {
+    loading: SimilarDataLoading,
+    error: SimilarDataError,
+    data: SimilarData,
+  } = useQuery(Get_Similar_Post_Query, {
+    variables: { id, start, length, sellerId, categoriesId },skip: !id,
+  });
+
+  // Get_Similar_Post_Query mix
+  const {
+    loading: SimilarMixDataLoading,
+    error: SimilarMixDataError,
+    data: SimilarMixData,
+  } = useQuery(Get_Similar_Mix_Post_Query, {
+    variables: { id, start, length, sellerId, categoriesId },skip: !id,
+  });
+
+
+  if (postDataLoading || SimilarDataLoading || SimilarMixDataLoading) {
+    return <p>Loading...</p>;
+  }
+
+  if (postDataError || SimilarDataError) {
+    return <p>Error fetching data.</p>;
+  }
 
   return (
     <div className={`mb-10 ${styles.full_content}`}>
@@ -176,12 +234,13 @@ export default function PostDetailCard({
               <div className={`${styles.descriptionContain}`}>
                 <h1 className="font-bold mb-3 fs-16">JENNI KAYNE</h1>
                 <p className="text-justify fs-13">
+                  {postData?.getPost?.caption}
                   {/* Description text */}
-                  Material: 100% cotton for softness and breathability Fisherman
+                  {/* Material: 100% cotton for softness and breathability Fisherman
                   knit pattern for a classic, rugged look Versatile crew
                   neckline and relaxed fit for easy layering Ribbed cuffs and
                   hem for a secure and comfortable fit Timeless design suitable
-                  for various occasions
+                  for various occasions */}
                 </p>
                 {/* Price */}
                 <h3 className={`font-normal mt-3 fs-24 ${styles.productPrice}`}>
@@ -199,101 +258,105 @@ export default function PostDetailCard({
           </Grid>
         </div>
       ) : (
-        <div className=" mx-auto">
-          <div className={`mb-2.5 pl-3 ${styles.Mobileheader} relative`}>
-            <IconButton edge="start" color="inherit">
-              <ChevronLeftIcon className="text-3xl" />
-            </IconButton>
-            <div className="flex">
-              <div className="mr-1">
-                <Avatar
-                  src={itemData[0].img[0]}
-                  className={`${styles.userProfileImg}`}
-                />
-              </div>
-              <div className="m-auto">
-                <p className={`fs-15 font-medium oneLine`}>
-                  {"The Fancy Label"}
-                </p>
-              </div>
-            </div>
-            <div className=" absolute right-2">
-              <MSButton
-                size="small"
-                // color="msSecondaryBgColor"
-                text="Following"
-                className="rounded-2xl px-3.5 h-7 fs-10 bgPirple"
-              />
-              <IconButton aria-label="settings" className="h-7">
-                <BottomDrawer
-                  buttonName={<MoreVertOutlinedIcon />}
-                  tabsAndPathData={settingdatad}
-                  showIcon={false}
-                />
+        <div>
+          <SubHeader title="Post Detail" />
+          <div className="mx-auto mt-4">
+            <div className={`mb-2.5 pl-3 ${styles.Mobileheader} relative`}>
+              <IconButton edge="start" color="inherit">
+                <ChevronLeftIcon className="text-3xl" />
               </IconButton>
+              <div className="flex">
+                <div className="mr-1">
+                  <Avatar
+                    src={itemData[0].img[0]}
+                    className={`${styles.userProfileImg}`}
+                  />
+                </div>
+                <div className="m-auto">
+                  <p className={`fs-15 font-medium oneLine`}>
+                    {"The Fancy Label"}
+                  </p>
+                </div>
+              </div>
+              <div className=" absolute right-2">
+                <MSButton
+                  size="small"
+                  // color="msSecondaryBgColor"
+                  text="Following"
+                  className="rounded-2xl px-3.5 h-7 fs-10 bgPirple"
+                />
+                <IconButton aria-label="settings" className="h-7">
+                  <BottomDrawer
+                    buttonName={<MoreVertOutlinedIcon />}
+                    tabsAndPathData={settingdatad}
+                    showIcon={false}
+                  />
+                </IconButton>
+              </div>
             </div>
-          </div>
-          <div className="relative px-2">
-            <Swiper className="z-0 px-2">
-              {itemData[0].img?.map((y: string) => (
-                <SwiperSlide key={y}>
-                  <div
-                    style={{
-                      borderRadius: "12px",
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <img
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                      }}
-                      srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
-                      src={`${y}?w=248&fit=crop&auto=format`}
-                      alt={itemData.title}
-                      loading="lazy"
-                    />
+            <div className="relative px-2">
+              <Swiper className="z-0 px-2">
+                {itemData[0].img?.map((y: string) => (
+                  <SwiperSlide key={y}>
                     <div
                       style={{
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "100%",
-                        height: "100%",
-                        boxShadow:
-                          "inset 8px 0 12px -8px rgba(218 210 210), inset -8px 0 12px -8px rgba(218 210 210), inset 0 8px 12px -8px rgba(218 210 210)",
                         borderRadius: "12px",
+                        position: "relative",
+                        overflow: "hidden",
                       }}
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
-            <div className="absolute inset-0 flex items-center justify-between p-4">
-              <button className="bg-white p-2 rounded-full">
-                <ChevronLeftIcon className="text-black" />
-              </button>
-              <button className="bg-white p-2 rounded-full"></button>
+                    >
+                      <img
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                        srcSet={`${y}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                        src={`${y}?w=248&fit=crop&auto=format`}
+                        alt={itemData.title}
+                        loading="lazy"
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: 0,
+                          left: 0,
+                          width: "100%",
+                          height: "100%",
+                          boxShadow:
+                            "inset 8px 0 12px -8px rgba(218 210 210), inset -8px 0 12px -8px rgba(218 210 210), inset 0 8px 12px -8px rgba(218 210 210)",
+                          borderRadius: "12px",
+                        }}
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+              <div className="absolute inset-0 flex items-center justify-between p-4">
+                <button className="bg-white p-2 rounded-full">
+                  <ChevronLeftIcon className="text-black" />
+                </button>
+                <button className="bg-white p-2 rounded-full"></button>
+              </div>
             </div>
-          </div>
-          <div className="px-3 py-2 space-y-4">
-            <div className="flex items-center justify-between">
-              <p className="text-gray-600 mx-4">
-                Hair growth rollrMan Matters Derma Roller for Hair Growth, Beard
-                Growth | 0.5mm Titanium 540 Micro Needles (50 g) Material:
-                Plastic Net Quantity (N): 1 Sizes: Free Size (Length Size: 5 cm)
-                Country of Origin: India
-                <a className="text-blue-600" href="#">
-                  See less...
-                </a>
-              </p>
+            <div className="px-3 py-2 space-y-4">
+              <div className="flex items-center justify-between">
+                <p className="text-gray-600 mx-4">
+                  {/* Hair growth rollrMan Matters Derma Roller for Hair Growth,
+                  Beard Growth | 0.5mm Titanium 540 Micro Needles (50 g)
+                  Material: Plastic Net Quantity (N): 1 Sizes: Free Size (Length
+                  Size: 5 cm) Country of Origin: India */}
+                  {postData?.getPost?.caption}
+                  <a className="text-blue-600" href="#">
+                    See less...
+                  </a>
+                </p>
+              </div>
+              <MSButton
+                text="Shop Now"
+                className="bgPirple w-full rounded-full fs-17"
+              />
             </div>
-            <MSButton
-              text="Shop Now"
-              className="bgPirple w-full rounded-full fs-17"
-            />
           </div>
         </div>
       )}
@@ -315,7 +378,8 @@ export default function PostDetailCard({
           <p className={`${styles.subtitle} fs-40`}>{"abdul"}</p>
         </div>
       </div>
-      <PostCard imagesList={itemData} />
+      <Swipers imagesList={itemData}/>
+      {/* <PostCard imagesList={itemData} /> */}
       <div>
         <h4
           className={`text-center ${styles.hrLines}`}
@@ -324,7 +388,8 @@ export default function PostDetailCard({
           <p className={`${styles.text} fs-24`}>Similar</p>
         </h4>
       </div>
-      <PostCard imagesList={itemData} />
+      <Swipers imagesList={itemData}/>
+      {/* <PostCard imagesList={itemData} /> */}
     </div>
   );
 }

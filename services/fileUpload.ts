@@ -1,10 +1,10 @@
 
-export const fileUpload = async (userImage: File,purpose:any, fileUploadMutation: any) => {
+export const fileUpload = async (file: any,purpose:any, fileUploadMutation: any) => {
   try {
-    console.log(userImage);
+    console.log(file);
     
     const result = await fileUploadMutation({
-      variables: { file: userImage.name, purpose: purpose },
+      variables: { file: file, purpose: purpose },
     });
     return result;
   } catch (error) {

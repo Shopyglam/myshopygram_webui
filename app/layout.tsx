@@ -13,7 +13,7 @@ import HeartLike from "../public/icons/like.svg";
 import { FONT_COLOR, FONT_FAMILY } from "@/core/constant" ;
 import Head from "next/head";
 import { ApolloProvider } from "@apollo/client";
-import {client }from "../appolloClient";
+// import {client }from "../appolloClient";
 import shape1 from "../public/icons/shape (1).svg";
 import shape4 from "../public/icons/shape (4).svg";
 import Search from "../public/icons/Search.svg";
@@ -35,6 +35,7 @@ import Like from '../public/icons/W-Like.svg'
 import Bag from '../public/icons/W-Bag.svg'
 import ShopygramLogo from "../public/icons/shopyglamLogo.svg";
 import { useEffect, useState } from "react";
+import client from "@/appolloClient";
 // export const metadata: Metadata = genPageMetadata({
 //   title: 'Home page',
 //   description: 'page description',
@@ -134,7 +135,7 @@ export default function RootLayout({
             {children}
           </main>
           </ApolloProvider>
-          <div className="p-9 px-36 footer">
+          <div className="p-9 footer">
             <FooterPage />
           </div>
           <BottomBar
