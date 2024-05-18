@@ -130,3 +130,74 @@ export const GET_AFFILIATED_PRODUCTS = gql`
     }
   }
 `;
+// defaultgsttaxid
+// stats
+// codAvalable
+// customisedtat
+// customisedaffiliatecommission
+// tags
+//  thirdpartyproduct
+// category
+
+export const Get_Product_By_Id = gql`
+query GetProductById($productId: Float!) {
+  getProductById(productId: $productId) {
+    id
+    name
+    description
+   
+    styleno
+    weight
+    hsnCode
+
+    platformCommission
+    affiliateCommission
+   
+    status
+    
+    returnperiod
+   
+    sellerId
+    promoted
+    connectedpost
+    returnable
+   
+    
+   
+    totalQty
+    reviews{
+      title
+		description
+      dislikes
+      likes
+      rating
+      images
+      author{
+        userName
+        firstName
+        lastName
+        id
+      }
+    }
+    variants{
+      id
+      productId
+      sizes{
+        id
+        gsttaxid
+        name
+        quantity
+        sellingPrice
+        mrp
+      }
+      color{
+        assets
+        name
+        id
+        colorCode
+        status
+      }
+    }
+  }
+}
+`;

@@ -1,13 +1,13 @@
 import { gql } from "@apollo/client";
 
-export const GET_WEIGHTS = gql`
-  query {
-    weights {
-      id
-      name
-      unit
-      value
-      status
-    }
+export const Get_Product_Weight = gql`
+query {
+  weights {
+    id
+    value
+    status
+    unit
+    name
   }
+}
 `;

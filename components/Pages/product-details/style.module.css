@@ -33,13 +33,9 @@
     cursor: pointer;
 }
 
-.colorsImag {
-    margin-right: 20px;
-}
-
 .colorsData {
     cursor: pointer;
-    display: flex;
+    display: flex !important;
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
@@ -131,4 +127,18 @@
 
 .wishList {
     width: 18px;
+}
+.sizeAlign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.reviewImgAlign {
+    width: 8%;
+    border-radius: 2px;
+    margin: 5px;
+}
+.reviewImagesContainer{
+    display: flex;
 }

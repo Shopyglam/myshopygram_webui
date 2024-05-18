@@ -9,9 +9,10 @@ import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValida
 import { MSButton } from "@/components/Shared/button/page";
 import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
-import { GET_WEIGHTS } from '@/graphql/queries/weight';
+import { Get_Product_Weight } from '@/graphql/queries/weight';
 import Category from './category/page';
-import  client  from '@/appolloClient';
+import client from '@/appolloClient';
+import Textareas from '@/components/Shared/textarea/page';
 
 interface WeightOption {
   id: string;
@@ -34,6 +35,7 @@ const AddProduct: React.FC = () => {
   const [formData, setFormData] = useState({
     brandName: "",
     styleNo: "",
+    categoryPath: "",
     category: "",
     description: "",
     productWeight: "",
@@ -46,16 +48,28 @@ const AddProduct: React.FC = () => {
     brandName: "",
     styleNo: "",
     category: "",
+    categoryPath: "",
     description: "",
     productWeight: "",
     hsnCode: "",
     new: ""
   });
 
-  const { loading, error, data } = useQuery<WeightData>(GET_WEIGHTS, { client: client });
+  const validateDescription = (value: string) => {
+    return value.trim() ? "" : "Description is required";
+  };
+
+  //  Weight API
+  const { loading, error, data } = useQuery<WeightData>(Get_Product_Weight, { client: client });
+  console.log(data);
+
   const [weightOptions, setWeightOptions] = useState<WeightOption[]>([]);
   const [newModal, setNewModal] = useState<boolean>(false);
   const [selectedOptions, setSelectedOptions] = useState<string>('');
+  const [selectedCategory, setSelectedOption] = useState<string>('');
+  const [tagInputValue, setTagInputValue] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [reasonTouched, setReasonTouched] = useState(false);
 
   useEffect(() => {
     if (data && data.weights) {
@@ -67,8 +81,8 @@ const AddProduct: React.FC = () => {
     const storedFormData = localStorage.getItem('formData');
     if (storedFormData) {
       const parsedFormData = JSON.parse(storedFormData);
-      setSelectedOptions(parsedFormData.category);
-      setFormData(prevState => ({ ...prevState, category: parsedFormData.category }));
+      setSelectedOptions(parsedFormData.categoryPath);
+      setFormData(prevState => ({ ...prevState, categoryPath: parsedFormData.categoryPath }));
     }
   }, []);
 
@@ -92,6 +106,7 @@ const AddProduct: React.FC = () => {
     } else {
       setErrors((prevErrors) => ({
         ...prevErrors,
+        [name]: name === "description" ? validateDescription(value) : validateRequiredField(value),
         [name]: validateRequiredField(value),
       }));
     }
@@ -115,7 +130,8 @@ const AddProduct: React.FC = () => {
       brandName: validateRequiredField(formData.brandName),
       styleNo: validateOnlyNumbers(formData.styleNo),
       category: validateRequiredField(formData.category),
-      description: validateRequiredField(formData.description),
+      categoryPath: validateRequiredField(formData.category),
+      description: validateDescription(formData.description),
       productWeight: validateRequiredField(formData.productWeight),
       hsnCode: validateOnlyNumbers(formData.hsnCode),
       new: validateRequiredField(formData.new)
@@ -124,11 +140,6 @@ const AddProduct: React.FC = () => {
     if (Object.values(newErrors).every(error => !error)) {
     }
   };
-  function handleCategoryOnClick() {
-    console.log("hii");
-
-    setCategoryModal(true);
-  }
 
   const handleInputKeyDownChips = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
@@ -148,17 +159,6 @@ const AddProduct: React.FC = () => {
     }
   };
 
-  const handleDeleteChip = (indexToDelete: number) => () => {
-    setFormData((prevFormData) => {
-      const updatedChips = { ...prevFormData.tags };
-      delete updatedChips[indexToDelete];
-      return {
-        ...prevFormData,
-        tags: updatedChips,
-      };
-    });
-  };
-
   const handlenewOnClick = () => {
     setNewModal(true);
   };
@@ -175,15 +175,64 @@ const AddProduct: React.FC = () => {
     setNewModal(false);
   };
 
-  const handleSelectedOptions = (options: string) => {
+  const handleSelectedOptions = (options: string,subSubCategory:any ) => {
     setSelectedOptions(options);
+    setSelectedOption(subSubCategory);
     setFormData((prevFormData) => ({
       ...prevFormData,
-      category: options
+      categoryPath: options,
+      category: subSubCategory
     }));
+    console.log('ADD PAGE===>',subSubCategory);
+
   };
   const handleButtonClick = () => {
     window.location.href = "/seller/add-product/size/";
+  };
+
+  //  Tag 
+  const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const inputValue = e.target.value.trim();
+    setIsTyping(inputValue !== "");
+    setTagInputValue(inputValue);
+  };
+
+  const handleAddTag = () => {
+    if (tagInputValue.trim() !== "") {
+      const newTag = tagInputValue.trim();
+      const newIndex = Object.keys(formData.tags).length;
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        tags: {
+          ...prevFormData.tags,
+          [newIndex]: newTag,
+        },
+      }));
+      setTagInputValue("");
+      setIsTyping(false);
+    }
+  };
+
+  const handleDeleteChip = (indexToDelete: number) => () => {
+    setFormData((prevFormData) => {
+      const updatedChips = { ...prevFormData.tags };
+      delete updatedChips[indexToDelete];
+      return {
+        ...prevFormData,
+        tags: updatedChips,
+      };
+    });
+  };
+
+  const handleInputChanges = (key: string, value: any, limit?: number) => {
+    setReasonTouched(true);
+    setFormData((prevData) => ({ ...prevData, [key]: value }));
+    let errorMessage = "";
+
+    if (key === "description") {
+      errorMessage = validateRequiredField(value);
+    }
+    setErrors((prevErrors) => ({ ...prevErrors, [key]: errorMessage }));
   };
 
   return (
@@ -227,6 +276,29 @@ const AddProduct: React.FC = () => {
                   helperText={errors.styleNo}
                 />
               </div>
+
+              {/* <TextField
+                  label="Description"
+                  variant="outlined"
+                  required
+                  className="mt-2"
+                  name="description"
+                  value={formData.description}
+                  onChange={handleInputChange}
+                  error={!!errors.description}
+                  helperText={errors.description}
+                /> */}
+
+              <Textareas
+                rows={2.5}
+                label="Description"
+                value={formData.description}
+                onChange={(e) => handleInputChanges("description", e.target.value)}
+              />
+              {reasonTouched && errors.description && (
+                <p className="msRedColor">{errors.description}</p>
+              )}
+
               <div>
                 <TextField
                   required
@@ -241,24 +313,16 @@ const AddProduct: React.FC = () => {
                   onClick={handleOpenModal}
                 />
                 {newModal && (
-                  <Category open={newModal} onClose={handleCloseModal} onSelectedOptions={handleSelectedOptions} onSelect={function (option: { category: string; subcategory: string; }): void {
+                  <Category open={newModal} 
+                  onClose={handleCloseModal} 
+                  onSelectedOptions={handleSelectedOptions} 
+                  onSelect={function (option: { category: string}, subSubCategory: { subcategory: string; }): void {
                     throw new Error('Function not implemented.');
                   }} />
                 )}
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <TextField
-                  label="Description"
-                  variant="outlined"
-                  required
-                  className="mt-2"
-                  name="description"
-                  value={formData.description}
-                  onChange={handleInputChange}
-                  error={!!errors.description}
-                  helperText={errors.description}
-                />
                 <FormControl fullWidth className="mt-2">
                   <InputLabel id="demo-simple-select-label">
                     Product Weight
@@ -283,32 +347,50 @@ const AddProduct: React.FC = () => {
                 {errors.productWeight && (
                   <p className="text-red-500">{errors.productWeight}</p>
                 )}
+
+                <TextField
+                  className="mt-2"
+                  type="text"
+                  name="hsnCode"
+                  label="HSN Code"
+                  variant="outlined"
+                  value={formData.hsnCode}
+                  onChange={handleInputChange}
+                  error={!!errors.hsnCode}
+                  helperText={errors.hsnCode}
+                />
               </div>
 
-              <TextField
-                className="mt-2"
-                type="text"
-                name="hsnCode"
-                label="HSN Code"
-                variant="outlined"
-                value={formData.hsnCode}
-                onChange={handleInputChange}
-                error={!!errors.hsnCode}
-                helperText={errors.hsnCode}
-              />
               <div>
-                <TextField
-                  fullWidth
-                  label="Tags"
-                  variant="outlined"
-                  onKeyDown={handleInputKeyDownChips}
-                />
+                <div className='flex'>
+                  <TextField
+                    fullWidth
+                    label="Tags"
+                    variant="outlined"
+                    value={tagInputValue}
+                    onChange={handleTagInputChange}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        handleAddTag();
+                      }
+                    }}
+                  />
+                  {isTyping && (
+                    <MSButton
+                      className="rounded-xl ml-2 m-auto"
+                      color="bgRedMaroon"
+                      text="Add"
+                      onClick={handleAddTag}
+                    />
+                  )}
+                </div>
                 <div style={{ marginTop: '1rem' }}>
                   {Object.entries(formData.tags).map(([index, chip]) => (
                     <Chip
                       key={index}
                       label={chip}
                       onDelete={handleDeleteChip(Number(index))}
+                      className='bg-[#F3E8E8] textPurple'
                       style={{ marginRight: '0.5rem', marginBottom: '0.5rem' }}
                     />
                   ))}
@@ -317,6 +399,7 @@ const AddProduct: React.FC = () => {
             </div>
 
             <Color formData={formData} setFormData={setFormData} />
+
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
               text="Next"
@@ -332,4 +415,3 @@ const AddProduct: React.FC = () => {
 }
 
 export default AddProduct;
-

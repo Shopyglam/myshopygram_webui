@@ -15,7 +15,7 @@ import { styled } from '@mui/material/styles';
 import ImageUpload from "../image-upload/page";
 import { useQuery } from "@apollo/client";
 import { GET_TAXES } from "@/graphql/queries/tax";
-import { GET_CATEGORIES } from "@/graphql/queries/categorypath";
+import { GET_All_CATEGORIES } from "@/graphql/queries/categorypath";
 import { client, client2 } from "@/appolloClient";
 
 interface FormErrors {
@@ -96,7 +96,7 @@ function createData(
 
 const Variants: React.FC = () => {
 
-  const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_CATEGORIES, { client: client });
+  // const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_All_CATEGORIES, { client: client });
   const { loading: taxesLoading, error: taxesError, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
   const [tax, setax] = useState<Tax[]>([]);
   const [sellingPrice, setSellingPrice] = useState<string>("");
@@ -156,14 +156,14 @@ const Variants: React.FC = () => {
       ...existingFormData
     }));
     const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
+    setStoredPlatformCommision(storedPlatformCommisionData.category.platformCommision);
   }, []);
 
   //Weight
 
   useEffect(() => {
     const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setStoredPlatformCommision(storedPlatformCommisionData.superCategory.platformCommision);
+    setStoredPlatformCommision(storedPlatformCommisionData.category.platformCommision);
   }, []);
 
   const weights: Weight[] = [
@@ -203,7 +203,7 @@ const Variants: React.FC = () => {
 
   useEffect(() => {
     const storedfixedFeeData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setStoredfixedFee(storedfixedFeeData.superCategory.fixedFeegreaterThanEq1000);
+    setStoredfixedFee(storedfixedFeeData.category.fixedFeegreaterThanEq1000);
   }, []);
 
 
@@ -383,8 +383,8 @@ const Variants: React.FC = () => {
     setGSTPrice(calculatedGSTPrice);
   }, [tpPcSpValue, storedfixedFee, PCCValue]);
 
-  if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
-  if (categoriesError || taxesError) return <p>Error</p>;
+  // if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
+  // if (categoriesError || taxesError) return <p>Error</p>;
 
   return (
     <div className="my-8">
@@ -429,7 +429,7 @@ const Variants: React.FC = () => {
           />
           <Box>
             <FormControl fullWidth>
-              <InputLabel id="demo-simple-select-label">GST *</InputLabel>
+              {/* <InputLabel id="demo-simple-select-label">GST *</InputLabel> */}
               <Select
                 labelId="demo-simple-select-placeholder"
                 id="demo-simple-select"
@@ -534,8 +534,8 @@ const Variants: React.FC = () => {
           </div>
           <div className="bgPurple py-4">
             <div className="px-4 flex justify-between font-semibold text-lg">
-              <span>NET PAYOUT</span>
-              <span>₹{formData.netPayout}</span>
+              <span className="msWhiteColor">NET PAYOUT</span>
+              <span className="msWhiteColor">₹{formData.netPayout}</span>
             </div>
           </div>
         </div>
