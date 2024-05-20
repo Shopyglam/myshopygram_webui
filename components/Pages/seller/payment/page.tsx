@@ -21,42 +21,48 @@ const SellerPayment = () => {
         {
             date: '28 Oct 23',
             type: 'Earning',
-            order: 'Order#7125-689229-6238',
+            transactionId : '13730551',
+            order: '7125-689229-6238',
             amount: '11.00',
             paymentStatus: 1
         },
         {
             date: '28 Oct 23',
             type: 'Earning',
-            order: 'Order#7125-689229-6238',
+            transactionId : '13730551',
+            order: '7125-689229-6238',
             amount: '67.00',
             paymentStatus: 2
         },
         {
             date: '28 Oct 23',
             type: 'Earning',
-            order: 'Order#7125-689229-6238',
+            transactionId : '13730551',
+            order: '7125-689229-6238',
             amount: '11.00',
             paymentStatus: 1
         },
         {
             date: '28 Oct 23',
             type: 'Earning',
-            order: 'Order#7125-689229-6238',
+            transactionId : '13730551',
+            order: '7125-689229-6238',
             amount: '51.00',
             paymentStatus: 2
         },
         {
             date: '28 Oct 23',
             type: 'Earning',
-            order: 'Order#7125-689229-6238',
+            transactionId : '13730551',
+            order: '7125-689229-6238',
             amount: '11.00',
             paymentStatus: 1
         },
         {
             date: '28 Oct 23',
             type: 'Earning',
-            order: 'Order#7125-689229-6238',
+            transactionId : '13730551',
+            order: '7125-689229-6238',
             amount: '22.00',
             paymentStatus: 2
         },
@@ -72,7 +78,7 @@ const SellerPayment = () => {
                             <Grid container className='py-2 px-8 leading-7 ' >
                                 <Grid item xs={8} >
                                     <p>Linked Bank Account</p>
-                                    <strong className='fs-14'>A/C - 999999999999999999999</strong>
+                                    <strong className='fs-14'>A/C - 99999999999999</strong>
                                 </Grid>
                                 <Grid item xs={4} className='text-end'>
                                     <strong className='mr-2 fs-15'>&#8377; 0.000</strong>
@@ -89,8 +95,9 @@ const SellerPayment = () => {
                             <TableRow>
                                 <TableCell >Sr.No</TableCell>
                                 <TableCell >Date</TableCell>
-                                <TableCell >Type</TableCell>
                                 <TableCell >Order</TableCell>
+                                <TableCell >Transaction ID</TableCell>
+                                <TableCell >Type</TableCell>
                                 <TableCell >Amount</TableCell>
                             </TableRow>
                         </TableHead>
@@ -99,8 +106,9 @@ const SellerPayment = () => {
                                 <TableRow key={index}>
                                     <TableCell className="border-none">{index + 1}</TableCell>
                                     <TableCell className="border-none">{payment.date}</TableCell>
-                                    <TableCell className="border-none">{payment.type}</TableCell>
                                     <TableCell className="border-none">{payment.order}</TableCell>
+                                    <TableCell className="border-none">{payment.transactionId}</TableCell>
+                                    <TableCell className="border-none">{payment.type}</TableCell>
                                     <TableCell className="border-none">
                                         &#8377; {payment.amount}
                                         {payment.paymentStatus === 1 ? (

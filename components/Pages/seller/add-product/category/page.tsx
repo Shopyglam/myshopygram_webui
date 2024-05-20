@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Dialog, DialogTitle, DialogContent, TextField, Button } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
-import { GET_SUBSUBCATEGORY } from '@/graphql/queries/categorysearch';
+import { GET_SUB_SUB_CATEGORY } from '@/graphql/queries/categorysearch';
 import { useLazyQuery, useQuery } from '@apollo/client';
-import { GET_CATEGORIES, GET_CATEGORIES_BY_PARENT_ID, } from '@/graphql/queries/categorypath';
+import { GET_All_CATEGORIES, GET_CATEGORIES_BY_PARENT_ID, } from '@/graphql/queries/categorypath';
+import { MSButton } from '@/components/Shared/button/page';
 
 interface NewPickerDialogProps {
   open: boolean;
   onClose: () => void;
-  onSelectedOptions: (options: string) => void;
-  onSelect: (option: { category: string; subcategory: string }) => void;
+  onSelectedOptions: (options: string, subSubCategory:any) => void;
+  onSelect: (option: { category: string}, subSubCategory:{ subcategory: string }) => void;
 }
 interface Option {
   label: string;
@@ -17,18 +18,20 @@ interface Option {
 }
 
 interface Category {
-  id: string;
+  id: number;
   name: string;
   parentName: string;
-  parentId: string;
-  hasProduct: boolean;
-  platformCommision: number
+  parentId: number;
+  hasProduct: number;
+  platformCommision: number;
+  subsubcatrgoryId:number;
 }
 const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOptions }) => {
 
   const [isFirstDivVisible, setIsFirstDivVisible] = useState(true);
   const [isSecondDivVisible, setIsSecondDivVisible] = useState(true);
   const [isDivClicked, setIsDivClicked] = useState(false);
+  const [isSubSubCategorySelected, setIsSubSubCategorySelected] = useState(false);
 
   const [superCategory, setSuperCategory] = useState<Category | null>(null);
   const [category, setCategory] = useState<Category | null>(null);
@@ -49,15 +52,17 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
   const [value, setValue] = useState<Option | null>(null);
   const [inputValue, setInputValue] = useState('');
   const [options, setOptions] = useState<Option[]>([]);
-  const [searchBySubsubcategory, { loading, error, data }] = useLazyQuery(GET_SUBSUBCATEGORY);
+  const [searchBySubsubcategory, { loading, error, data }] = useLazyQuery(GET_SUB_SUB_CATEGORY);
 
   useEffect(() => {
     if (data && data.searchBySubsubcategory) {
       const newOptions = data.searchBySubsubcategory.map((item: any) => ({
         label: item.subsubcategoryName,
         path: item.path,
+        id: item.subsubcategoryId
       }));
       setOptions(newOptions);
+
     }
   }, [data]);
 
@@ -65,67 +70,97 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     searchBySubsubcategory({ variables: { subsubcategoryName: inputValue } });
   };
 
+//   let getOnSubSubCategory  = (data:any)=>{
+//     console.log('IDIDID',data.id);
+    
+// }
 
   //Category Path Start
-
 
   const handleSecondDivClick = () => {
     setIsFirstDivVisible(false);
     setIsDivClicked(true);
   };
-  const { loading: superCategoriesLoading, data: superCategoriesData } = useQuery(GET_CATEGORIES);
+  const { loading: superCategoriesLoading, data: superCategoriesData } = useQuery(GET_All_CATEGORIES);
 
-  const { loading: categoriesLoading, data: categoriesData, refetch: refetchCategories } = useQuery(GET_CATEGORIES_BY_PARENT_ID, {
-    variables: { parentId: superCategory?.parentId || '' },
-    skip: true,
+  const { loading: categoriesLoading, data: categoriesData, } = useQuery(GET_CATEGORIES_BY_PARENT_ID, {
+    variables: { id: superCategory?.id, hasProduct: 1 },
+    skip: !superCategory,
   });
 
-  const { loading: subCategoriesLoading, data: subCategoriesData, refetch: refetchSubCategories } = useQuery(GET_CATEGORIES_BY_PARENT_ID, {
-    variables: { parentId: category?.parentId || '' },
-    skip: true,
+  const { loading: subCategoriesLoading, data: subCategoriesData, } = useQuery(GET_CATEGORIES_BY_PARENT_ID, {
+    variables: { id: category?.id, hasProduct: 1 },
+    skip: !category,
   });
 
-  const { loading: subSubCategoriesLoading, data: subSubCategoriesData, refetch: refetchSubSubCategories } = useQuery(GET_CATEGORIES_BY_PARENT_ID, {
-    variables: { parentId: subCategory?.parentId || '' },
-    skip: true,
+  const { loading: subSubCategoriesLoading, data: subSubCategoriesData, } = useQuery(GET_CATEGORIES_BY_PARENT_ID, {
+    variables: { id: subCategory?.id, hasProduct: 1 },
+    skip: !subCategory,
   });
 
   useEffect(() => {
-    if (!superCategoriesLoading && superCategoriesData) {
-      setSuperCategoryOptions(superCategoriesData.categories);
+    if (superCategoriesData && superCategoriesData.getMainCategories) {
+      setSuperCategoryOptions(superCategoriesData.getMainCategories);
     }
-  }, [superCategoriesLoading, superCategoriesData]);
+  }, [superCategoriesData]);
 
-  useEffect(() => {
-    if (superCategory && !categoriesLoading) {
-      const hasProduct = superCategory.hasProduct ? 1 : 0;
-      refetchCategories({ parentId: superCategory?.parentId || '', hasProduct })
-        .then(({ data }) => {
-          setCategoryOptions(data.categoriesByParentId);
-        });
-    }
-  }, [superCategory, categoriesLoading, refetchCategories]);
-  console.log("Platform Commission", superCategory)
 
-  useEffect(() => {
-    if (category && !subCategoriesLoading) {
-      const hasProduct = category.hasProduct ? 1 : 0;
-      refetchSubCategories({ parentId: category?.parentId || '', hasProduct })
-        .then(({ data }) => {
-          setSubCategoryOptions(data.categoriesByParentId);
-        });
-    }
-  }, [category, subCategoriesLoading, refetchSubCategories]);
+  let superCategoryName = superCategory?.parentName;
+  // Submit Done
+  const handleDone = () => {
+    const selectedSubSubCategory = subSubCategory;
+    const selectedSuperCategory = superCategory;
+    const selectedCategories = [
+      selectedSuperCategory?.name, 
+      category?.name,
+      subCategory?.name,
+      subSubCategory?.name,
+    ].filter(Boolean);
+    // localStorage.setItem('formData', JSON.stringify(selectedCategories));
+    onSelectedOptions(selectedCategories.join(' > '), subSubCategory);
+    onClose();
+  };
 
-  useEffect(() => {
-    if (subCategory && !subSubCategoriesLoading) {
-      const hasProduct = subCategory.hasProduct ? 1 : 0;
-      refetchSubSubCategories({ parentId: subCategory?.parentId || '', hasProduct })
-        .then(({ data }) => {
-          setSubSubCategoryOptions(data.categoriesByParentId);
-        });
-    }
-  }, [subCategory, subSubCategoriesLoading, refetchSubSubCategories]);
+  const handleReset = () => {
+    setSuperCategory(null);
+    setCategory(null);
+    setSubCategory(null);
+    setSubSubCategory(null);
+    setIsSubSubCategorySelected(false);
+    setIsFirstDivVisible(true); 
+    setIsSecondDivVisible(true);
+    setIsDivClicked(false);
+  };
+
+  // useEffect(() => {
+  //   if (superCategory && !categoriesLoading) {
+  //     const hasProduct = superCategory.hasProduct ? 1 : 0;
+  //     refetchCategories({ id: superCategory?.parentId || '', hasProduct })
+  //       .then(({ data }) => {
+  //         setCategoryOptions(data.categoriesByParentId);
+  //       });
+  //   }
+  // }, [superCategory, categoriesLoading, refetchCategories]);
+
+  // useEffect(() => {
+  //   if (category && !subCategoriesLoading) {
+  //     const hasProduct = category.hasProduct ? 1 : 0;
+  //     refetchSubCategories({ id: category?.parentId || '', hasProduct })
+  //       .then(({ data }) => {
+  //         setSubCategoryOptions(data.categoriesByParentId);
+  //       });
+  //   }
+  // }, [category, subCategoriesLoading, refetchSubCategories]);
+
+  // useEffect(() => {
+  //   if (subCategory && !subSubCategoriesLoading) {
+  //     const hasProduct = subCategory.hasProduct ? 1 : 0;
+  //     refetchSubSubCategories({ id: subCategory?.parentId || '', hasProduct })
+  //       .then(({ data }) => {
+  //         setSubSubCategoryOptions(data.categoriesByParentId);
+  //       });
+  //   }
+  // }, [subCategory, subSubCategoriesLoading, refetchSubSubCategories]);
 
   const [formData, setFormData] = useState<{
     superCategory: Category | null;
@@ -140,9 +175,9 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     }
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem('formData', JSON.stringify(formData));
-  }, [formData]);
+  // useEffect(() => {
+  //   localStorage.setItem('formData', JSON.stringify(formData));
+  // }, [formData]);
   const handleSuperCategoryChange = (newValue: Category | null) => {
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -151,6 +186,17 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
     setSuperCategory(newValue);
     setCategory(null);
     setSubCategory(null);
+    setSubSubCategory(null);
+  };
+
+  const handleCategoryChange = (newValue: any) => {
+    setCategory(newValue);
+    setSubCategory(null);
+    setSubSubCategory(null);
+  };
+
+  const handleSubCategoryChange = (newValue: any) => {
+    setSubCategory(newValue);
     setSubSubCategory(null);
   };
 
@@ -166,7 +212,8 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
                 onChange={(event: React.ChangeEvent<{}>, newValue: Option | null) => {
                   setValue(newValue);
                   if (newValue) {
-                    onSelectedOptions(newValue.path);
+                    // getOnSubSubCategory(newValue)
+                    onSelectedOptions(newValue.path, data);
                     onClose();
                   }
                 }}
@@ -190,6 +237,7 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
           </div>
         )}
 
+
         {isDivClicked && <style>{'.hide-or-text { display: none; }'}</style>}
         <h2 className={isDivClicked ? 'hide-or-text text-center' : 'text-center'}>OR</h2>
         {isSecondDivVisible && (
@@ -197,54 +245,60 @@ const Category: React.FC<NewPickerDialogProps> = ({ open, onClose, onSelectedOpt
             <DialogContent>
               <div>
                 <Autocomplete
-                  className="mt-5"
+                  className="mb-5"
                   options={superCategoryOptions}
                   value={superCategory}
                   onChange={(event, newValue) => handleSuperCategoryChange(newValue)}
-                  getOptionLabel={(option) => option.parentName}
+                  getOptionLabel={(option) => option.name}
                   renderInput={(params) => <TextField {...params} label="Super Category" />}
                 />
                 {superCategory && (
                   <Autocomplete
-                    className='mt-5'
-                    options={categoryOptions}
+                    className='mb-5'
+                    options={categoriesData?.categoriesByParentId || []}
                     value={category}
-                    onChange={(event, newValue) => {
-                      setCategory(newValue);
-                      setSubCategory(null);
-                      setSubSubCategory(null);
-                    }}
+                    onChange={(event, newValue) => handleCategoryChange(newValue)}
                     getOptionLabel={(option) => option.name}
                     renderInput={(params) => <TextField {...params} label="Category" />}
                   />
                 )}
-
                 {category && (
                   <Autocomplete
-                    className='mt-5'
-                    options={subCategoryOptions}
+                    className='mb-5'
+                    options={subCategoriesData?.categoriesByParentId || []}
                     value={subCategory}
-                    onChange={(event, newValue) => {
-                      setSubCategory(newValue);
-                      setSubSubCategory(null);
-                    }}
+                    onChange={(event, newValue) => handleSubCategoryChange(newValue)}
                     getOptionLabel={(option) => option.name}
                     renderInput={(params) => <TextField {...params} label="Sub Category" />}
                   />
                 )}
-
                 {subCategory && (
                   <Autocomplete
-                    className='mt-5'
-                    options={subSubCategoryOptions}
+                    options={subSubCategoriesData?.categoriesByParentId || []}
                     value={subSubCategory}
-                    onChange={(event, newValue) => {
-                      setSubSubCategory(newValue);
-                    }}
+                    onChange={(event, newValue) => setSubSubCategory(newValue)}
                     getOptionLabel={(option) => option.name}
                     renderInput={(params) => <TextField {...params} label="Sub Sub Category" />}
                   />
                 )}
+
+                {subSubCategory && (
+                  <div>
+                    <MSButton
+                      text="Done"
+                      color="bgRedMaroon"
+                      className="w-full mt-5"
+                      onClick={handleDone}
+                    />
+                    <MSButton
+                      text="Reset"
+                      color="bgPinkishRed"
+                      className="w-full mt-5"
+                      onClick={handleReset}
+                    />
+                  </div>
+                )}
+
               </div>
             </DialogContent>
           </div>

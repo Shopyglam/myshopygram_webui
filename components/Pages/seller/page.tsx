@@ -3,28 +3,17 @@ import * as React from "react";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import {
-  dashboardPage,
-  products,
-  posts,
-  followers,
-} from "../../../core/navigationConstants";
+import { dashboardPage,products,posts,followers} from "../../../core/navigationConstants";
 import { sellerDashboardPage } from "../../../core/navigationConstants";
 import { MSButton } from "../../Shared/button/page";
 import { useRouter } from "next/navigation";
-import {
-  SELLER_REGISTRATION,
-  FOLLOWERS,
-  postImageAdd,
-  postUpload,
-  MANAGE_PRODUCTS,
-  MANAGE_POST,
-} from "../../../core/routes";
+import { SELLER_REGISTRATION, FOLLOWERS,postImageAdd, postUpload,MANAGE_PRODUCTS,MANAGE_POST, ADD_PRODUCT} from "../../../core/routes";
 import style from "../../../app/seller/style.module.css";
 import ListItems from "../../Shared/list-Item/page";
 import { EditIcon } from "../../Shared/MUI-icons/page";
 import { Get_Seller_Info } from "@/graphql/queries/sellerInfo";
 import { useQuery } from "@apollo/client";
+
 
 const gotoAddProduct = () => {};
 
@@ -36,6 +25,9 @@ export default function Dashboardseller() {
   }
 
   const router = useRouter();
+  const addProduct = () => {
+    router.push(ADD_PRODUCT);
+  };
   const gotToProductList = () => {
     router.push(MANAGE_PRODUCTS);
   };
@@ -127,7 +119,7 @@ export default function Dashboardseller() {
           <Grid container spacing={2}>
             <Grid item xs={6}>
               <MSButton
-                onClick={gotoAddProduct}
+                onClick={addProduct}
                 size="medium"
                 className="w-full"
                 color="bgRedMaroon"

@@ -11,8 +11,11 @@ interface DynamicProps {
     starRating?: number;
     userName?: string;
     comment?: string;
-    reviewImg?: string;
-    commentData?: string;
+    reviewImg?: string[];
+    description?:string;
+    commentDate?: string;
+    likes?:number;
+    dislike?:number;
     onClick?: () => void;
 }
 
@@ -22,8 +25,11 @@ export const RatingAndReview: React.FC<DynamicProps> = (
         starRating = 3,
         userName = 'Shopyglam',
         comment = 'The T-shirt was good..Just as it was in the product details..Good fit. Worth the money spent.',
-        reviewImg = 'https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg',
-        commentData = '06/12/23',
+        reviewImg = ['https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/27_16958196854973_shopygram_image.jpg'],
+        description = 'Good',
+        commentDate = '06/12/23',
+        likes = 0,
+        dislike = 0,
         onClick = () => { },
     }) => {
 
@@ -44,10 +50,15 @@ export const RatingAndReview: React.FC<DynamicProps> = (
                         </Grid>
                         <Grid item xs={8}>
                             <strong className='fs-13'>{comment}</strong>
-                            <img src={reviewImg} alt="" className={styles.reviewImgAlign} />
+                            <div className={styles.reviewImagesContainer}>
+                                {reviewImg.map((imgUrl, index) => (
+                                    <img key={index} src={imgUrl} alt={`Review Image ${index}`} className={styles.reviewImgAlign} />
+                                ))}
+                            </div>
+                            <p className='fs-13 msGrayColor indent-2'>{description}</p>
                         </Grid>
                         <Grid item xs={1.5} >
-                            <p className='fs-13 font-bold float-end'>{commentData}</p>
+                            <p className='fs-13 font-bold float-end'>{commentDate}</p>
                             <Box
                                 sx={{ '& > legend': { mt: 2 }, }}
                                 className='float-end'
@@ -59,11 +70,18 @@ export const RatingAndReview: React.FC<DynamicProps> = (
                                     size="small"
                                     sx={{ color: '#7D2C42' }}
                                 />
+                                <div className='float-end flex'>
+                                    <div>
+                                        <span className='mx-3'><ThumbUpOutlinedIcon className='fs-18' /></span>
+                                        <p className='mx-3 fs-13 msGrayColor'>{likes}</p>
+                                    </div>
+                                    <div>
+                                        <span className='mx-3'><ThumbDownOffAltOutlinedIcon className='fs-18' /></span>
+                                        <p className='mx-3 fs-13 msGrayColor'>{dislike}</p>
+                                    </div>
+                                </div>
                             </Box>
-                            <div className='float-end'>
-                                <span><ThumbUpOutlinedIcon className='fs-18' /></span>
-                                <span className='ml-3'><ThumbDownOffAltOutlinedIcon className='fs-18' /></span>
-                            </div>
+
                         </Grid>
                     </Grid>
                 </Box>

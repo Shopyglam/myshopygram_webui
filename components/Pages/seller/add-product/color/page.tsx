@@ -94,6 +94,7 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
                         <FormControlLabel
                           control={
                             <Checkbox
+                             style={{ color: option.colorCode }}
                               checked={selectedByCheckbox === option.name}
                               onChange={() => handleCheckboxChange(option.name)}
                             />
@@ -101,7 +102,7 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
                           label=""
                         />
                       </TableCell>
-                      <TableCell>{option.name}</TableCell>
+                      <TableCell style={{ color: option.colorCode }}>{option.name}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
