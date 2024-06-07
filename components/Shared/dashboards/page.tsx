@@ -7,6 +7,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { useRouter } from "next/navigation";
 import style from '../../../app/seller/style.module.css'
 import styles from './style.module.css'
+import { useIsMobile } from "@/core/constant";
 
 interface DashboardTab {
     id: string;
@@ -27,6 +28,7 @@ const defaultTabsAndPathData: DashboardTab[] = [
 const DashboardSideBar: React.FC<DynamicListProps> = ({
     tabsAndPathData = defaultTabsAndPathData, showIcon = true
 }) => {
+    const isMobile = useIsMobile();
     const router = useRouter();
 
     const goToSellerPage = (path: string) => {
@@ -35,19 +37,23 @@ const DashboardSideBar: React.FC<DynamicListProps> = ({
 
     return (
         <>
-            <List className={`bgBlack msWhiteColor pl-4 py-4 ${styles.sideBar}`}>
-                <ListItem button className={style.buttons} onClick={() => goToSellerPage("")}>
-                    <ListItemText primary={"Dashboard"} />
-                </ListItem>
-                {tabsAndPathData.map((page) => (
-                    <div key={page.id}>
-                        <ListItem button className={style.buttons} onClick={() => goToSellerPage(page.path)}>
-                            <ListItemText primary={page.name} />
-                        </ListItem>
-                    </div>
-                ))}
+        {!isMobile? 
+         <List className={`bgBlack msWhiteColor pl-4 py-4 ${styles.sideBar}`}>
+         <ListItem button className={style.buttons} onClick={() => goToSellerPage("")}>
+             <ListItemText primary={"Dashboard"} />
+         </ListItem>
+         {tabsAndPathData.map((page) => (
+             <div key={page.id}>
+                 <ListItem button className={style.buttons} onClick={() => goToSellerPage(page.path)}>
+                     <ListItemText primary={page.name} />
+                 </ListItem>
+             </div>
+         ))}
 
-            </List>
+     </List>
+     :''
+    }
+           
         </>
     );
 };

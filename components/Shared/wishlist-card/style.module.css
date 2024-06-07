@@ -8,8 +8,8 @@
 
 .cardContainer {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
+    /* flex-wrap: wrap; */
+    /* justify-content: space-around; */
     padding: 5px;
     margin: 0 auto;
 }
@@ -30,9 +30,4 @@
     .cardContainer {
         justify-content: space-between;
     }
-}
-
-.iconLayout {
-    /* margin-left: 12px; */
-    /* margin-right: 12px; */
 }

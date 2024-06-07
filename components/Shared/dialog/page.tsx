@@ -1,16 +1,18 @@
 'use client'
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
-import React, { useState } from 'react';
-import { MSButton } from '../button/page';
-import IconButton from '@mui/material/IconButton';
+import React, { useState, forwardRef } from 'react';
+import {
+    Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
+    IconButton,
+    Slide
+} from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { styled } from '@mui/material/styles';
-import Slide from '@mui/material/Slide';
 import { TransitionProps } from '@mui/material/transitions';
+import { MSButton } from '../button/page';
 
 interface DynamicDialogProps {
     handleSave?: (e: React.FormEvent) => void;
@@ -23,31 +25,33 @@ interface DynamicDialogProps {
     hideAgreeButton?: boolean;
     className?: string;
     buttonStyle?: string;
-    disableAgreeButton?: React.ReactNode;
+    disableAgreeButton?: boolean;
     fullScreen?: boolean;
 }
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     '& .MuiDialogContent-root': {
         padding: theme.spacing(5),
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     '& .MuiPaper-root': {
         maxWidth: 'md',
-        width: '100%',
+        width: '60%',
+        height: '80%', // Adjust height if needed
     },
 }));
 
-const Transition = React.forwardRef(function Transition(
-    props: TransitionProps & {
-        children: React.ReactElement;
-    },
+const Transition = forwardRef(function Transition(
+    props: TransitionProps & { children: React.ReactElement },
     ref: React.Ref<unknown>,
 ) {
     return <Slide direction="up" ref={ref} {...props} />;
 });
 
 export const DialogBox: React.FC<DynamicDialogProps> = ({
-    handleSave = (e) => { },
+    handleSave = () => { },
     buttonLabel = 'Click To Open',
     dialogTitle = 'This is Dummy Title',
     cancelButtonLabel = 'Cancel',
@@ -99,17 +103,21 @@ export const DialogBox: React.FC<DynamicDialogProps> = ({
                 >
                     <CloseIcon />
                 </IconButton>
-                <DialogContent dividers className='p-0'>
-                    <div>
-                        {contentData}
-                    </div>
+                <DialogContent dividers className={className} style={{display:'contents'}}>
+                    {contentData}
                 </DialogContent>
                 <DialogActions>
                     {!hideCancelButton && (
                         <Button onClick={handleClose}>{cancelButtonLabel}</Button>
                     )}
                     {!hideAgreeButton && (
-                        <Button onClick={handleSave} autoFocus disabled={!!disableAgreeButton}>{agreeButtonLabel}</Button>
+                        <Button
+                            onClick={handleSave}
+                            autoFocus
+                            disabled={disableAgreeButton}
+                        >
+                            {agreeButtonLabel}
+                        </Button>
                     )}
                 </DialogActions>
             </BootstrapDialog>

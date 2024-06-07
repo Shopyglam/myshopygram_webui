@@ -3,17 +3,21 @@ import { gql } from "@apollo/client";
 export const Get_Post_With_Id_Query = gql`
   query GetPost($id: Float!) {
     getPost(id: $id) {
-      id
-      totalViews
-      totalClicks
+       price
+    sellerId
+    totalLike
+    totalViews
+    shopName
+    postmedias{
+      postId
+      mediaType
+      media
       userId
-      caption
-      totalLike
-      totalComment
-      status
-      sellerStatus
-      series
-      categoriesId
+    }
+    id
+    sellerImage
+    sellerStatus
+    caption
     }
   }
 `;

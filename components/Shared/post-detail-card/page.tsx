@@ -33,6 +33,8 @@ import {
 } from "@/graphql/queries/post";
 import { useRouter } from "next/router";
 import Swipers from "../swipers/page";
+import CommentModal from "@/app/post-detail/comment";
+import { Button, Link } from "@mui/material";
 // export const metadata: Metadata = {
 //   title: "Post Detail page page",
 //   description: "This is post detail Page",
@@ -59,13 +61,15 @@ export default function PostDetailCard({
     let parts = window.location.pathname.split("/");
     let postId = Number(parts[parts.length - 1]);
     setId(postId);
-  },[]);
+  }, []);
 
   const [isFollowing, setIsFollowing] = useState(false);
   const isMobile = useIsMobile();
-  const setCommentModalOpen = () => {
-    console.log("Open Modal");
-  };
+  const [commentModalOpen, setCommentModalOpen] = useState(false);
+  // const setCommentModalOpen = () => {
+  //   console.log("Open Modal");
+  //   return <CommentModal/>;
+  // };
 
   // // call following api post api
   const [SellerfollowMutation] = useMutation(Seller_Follower_MUTATION, {
@@ -76,7 +80,6 @@ export default function PostDetailCard({
     // Update UI to reflect follow status
     setIsFollowing(true);
   };
-
 
   let start = 0;
   let length = 30;
@@ -89,10 +92,10 @@ export default function PostDetailCard({
     error: postDataError,
     data: postData,
   } = useQuery(Get_Post_With_Id_Query, {
-    variables: { id, start, length, sellerId, categoriesId },skip: !id,
+    variables: { id, start, length, sellerId, categoriesId },
+    skip: !id,
   });
   console.log(postData?.getPost?.caption);
-  
 
   // Get_Similar_Post_Query
   const {
@@ -100,7 +103,8 @@ export default function PostDetailCard({
     error: SimilarDataError,
     data: SimilarData,
   } = useQuery(Get_Similar_Post_Query, {
-    variables: { id, start, length, sellerId, categoriesId },skip: !id,
+    variables: { id, start, length, sellerId, categoriesId },
+    skip: !id,
   });
 
   // Get_Similar_Post_Query mix
@@ -109,9 +113,9 @@ export default function PostDetailCard({
     error: SimilarMixDataError,
     data: SimilarMixData,
   } = useQuery(Get_Similar_Mix_Post_Query, {
-    variables: { id, start, length, sellerId, categoriesId },skip: !id,
+    variables: { id, start, length, sellerId, categoriesId },
+    skip: !id,
   });
-
 
   if (postDataLoading || SimilarDataLoading || SimilarMixDataLoading) {
     return <p>Loading...</p>;
@@ -133,7 +137,7 @@ export default function PostDetailCard({
                 <div style={{ position: "relative" }}>
                   {/* Main image */}
                   <img
-                    src={itemData[0].img[0]}
+                    src={postData?.getPost?.postmedias[0].media}
                     alt=""
                     className="rounded-lg"
                     style={{ width: "100%", height: "480px", maxWidth: "100%" }}
@@ -147,8 +151,9 @@ export default function PostDetailCard({
                       src={commentIcon.src}
                       alt="comment"
                       width="30px"
-                      // onClick={() => setCommentModalOpen()}
+                      onClick={() => setCommentModalOpen(true)}
                     />
+                    {commentModalOpen && <CommentModal />}
                     <Share
                       path={POST_DETAIL}
                       shareButtons={
@@ -208,7 +213,7 @@ export default function PostDetailCard({
                   </div>
                   <div className="m-auto">
                     <p className={`fs-18 font-medium oneLine`}>
-                      {"The Fancy Label"}
+                      {postData?.getPost?.shopName}
                     </p>
                   </div>
                 </div>
@@ -244,7 +249,7 @@ export default function PostDetailCard({
                 </p>
                 {/* Price */}
                 <h3 className={`font-normal mt-3 fs-24 ${styles.productPrice}`}>
-                  Price: ₹709
+                  Price: ₹{postData?.getPost?.price}
                 </h3>
               </div>
 
@@ -360,6 +365,61 @@ export default function PostDetailCard({
           </div>
         </div>
       )}
+
+      <main className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 py-2 md:py-4 md:px-2">
+        <div className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
+          <Link href="#" className="absolute inset-0 z-10" prefetch={false}>
+            <span className="sr-only">View</span>
+          </Link>
+          <img
+            src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012610339617_shopygram_image.webp"
+            alt="Product 1"
+            width={300} // Adjusted width
+            height={240} // Adjusted height
+            className="object-cover w-full"
+          />
+          <div className="bg-white p-2 dark:bg-gray-950">
+            {" "}
+            {/* Reduced padding */}
+            <h3 className="font-bold text-lg">Floral Maxi Dress</h3>{" "}
+            {/* Reduced font size */}
+            <p className="text-xs text-gray-500">
+              Elegant and comfortable
+            </p>{" "}
+            {/* Reduced font size */}
+            <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
+            {/* Reduced font size */}
+          </div>
+          <MSButton text="Add To Cart" className="w-full bgRedMaroon" />
+        </div>
+        <div className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
+          <Link href="#" className="absolute inset-0 z-10" prefetch={false}>
+            <span className="sr-only">View</span>
+          </Link>
+          <img
+            src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012610339617_shopygram_image.webp"
+            alt="Product 1"
+            width={300} // Adjusted width
+            height={240} // Adjusted height
+            className="object-cover w-full"
+          />
+          <div className="bg-white p-2 dark:bg-gray-950">
+            {" "}
+            {/* Reduced padding */}
+            <h3 className="font-bold text-lg">Floral Maxi Dress</h3>{" "}
+            {/* Reduced font size */}
+            <p className="text-xs text-gray-500">
+              Elegant and comfortable
+            </p>{" "}
+            {/* Reduced font size */}
+            <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
+            {/* Reduced font size */}
+          </div>
+          <MSButton text="Add To Cart" className="w-full bgRedMaroon" />
+        </div>
+        {/* Repeat the above block for other products, adjusting the size similarly */}
+      </main>
+
       <div className="mt-20">
         <div className={`${styles.centerContainer}`}>
           <img
@@ -378,7 +438,8 @@ export default function PostDetailCard({
           <p className={`${styles.subtitle} fs-40`}>{"abdul"}</p>
         </div>
       </div>
-      <Swipers imagesList={itemData}/>
+
+      <Swipers imagesList={itemData} />
       {/* <PostCard imagesList={itemData} /> */}
       <div>
         <h4
@@ -388,7 +449,7 @@ export default function PostDetailCard({
           <p className={`${styles.text} fs-24`}>Similar</p>
         </h4>
       </div>
-      <Swipers imagesList={itemData}/>
+      <Swipers imagesList={itemData} />
       {/* <PostCard imagesList={itemData} /> */}
     </div>
   );

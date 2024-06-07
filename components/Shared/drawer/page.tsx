@@ -15,6 +15,7 @@ import { useMutation } from "@apollo/client";
 import client from "@/appolloClient";
 import { CreateReport } from "@/services/createPostReport";
 import { getAuthToken } from "@/services/auth";
+import { Button } from "@mui/material";
 
 type Anchor = "bottom";
 const defaultTabsData: DashboardTab[] = [
@@ -28,6 +29,7 @@ interface DynamicData {
   tabsAndPathData?: DashboardTab[];
   showIcon?: boolean;
   postId?: any;
+  groupButton?:any;
 }
 
 interface DashboardTab {
@@ -41,6 +43,7 @@ export const BottomDrawer: React.FC<DynamicData> = ({
   buttonName = "Button",
   showIcon = true,
   postId,
+  groupButton
 }) => {
     const token = getAuthToken();
   //// create post report api call
@@ -109,10 +112,12 @@ export const BottomDrawer: React.FC<DynamicData> = ({
 
   return (
     <div>
-      <p className={styles.buttons} onClick={toggleDrawer("bottom", true)}>
+      {/* */}
+      { groupButton? <Button onClick={toggleDrawer("bottom", true)}  className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold shadow" size="large">{buttonName}</Button> : <p className={styles.buttons} onClick={toggleDrawer("bottom", true)}>
         {buttonName}
         {showIcon && <ChevronRightIcon className={styles.iconSize} />}
-      </p>
+      </p> }
+      
       <Drawer
         PaperProps={{
           sx: {
