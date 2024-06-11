@@ -3,28 +3,43 @@ import * as React from "react";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import { dashboardPage,products,posts,followers} from "../../../core/navigationConstants";
+import Skeleton from "@mui/material/Skeleton";
+import {
+  dashboardPage,
+  products,
+  posts,
+  followers,
+} from "../../../core/navigationConstants";
 import { sellerDashboardPage } from "../../../core/navigationConstants";
 import { MSButton } from "../../Shared/button/page";
 import { useRouter } from "next/navigation";
-import { SELLER_REGISTRATION, FOLLOWERS,postImageAdd, postUpload,MANAGE_PRODUCTS,MANAGE_POST, ADD_PRODUCT} from "../../../core/routes";
+import {
+  SELLER_REGISTRATION,
+  FOLLOWERS,
+  postImageAdd,
+  postUpload,
+  MANAGE_PRODUCTS,
+  MANAGE_POST,
+  ADD_PRODUCT,
+} from "../../../core/routes";
 import style from "../../../app/seller/style.module.css";
 import ListItems from "../../Shared/list-Item/page";
 import { EditIcon } from "../../Shared/MUI-icons/page";
 import { Get_Seller_Info } from "@/graphql/queries/sellerInfo";
 import { useQuery } from "@apollo/client";
 
-
 const gotoAddProduct = () => {};
 
 export default function Dashboardseller() {
   const { loading, error, data } = useQuery(Get_Seller_Info);
-  console.log(data?.getSellerInfo);
-  if (data?.getSellerInfo) {
-    localStorage.setItem("sellerInfo", JSON.stringify(data?.getSellerInfo));
-  }
-
   const router = useRouter();
+
+  React.useEffect(() => {
+    if (data?.getSellerInfo) {
+      localStorage.setItem("sellerInfo", JSON.stringify(data?.getSellerInfo));
+    }
+  }, [data]);
+
   const addProduct = () => {
     router.push(ADD_PRODUCT);
   };
@@ -61,6 +76,92 @@ export default function Dashboardseller() {
     }
   }
 
+  if (loading) {
+    return (
+      <>
+        <div style={{padding: "0px 8px"}}>
+          <Skeleton variant="text" width={210} height={40} />
+          <Box sx={{ flexGrow: 2 }}>
+            <Grid container className={style.topMenu}>
+              <Grid item xs>
+                <Skeleton variant="circular" width={60} height={60} />
+              </Grid>
+              <Grid item xs>
+                <Skeleton variant="text" width={50} />
+              </Grid>
+              <Grid item xs>
+                <Skeleton variant="text" width={50} />
+              </Grid>
+              <Grid item xs>
+                <Skeleton variant="text" width={50} />
+              </Grid>
+            </Grid>
+          </Box>
+          <Box>
+            <Grid container className={style.userName}>
+              <Grid item lg={10.2} md={10.5} sm={8.3} xs={8.9}>
+                <Skeleton variant="text" width={100} />
+              </Grid>
+              <Grid item xs={1.1} className={style.editIcon}>
+                <Skeleton variant="rectangular" width={40} height={30} />
+              </Grid>
+            </Grid>
+          </Box>
+          <Box>
+            <Grid container spacing={2}>
+              <Grid item xs={6}>
+                <Skeleton variant="rectangular" width="100%" height={50} />
+              </Grid>
+              <Grid item xs={6}>
+                <Skeleton variant="rectangular" width="100%" height={50} />
+              </Grid>
+            </Grid>
+          </Box>
+          <Box className="pt-1">
+            <Grid container spacing={2}>
+              <Grid item xs={6}>
+                <Skeleton variant="rectangular" width="100%" height={50} />
+              </Grid>
+              <Grid item xs={6}>
+                <Skeleton variant="rectangular" width="100%" height={50} />
+              </Grid>
+            </Grid>
+          </Box>
+        </div>
+        <div style={{ marginTop: "10px", padding: "0px 8px" }}>
+          <Grid item xs={12}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+          <Grid item xs={12} style={{ marginTop: "10px" }}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+          <Grid item xs={12} style={{ marginTop: "10px" }}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+          <Grid item xs={12} style={{ marginTop: "10px" }}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+          <Grid item xs={12} style={{ marginTop: "10px" }}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+          <Grid item xs={12} style={{ marginTop: "10px" }}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+          <Grid item xs={12} style={{ marginTop: "10px" }}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+          <Grid item xs={12} style={{ marginTop: "10px" }}>
+            <Skeleton variant="rectangular" width="100%" height={50} />
+          </Grid>
+        </div>
+      </>
+    );
+  }
+
+  // if (error) {
+  //   return <p>Error loading seller information.</p>;
+  // }
+
   return (
     <div>
       <h2 className={style.header}>
@@ -95,7 +196,9 @@ export default function Dashboardseller() {
         <Box>
           <Grid container className={style.userName}>
             <Grid item lg={10.2} md={10.5} sm={8.3} xs={8.9}>
-              <strong className="oneLine my-2">@{data?.getSellerInfo.basicInfo.userName}</strong>
+              <strong className="oneLine my-2">
+                @{data?.getSellerInfo.basicInfo.userName}
+              </strong>
             </Grid>
             <Grid
               item

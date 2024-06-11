@@ -34,7 +34,7 @@ import {
 import { useRouter } from "next/router";
 import Swipers from "../swipers/page";
 import CommentModal from "@/app/post-detail/comment";
-import { Button, Link } from "@mui/material";
+import { Button, Link, Skeleton } from "@mui/material";
 // export const metadata: Metadata = {
 //   title: "Post Detail page page",
 //   description: "This is post detail Page",
@@ -117,12 +117,67 @@ export default function PostDetailCard({
     skip: !id,
   });
 
-  if (postDataLoading || SimilarDataLoading || SimilarMixDataLoading) {
-    return <p>Loading...</p>;
-  }
+  // if (postDataLoading || SimilarDataLoading || SimilarMixDataLoading) {
+  //   return <p>Loading...</p>;
+  // }
 
-  if (postDataError || SimilarDataError) {
-    return <p>Error fetching data.</p>;
+  // if (postDataError || SimilarDataError) {
+  //   return <p>Error fetching data.</p>;
+  // }
+
+  // skeleton
+  if (postDataLoading || SimilarDataLoading || SimilarMixDataLoading) {
+    return (
+      <>
+        <div className="mb-10">
+          <Grid container spacing={2} className="my-2">
+            {/* Left Section Skeleton */}
+            <Grid item xs={12} sm={7} md={7} lg={7} xl={7} className="flex">
+              <Grid item xs={12} sm={6} md={6} lg={6} xl={6} className="pr-4">
+                <Skeleton variant="rectangular" width="100%" height={480} />
+              </Grid>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                md={6}
+                lg={6}
+                xl={6}
+                container
+                spacing={1}
+              >
+                {[...Array(4)].map((_, index) => (
+                  <Grid item xs={6} key={index}>
+                    <Skeleton variant="rectangular" width="100%" height={236} />
+                  </Grid>
+                ))}
+              </Grid>
+            </Grid>
+            {/* Right Section Skeleton */}
+            <Grid item xs={12} sm={5} md={5} lg={5} xl={5} className="px-4">
+              <Skeleton variant="rectangular" width="100%" height={100} />
+              <Skeleton variant="text" height={50} />
+              <Skeleton variant="text" height={30} />
+              <Skeleton variant="rectangular" width="100%" height={50} />
+            </Grid>
+          </Grid>
+        </div>
+
+        <main className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 py-2 md:py-4 md:px-2">
+        {Array(6).fill().map((_, index) => (
+          <div key={index} className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
+            <Skeleton height={240} width={300} />
+            <div className="bg-white p-2 dark:bg-gray-950">
+              <Skeleton height={24} width={`80%`} />
+              <Skeleton height={16} width={`60%`} />
+              <Skeleton height={20} width={`40%`} />
+            </div>
+            <Skeleton height={40} width={`100%`} />
+          </div>
+        ))}
+      </main>
+      </>
+    );
   }
 
   return (

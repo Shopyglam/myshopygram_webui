@@ -1,7 +1,15 @@
 "use client";
 import SubHeader from "@/components/Shared/subheader/page";
-import { Table, TableBody, TableCell, TableHead,TableRow,} from "@mui/material";
-import Layouts from '@/components/Pages/seller/Layouts'
+import {
+  Box,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import Layouts from "@/components/Pages/seller/Layouts";
 import WebSubHeader from "@/components/Shared/webSubHeader/page";
 import { useIsMobile } from "@/core/constant";
 
@@ -33,9 +41,57 @@ export default function ResellerCommission() {
     0
   );
 
+  //skeleton
+  if (commissions) {
+    return (
+      <>
+        <Skeleton
+          variant="rectangular"
+          width="100%"
+          height={50}
+          style={{ marginBottom: 10 }}
+        />
+        <Table className={`w-full}`}>
+          <TableHead className="bgSoftPeach">
+            <TableRow className="text-center">
+              <TableCell className="fs-16">
+                <Skeleton variant="text" />
+              </TableCell>
+              <TableCell className="fs-16">
+                <Skeleton variant="text" />
+              </TableCell>
+              <TableCell className="fs-16">
+                <Skeleton variant="text" />
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody className="w-full">
+            {[1, 2, 3].map((row) => (
+              <TableRow key={row}>
+                <TableCell className="fs-16">
+                  <Skeleton variant="text" />
+                </TableCell>
+                <TableCell className="fs-16">
+                  <Skeleton variant="text" />
+                </TableCell>
+                <TableCell className="fs-16">
+                  <Skeleton variant="text" />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </>
+    );
+  }
+
   return (
     <Layouts>
-      {!isMobile ? <WebSubHeader title={'Affiliate Commission'} /> : <SubHeader title={'Affiliate Commission'}/>}
+      {!isMobile ? (
+        <WebSubHeader title={"Affiliate Commission"} />
+      ) : (
+        <SubHeader title={"Affiliate Commission"} />
+      )}
       <div className="p-6">
         <div className="flex items-center justify-between border-b p-4 msBgGrayColor">
           <h1 className="text-xl font-semibold textPurple">Total</h1>
@@ -56,7 +112,7 @@ export default function ResellerCommission() {
             </TableRow>
           </TableHead>
           <TableBody className="w-full">
-            {commissions.map((data, index) => (
+            {commissions.map((data:any, index:any) => (
               <TableRow key={index}>
                 <TableCell className="fs-16">{data.date}</TableCell>
                 <TableCell className="fs-16">{data.orderNumber}</TableCell>

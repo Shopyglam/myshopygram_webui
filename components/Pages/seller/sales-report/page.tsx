@@ -1,22 +1,31 @@
 "use client";
-import { Table, Card, CardContent, TableBody, TableCell, TableHead, TableRow, } from "@mui/material";
+import {
+  Table,
+  Card,
+  CardContent,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  Skeleton,
+} from "@mui/material";
 import { MSButton } from "@/components/Shared/button/page";
 import Dropdowns from "@/components/Shared/dropdown/page";
 import Header from "@/components/Shared/header/page";
 import SubHeader from "@/components/Shared/subheader/page";
-import Layouts from '@/components/Pages/seller/Layouts'
+import Layouts from "@/components/Pages/seller/Layouts";
 import WebSubHeader from "@/components/Shared/webSubHeader/page";
 import { useIsMobile } from "@/core/constant";
 
 const SalesReport = () => {
   const isMobile = useIsMobile();
   const salesData = [
-    { id: 1, label: "Today's", value: "₹ 0", color: '#b88675' },
-    { id: 2, label: "Weekly", value: "₹ 0", color: 'red' },
-    { id: 3, label: "Monthly", value: "₹ 1841", color: 'pink' },
-    { id: 4, label: "Annual", value: "₹ 2257", color: 'red' },
-    { id: 5, label: "Sales", },
-    { id: 6, label: "Returns", }
+    { id: 1, label: "Today's", value: "₹ 0", color: "#b88675" },
+    { id: 2, label: "Weekly", value: "₹ 0", color: "red" },
+    { id: 3, label: "Monthly", value: "₹ 1841", color: "pink" },
+    { id: 4, label: "Annual", value: "₹ 2257", color: "red" },
+    { id: 5, label: "Sales" },
+    { id: 6, label: "Returns" },
   ];
 
   const tableData = [
@@ -40,10 +49,63 @@ const SalesReport = () => {
     },
   ];
 
+  // Skeleton
+  if (!salesData) {
+    return (
+      <>
+        <div className="grid grid-cols-4 gap-4 mb-6">
+          {[1, 2, 3, 4].map((item) => (
+            <Card className="col-span-1 bgLightGray" key={item}>
+              <CardContent className="text-center">
+                <Skeleton variant="text" />
+                <Skeleton variant="rectangular" height={40} />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <Table className={`w-full}`}>
+          <TableHead className="bgSoftPeach">
+            <TableRow className="text-center">
+              <TableCell className="fs-16">
+                <Skeleton variant="text" />
+              </TableCell>
+              <TableCell className="fs-16">
+                <Skeleton variant="text" />
+              </TableCell>
+              <TableCell className="fs-16">
+                <Skeleton variant="text" />
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody className="w-full">
+            {[1, 2, 3].map((row) => (
+              <TableRow key={row}>
+                <TableCell className="fs-16">
+                  <Skeleton variant="text" />
+                </TableCell>
+                <TableCell className="fs-16">
+                  <Skeleton variant="text" />
+                </TableCell>
+                <TableCell className="fs-16">
+                  <Skeleton variant="text" />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </>
+    );
+  }
+
   return (
     <Layouts>
       <div>
-        {!isMobile ? <WebSubHeader title={"Sales Report"} /> : <SubHeader title={"Sales Report"} />}
+        {!isMobile ? (
+          <WebSubHeader title={"Sales Report"} />
+        ) : (
+          <SubHeader title={"Sales Report"} />
+        )}
         <div className="p-4">
           <div className="flex justify-between mb-6">
             <div className="flex space-x-4">
@@ -51,9 +113,11 @@ const SalesReport = () => {
               <MSButton text="Returns" className="bgLightGray iconColor h-10" />
             </div>
             <div>
-    <span style={{display: 'inline-block'}}>Filter by :</span>
-    <span style={{display: 'inline-block'}} className="mx-4 w-full"><Dropdowns  className="w-full"/></span>
-</div>
+              <span style={{ display: "inline-block" }}>Filter by :</span>
+              <span style={{ display: "inline-block" }} className="mx-4 w-full">
+                <Dropdowns className="w-full" />
+              </span>
+            </div>
           </div>
           <div className="grid grid-cols-4 gap-4 mb-6">
             <Card className="col-span-1 bgLightGray">

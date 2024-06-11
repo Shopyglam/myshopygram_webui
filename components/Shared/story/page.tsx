@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef, useState, useEffect } from "react";
 import Styles from "../story/style.module.css";
-import { Grid } from "@mui/material";
+import { Grid, Skeleton } from "@mui/material";
 import leftIcon from '../../../public/icons/arrow-left-circle-fill.svg';
 import RightIcon from '../../../public/icons/arrow-right-circle-fill.svg';
 import GroupIcon from '../../../public/icons/P-Group-Icon.svg';
@@ -15,10 +15,11 @@ interface StoryData {
 
 interface StoryListProps {
   storydata: StoryData[];
+  loading: boolean;
+  error: boolean;
 }
 
-
-const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) =>  {
+const StoryList: React.FC<StoryListProps> = ({ storydata = [], loading, error }) =>  {
   const isMobile=useIsMobile();
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [showLeftButton, setShowLeftButton] = useState(false);
@@ -50,6 +51,15 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) =>  {
     updateScrollButtonsVisibility();
   }, [storydata]); // Update visibility when the content changes
 
+  const renderSkeletons = () => {
+    return Array.from(new Array(5)).map((_, index) => (
+      <div className={Styles.scrollitem} key={index}>
+        <Skeleton variant="circular" width={80} height={80} />
+        <Skeleton variant="text" width={60} height={20} />
+      </div>
+    ));
+  };
+
   return (
     <div className={Styles.storyList}>
       <p className="userNames mb-8 fs-16 font-bold ml-5">Trending Creators</p>
@@ -64,33 +74,37 @@ const StoryList: React.FC<StoryListProps> = ({ storydata = [] }) =>  {
        
         <Grid item xs={11.6}>
           <div style={isMobile ? { display: 'flex', overflowX: 'scroll' } : {display: 'flex', overflowX: 'hidden' }} ref={scrollContainerRef} onScroll={updateScrollButtonsVisibility}>
-            {storydata.map((itemdata, index) => (
-              <div className={Styles.scrollitem} key={index}>
-                <div className="item-avatar">
-                  <div className={Styles.newstyle}>
-                    {itemdata.sellerImageUrl ? (
-                      <img
-                        src={itemdata.sellerImageUrl}
-                        alt="image"
-                        className={Styles.imgWidth}
-                      />
-                    ) : (
-                      <img
-                        src="assets/profile-persona.png"
-                        alt="image"
-                        className={Styles.imgWidth}
-                      />
-                    )}
-                    <div className={`${Styles.storycount}`}>
-                      <img src={GroupIcon.src} alt="" />
+            {loading || error ? (
+              renderSkeletons()
+            ) : (
+              storydata.map((itemdata, index) => (
+                <div className={Styles.scrollitem} key={index}>
+                  <div className="item-avatar">
+                    <div className={Styles.newstyle}>
+                      {itemdata.sellerImageUrl ? (
+                        <img
+                          src={itemdata.sellerImageUrl}
+                          alt="image"
+                          className={Styles.imgWidth}
+                        />
+                      ) : (
+                        <img
+                          src="assets/profile-persona.png"
+                          alt="image"
+                          className={Styles.imgWidth}
+                        />
+                      )}
+                      <div className={`${Styles.storycount}`}>
+                        <img src={GroupIcon.src} alt="" />
+                      </div>
                     </div>
                   </div>
+                  <div className={`${Styles.itemLabel} fs-14`}>
+                    {itemdata.sellerName}
+                  </div>
                 </div>
-                <div className={`${Styles.itemLabel} fs-14`}>
-                  {itemdata.sellerName}
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </Grid>
         {isMobile ? '' :   <Grid item xs={0.2}>

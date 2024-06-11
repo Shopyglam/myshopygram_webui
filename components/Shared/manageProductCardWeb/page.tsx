@@ -1,5 +1,5 @@
 "use client";
-import { Button, Tab, Tabs } from "@mui/material";
+import { Button, Skeleton, Tab, Tabs } from "@mui/material";
 import { MSButton } from "../button/page";
 import {
   Active_Product_Query,
@@ -103,6 +103,21 @@ export default function ManageProductCardWeb() {
   function gotToProduct(data:any): void {
  console.log(data);
 
+  }
+  if (activeLoading || inActiveLoading || promotedLoading) {
+    return(
+      <>
+       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div key={index}>
+                <Skeleton variant="rectangular" width={210} height={118} />
+                <Skeleton />
+                <Skeleton width="40%" />
+              </div>
+            ))}
+          </div>
+      </>
+    )
   }
 
   return (

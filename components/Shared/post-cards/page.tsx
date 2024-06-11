@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
-import { Avatar, Card, CardHeader, Grid, IconButton,} from "@mui/material";
+import { Avatar, Card, CardHeader, Grid, IconButton, Skeleton } from "@mui/material";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import styles from "../post-cards/style.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -24,25 +24,6 @@ import { Create_Post_Report_MUTATION } from "@/graphql/mutations/post";
 import client from "@/appolloClient";
 import { CreateReport } from "@/services/createPostReport";
 import Link from "next/link";
-// interface DynamicImageProps {
-//   imagesList?: any;
-// }
-
-// interface imagesListdata {
-//   id?: number;
-//   img?: any;
-//   title?: string;
-// }
-// const itemData = [
-//   {
-//     img: [
-//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-//       "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-//     ],
-//     title: "Storage",
-//     id: 1,
-//   },
-// ];
 
 export default function PostCard(imagesList: any) {
   const token = getAuthToken();
@@ -73,9 +54,8 @@ export default function PostCard(imagesList: any) {
       name: "Report Post",
       id: "3",
     },
-
     {
-      name: "Cancle",
+      name: "Cancel",
       id: "4",
     },
   ];
@@ -91,7 +71,7 @@ export default function PostCard(imagesList: any) {
     setIsLiked((prevIsLiked) => !prevIsLiked);
   };
 
-  // api integrate  following / trending  / recent
+  // API integration for following / trending / recent
   let start = 0;
   let length = 30;
 
@@ -126,16 +106,10 @@ export default function PostCard(imagesList: any) {
   });
 
   useEffect(() => {
-    // console.log(currentPath);
-    //   const postData = postType === "Following" ? Following_Data : RecentData;
-    //   console.log(postData);
-    //   // setProductData(postData.findRecentPosts ? postData.findRecentPosts : postData.findFollowingPosts);
-    //   setProductData(postData);
     if (postType === "Trending") {
       setProductData(TrendingData?.findRecentPosts);
     } else if (postType === "Following") {
       setProductData(Following_Data?.findFollowingPosts);
-      // setProductData(inActiveData?.myInactiveproducts);
     } else if (postType === "Recent") {
       setProductData(RecentData?.findRecentPosts);
     }
@@ -144,21 +118,30 @@ export default function PostCard(imagesList: any) {
     fetchDataFunction();
   }, [postType, refetchTrendingData, TrendingData, Following_Data, RecentData]);
 
-
-
-
-  // ERROR HANDEL
+  const renderSkeletons = () => {
+    return Array.from(new Array(10)).map((_, index) => (
+      <Grid item xs={12} sm={6} md={4} lg={3} key={index}>
+        <Skeleton variant="rectangular" width="100%" height={200} />
+        <Skeleton width="60%" />
+        <Skeleton width="80%" />
+      </Grid>
+    ));
+  };
 
   if (TrendingDataLoading || RecentDataLoading || Following_DataLoading) {
-    return <p>Loading...</p>;
+    return (
+      <Grid container spacing={2}>
+        {renderSkeletons()}
+      </Grid>
+    );
   }
 
   if (TrendingDataError || RecentDataError || Following_DataError) {
     return <p>Error fetching data.</p>;
   }
+
   return (
     <>
-      {/* {currentPath == "/" ? ( */}
       <Grid container spacing={2} className="my-10">
         {postTypesList.map((type) => (
           <Grid item xs={4} sm={3} md={2} lg={2} key={type}>
@@ -173,9 +156,6 @@ export default function PostCard(imagesList: any) {
           </Grid>
         ))}
       </Grid>
-      {/* ) : (
-        ""
-      )} */}
 
       <ImageList
         variant="masonry"
@@ -190,18 +170,17 @@ export default function PostCard(imagesList: any) {
                 {currentPath !== "/search-explore" &&
                 currentPath !== "/introduction" ? (
                   <Card className={`${styles.profileCard} shadow-none`}>
-                     
                     <div className={styles.profileCard}>
                       <div></div>
                       <Link href="/seller/shop">
-                      <img
-                        src={`${item?.sellerImage}`}
-                        alt="profile"
-                        className={`${styles.avt_profile} inline-flex rounded-full`}
-                      />
-                      <span className="ml-3 fs-14 font-medium">
-                        {item.shopName}
-                      </span>
+                        <img
+                          src={`${item?.sellerImage}`}
+                          alt="profile"
+                          className={`${styles.avt_profile} inline-flex rounded-full`}
+                        />
+                        <span className="ml-3 fs-14 font-medium">
+                          {item.shopName}
+                        </span>
                       </Link>
                       <IconButton
                         aria-label="settings"
@@ -275,7 +254,6 @@ export default function PostCard(imagesList: any) {
                   </SwiperSlide>
                 ))}
               </Swiper>
-
               {currentPath != "/search-explore" ? (
                 <p className="fs-11 mt-2 ml-2 oneLine">{item.caption}</p>
               ) : (

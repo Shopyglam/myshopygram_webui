@@ -8,6 +8,7 @@ import {
   ListItemAvatar,
   ListItemText,
   Button,
+  Skeleton,
 } from "@mui/material";
 import SubHeader from "../../../components/Shared/subheader/page";
 import styles from "../follower/styles.module.css";
@@ -29,50 +30,74 @@ export const metadata: Metadata = genPageMetadata({
   description: "page description",
 });
 
-const followersData = [
-  { username: "The Fancy la..", isFollowing: true },
-  { username: "Salwa Kurti", isFollowing: false },
-  { username: "Adornments...", isFollowing: false },
-  { username: "Tip Top", isFollowing: false },
-  { username: "Usman Usta...", isFollowing: false },
-  // Add more user data as needed
-];
-
 export default function Following() {
   const [isFollowing, setIsFollowing] = useState(false);
-  // Seller_All_Follower_MUTATION
   const { loading, error, data } = useQuery(Seller_All_Follower_MUTATION);
-  console.log(data?.findFollowes);
 
-  // // call following api post api
   const [SellerfollowMutation] = useMutation(Seller_Follower_MUTATION, {
     client,
   });
+
   const handleFollowClick = (index: any) => {
-    // Create a copy of the followersData array
-    const updatedFollowersData = [...followersData];
-    // Toggle the isFollowing status of the clicked follower
+    const updatedFollowersData = [...data?.findFollowes];
     updatedFollowersData[index].isFollowing =
       !updatedFollowersData[index].isFollowing;
-    // Update the followersData state with the modified array
-    // setFollowersData(updatedFollowersData);
-
-    // Perform any other actions you want to do when a follow button is clicked,
-    // such as making an API call to update the follow status on the server.
   };
+
+  if (loading || error) {
+    return (
+      <div>
+        <SubHeader title={followersPage} />
+        <div className="max-w-md mx-auto p-4 bg-white rounded-lg shadow">
+          <div className="flex justify-between items-center mb-4">
+            <Skeleton variant="text" width={100} height={30} />
+            <Skeleton variant="text" width={50} height={30} />
+          </div>
+          <Divider />
+          <div className="divide-y divide-gray-200">
+            {Array.from(new Array(5)).map((_, index) => (
+              <div key={index} className="flex items-center justify-between py-3">
+                <div className="flex items-center">
+                  <Skeleton variant="circular" width={40} height={40} />
+                  <Skeleton variant="text" width={100} height={30} className="ml-3" />
+                </div>
+                <Skeleton variant="rectangular" width={80} height={30} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // if (error) {
+  //   return (
+  //     <div>
+  //       <SubHeader title={followersPage} />
+  //       <div className="max-w-md mx-auto p-4 bg-white rounded-lg shadow">
+  //         <div className="flex justify-between items-center mb-4">
+  //           <h2 className="text-xl font-semibold">Error</h2>
+  //         </div>
+  //         <Divider />
+  //         <div className="py-4 text-red-500">
+  //           Failed to load followers. Please try again later.
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div>
       <SubHeader title={followersPage} />
-
       <div className="max-w-md mx-auto p-4 bg-white rounded-lg shadow">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold">Followers</h2>
           <p className="textPirple">Close</p>
         </div>
-        <hr />
+        <Divider />
         <div className="divide-y divide-gray-200">
-          {followersData.map((follower, index) => (
+          {data?.findFollowes.map((follower: any, index: any) => (
             <div key={index} className="flex items-center justify-between py-3">
               <div className="flex items-center">
                 <Avatar>{/* Add avatar content */}</Avatar>
@@ -81,6 +106,7 @@ export default function Following() {
               <MSButton
                 className={`bgPirple rounded-full ${styles.fbtn}`}
                 onClick={() => handleFollowClick(index)}
+                color="bgRedMaroon"
                 text={follower.isFollowing ? "Following" : "Follow"}
               />
             </div>
