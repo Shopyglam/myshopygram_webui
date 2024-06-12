@@ -14,7 +14,6 @@ export const Get_Address_Pincode = gql`
       Block
       State
       Country
-      Pincode
     }
   }
 `;

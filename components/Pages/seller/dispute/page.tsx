@@ -14,10 +14,39 @@ const SubHeader = dynamic(() => import("../../../Shared/subheader/page"), {
 import Layouts from "@/components/Pages/seller/Layouts";
 import WebSubHeader from "@/components/Shared/webSubHeader/page";
 import { MSButton } from "@/components/Shared/button/page";
+import { Skeleton } from "@mui/material";
 
 export const ManageProducts = () => {
   let disputeTabs = ["In-Process", "Resolved", "Rejected"];
   const isMobile = useIsMobile();
+//skeleton
+  // if (disputeTabs) {
+  //   return (
+  //     <>
+  //       <div className="grid grid-cols-2 gap-4">
+  //         {[1, 2].map((item) => (
+  //           <div key={item} className="rounded-lg p-4 shadow inline-block space-x-2 w-full px-4">
+  //             <div className="flex">
+  //               <Skeleton height={80} width={80} className="rounded mr-4" />
+  //               <div>
+  //                 <Skeleton width={150} />
+  //                 <Skeleton width={200} />
+  //                 <Skeleton width={100} />
+  //                 <Skeleton width={250} />
+  //               </div>
+  //             </div>
+  //             <div className="flex mt-4 space-x-4">
+  //               <Skeleton width={100} />
+  //             </div>
+  //             <hr className="my-2" />
+  //             <Skeleton width={100} />
+  //           </div>
+  //         ))}
+  //       </div>
+  //     </>
+  //   );
+  // }
+  
   return (
     <Layouts>
       <div>

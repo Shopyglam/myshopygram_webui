@@ -174,9 +174,7 @@ export default function SellerRegistration() {
   }
 
   async function submitForm() {
-    console.log(formData);
     const regResponsive = await sellerReg(formData, sellerRegMutation);
-    console.log(regResponsive);
     if (regResponsive?.data?.saveBasicInfo?.message) {
       router.push(KYC);
     }
@@ -440,6 +438,7 @@ export default function SellerRegistration() {
       style={{ display: "none" }}
     />
     <Avatar
+    style={{margin: '10px auto'}}
       className={`${styles.avatar}`}
       src={
         sellerImage ? URL.createObjectURL(sellerImage) : "/broken-image.jpg"

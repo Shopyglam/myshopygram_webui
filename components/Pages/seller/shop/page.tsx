@@ -6,7 +6,7 @@ import style from "./style.module.css";
 import MasonryImageList from "../../../Shared/post-cards/page";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
-import { Box, Button, DialogProps, Grid, IconButton } from "@mui/material";
+import { Box, Button, DialogProps, Grid, IconButton, Link } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { MSButton } from "../../../Shared/button/page";
 import dynamic from "next/dynamic";
@@ -402,13 +402,59 @@ const ShopPage: React.FC = () => {
           </div>
         </div>
       </div>
-
-      <div className={style.cardContainer}>
-        <WishlistCard />
-        <WishlistCard />
-        <WishlistCard />
-        <WishlistCard />
-      </div>
+      <main className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 py-2 md:py-4 md:px-2">
+        <div className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
+          <Link href="#" className="absolute inset-0 z-10" prefetch={false}>
+            <span className="sr-only">View</span>
+          </Link>
+          <img
+            src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012610339617_shopygram_image.webp"
+            alt="Product 1"
+            width={300} // Adjusted width
+            height={240} // Adjusted height
+            className="object-cover w-full"
+          />
+          <div className="bg-white p-2 dark:bg-gray-950">
+            {" "}
+            {/* Reduced padding */}
+            <h3 className="font-bold text-lg">Floral Maxi Dress</h3>{" "}
+            {/* Reduced font size */}
+            <p className="text-xs text-gray-500">
+              Elegant and comfortable
+            </p>{" "}
+            {/* Reduced font size */}
+            <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
+            {/* Reduced font size */}
+          </div>
+          {/* <MSButton text="Add To Cart" className="w-full bgRedMaroon" /> */}
+        </div>
+        <div className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
+          <Link href="#" className="absolute inset-0 z-10" prefetch={false}>
+            <span className="sr-only">View</span>
+          </Link>
+          <img
+            src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012610339617_shopygram_image.webp"
+            alt="Product 1"
+            width={300} // Adjusted width
+            height={240} // Adjusted height
+            className="object-cover w-full"
+          />
+          <div className="bg-white p-2 dark:bg-gray-950">
+            {" "}
+            {/* Reduced padding */}
+            <h3 className="font-bold text-lg">Floral Maxi Dress</h3>{" "}
+            {/* Reduced font size */}
+            <p className="text-xs text-gray-500">
+              Elegant and comfortable
+            </p>{" "}
+            {/* Reduced font size */}
+            <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
+            {/* Reduced font size */}
+          </div>
+          {/* <MSButton text="Add To Cart" className="w-full bgRedMaroon" /> */}
+        </div>
+        {/* Repeat the above block for other products, adjusting the size similarly */}
+      </main>
       <div>
         <div className="px-3 py-4 my-4 bgSoftPeach">
           <div className="flex items-center">

@@ -15,6 +15,7 @@ import { useIsMobile } from "@/core/constant";
 import { Get_Own_Post_Query } from "@/graphql/queries/post";
 import { useQuery } from "@apollo/client";
 import { Token } from "@/services/auth";
+import { Skeleton } from "@mui/material";
 
 interface postList {
   img: string;
@@ -38,6 +39,36 @@ export default function PostEditCard({ postList, postTabs }: dynamicCard) {
   } = useQuery(Get_Own_Post_Query, {
     variables: { Token },
   });
+
+  if (Loading) {
+   return (
+    <>
+    <Grid container spacing={2}>
+      {Array.from(new Array(6)).map((_, index) => (
+        <Grid item xs={6} key={index}>
+          <Card>
+            <Skeleton variant="rectangular" height={200} />
+            <CardContent>
+              <Skeleton variant="text" />
+              <Skeleton variant="text" width="60%" />
+            </CardContent>
+            <CardActions className="border-t-2 pt-4">
+              <Grid container spacing={2} className="text-center">
+                <Grid item xs={6} className="p-0 border-r-2">
+                  <Skeleton variant="text" />
+                </Grid>
+                <Grid item xs={6} className="p-0">
+                  <Skeleton variant="text" />
+                </Grid>
+              </Grid>
+            </CardActions>
+          </Card>
+        </Grid>
+      ))}
+    </Grid>
+    </>
+   ) 
+  }
 
 
   return (

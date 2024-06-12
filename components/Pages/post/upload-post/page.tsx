@@ -19,7 +19,18 @@ import client from '@/appolloClient';
 import { CreatePost } from "@/services/createPost";
 import { ProductModalCard } from "@/components/Shared/product-modal/page";
 import { Token } from "@/services/auth";
+import { BottomDrawer } from "@/components/Shared/drawer/page";
+import { ADD_PRODUCT } from "@/core/routes";
+// import Link from "next/link";
 
+
+export const settingPage = [
+  { id: '1', name: 'Shirts',path: ''},
+  { id: '2', name: 'T-Shirts',path: ''},
+  { id: '3', name: 'Jeans',path: ''},
+  { id: '4', name: 'Kurti',path: ''},
+  { id: '5', name: 'Shoes' ,path: ''},
+];
 export default function UploadPost() {
   const [createPostMutation] = useMutation(Create_Post_MUTATION, {
     client,
@@ -49,7 +60,9 @@ export default function UploadPost() {
       groupId: "",
       categoriesId: "",
       thirdcategoriesId: "",
-      price: "",
+      price: formData.price,
+      linkUrl:formData.linkUrl,
+      linkCategory:formData.linkCategory,
     };
     console.log(postData);
     // create post api call
@@ -132,6 +145,10 @@ export default function UploadPost() {
   const [formData, setFormData] = useState({
     caption: "",
     tagInput: "",
+    price: "",
+    linkUrl:"",
+    linkCategory:"",
+
   });
   const [formErrors, setFormErrors] = useState({
     caption: "",
@@ -192,6 +209,19 @@ export default function UploadPost() {
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
+  };
+
+
+
+//isDrawerOpen
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  const handleButtonClick = () => {
+    setIsDrawerOpen(true);
+  };
+
+  const handleButtonClickToRedirect = () => {
+      window.location.href = ADD_PRODUCT; // Replace with the actual path you want to navigate to
   };
 
   return (
@@ -360,9 +390,18 @@ export default function UploadPost() {
               {showLinkInputs ? (
                 <>
                   {/* Render your link input fields here */}
-                  <Inputs label="Link URL" placeholder="Enter Link URL" />
-                  <Inputs label="Price" placeholder="Enter Price" />
-                  <Inputs label="Link Category" placeholder="Enter Category" />
+                  <Inputs label="Link URL" placeholder="Enter Link URL" 
+                  value={formData.linkUrl}
+                  onChange={(e) => handleInputChange("linkUrl", e.target.value)}
+                  />
+                  <Inputs label="Price" placeholder="Enter Price" 
+                   value={formData.price}
+                   onChange={(e) => handleInputChange("price", e.target.value)}
+                   />
+                  <Inputs label="Link Category" placeholder="Enter Category" 
+                   value={formData.linkCategory}
+                   onChange={(e) => handleInputChange("linkCategory", e.target.value)}
+                   />
                   <MSButton
                     className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold"
                     text="Reset Link"
@@ -384,16 +423,28 @@ export default function UploadPost() {
                 disabled={!!formErrors.caption || !!formErrors.tagInput}
                 onClick={handleOpenModal}
               />
-                <ProductModalCard isOpen={isModalOpen} onClose={handleCloseModal}/>
-              <MSButton
+              {/* <div> */}
+                {isModalOpen && (
+                  <ProductModalCard isOpen={isModalOpen} 
+                  onClose={handleCloseModal} 
+                  // onSelectedOptions={handleSelectedOptions} 
+                 />
+                )}
+
+              {/* </div> */}
+                {/* <ProductModalCard isOpen={isModalOpen} onClose={handleCloseModal}/> */}
+              {/* <MSButton
                 className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold"
                 text="Link Group"
                 disabled={!!formErrors.caption || !!formErrors.tagInput}
-              />
+                onClick={handleButtonClick}
+              /> */}
+              <BottomDrawer tabsAndPathData={settingPage} buttonName ="Link Group" groupButton = {true}/>
               <MSButton
                 className="bgSoftPeach rounded-full w-full mt-2 textPurple font-semibold"
                 text="Add & Link New product"
                 disabled={!!formErrors.caption || !!formErrors.tagInput}
+                onClick={handleButtonClickToRedirect}
               />
             </div>
             <div>

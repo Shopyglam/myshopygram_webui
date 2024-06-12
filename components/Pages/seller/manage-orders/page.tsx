@@ -5,11 +5,18 @@ import Tabs, { tabsClasses } from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import SubHeader from "../../../Shared/subheader/page";
 import { manageOrders, useIsMobile } from "../../../../core/constant";
-import { Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
+import {
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+} from "@mui/material";
 import OrderCard from "@/components/Shared/seller-order-card/page";
-import style from './style.module.css';
+import style from "./style.module.css";
 import { MSButton } from "@/components/Shared/button/page";
-import Layouts from '@/components/Pages/seller/Layouts'
+import Layouts from "@/components/Pages/seller/Layouts";
 import WebSubHeader from "@/components/Shared/webSubHeader/page";
 
 export function ManageOrders() {
@@ -131,10 +138,10 @@ export function ManageOrders() {
       Brand: "Krockers",
       Color: "Black",
       Size: "8",
-      QTY: '50',
-      S_P: '3500',
-      Expire_date: '25/06/24',
-      Status: 'Breached',
+      QTY: "50",
+      S_P: "3500",
+      Expire_date: "25/06/24",
+      Status: "Breached",
       // Action
     },
     {
@@ -143,10 +150,10 @@ export function ManageOrders() {
       Brand: "Krockers",
       Color: "Black",
       Size: "8",
-      QTY: '50',
-      S_P: '3500',
-      Expire_date: '25/06/24',
-      Status: 'Breached',
+      QTY: "50",
+      S_P: "3500",
+      Expire_date: "25/06/24",
+      Status: "Breached",
       // Action
     },
     {
@@ -155,10 +162,10 @@ export function ManageOrders() {
       Brand: "Krockers",
       Color: "Black",
       Size: "8",
-      QTY: '50',
-      S_P: '3500',
-      Expire_date: '25/06/24',
-      Status: 'Breached',
+      QTY: "50",
+      S_P: "3500",
+      Expire_date: "25/06/24",
+      Status: "Breached",
       // Action
     },
   ];
@@ -192,6 +199,34 @@ export function ManageOrders() {
   //   (acc, commission) => acc + parseFloat(commission.earning.replace("₹", "")),
   //   0
   // );
+  //skeleton
+
+  // if (tableRowData) {
+  //   return (
+  //     <Table>
+  //   <TableHead>
+  //     <TableRow>
+  //       {Array.from(new Array(11)).map((_, index) => (
+  //         <TableCell key={index}>
+  //           <Skeleton variant="rectangular" height={20} />
+  //         </TableCell>
+  //       ))}
+  //     </TableRow>
+  //   </TableHead>
+  //   <TableBody>
+  //     {Array.from(new Array(3)).map((_, rowIndex) => (
+  //       <TableRow key={rowIndex}>
+  //         {Array.from(new Array(11)).map((_, cellIndex) => (
+  //           <TableCell key={cellIndex}>
+  //             <Skeleton variant="rectangular" height={20} />
+  //           </TableCell>
+  //         ))}
+  //       </TableRow>
+  //     ))}
+  //   </TableBody>
+  // </Table>
+  //   );
+  // }
 
   return (
     <Layouts>
@@ -222,9 +257,9 @@ export function ManageOrders() {
                   label={tab.label}
                   className="pl-1 pr-5 normal-case"
                   sx={{
-                    color: 'inherit',
+                    color: "inherit",
                     "&.Mui-selected": {
-                      color: "#7D2C42", 
+                      color: "#7D2C42",
                     },
                   }}
                 />
@@ -256,7 +291,7 @@ export function ManageOrders() {
                 <Box
                   sx={{
                     flexGrow: 1,
-                     width: "100%",
+                    width: "100%",
                   }}
                 >
                   <Tabs
@@ -277,9 +312,9 @@ export function ManageOrders() {
                         label={tab.label}
                         className="pl-1 pr-5 normal-case fs-13 py-0"
                         sx={{
-                          color: 'inherit',
+                          color: "inherit",
                           "&.Mui-selected": {
-                            color: "#7D2C42", 
+                            color: "#7D2C42",
                           },
                         }}
                       />
@@ -287,27 +322,51 @@ export function ManageOrders() {
                   </Tabs>
                 </Box>
               </div>
-              <div >
+              <div>
                 <Table className={`mx-1 my-2 ${style.tableWidth}`}>
                   <TableHead>
                     <TableRow className="bgBlushPink">
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Product details</TableCell>
-                      <TableCell className="fs-12 textPurple  font-semibold px-2 py-3  text-center">SKU ID</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">System ID</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Brand</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Color</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Size</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">QTY</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">S.P</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Expire date</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Status</TableCell>
-                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">Action</TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        Product details
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple  font-semibold px-2 py-3  text-center">
+                        SKU ID
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        System ID
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        Brand
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        Color
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        Size
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        QTY
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        S.P
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        Expire date
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        Status
+                      </TableCell>
+                      <TableCell className="fs-12 textPurple font-semibold px-2 py-3 text-center">
+                        Action
+                      </TableCell>
                     </TableRow>
                   </TableHead>
 
                   <TableBody>
                     <TableRow className="border-red-600">
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder} ${style.borderLeftNone}`}>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder} ${style.borderLeftNone}`}
+                      >
                         <div className="flex items-center space-x-2">
                           <img
                             alt="Product"
@@ -319,24 +378,79 @@ export function ManageOrders() {
                             }}
                           />
                           <div>
-                            <div className="fs-11"> <span className="font-semibold">Order ID</span> : 4844458</div>
-                            <div className="fs-11"> <span className="font-semibold">Style No</span> : 4844458</div>
+                            <div className="fs-11">
+                              {" "}
+                              <span className="font-semibold">Order ID</span> :
+                              4844458
+                            </div>
+                            <div className="fs-11">
+                              {" "}
+                              <span className="font-semibold">Style No</span> :
+                              4844458
+                            </div>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>4844458589</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>4844458589</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>Krockers</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>Black</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>8</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>50</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>3500</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>25/06/24</TableCell>
-                      <TableCell className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}>Breached</TableCell>
-                      <TableCell className={`px-2 py-2 fs-11  borderBlushPink ${style.tableBodyBorder} ${style.borderRightNone}`}>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        4844458589
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        4844458589
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        Krockers
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        Black
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        8
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        50
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        3500
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        25/06/24
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-0 fs-11 borderBlushPink ${style.tableBodyBorder}`}
+                      >
+                        Breached
+                      </TableCell>
+                      <TableCell
+                        className={`px-2 py-2 fs-11  borderBlushPink ${style.tableBodyBorder} ${style.borderRightNone}`}
+                      >
                         <div className="flex flex-col space-y-1.5 ">
-                          <MSButton text="Accept" color="bgRedMaroon" size="small" className="h-5 fs-11 px-4 font-medium" />
-                          <MSButton text="Reject" size="small" className="h-5 msCardBgColor fs-11 px-4 text-black font-semibold" />
+                          <MSButton
+                            text="Accept"
+                            color="bgRedMaroon"
+                            size="small"
+                            className="h-5 fs-11 px-4 font-medium"
+                          />
+                          <MSButton
+                            text="Reject"
+                            size="small"
+                            className="h-5 msCardBgColor fs-11 px-4 text-black font-semibold"
+                          />
                         </div>
                       </TableCell>
                     </TableRow>

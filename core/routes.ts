@@ -50,4 +50,4 @@ export const SHOPCREATED='/seller/registration/shop-created'
 export const POST_DETAIL='/post-detail'
 export const postImageAdd = "post/image"
 export const postUpload = "post/upload-post";
-export const ADD_PRODUCT = "seller/add-product";
+export const ADD_PRODUCT = "/seller/add-product";
