@@ -68,7 +68,7 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
   return (
     <div>
       <Button variant="outlined" onClick={handleClickOpen} className='mt-5'>
-        Color
+       Add Color
       </Button>
       <Dialog
         open={open}
@@ -94,7 +94,7 @@ const Color: React.FC<ColorProps> = ({ formData, setFormData }) => {
                         <FormControlLabel
                           control={
                             <Checkbox
-                             style={{ color: option.colorCode }}
+                              style={{ color: option.colorCode }}
                               checked={selectedByCheckbox === option.name}
                               onChange={() => handleCheckboxChange(option.name)}
                             />

@@ -20,9 +20,9 @@ import { Get_Product_By_Id } from '@/graphql/queries/product';
 import { useQuery } from '@apollo/client';
 import CircularProgress from '@mui/material/CircularProgress';
 import Alert from '@mui/material/Alert';
-import AlertTitle from '@mui/material/AlertTitle';
-import StarOutlineIcon from '@mui/icons-material/StarOutline';
 import ReactImageMagnify from 'react-image-magnify';
+import { ReviewData } from '@/core/interface/review';
+
 
 const ProductDetail = () => {
     const [selectedColor, setSelectedColor] = useState<string>('');
@@ -33,7 +33,7 @@ const ProductDetail = () => {
     const [selectedSize, setSelectedSize] = useState<{ id: string; name: string } | null>(null);
     const [selectedSizeDetails, setSelectedSizeDetails] = useState<any>(null);
     const [showAllReviews, setShowAllReviews] = useState(false);
-    
+
     const handleIncrement = () => {
         setCount((prevCount) => prevCount + 1);
     };
@@ -64,7 +64,7 @@ const ProductDetail = () => {
     const firstAvailableSize = getProductData?.variants.find((variant: any) => {
         return variant.color.name === selectedColor && variant.sizes.length > 0;
     })?.sizes[0];
-    
+
     useEffect(() => {
         if (firstAvailableSize) {
             setSelectedSize(firstAvailableSize);
@@ -79,7 +79,7 @@ const ProductDetail = () => {
             }
         }
     }, [selectedColor]);
-    
+
     const reviewsToShowInitially = 3; // Number of reviews to show by default
 
     const toggleReviewVisibility = () => {
@@ -127,6 +127,10 @@ const ProductDetail = () => {
         }
     };
 
+    const viewReviewImage = (getProductData: ReviewData) => {
+        console.log('ReviewData', getProductData);
+    }
+
     const calculateDiscountPercentage = (sellingPrice: number, mrp: number) => {
         const discountPercentage = ((mrp - sellingPrice) / mrp) * 100;
         return discountPercentage.toFixed(2);
@@ -147,7 +151,6 @@ const ProductDetail = () => {
     //     },
     //     enlargedImageContainerStyle: { background: '#fff', zIndex: 9 },
     //   };
-  
 
     return (
         <>
@@ -217,17 +220,17 @@ const ProductDetail = () => {
                             <span className="">
                                 {selectedSizeDetails && (
                                     <span>
-                                    <span className='fs-16 font-semibold'>
-                                        &#8377;{selectedSizeDetails?.sellingPrice}
+                                        <span className='fs-16 font-semibold'>
+                                            &#8377;{selectedSizeDetails?.sellingPrice}
+                                        </span>
+                                        <span className='px-2 fs-14'>
+                                            <s className='msGrayColor'>&#8377;{selectedSizeDetails?.mrp}</s>
+                                        </span>
+                                        <span className="text-[#FF0000] fs-13">
+                                            &#8377;{calculateDiscountPercentage(selectedSizeDetails?.sellingPrice, selectedSizeDetails?.mrp)}
+                                            <span>% off</span>
+                                        </span>
                                     </span>
-                                    <span className='px-2 fs-14'>
-                                        <s className='msGrayColor'>&#8377;{selectedSizeDetails?.mrp}</s>
-                                    </span>
-                                    <span className="text-[#FF0000] fs-13">
-                                        &#8377;{calculateDiscountPercentage(selectedSizeDetails?.sellingPrice, selectedSizeDetails?.mrp)}
-                                        <span>% off</span>
-                                    </span>
-                                </span>
                                 )}
                             </span>
                         </div>
@@ -321,7 +324,14 @@ const ProductDetail = () => {
                     </Paper>
                     <Paper elevation={0} className='px-5 py-2 my-1.5 border-none'>
                         <p className="fs-16 font-semibold mb-3">Ratings & Reviews</p>
-                        <p className="fs-16 font-semibold textPurple mb-3 float-end cursor-pointer">+ 1 More</p>
+                        {getProductData.reviews.length >= 2 && (
+                            <p
+                                className="fs-16 font-semibold textPurple mb-3 float-end cursor-pointer"
+                                onClick={() => viewReviewImage(getProductData)}
+                            >
+                                + {getProductData.reviews.length - 1} More
+                            </p>
+                        )}
                         {getProductData.reviews.length === 0 ? (
                             <p className='fs-14 font-medium text-justify pl-2'>
                                 No reviews yet.
@@ -339,13 +349,20 @@ const ProductDetail = () => {
                                 <p className='fs-14 msGrayColor indent-2'>{getProductData.reviews[0].description}</p>
                                 <div className={styles.reviewImagesContainer}>
                                     {getProductData.reviews[0].images.map((imgUrl: any, index: number) => (
-                                        <img key={index} src={imgUrl} alt={`Review Image ${index}`} className={styles.reviewImgAlign} />
+                                        <img
+                                            key={index}
+                                            src={imgUrl}
+                                            alt={`Review Image ${index}`}
+                                            className={styles.reviewImgAlign}
+                                            onClick={() => viewReviewImage(getProductData)}
+                                        />
                                     ))}
                                 </div>
                                 <p className='font-semibold fs-14'>{getProductData.reviews[0].author.userName}</p>
                             </div>
                         )}
                     </Paper>
+
                 </div >
             ) : (
 
@@ -361,34 +378,34 @@ const ProductDetail = () => {
                                                 alt="Shopyglam"
                                                 className={styles.productImg}
                                             /> */}
-                                             <ReactImageMagnify
-                                                    {...{
-                                                        smallImage: {
-                                                          alt: 'Product Image',
-                                                          isFluidWidth: true,
-                                                          src: selectedImage, 
-                                                          sizes: '(max-width: 480px) 100vw, (max-width: 1200px) 30vw, 360px'
-                                                        },
-                                                        largeImage: {
-                                                          src: selectedImage, 
-                                                          width: 2000, 
-                                                          height: 1800, 
-                                                        },
-                                                        enlargedImageContainerStyle: {
-                                                          zIndex: "1500",
-                                                          backgroundColor: 'rgba(255,255,255,2)',
-                                                          display:"flex",
-                                                          border:"1px solid #ccc",
-                                                          overflow: "hidden",
-                                                          marginLeft: '31%',
-                                                        },
-                                                        enlargedImageContainerDimensions: {
-                                                          width: "180%",
-                                                          height: "100%",
-                                                        },
-                                                        enlargedImageStyle: { objectFit: 'contain'},
-                                                      }}
-                                                />
+                                            <ReactImageMagnify
+                                                {...{
+                                                    smallImage: {
+                                                        alt: 'Product Image',
+                                                        isFluidWidth: true,
+                                                        src: selectedImage,
+                                                        sizes: '(max-width: 480px) 100vw, (max-width: 1200px) 30vw, 360px'
+                                                    },
+                                                    largeImage: {
+                                                        src: selectedImage,
+                                                        width: 2000,
+                                                        height: 1800,
+                                                    },
+                                                    enlargedImageContainerStyle: {
+                                                        zIndex: "1500",
+                                                        backgroundColor: 'rgba(255,255,255,2)',
+                                                        display: "flex",
+                                                        border: "1px solid #ccc",
+                                                        overflow: "hidden",
+                                                        marginLeft: '31%',
+                                                    },
+                                                    enlargedImageContainerDimensions: {
+                                                        width: "180%",
+                                                        height: "100%",
+                                                    },
+                                                    enlargedImageStyle: { objectFit: 'contain' },
+                                                }}
+                                            />
                                         </Grid>
                                         <Grid item xs={0.5} className={styles.productImages}>
                                         </Grid>

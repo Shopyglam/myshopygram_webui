@@ -19,19 +19,17 @@ import { GET_All_CATEGORIES } from "@/graphql/queries/categorypath";
 import { client, client2 } from "@/appolloClient";
 
 interface FormErrors {
-  MRP: string | null;
-  sellingPrice: string | null;
-  transferPrice: string | null;
-  GST: string | null;
+  MRP: string; // Change type to string
+  sellingPrice: string; // Change type to string
+  transferPrice: string; // Change type to string
+  GST: string; 
   selectedColor: string | null;
 }
-
 interface FixedFee {
   fixedFeelessThanEq500: number;
   fixedFeelessThanEq1000: number;
   fixedFeegreaterThanEq1000: number;
 }
-
 interface Tax {
   id: string;
   childtaxId: string;
@@ -43,7 +41,6 @@ interface Tax {
   active: boolean;
   isVisibleToVendor: boolean;
 }
-
 interface TaxesData {
   taxes: Tax[];
 }
@@ -60,73 +57,39 @@ interface Category {
   platformCommision: number;
 }
 
-interface CategoriesData {
-  categories: Category[];
-}
-
-interface ProductForm {
-  get(field: string): { value: number };
-}
-
-const StyledTableCell = styled(TableCell)(({ theme }) => ({
-  [`&.${tableCellClasses.head}`]: {
-    backgroundColor: theme.palette.common.black,
-    color: theme.palette.common.white,
-  },
-  [`&.${tableCellClasses.body}`]: {
-    fontSize: 14,
-  },
-}));
-
-const StyledTableRow = styled(TableRow)(({ theme }) => ({
-  '&:nth-of-type(odd)': {
-    backgroundColor: theme.palette.action.hover,
-  },
-  '&:last-child td, &:last-child th': {
-    border: 0,
-  },
-}));
-
-function createData(
-  name: string,
-  calories: string,
-) {
-  return { name, calories };
-}
-
 const Variants: React.FC = () => {
 
   // const { loading: categoriesLoading, error: categoriesError, data: categoriesData } = useQuery<CategoriesData>(GET_All_CATEGORIES, { client: client });
   const { loading: taxesLoading, error: taxesError, data } = useQuery<TaxesData>(GET_TAXES, { client: client2 });
   const [tax, setax] = useState<Tax[]>([]);
-  const [sellingPrice, setSellingPrice] = useState<string>("");
-  const [storedPlatformCommision, setStoredPlatformCommision] = useState<any>(null);
-  const [storedfixedFee, setStoredfixedFee] = useState<any>(null);
-  const [getweight, setweight] = useState<any>(null);
-  const [tpPcSpValue, setTpPcSpValue] = useState<number>(0);
-  const [commission, setCommission] = useState<{ platform: number }>({ platform: 0 });
+  const [sellingPrice, setSellingPrice] = useState<number>(0);
+  const [storedPlatformCommision, setStoredPlatformCommision] = useState<number>(0);
+  const [storedfixedFee, setStoredfixedFee] = useState<number>(0);
+  const [getweight, setweight] = useState<number>(0);
+  const [commission, setCommission] = useState(0);
+  const [PCCValue, setPCCValue] = useState<number>(0);
   const [platformCommission, setPlatformCommission] = useState<number>(0);
   const [calculatedGSTPrice, setCalculatedGSTPrice] = useState<number>(0);
   const [TCSPrice, setTCSPrice] = useState<number>(0);
   const [TDSPrice, setTDSPrice] = useState<number>(0);
+  const [transferPrice, setTransferPrice] = useState<number>(0);
+  const [netPayout, setNetPayOutValue] = useState<number>(0);
   const [getgst, setGetGST] = useState<number>(0);
   const [deliveryCharges, setDeliveryCharges] = useState<number>(0);
-  const [PCCValue, setPCCValue] = useState<number>(0);
-
   const [GSTPrice, setGSTPrice] = useState<number>(0);
-
   const [taxAmounts, setTaxAmounts] = useState<number[]>([]);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const [formData, setFormData] = useState({
-    MRP: "",
-    sellingPrice: "",
-    transferPrice: "",
-    GST: "",
+    MRP: 0,
+    sellingPrice: 0,
+    transferPrice: 0,
+    GST: 0,
     selectedColor: "",
-    TDS: "",
-    TCS: "",
-    GSTOnPlatformCharges: "",
-    netPayout: "",
+    TDS: 0,
+    TCS: 0,
+    GSTOnPlatformCharges: 0,
+    netPayout: 0,
   });
   useEffect(() => {
     if (data && data.taxes) {
@@ -140,14 +103,22 @@ const Variants: React.FC = () => {
     }
   }, [data]);
   const [errors, setErrors] = useState<FormErrors>({
-    MRP: null,
-    sellingPrice: null,
-    transferPrice: null,
-    GST: null,
-    selectedColor: null
+    MRP: '',
+    sellingPrice: '',
+    transferPrice: '',
+    GST: '',
+    selectedColor: ''
   });
 
+  useEffect(() => {
+    const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredPlatformCommision(storedPlatformCommisionData.category.platformCommision);
+  }, []);
 
+  useEffect(() => {
+    const storedfixedFeeData = JSON.parse(localStorage.getItem("formData") || "{}");
+    setStoredfixedFee(storedfixedFeeData.category.fixedFeegreaterThanEq1000);
+  }, []);
 
   useEffect(() => {
     const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
@@ -155,15 +126,8 @@ const Variants: React.FC = () => {
       ...prevFormData,
       ...existingFormData
     }));
-    const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setStoredPlatformCommision(storedPlatformCommisionData.category.platformCommision);
-  }, []);
-
-  //Weight
-
-  useEffect(() => {
-    const storedPlatformCommisionData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setStoredPlatformCommision(storedPlatformCommisionData.category.platformCommision);
+    const getweight = JSON.parse(localStorage.getItem("formData") || "{}");
+    setweight(getweight.productWeight);
   }, []);
 
   const weights: Weight[] = [
@@ -194,7 +158,6 @@ const Variants: React.FC = () => {
   useEffect(() => {
     if (getweight) {
       const weightValue = getweight;
-      console.log("ecffef", weightValue)
       const charges = deliveryChargesMapping[weightValue] || 0;
       setDeliveryCharges(charges);
     }
@@ -202,31 +165,26 @@ const Variants: React.FC = () => {
   // fixedFee
 
   useEffect(() => {
-    const storedfixedFeeData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setStoredfixedFee(storedfixedFeeData.category.fixedFeegreaterThanEq1000);
-  }, []);
-
-
-
-  useEffect(() => {
-    const existingFormData = JSON.parse(localStorage.getItem("formData") || "{}");
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      ...existingFormData
-    }));
-    const getweight = JSON.parse(localStorage.getItem("formData") || "{}");
-    setweight(getweight.productWeight);
-  }, []);
-
-
-
+    calculateTransferPrice(formData.MRP, formData.sellingPrice, formData.GST);
+  }, [formData.MRP, formData.sellingPrice, formData.GST, storedPlatformCommision, storedfixedFee, getweight]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [name]: value
-    }));
+    
+    setFormData((prevFormData) => {
+      const updatedFormData = {
+        ...prevFormData,
+        [name]: value
+      };
+
+      if (['MRP', 'sellingPrice', 'GST'].includes(name)) {
+        calculateTransferPrice(updatedFormData.MRP, updatedFormData.sellingPrice, updatedFormData.GST);
+      }
+
+      return updatedFormData;
+    });
+
+    // Validate the inputs
     if (name === "MRP" || name === "GST") {
       setErrors((prevErrors) => ({
         ...prevErrors,
@@ -238,16 +196,13 @@ const Variants: React.FC = () => {
         [name]: validateRequiredField(value)
       }));
     }
-    if (name === "sellingPrice") {
-      setSellingPrice(value);
-    }
   };
 
   const handleSelectChange = (event: SelectChangeEvent<string>) => {
     const { name, value } = event.target;
     setFormData((prevFormData) => ({
       ...prevFormData,
-      [name]: value
+      [name]: name === "GST" ? parseFloat(value) : value
     }));
     if (name === "GST") {
       setErrors((prevErrors) => ({
@@ -255,56 +210,80 @@ const Variants: React.FC = () => {
         [name]: validateRequiredField(value)
       }));
     }
-    calculateTransferPrice(formData.MRP, formData.sellingPrice, value);
   };
 
-  const calculateTransferPrice = (mrp: string, sellingPrice: string, gst: string) => {
-    const transferPrice = parseFloat(sellingPrice);
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      transferPrice: transferPrice.toFixed(2)
-    }));
-    calculateNetPayout(transferPrice);
-  };
+  const calculateTransferPrice = (mrp: number, sellingPrice: number, gst: number) => {
+    let sellingValue = sellingPrice;
 
-  const calculateNetPayout = (transferPrice: number) => {
-    const TDS = 0.01 * parseFloat(formData.MRP);
-    const TCS = 0.01 * parseFloat(formData.MRP);
-    const GSTOnPlatformCharges = 0.01 * parseFloat(formData.MRP);
-    const netPayout = parseFloat(formData.sellingPrice) + TDS + TCS + GSTOnPlatformCharges;
+    if (mrp > 5000) {
+      setErrorMessage('MRP should not be more than 5000');
+      return;
+    } else {
+      setErrorMessage('');
+    }
+    
+    // COMMISSION
+    const commisionValue = (storedPlatformCommision * 1) / 100 * sellingValue;
+    setCommission(commisionValue);
+    
+    // PCC
+    const PCCValue = (sellingValue * 2) / 100;
+    setPCCValue(PCCValue);
+    
+    // GST Clc
+    const setGSTValue = ((commisionValue + storedfixedFee + PCCValue) * 18 / 100) ;
+    setCalculatedGSTPrice(setGSTValue);
+
+    // TCS                          
+    const tcsValue =  (sellingValue / (100+10));   // Inserting TAX value replace 10 value
+    setTCSPrice(tcsValue);
+
+    // TDS
+    const tdsValue = (sellingValue / (100+10));   // Inserting TAX value replace 10 value
+    setTDSPrice(tdsValue);
+
+    // Transfer Price
+    let transferPrice = (sellingValue) - commisionValue - PCCValue - setGSTValue - tcsValue - tdsValue - deliveryCharges - storedfixedFee;
+    setTransferPrice(transferPrice);
+
+    if (transferPrice < 0) {
+      setTransferPrice(transferPrice = 0);
+    }  
+
+    // Net Payout
+    const netValue = transferPrice + tcsValue + tdsValue + setGSTValue;
+    setNetPayOutValue(netValue);
+    
     setFormData((prevFormData) => ({
       ...prevFormData,
-      TDS: TDS.toFixed(2),
-      TCS: TCS.toFixed(2),
-      GSTOnPlatformCharges: GSTOnPlatformCharges.toFixed(2),
-      netPayout: netPayout.toFixed(2)
+      transferPrice: parseFloat(transferPrice.toFixed(2))
     }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const newErrors: FormErrors = {
-      MRP: validateRequiredField(formData.MRP),
-      sellingPrice: validateRequiredField(formData.sellingPrice),
-      transferPrice: validateRequiredField(formData.transferPrice),
-      GST: validateRequiredField(formData.GST),
-      selectedColor: null
+        MRP: validateRequiredField(formData.MRP.toString()),
+        sellingPrice: validateRequiredField(formData.sellingPrice.toString()),
+        transferPrice: validateRequiredField(formData.transferPrice.toString()),
+        GST: validateRequiredField(formData.GST.toString()),
+        selectedColor: null
     };
 
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
       const pricecontrol = {
-        MRP: parseInt(formData.MRP),
-        sellingPrice: parseInt(formData.sellingPrice),
-        GST: parseInt(formData.GST)
+        MRP: formData.MRP,
+        sellingPrice: formData.sellingPrice,
+        GST: formData.GST
       };
 
       const combinedFormData = {
         ...JSON.parse(localStorage.getItem("formData") || "{}"),
-        MRP: parseInt(formData.MRP),
-        sellingPrice: parseInt(formData.sellingPrice),
-        transferPrice: parseInt(formData.transferPrice),
-        GST: parseInt(formData.GST),
+        MRP: formData.MRP,
+        sellingPrice: formData.sellingPrice,
+        transferPrice: formData.transferPrice,
+        GST: formData.GST,
         pricecontrol: pricecontrol
       };
       setFormData(combinedFormData as any);
@@ -312,90 +291,31 @@ const Variants: React.FC = () => {
     }
   };
 
-  useEffect(() => {
-    const calculatedPlatformCommission = (storedPlatformCommision * 1) / 100;
-    setPlatformCommission(calculatedPlatformCommission);
-    console.log("calculatedPlatformCommission", calculatedPlatformCommission)
-    const tp_pc_sp = calculatedPlatformCommission * parseFloat(sellingPrice);
-    console.log("tp_pc_sp", tp_pc_sp)
-    setTpPcSpValue(tp_pc_sp);
-  }, [sellingPrice, commission.platform]);
+const [variantImages, setVariantImages] = useState<string[]>([]);
 
-  useEffect(() => {
-    const calculatedGSTPriceValue = (getgst * 18) / 100;
-    const formattedGSTPrice = parseFloat(calculatedGSTPriceValue.toFixed(2));
-    setCalculatedGSTPrice(formattedGSTPrice);
-  }, [getgst]);
+const handleImagesChange = (images: string[]) => {
+    setVariantImages(images);
+    console.log('variantImages',variantImages);
+    console.log('Legth',variantImages.length);
+};
+const isButtonEnabled = variantImages.length > 0 && transferPrice;     //  Done Button Handle
 
-  useEffect(() => {
-    const calculateValues = (taxAmount: number = 0) => {
-      const PCC = (parseFloat(sellingPrice) * 2) / 100;
-      const calculatedTDSPrice = parseFloat((parseFloat(sellingPrice) / (100 + taxAmount)).toFixed(2));
-      const calculatedTCSPrice = parseFloat((parseFloat(sellingPrice) / (100 + taxAmount)).toFixed(2));
-      setTDSPrice(calculatedTDSPrice);
-      setTCSPrice(calculatedTCSPrice);
-    };
-
-    const sumTaxAmounts = taxAmounts.reduce((acc, curr) => acc + curr, 0);
-    calculateValues(sumTaxAmounts);
-  }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
-
-
-  useEffect(() => {
-    const getgstValue = tpPcSpValue + storedfixedFee + PCCValue;
-    setGetGST(getgstValue);
-  }, [tpPcSpValue, storedfixedFee, PCCValue]);
-  useEffect(() => {
-    const calculateValues = (taxAmount: number = 0) => {
-      const PCC = (parseFloat(sellingPrice) * 2) / 100;
-      const TDSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-      const TCSPrice = parseFloat(sellingPrice) / (100 + taxAmount);
-      const GSTPrice = 0.01 * parseFloat(formData.MRP);
-      const totalPrice = parseFloat(sellingPrice) - tpPcSpValue - storedfixedFee - PCC - getweight - GSTPrice - TDSPrice - TCSPrice;
-      let passTotalPrice: number | null;
-      if (totalPrice < 0) {
-        passTotalPrice = null;
-      } else {
-        passTotalPrice = totalPrice;
-      }
-      console.log("getweight", getweight)
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        transferPrice: passTotalPrice !== null ? (Math.ceil(passTotalPrice * 100) / 100).toString() : "",
-      }));
-      setPCCValue(PCC);
-    };
-
-    const sumTaxAmounts = taxAmounts.reduce((acc, curr) => acc + curr, 0);
-    calculateValues(sumTaxAmounts);
-  }, [sellingPrice, tpPcSpValue, formData.MRP, taxAmounts]);
-
-
-
-  useEffect(() => {
-    const getgst = tpPcSpValue + storedfixedFee + PCCValue;
-    console.log("tpPcSpValue===========>", tpPcSpValue)
-    console.log("fixedFeeValue===========>", storedfixedFee)
-    console.log("PCCValue===========>", PCCValue)
-    console.log("getgst===========>", getgst)
-    const calculatedGSTPrice = (getgst * 18) / 100;
-    console.log("getgst===========>", getgst)
-    setGSTPrice(calculatedGSTPrice);
-  }, [tpPcSpValue, storedfixedFee, PCCValue]);
-
-  // if (categoriesLoading || taxesLoading) return <p>Loading...</p>;
-  // if (categoriesError || taxesError) return <p>Error</p>;
+const handleDoneClick = () => {
+  
+  localStorage.setItem('variantImages', JSON.stringify(variantImages));
+  window.location.href = '/seller/add-product';
+};
 
   return (
     <div className="my-8">
       <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-2 mt-2">
           <TextField
             required
             label="MRP"
             variant="outlined"
-            className="w-full mx-2"
+            className="mx-2"
             onChange={handleInputChange}
             value={formData.MRP}
             name="MRP"
@@ -406,7 +326,7 @@ const Variants: React.FC = () => {
             required
             label="Selling Price"
             variant="outlined"
-            className="w-full mx-2"
+            className="mx-2"
             onChange={handleInputChange}
             value={formData.sellingPrice}
             name="sellingPrice"
@@ -414,58 +334,54 @@ const Variants: React.FC = () => {
             helperText={errors.sellingPrice}
           />
         </div>
-        <div className="grid grid-cols-2 gap-4 mt-2">
+        <div className="grid grid-cols-2 gap-2 mt-4">
           <TextField
             required
             label="Transfer Price"
             variant="outlined"
-            className="w-full mx-2"
+            className="mx-2"
             onChange={handleInputChange}
-            value={formData.transferPrice}
+            value={transferPrice.toFixed(2)}
             name="transferPrice"
             error={!!errors.transferPrice}
             helperText={errors.transferPrice}
             disabled
           />
-          <Box>
-            <FormControl fullWidth>
-              {/* <InputLabel id="demo-simple-select-label">GST *</InputLabel> */}
-              <Select
-                labelId="demo-simple-select-placeholder"
-                id="demo-simple-select"
-                label="GST *"
-                value={formData.GST}
-                onChange={handleSelectChange}
-                displayEmpty
-                renderValue={(selected) => {
-                  return selected as string;
-                }}
-                inputProps={{ "aria-label": "Without label" }}
-                name="GST"
-              >
-                <MenuItem disabled value="">
-                  <p>Select GST</p>
-                </MenuItem>
-                <MenuItem value={5}>5%</MenuItem>
-                <MenuItem value={12}>12%</MenuItem>
-                <MenuItem value={18}>18%</MenuItem>
-                <MenuItem value={28}>28%</MenuItem>
-              </Select>
-            </FormControl>
-            {errors.GST && (
-              <p className="text-red-500">{errors.GST}</p>
-            )}
-          </Box>
+          <FormControl fullWidth className="px-2">
+            <InputLabel className="ml-2">GST *</InputLabel>
+            <Select
+              label="GST *"
+              value={formData.GST.toString()} 
+              onChange={handleSelectChange}
+              displayEmpty
+              renderValue={(selected) => {
+                return selected as string;
+              }}
+              inputProps={{ "aria-label": "Without label" }}
+              name="GST"
+            >
+              <MenuItem disabled value="">
+                <p>Select GST</p>
+              </MenuItem>
+              <MenuItem value={5}>5%</MenuItem>
+              <MenuItem value={12}>12%</MenuItem>
+              <MenuItem value={18}>18%</MenuItem>
+              <MenuItem value={28}>28%</MenuItem>
+            </Select>
+          </FormControl>
+          {errors.GST && (
+            <p className="msRedColor">{errors.GST}</p>
+          )}
         </div>
         <div className="mt-2 mb-5">
           <Accordion>
             <AccordionSummary
               expandIcon={<ExpandMoreIcon
-                className="text-white"
+                className="msWhiteColor"
               />}
               aria-controls="panel1-content"
               id="panel1-header"
-              className="bg-red-950 text-white rounded-lg"
+              className="bgPurple msWhiteColor rounded-lg"
             >
               Price Breakdown
             </AccordionSummary>
@@ -473,7 +389,7 @@ const Variants: React.FC = () => {
               <TableContainer component={Paper}>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Commision</p>
-                  <p>{tpPcSpValue}</p>
+                  <p>{commission.toFixed(2)}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Fixed Fee</p>
@@ -481,7 +397,7 @@ const Variants: React.FC = () => {
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>PCC</p>
-                  <p>{PCCValue}</p>
+                  <p>{PCCValue.toFixed(2)}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Delivery Charges</p>
@@ -489,19 +405,19 @@ const Variants: React.FC = () => {
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>GST</p>
-                  <p>{calculatedGSTPrice}</p>
+                  <p>{calculatedGSTPrice.toFixed(2)}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>TCS</p>
-                  <p>{TCSPrice}</p>
+                  <p>{TCSPrice.toFixed(2)}</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>TDS</p>
-                  <p>{TDSPrice}</p>
+                  <p>{TDSPrice.toFixed(2)}</p>
                 </div>
                 <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
                   <p className="ml-4 mt-3">TRANSFER PRICE</p>
-                  <p className="mr-3 mt-3">₹{formData.transferPrice}</p>
+                  <p className="mr-3 mt-3">₹{transferPrice.toFixed(2)}</p>
                 </div>
               </TableContainer>
             </AccordionDetails>
@@ -514,64 +430,53 @@ const Variants: React.FC = () => {
           <div className="p-4">
             <div className="flex justify-between mb-1">
               <span>CASH</span>
-              <span>₹{formData.sellingPrice}</span>
+              <span>₹{transferPrice.toFixed(2)}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TDS</span>
-              <span>₹{TDSPrice}</span>
+              <span>₹{TDSPrice.toFixed(2)}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TCS</span>
-              <span>₹{TCSPrice}</span>
+              <span>₹{TCSPrice.toFixed(2)}</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>GST ON Platform Charges</span>
-              <span>₹{calculatedGSTPrice}</span>
+              <span>₹{calculatedGSTPrice.toFixed(2)}</span>
             </div>
           </div>
           <div className="bgPurple py-4">
             <div className="px-4 flex justify-between font-semibold text-lg">
               <span className="msWhiteColor">NET PAYOUT</span>
-              <span className="msWhiteColor">₹{formData.netPayout}</span>
+              <span className="msWhiteColor">₹{netPayout.toFixed(2)}</span>
             </div>
           </div>
         </div>
         <div className="mb-4">
           <div className="font-semibold mb-2">Images (max. 5)</div>
-          <ImageUpload />
-          <div className="flex space-x-2">
-            {/* <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center"> */}
-            {/* <PlusIcon className="text-gray-400" /> */}
-            {/* </div> */}
-          </div>
-          {/* <div className="flex space-x-2">
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-            </div>
-            <div className="w-16 h-16 border-dashed border-2 border-gray-300 flex items-center justify-center">
-            </div>
-          </div> */}
+
+          {/* Images Uploaded */}
+          <ImageUpload onImagesChange={handleImagesChange} />
+
         </div>
         <Grid container spacing={2} className="py-12 justify-end">
           <Grid item xs={4}>
             <MSButton
               text="Cancel"
               className="bgSoftPeach textPurple rounded-full w-full"
+              onClick={handleDoneClick}
             />
           </Grid>
           <Grid item xs={4}>
-            <MSButton
-              text="Done"
-              className="bgPurple rounded-full w-full"
-              type="submit"
+             <MSButton
+                text="Done"
+                className={`bgPurple rounded-full w-full ${isButtonEnabled ? '' : 'opacity-50 cursor-not-allowed'}`}
+                type="submit"
+                disabled={!isButtonEnabled}
+                onClick={handleDoneClick}
             />
           </Grid>
         </Grid>
