@@ -17,11 +17,12 @@ import { useQuery } from "@apollo/client";
 import { GET_TAXES } from "@/graphql/queries/tax";
 import { GET_All_CATEGORIES } from "@/graphql/queries/categorypath";
 import { client, client2 } from "@/appolloClient";
+import { Color, Variant } from "@/core/interface/variant";
 
 interface FormErrors {
-  MRP: string; // Change type to string
-  sellingPrice: string; // Change type to string
-  transferPrice: string; // Change type to string
+  MRP: string; 
+  sellingPrice: string; 
+  transferPrice: string; 
   GST: string; 
   selectedColor: string | null;
 }
@@ -79,6 +80,8 @@ const Variants: React.FC = () => {
   const [GSTPrice, setGSTPrice] = useState<number>(0);
   const [taxAmounts, setTaxAmounts] = useState<number[]>([]);
   const [errorMessage, setErrorMessage] = useState('');
+  const [selectedColor, setSelectedColor] = useState<Color | null>(null);
+
 
   const [formData, setFormData] = useState({
     MRP: 0,
@@ -91,6 +94,7 @@ const Variants: React.FC = () => {
     GSTOnPlatformCharges: 0,
     netPayout: 0,
   });
+  
   useEffect(() => {
     if (data && data.taxes) {
       setax(data.taxes);
@@ -126,8 +130,17 @@ const Variants: React.FC = () => {
       ...prevFormData,
       ...existingFormData
     }));
+
     const getweight = JSON.parse(localStorage.getItem("formData") || "{}");
     setweight(getweight.productWeight);
+  }, []);
+
+  useEffect(() => {
+    const storedColor = localStorage.getItem('color');
+    if (storedColor) {
+      const parsedColor: Color = JSON.parse(storedColor);
+      setSelectedColor(parsedColor);
+    }
   }, []);
 
   const weights: Weight[] = [
@@ -260,6 +273,7 @@ const Variants: React.FC = () => {
     }));
   };
 
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const newErrors: FormErrors = {
@@ -272,19 +286,30 @@ const Variants: React.FC = () => {
 
     setErrors(newErrors);
     if (Object.values(newErrors).every((error) => !error)) {
-      const pricecontrol = {
-        MRP: formData.MRP,
-        sellingPrice: formData.sellingPrice,
-        GST: formData.GST
+      const variantData: Variant = {
+        color: [
+          {
+            id: selectedColor?.id,
+            name: selectedColor?.name,
+            colorCode:selectedColor?.colorCode,
+            status: 21,                     // Modified Status
+            assets: variantImages
+          }
+        ],
+
+        sizes: [
+          {
+            mrp: formData.MRP,
+            sellingPrice: formData.sellingPrice,
+            gsttaxid: formData.GST,
+            // transferPrice: formData.transferPrice,
+          }
+        ]
       };
 
       const combinedFormData = {
         ...JSON.parse(localStorage.getItem("formData") || "{}"),
-        MRP: formData.MRP,
-        sellingPrice: formData.sellingPrice,
-        transferPrice: formData.transferPrice,
-        GST: formData.GST,
-        pricecontrol: pricecontrol
+        variant : variantData
       };
       setFormData(combinedFormData as any);
       localStorage.setItem("formData", JSON.stringify(combinedFormData));
@@ -295,20 +320,18 @@ const [variantImages, setVariantImages] = useState<string[]>([]);
 
 const handleImagesChange = (images: string[]) => {
     setVariantImages(images);
-    console.log('variantImages',variantImages);
-    console.log('Legth',variantImages.length);
 };
 const isButtonEnabled = variantImages.length > 0 && transferPrice;     //  Done Button Handle
 
 const handleDoneClick = () => {
-  
   localStorage.setItem('variantImages', JSON.stringify(variantImages));
   window.location.href = '/seller/add-product';
 };
+const disabled = transferPrice <= 0;
 
   return (
     <div className="my-8">
-      <Button variant="outlined" className="mb-5 ml-3">{formData.selectedColor}</Button>
+      <Button variant="outlined" className="mb-5 ml-3">{'hiii'}</Button>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-2 mt-2">
           <TextField
@@ -373,51 +396,49 @@ const handleDoneClick = () => {
             <p className="msRedColor">{errors.GST}</p>
           )}
         </div>
-        <div className="mt-2 mb-5">
-          <Accordion>
+        <div className="mt-2 mb-5 p-2">
+          <Accordion  disabled={disabled}>
             <AccordionSummary
-              expandIcon={<ExpandMoreIcon
-                className="msWhiteColor"
-              />}
+              expandIcon={<ExpandMoreIcon className="msWhiteColor"/>}
               aria-controls="panel1-content"
               id="panel1-header"
               className="bgPurple msWhiteColor rounded-lg"
             >
-              Price Breakdown
+              Price Breakdown 
             </AccordionSummary>
             <AccordionDetails>
-              <TableContainer component={Paper}>
+              <TableContainer component={Paper} className="bg-[#e1ecf4]">
                 <div className="flex justify-between mt-2 px-3">
                   <p>Commision</p>
-                  <p>{commission.toFixed(2)}</p>
+                  <p> - {commission.toFixed(2)} &#8377;</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Fixed Fee</p>
-                  <p>{storedfixedFee}</p>
+                  <p> - {storedfixedFee} &#8377;</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>PCC</p>
-                  <p>{PCCValue.toFixed(2)}</p>
+                  <p> - {PCCValue.toFixed(2)} &#8377;</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>Delivery Charges</p>
-                  <p>{deliveryCharges}</p>
+                  <p> - {deliveryCharges} &#8377;</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>GST</p>
-                  <p>{calculatedGSTPrice.toFixed(2)}</p>
+                  <p> - {calculatedGSTPrice.toFixed(2)} &#8377;</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>TCS</p>
-                  <p>{TCSPrice.toFixed(2)}</p>
+                  <p> - {TCSPrice.toFixed(2)} &#8377;</p>
                 </div>
                 <div className="flex justify-between mt-2 px-3">
                   <p>TDS</p>
-                  <p>{TDSPrice.toFixed(2)}</p>
+                  <p> - {TDSPrice.toFixed(2)} &#8377;</p>
                 </div>
                 <div className="flex justify-between border-dashed border-t-2 border-sky-500 mb-5">
                   <p className="ml-4 mt-3">TRANSFER PRICE</p>
-                  <p className="mr-3 mt-3">₹{transferPrice.toFixed(2)}</p>
+                  <p className="mr-3 mt-3">{transferPrice.toFixed(2)}  &#8377;</p>
                 </div>
               </TableContainer>
             </AccordionDetails>
@@ -430,33 +451,33 @@ const handleDoneClick = () => {
           <div className="p-4">
             <div className="flex justify-between mb-1">
               <span>CASH</span>
-              <span>₹{transferPrice.toFixed(2)}</span>
+              <span>{transferPrice.toFixed(2)} &#8377; </span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TDS</span>
-              <span>₹{TDSPrice.toFixed(2)}</span>
+              <span>{TDSPrice.toFixed(2)} &#8377;</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>TCS</span>
-              <span>₹{TCSPrice.toFixed(2)}</span>
+              <span>{TCSPrice.toFixed(2)} &#8377;</span>
             </div>
             <div className="border-t my-4" />
             <div className="flex justify-between mb-1">
               <span>GST ON Platform Charges</span>
-              <span>₹{calculatedGSTPrice.toFixed(2)}</span>
+              <span>₹{calculatedGSTPrice.toFixed(2)} &#8377;</span>
             </div>
           </div>
           <div className="bgPurple py-4">
             <div className="px-4 flex justify-between font-semibold text-lg">
               <span className="msWhiteColor">NET PAYOUT</span>
-              <span className="msWhiteColor">₹{netPayout.toFixed(2)}</span>
+              <span className="msWhiteColor">{netPayout.toFixed(2)}  &#8377;</span>
             </div>
           </div>
         </div>
         <div className="mb-4">
-          <div className="font-semibold mb-2">Images (max. 5)</div>
+          <div className="font-semibold mb-2 ml-3">Images (max. 5)</div>
 
           {/* Images Uploaded */}
           <ImageUpload onImagesChange={handleImagesChange} />

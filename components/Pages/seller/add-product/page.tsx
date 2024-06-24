@@ -40,9 +40,9 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
-    tags: {} as ChipData,
+    tags: [] as string[],
     new: "",
-    colors: [] as string[]
+    // colors: [] as string[]
   });
 
   const [errors, setErrors] = useState({
@@ -54,7 +54,7 @@ const AddProduct: React.FC = () => {
     productWeight: "",
     hsnCode: "",
     new: "",
-    colors: ""
+    // colors: ""
   });
 
   const validateDescription = (value: string) => {
@@ -153,7 +153,7 @@ const AddProduct: React.FC = () => {
       productWeight: validateRequiredField(formData.productWeight),
       hsnCode: validateOnlyNumbers(formData.hsnCode),
       new: validateRequiredField(formData.new),
-      colors: validateRequiredField(formData.colors.length ? "valid" : "")
+      // colors: validateRequiredField(formData.colors.length ? "valid" : "")
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every(error => !error)) {
@@ -203,6 +203,7 @@ const AddProduct: React.FC = () => {
       categoryPath: options,
       category: subSubCategory
     }));
+    console.log('options===>', options);
     console.log('ADD PAGE===>', subSubCategory);
 
   };
@@ -426,24 +427,32 @@ const AddProduct: React.FC = () => {
               </div>
             </div>
 
-            <div>
-              {variantImages.length > 0 && (
-                <img
-                  src={variantImages[0]}
-                  alt="Variant 1"
-                  style={{ maxWidth: '100px', maxHeight: '100px' }}
-                  className="border-gray-500 ml-2 rounded-2xl"
-                />
-              )}
-            </div>
+            <div className='flex'>
+              <div>
+                {variantImages.length > 0 && (
+                  <img
+                    src={variantImages[0]}
+                    alt="Variant 1"
+                    style={{ maxWidth: '100px', maxHeight: '100px' }}
+                    className="border-gray-500 ml-2 rounded-2xl"
+                  />
+                )}
+              </div>
 
-            <Color formData={formData} setFormData={setFormData} />
+              <div>
+                <Color
+                  // formData={formData}
+                  // setFormData={setFormData}
+                  // disabled={!formData.productWeight || !formData.categoryPath || !formData.category}
+                />
+              </div>
+            </div>
 
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
               text="Next"
               type="submit"
-              disabled={!isFormValid}
+              disabled={!formData.productWeight || !formData.categoryPath || !formData.category || variantImages.length === 0}
               onClick={handleButtonClick}
             />
 

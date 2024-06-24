@@ -49,8 +49,8 @@ import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 
 const httpLink = createHttpLink({
-  uri: 'http://localhost:3004/graphql', // Replace with your GraphQL server endpoint
-});
+  uri: 'http://localhost:3001/graphql', // Replace with your GraphQL server endpoint
+})
 
 const authLink = setContext((_, { headers }) => {
   const token = localStorage.getItem('Token')
