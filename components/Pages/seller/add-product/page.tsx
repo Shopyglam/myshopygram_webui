@@ -441,9 +441,9 @@ const AddProduct: React.FC = () => {
 
               <div>
                 <Color
-                  // formData={formData}
-                  // setFormData={setFormData}
-                  // disabled={!formData.productWeight || !formData.categoryPath || !formData.category}
+                  formData={formData}
+                  setFormData={setFormData}
+                  disabled={!formData.productWeight || !formData.categoryPath || !formData.category}
                 />
               </div>
             </div>
