@@ -12,9 +12,8 @@ import dynamic from "next/dynamic";
 import Layouts from '@/components/Pages/seller/Layouts'
 import WebSubHeader from "@/components/Shared/webSubHeader/page";
 import { useIsMobile } from "@/core/constant";
-import { Get_Own_Post_Query } from "@/graphql/queries/post";
+import { Get_Own_Post_Query, Get_Seller_Id_Post_Query } from "@/graphql/queries/post";
 import { useQuery } from "@apollo/client";
-import { Token } from "@/services/auth";
 import { Skeleton } from "@mui/material";
 
 interface postList {
@@ -24,20 +23,21 @@ interface postList {
 }[]
 
 interface dynamicCard {
-  postList: postList[]
   postTabs: string[]
 }
 
-export default function PostEditCard({ postList, postTabs }: dynamicCard) {
+export default function PostEditCard({postTabs }: dynamicCard) {
   const isMobile = useIsMobile();
 // post api call 
-
+ let start = 0;
+ let length = 30;
+ let sellerId = 1;
   const {
     loading: Loading,
     error: Error,
     data: data,
-  } = useQuery(Get_Own_Post_Query, {
-    variables: { Token },
+  } = useQuery(Get_Seller_Id_Post_Query, {
+    variables: { sellerId,start,length },
   });
 
   if (Loading) {
@@ -75,7 +75,7 @@ export default function PostEditCard({ postList, postTabs }: dynamicCard) {
     <Layouts>
       {!isMobile ? <WebSubHeader title={'Post List'} /> : <SubHeader title={'Post List'} />}
       <TabsButton labels={postTabs} data={[<Grid container spacing={2}>
-        {postList.map((x: postList) => (
+        {data?.map((x: postList) => (
           <Grid item xs={6} key={x.description}>
             <Card >
               <img style={{

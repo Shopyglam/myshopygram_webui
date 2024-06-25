@@ -10,22 +10,22 @@ export const metadata: Metadata = genPageMetadata({
   description: 'page description',
 })
 export default function PostList() {
-  let postCard = [
-    {
-      img: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      description: "dfgsfrter utiyu hjkhlj dfgd",
-      date: "25/05/2003",
-    },
-    {
-      img: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-      description: "sdfdfg dfgfgjh fghjh",
-      date: "25/05/2003",
-    },
-  ];
+  // let postCard = [
+  //   {
+  //     img: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+  //     description: "dfgsfrter utiyu hjkhlj dfgd",
+  //     date: "25/05/2003",
+  //   },
+  //   {
+  //     img: "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
+  //     description: "sdfdfg dfgfgjh fghjh",
+  //     date: "25/05/2003",
+  //   },
+  // ];
   let postTabs = ["Active", "InActive", "Archive"];
   return (
     <>
-    <PostEditCard postList={postCard} postTabs={postTabs}/>
+    <PostEditCard  postTabs={postTabs}/>
     </>
   );
 }

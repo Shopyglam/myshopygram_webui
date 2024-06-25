@@ -20,4 +20,11 @@ mutation CreateReport($savePostreport: SavePostreportInput!, $token: String!) {
 `;
 
 
+export const COMMENT_LIKE = gql`
+  mutation CommentLike($id: Float!, $token: String!) {
+    commentLike(id: $id, token: $token)
+  }
+`;
+
+
 

@@ -12,6 +12,8 @@ import Adrress from "../../../public/icons/Address vector.png";
 import Searchs from "../../Pages/search/page";
 import Menu from "@/components/Shared/menu";
 import { useIsMobile } from "@/core/constant";
+import { useQuery } from "@apollo/client";
+import { Get_Search_Data } from "@/graphql/queries/search";
 
 interface HeaderProps {
   logo: string;
@@ -77,6 +79,14 @@ export default function ContentHeader(props: any) {
   if (isMobile) {
     return null; // Don't render the component if it's a mobile device
   }
+
+  /// call api
+  // let search = 'abcd'
+  // const { loading, error, data } = useQuery(Get_Search_Data, {
+  //   variables: { search },
+  // });
+  // console.log(data);
+  
 
   return (
     <>

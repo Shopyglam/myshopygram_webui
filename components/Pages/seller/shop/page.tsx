@@ -6,7 +6,15 @@ import style from "./style.module.css";
 import MasonryImageList from "../../../Shared/post-cards/page";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
-import { Box, Button, DialogProps, Grid, IconButton, Link } from "@mui/material";
+import {
+  Box,
+  Button,
+  DialogProps,
+  Grid,
+  IconButton,
+  Link,
+  Skeleton,
+} from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { MSButton } from "../../../Shared/button/page";
 import dynamic from "next/dynamic";
@@ -289,6 +297,98 @@ const ShopPage: React.FC = () => {
 
   console.log(PostData);
 
+  if (PostDataLoading) {
+    return (
+      <>
+        <div className="bgSoftPeach p-1 py-4 my-3 relative">
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <div>
+                <div className="inline-flex">
+                  {/* Avatar */}
+                  <Skeleton variant="circle" width={80} height={140} />
+                  <div className="mt-10 ml-10">
+                    {/* Name */}
+                    <Skeleton
+                      variant="text"
+                      width={120}
+                      height={30}
+                      className="my-5"
+                    />
+                    {/* Username */}
+                    <Skeleton variant="text" width={80} height={30} />
+                  </div>
+                </div>
+
+                {/* Description */}
+                <Skeleton variant="text" width={"80%"} height={60} />
+
+                {/* Followed by */}
+                <Skeleton variant="text" width={"60%"} height={16} />
+              </div>
+            </Grid>
+
+            <Grid item xs={12} sm={5}>
+              <div
+                className="mt-10"
+                style={{ alignItems: "center", textAlign: "center" }}
+              >
+                {/* Statistics */}
+                <Grid container className="text-center mb-5">
+                  <Grid item xs={4}>
+                    <Skeleton variant="text" width={40} height={20} />
+                    <Skeleton variant="text" width={40} height={16} />
+                  </Grid>
+                  <Grid item xs={4}>
+                    <Skeleton variant="text" width={40} height={20} />
+                    <Skeleton variant="text" width={40} height={16} />
+                  </Grid>
+                  <Grid item xs={4}>
+                    <Skeleton variant="text" width={40} height={20} />
+                    <Skeleton variant="text" width={40} height={16} />
+                  </Grid>
+                </Grid>
+                {/* Follow Button */}
+                <Skeleton variant="text" width={400} height={40} />
+              </div>
+            </Grid>
+          </Grid>
+
+          <div
+            style={{
+              position: "absolute",
+              top: "20px",
+              right: "16px",
+              width: "29px",
+            }}
+          >
+            {/* Share Button */}
+            <Skeleton width={30} height={30} />
+          </div>
+        </div>
+        <Skeleton variant="rectangular" width={1000} height={60} className="my-8"/>
+        <main className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 py-2 md:py-4 md:px-2">
+          {Array(6)
+            .fill()
+            .map((_, index) => (
+              <div
+                key={index}
+                className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2"
+              >
+                <Skeleton height={240} width={300} />
+                <div className="bg-white p-2 dark:bg-gray-950">
+                  <Skeleton height={24} width={`80%`} />
+                  <Skeleton height={16} width={`60%`} />
+                  <Skeleton height={20} width={`40%`} />
+                </div>
+                <Skeleton height={40} width={`100%`} />
+              </div>
+            ))}
+        </main>
+      </>
+    );
+  }
+
   return (
     <>
       <div className="bgSoftPeach p-1 py-4 my-3 relative">
@@ -449,11 +549,8 @@ const ShopPage: React.FC = () => {
             </p>{" "}
             {/* Reduced font size */}
             <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
-            {/* Reduced font size */}
           </div>
-          {/* <MSButton text="Add To Cart" className="w-full bgRedMaroon" /> */}
         </div>
-        {/* Repeat the above block for other products, adjusting the size similarly */}
       </main>
       <div>
         <div className="px-3 py-4 my-4 bgSoftPeach">

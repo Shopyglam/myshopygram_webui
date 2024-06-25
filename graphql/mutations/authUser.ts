@@ -8,9 +8,7 @@ export const REGISTER_USER_MUTATION = gql`
 
 export const SEND_OTP_MUTATION = gql`
 mutation SendOTP($sendOtpInput: SendOtp!) {
-  sendOtps(sendOtp: $sendOtpInput) {
-    message
-  }
+  sendOtps(sendOtp: $sendOtpInput)
 }
 `;
 

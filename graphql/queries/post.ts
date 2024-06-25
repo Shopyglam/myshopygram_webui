@@ -306,3 +306,15 @@ query GetMyPosts($token: String!) {
   }
 }
 `;
+
+
+export const Get_Find_Comment = gql`
+query FindComments($postId: Float!, $start: Float!, $length: Float!) {
+  findComments(postId: $postId, start: $start, length: $length) {
+    id
+  }
+}
+`;
+
+
+

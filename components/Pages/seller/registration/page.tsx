@@ -115,8 +115,8 @@ export default function SellerRegistration() {
     // let formData = new FormData();
     // formData.append('file', file);
     // console.log(formData);
-    
-  const sendFile= await fileUpload(file,1,FileUoloadMutation);
+    const { data } = await uploadFile({ variables: { file } });
+  // const sendFile= await fileUpload(file,1,FileUoloadMutation);
 
     if (file) {
       setSellerImage(file);
@@ -160,7 +160,7 @@ export default function SellerRegistration() {
   );
 
   //call fileUpload api
-  const [FileUoloadMutation] = useMutation(File_Upload_MUTATION, {
+  const [uploadFile] = useMutation(File_Upload_MUTATION, {
     client,
   });
 
