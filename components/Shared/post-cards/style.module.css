@@ -1,6 +1,6 @@
 .profileCard{
     /* padding: 5px 0px 0px 0px; */
-    box-shadow: none;
+    box-shadow: none !important;
     margin: 2px !important;
 }
 
@@ -9,7 +9,7 @@
     height: 27.06px;
     /* margin: 0px; */
     margin-left: 10px;
-}
+}profileCard
 .feedCard{
     overflow: hidden;
     padding-bottom: 10px;

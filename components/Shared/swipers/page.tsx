@@ -4,10 +4,18 @@ import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
 import styles from "../post-cards/style.module.css";
 import { useEffect, useState } from "react";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 export default function Swipers(postData: any) {
   console.log(postData);
   
   const [viewportWidth, setViewportWidth] = useState<number>();
+  const [isLiked, setIsLiked] = useState(false); // State to track if the item is liked
+
+  const handleLikeClick = () => {
+    // Toggle the state when the user clicks on the like button
+    setIsLiked((prevIsLiked) => !prevIsLiked);
+  };
   useEffect(() => {
     setViewportWidth(window.innerWidth);
   }, []); // Empty dependency array means this effect runs once after initial render
@@ -18,12 +26,12 @@ export default function Swipers(postData: any) {
         variant="masonry"
         cols={columns}
         gap={10}
-        className={styles.feedCard}
+        className={`${styles.feedCard} mt-6`}
       >
         {postData?.imagesList?.map((item: any, index: number) => (
           <div key={index + 1}>
             <ImageListItem>
-              <Swiper className="z-0 px-4">
+              <Swiper className="z-0 px-1">
                 {item?.postmedias?.map((y: any, index: any) => (
                   <SwiperSlide
                     key={index + 1}
@@ -61,6 +69,20 @@ export default function Swipers(postData: any) {
                           borderRadius: "12px",
                         }}
                       />
+                    </div>
+
+                    <div className={`${styles.bottomtoplefts}`}>
+                      {isLiked ? (
+                        <FavoriteIcon
+                          className="text-red-600 mb-2 text-3xl"
+                          onClick={handleLikeClick} // Toggle the like state when clicked
+                        />
+                      ) : (
+                        <FavoriteBorderOutlinedIcon
+                          className="text-white mb-2 text-3xl"
+                          onClick={handleLikeClick} // Toggle the like state when clicked
+                        />
+                      )}
                     </div>
                   </SwiperSlide>
                 ))}

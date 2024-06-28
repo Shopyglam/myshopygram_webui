@@ -18,7 +18,7 @@ import { Create_Post_MUTATION } from "@/graphql/mutations/post";
 import client from '@/appolloClient';
 import { CreatePost } from "@/services/createPost";
 import { ProductModalCard } from "@/components/Shared/product-modal/page";
-import { Token } from "@/services/auth";
+import { getAuthToken } from "@/services/auth";
 import { BottomDrawer } from "@/components/Shared/drawer/page";
 import { ADD_PRODUCT } from "@/core/routes";
 // import Link from "next/link";
@@ -32,6 +32,7 @@ export const settingPage = [
   { id: '5', name: 'Shoes' ,path: ''},
 ];
 export default function UploadPost() {
+  let Token = getAuthToken ();
   const [createPostMutation] = useMutation(Create_Post_MUTATION, {
     client,
   });
@@ -269,7 +270,7 @@ export default function UploadPost() {
                 onClick={handleAddNewImage}
               />
             </div>
-          </div> */}
+          </div> */}                                                                     
             <div className="flex flex-col space-y-4 p-4 w-full">
               {/* <div className="font-bold">Image or Video</div> */}
               <div className="flex flex-wrap gap-4 my-5">

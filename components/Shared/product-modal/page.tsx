@@ -2,12 +2,15 @@
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
-import { Box, CardActionArea, Dialog, Grid } from "@mui/material";
+import { Box, CardActionArea, Dialog, Grid, Link } from "@mui/material";
 import style from "./style.module.css";
 import { MSButton } from "../button/page";
 import deleteIcon from "../../../public/icons/deleteIcon.svg";
 import wishlistIcon from "../../../public/icons/wishlistWhite.svg";
 import { WishlistCard } from "../wishlist-card/page";
+import { GET_ALL_PRODUCTS } from "@/graphql/queries/product";
+import { getAuthToken } from "@/services/auth";
+import { useQuery } from "@apollo/client";
 interface DynamicWishlistProps {
   wishlistImg?: string;
   name?: string;
@@ -39,10 +42,23 @@ export const ProductModalCard: React.FC<DynamicWishlistProps> = ({
   isOpen,
   onClose,
 }) => {
+  let Token = getAuthToken
+  ();
+
+  // const data = await fetchGraphQL(GET_ALL_PRODUCTS, { Token });
+
+
+  const {
+    loading: Product_DataLoading,
+    error: Product_DataError,
+    data: Product_Data,
+  } = useQuery(GET_ALL_PRODUCTS, {
+    variables: { Token },
+  });
   return (
     <>
       <Dialog open={isOpen} onClose={onClose} fullWidth>
-        <div className={style.cardContainer}>
+        {/* <div className={style.cardContainer}>
             <div>
                 <CardActionArea onClick={onClose}>
                     <CardMedia
@@ -71,7 +87,58 @@ export const ProductModalCard: React.FC<DynamicWishlistProps> = ({
                     </CardContent>
                 </CardActionArea>
             </div>
-        </div>
+        </div> */}
+
+        <main className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4 py-2 md:py-4 md:px-2" onClick={onClose}>
+          <div className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
+            <Link  className="absolute inset-0 z-10" prefetch={false}>
+              <span className="sr-only">View</span>
+            </Link>
+            <img
+              src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012610339617_shopygram_image.webp"
+              alt="Product 1"
+              width={300} // Adjusted width
+              height={240} // Adjusted height
+              className="object-cover w-full"
+            />
+            <div className="bg-white p-2 dark:bg-gray-950">
+              {" "}
+              {/* Reduced padding */}
+              <h3 className="font-bold text-lg">Floral Maxi Dress</h3>{" "}
+              {/* Reduced font size */}
+              <p className="text-xs text-gray-500">
+                Elegant and comfortable
+              </p>{" "}
+              {/* Reduced font size */}
+              <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
+              {/* Reduced font size */}
+            </div>
+            {/* <MSButton text="Add To Cart" className="w-full bgRedMaroon" /> */}
+          </div>
+          <div className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
+            <Link href="#" className="absolute inset-0 z-10" prefetch={false}>
+              <span className="sr-only">View</span>
+            </Link>
+            <img
+              src="https://prod-shopy-assets.s3.ap-south-1.amazonaws.com/products/5_17012610339617_shopygram_image.webp"
+              alt="Product 1"
+              width={300} // Adjusted width
+              height={240} // Adjusted height
+              className="object-cover w-full"
+            />
+            <div className="bg-white p-2 dark:bg-gray-950">
+              {" "}
+              {/* Reduced padding */}
+              <h3 className="font-bold text-lg">Floral Maxi Dress</h3>{" "}
+              {/* Reduced font size */}
+              <p className="text-xs text-gray-500">
+                Elegant and comfortable
+              </p>{" "}
+              {/* Reduced font size */}
+              <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
+            </div>
+          </div>
+        </main>
       </Dialog>
     </>
   );

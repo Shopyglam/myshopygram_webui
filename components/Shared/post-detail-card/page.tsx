@@ -164,18 +164,23 @@ export default function PostDetailCard({
         </div>
 
         <main className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 py-2 md:py-4 md:px-2">
-        {Array(6).fill().map((_, index) => (
-          <div key={index} className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2">
-            <Skeleton height={240} width={300} />
-            <div className="bg-white p-2 dark:bg-gray-950">
-              <Skeleton height={24} width={`80%`} />
-              <Skeleton height={16} width={`60%`} />
-              <Skeleton height={20} width={`40%`} />
-            </div>
-            <Skeleton height={40} width={`100%`} />
-          </div>
-        ))}
-      </main>
+          {Array(6)
+            .fill()
+            .map((_, index) => (
+              <div
+                key={index}
+                className="relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-transform duration-300 ease-in-out hover:-translate-y-2"
+              >
+                <Skeleton height={240} width={300} />
+                <div className="bg-white p-2 dark:bg-gray-950">
+                  <Skeleton height={24} width={`80%`} />
+                  <Skeleton height={16} width={`60%`} />
+                  <Skeleton height={20} width={`40%`} />
+                </div>
+                <Skeleton height={40} width={`100%`} />
+              </div>
+            ))}
+        </main>
       </>
     );
   }
@@ -338,7 +343,7 @@ export default function PostDetailCard({
                   </p>
                 </div>
               </div>
-              <div className=" absolute right-2">
+              <div className="absolute right-2">
                 <MSButton
                   size="small"
                   // color="msSecondaryBgColor"
@@ -388,6 +393,35 @@ export default function PostDetailCard({
                           borderRadius: "12px",
                         }}
                       />
+
+                      <div
+                        className={`${styles.bottomtoplefts}`}
+                        style={{
+                          position: "absolute",
+                          bottom: "2%",
+                          left: "85%",
+                        }}
+                      >
+                        <FavoriteBorderOutlinedIcon className="text-white mb-2 text-3xl" />
+                        <img
+                          src={commentIcon.src}
+                          alt="comment"
+                          width="30px"
+                          onClick={() => setCommentModalOpen(true)}
+                        />
+                        {commentModalOpen && <CommentModal />}
+                        <Share
+                          path={POST_DETAIL}
+                          shareButtons={
+                            <img
+                              src={shareIcon.src}
+                              alt="share"
+                              width="30px"
+                              className="mt-2"
+                            />
+                          }
+                        />
+                      </div>
                     </div>
                   </SwiperSlide>
                 ))}
@@ -460,19 +494,14 @@ export default function PostDetailCard({
           />
           <div className="bg-white p-2 dark:bg-gray-950">
             {" "}
-            {/* Reduced padding */}
             <h3 className="font-bold text-lg">Floral Maxi Dress</h3>{" "}
-            {/* Reduced font size */}
             <p className="text-xs text-gray-500">
               Elegant and comfortable
             </p>{" "}
-            {/* Reduced font size */}
             <h4 className="font-semibold text-md md:text-lg">$59.99</h4>{" "}
-            {/* Reduced font size */}
           </div>
           <MSButton text="Add To Cart" className="w-full bgRedMaroon" />
         </div>
-        {/* Repeat the above block for other products, adjusting the size similarly */}
       </main>
 
       <div className="mt-20">

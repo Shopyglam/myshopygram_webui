@@ -86,7 +86,7 @@ export default function MyAccount() {
               </Grid>
             </Grid>
           </Box>
-          <Box>
+          {/* <Box>
             <Grid container spacing={2}>
               <Grid item xs={6}>
                 <Skeleton variant="rectangular" width="100%" height={50} />
@@ -105,7 +105,7 @@ export default function MyAccount() {
                 <Skeleton variant="rectangular" width="100%" height={50} />
               </Grid>
             </Grid>
-          </Box>
+          </Box> */}
         </div>
         <div style={{ marginTop: "10px", padding: "0px 8px" }}>
           <Grid item xs={12}>

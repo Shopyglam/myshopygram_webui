@@ -14,7 +14,8 @@ export const metadata: Metadata = genPageMetadata({
 export default function page() {
   return (
     <div>
-        <StepperExample/>
+        {/* <StepperExample/> */}
+        <SellerRegistration/>
     </div>
   )
 }

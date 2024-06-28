@@ -1,19 +1,30 @@
 "use client";
-import React, { useState, useEffect } from 'react';
-import { useQuery } from '@apollo/client';
-import { FormControl, MenuItem, Select, Box, TextField, InputLabel, Button } from "@mui/material";
+import React, { useState, useEffect } from "react";
+import { useQuery } from "@apollo/client";
+import {
+  FormControl,
+  MenuItem,
+  Select,
+  Box,
+  TextField,
+  InputLabel,
+  Button,
+} from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import Autocomplete from "@mui/material/Autocomplete";
-import Chip from '@mui/material/Chip';
-import { validateRequiredField, validateOnlyNumbers } from "@/helpers/formValidation";
+import Chip from "@mui/material/Chip";
+import {
+  validateRequiredField,
+  validateOnlyNumbers,
+} from "@/helpers/formValidation";
 import { MSButton } from "@/components/Shared/button/page";
 import ProductMenu from "./product-menu/page";
 import Color from "./color/page";
-import { Get_Product_Weight } from '@/graphql/queries/weight';
-import Category from './category/page';
-import client from '@/appolloClient';
-import Textareas from '@/components/Shared/textarea/page';
-
+import { Get_Product_Weight } from "@/graphql/queries/weight";
+import Category from "./category/page";
+import client from "@/appolloClient";
+import Textareas from "@/components/Shared/textarea/page";
+import { useIsMobile } from "../../../../core/constant";
 interface WeightOption {
   id: string;
   name: string;
@@ -31,6 +42,7 @@ interface ChipData {
 }
 
 const AddProduct: React.FC = () => {
+  const isMobile = useIsMobile();
   const [categoryModal, setCategoryModal] = useState(false);
   const [formData, setFormData] = useState({
     brandName: "",
@@ -41,7 +53,7 @@ const AddProduct: React.FC = () => {
     productWeight: "",
     hsnCode: "",
     tags: {} as ChipData,
-    new: ""
+    new: "",
   });
 
   const [errors, setErrors] = useState({
@@ -52,7 +64,7 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
-    new: ""
+    new: "",
   });
 
   const validateDescription = (value: string) => {
@@ -60,13 +72,15 @@ const AddProduct: React.FC = () => {
   };
 
   //  Weight API
-  const { loading, error, data } = useQuery<WeightData>(Get_Product_Weight, { client: client });
+  const { loading, error, data } = useQuery<WeightData>(Get_Product_Weight, {
+    client: client,
+  });
   console.log(data);
 
   const [weightOptions, setWeightOptions] = useState<WeightOption[]>([]);
   const [newModal, setNewModal] = useState<boolean>(false);
-  const [selectedOptions, setSelectedOptions] = useState<string>('');
-  const [selectedCategory, setSelectedOption] = useState<string>('');
+  const [selectedOptions, setSelectedOptions] = useState<string>("");
+  const [selectedCategory, setSelectedOption] = useState<string>("");
   const [tagInputValue, setTagInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [reasonTouched, setReasonTouched] = useState(false);
@@ -78,11 +92,14 @@ const AddProduct: React.FC = () => {
   }, [data]);
 
   useEffect(() => {
-    const storedFormData = localStorage.getItem('formData');
+    const storedFormData = localStorage.getItem("formData");
     if (storedFormData) {
       const parsedFormData = JSON.parse(storedFormData);
       setSelectedOptions(parsedFormData.categoryPath);
-      setFormData(prevState => ({ ...prevState, categoryPath: parsedFormData.categoryPath }));
+      setFormData((prevState) => ({
+        ...prevState,
+        categoryPath: parsedFormData.categoryPath,
+      }));
     }
   }, []);
 
@@ -106,7 +123,10 @@ const AddProduct: React.FC = () => {
     } else {
       setErrors((prevErrors) => ({
         ...prevErrors,
-        [name]: name === "description" ? validateDescription(value) : validateRequiredField(value),
+        [name]:
+          name === "description"
+            ? validateDescription(value)
+            : validateRequiredField(value),
         [name]: validateRequiredField(value),
       }));
     }
@@ -134,27 +154,29 @@ const AddProduct: React.FC = () => {
       description: validateDescription(formData.description),
       productWeight: validateRequiredField(formData.productWeight),
       hsnCode: validateOnlyNumbers(formData.hsnCode),
-      new: validateRequiredField(formData.new)
+      new: validateRequiredField(formData.new),
     };
     setErrors(newErrors);
-    if (Object.values(newErrors).every(error => !error)) {
+    if (Object.values(newErrors).every((error) => !error)) {
     }
   };
 
-  const handleInputKeyDownChips = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
+  const handleInputKeyDownChips = (
+    event: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (event.key === "Enter") {
       event.preventDefault();
       const chipValue = (event.target as HTMLInputElement).value.trim();
-      if (chipValue !== '') {
+      if (chipValue !== "") {
         const index = Object.keys(formData.tags).length;
         setFormData((prevFormData) => ({
           ...prevFormData,
           tags: {
             ...prevFormData.tags,
             [index]: chipValue,
-          }
+          },
         }));
-        (event.target as HTMLInputElement).value = '';
+        (event.target as HTMLInputElement).value = "";
       }
     }
   };
@@ -175,22 +197,21 @@ const AddProduct: React.FC = () => {
     setNewModal(false);
   };
 
-  const handleSelectedOptions = (options: string,subSubCategory:any ) => {
+  const handleSelectedOptions = (options: string, subSubCategory: any) => {
     setSelectedOptions(options);
     setSelectedOption(subSubCategory);
     setFormData((prevFormData) => ({
       ...prevFormData,
       categoryPath: options,
-      category: subSubCategory
+      category: subSubCategory,
     }));
-    console.log('ADD PAGE===>',subSubCategory);
-
+    console.log("ADD PAGE===>", subSubCategory);
   };
   const handleButtonClick = () => {
     window.location.href = "/seller/add-product/size/";
   };
 
-  //  Tag 
+  //  Tag
   const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = e.target.value.trim();
     setIsTyping(inputValue !== "");
@@ -237,12 +258,16 @@ const AddProduct: React.FC = () => {
 
   return (
     <div className="flex mt-5">
-      <div
-        className="w-1/3 mr-4"
-        style={{ boxShadow: "0px 4px 15px 0px #00000040", height: "260px" }}
-      >
-        <ProductMenu />
-      </div>
+      {!isMobile ? (
+        <div
+          className="w-1/3 mr-4"
+          style={{ boxShadow: "0px 4px 15px 0px #00000040", height: "260px" }}
+        >
+          <ProductMenu />
+        </div>
+      ) : (
+        ""
+      )}
 
       <div className="my-2 p-6 bg-white shadow rounded-lg w-full">
         <div>
@@ -293,7 +318,9 @@ const AddProduct: React.FC = () => {
                 rows={2.5}
                 label="Description"
                 value={formData.description}
-                onChange={(e) => handleInputChanges("description", e.target.value)}
+                onChange={(e) =>
+                  handleInputChanges("description", e.target.value)
+                }
               />
               {reasonTouched && errors.description && (
                 <p className="msRedColor">{errors.description}</p>
@@ -313,12 +340,17 @@ const AddProduct: React.FC = () => {
                   onClick={handleOpenModal}
                 />
                 {newModal && (
-                  <Category open={newModal} 
-                  onClose={handleCloseModal} 
-                  onSelectedOptions={handleSelectedOptions} 
-                  onSelect={function (option: { category: string}, subSubCategory: { subcategory: string; }): void {
-                    throw new Error('Function not implemented.');
-                  }} />
+                  <Category
+                    open={newModal}
+                    onClose={handleCloseModal}
+                    onSelectedOptions={handleSelectedOptions}
+                    onSelect={function (
+                      option: { category: string },
+                      subSubCategory: { subcategory: string }
+                    ): void {
+                      throw new Error("Function not implemented.");
+                    }}
+                  />
                 )}
               </div>
 
@@ -362,7 +394,7 @@ const AddProduct: React.FC = () => {
               </div>
 
               <div>
-                <div className='flex'>
+                <div className="flex">
                   <TextField
                     fullWidth
                     label="Tags"
@@ -384,14 +416,14 @@ const AddProduct: React.FC = () => {
                     />
                   )}
                 </div>
-                <div style={{ marginTop: '1rem' }}>
+                <div style={{ marginTop: "1rem" }}>
                   {Object.entries(formData.tags).map(([index, chip]) => (
                     <Chip
                       key={index}
                       label={chip}
                       onDelete={handleDeleteChip(Number(index))}
-                      className='bg-[#F3E8E8] textPurple'
-                      style={{ marginRight: '0.5rem', marginBottom: '0.5rem' }}
+                      className="bg-[#F3E8E8] textPurple"
+                      style={{ marginRight: "0.5rem", marginBottom: "0.5rem" }}
                     />
                   ))}
                 </div>
@@ -401,17 +433,16 @@ const AddProduct: React.FC = () => {
             <Color formData={formData} setFormData={setFormData} />
 
             <MSButton
-              className="bgPurple w-1/2 my-10 rounded-full text-white"
+              className="bgPurple lg:w-1/2  rounded-full text-white sm:w-full w-full md:w-1/2"
               text="Next"
               type="submit"
               onClick={handleButtonClick}
             />
-
           </form>
         </div>
       </div>
     </div>
   );
-}
+};
 
 export default AddProduct;

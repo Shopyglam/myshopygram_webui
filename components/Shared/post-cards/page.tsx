@@ -2,7 +2,14 @@
 import React, { useEffect, useState } from "react";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
-import { Avatar, Card, CardHeader, Grid, IconButton, Skeleton } from "@mui/material";
+import {
+  Avatar,
+  Card,
+  CardHeader,
+  Grid,
+  IconButton,
+  Skeleton,
+} from "@mui/material";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import styles from "../post-cards/style.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";

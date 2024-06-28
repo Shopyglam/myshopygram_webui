@@ -145,25 +145,17 @@ query GetProductById($productId: Float!) {
     id
     name
     description
-   
     styleno
     weight
     hsnCode
-
     platformCommission
     affiliateCommission
-   
     status
-    
     returnperiod
-   
     sellerId
     promoted
     connectedpost
     returnable
-   
-    
-   
     totalQty
     reviews{
       title
@@ -200,4 +192,82 @@ query GetProductById($productId: Float!) {
     }
   }
 }
+`;
+
+
+// graphql/queries.ts
+export const GET_ALL_PRODUCTS = gql`
+  query GetAllProducts($token: String!) {
+    getAllProducts(token: $token) {
+      id
+      name
+      description
+      styleno
+      weight
+      hsnCode
+      reviews {
+        rating
+        title
+        images
+        author {
+          id
+          firstName
+          lastName
+          userName
+        }
+        sellingPrice
+        likes
+        description
+        dislikes
+        createdAt
+      }
+      platformCommission
+      affiliateCommission
+      category {
+        category1Id
+        category2Id
+        categorypath
+        category1Name
+        category2Name
+        category3Name
+        category4Name
+      }
+      stats {
+        sold
+        view
+        return
+      }
+      returnperiod
+      status
+      sellerId
+      promoted
+      connectedpost
+      returnable
+      totalQty
+      thirdpartyproduct {
+        url
+        platform
+      }
+      variants {
+        id
+        color {
+          id
+          name
+          assets
+          status
+          colorCode
+        }
+        status
+        productId
+        sizes {
+          id
+          mrp
+          name
+          gsttaxid
+          quantity
+          sellingPrice
+        }
+      }
+    }
+  }
 `;

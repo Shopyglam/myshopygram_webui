@@ -39,7 +39,12 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     '& .MuiPaper-root': {
         maxWidth: 'md',
         width: '60%',
-        height: '80%', // Adjust height if needed
+        height: '80%',
+        [theme.breakpoints.down('sm')]: {
+            width: '100%',
+            height: '100%',
+            margin: 0,
+        },
     },
 }));
 

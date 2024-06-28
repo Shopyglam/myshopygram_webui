@@ -14,6 +14,7 @@ import Menu from "@/components/Shared/menu";
 import { useIsMobile } from "@/core/constant";
 import { useQuery } from "@apollo/client";
 import { Get_Search_Data } from "@/graphql/queries/search";
+import { MY_ACCOUNT } from "@/core/routes";
 
 interface HeaderProps {
   logo: string;
@@ -86,7 +87,9 @@ export default function ContentHeader(props: any) {
   //   variables: { search },
   // });
   // console.log(data);
-  
+ function goToProfile(){
+    router.push(MY_ACCOUNT)
+  }
 
   return (
     <>
@@ -97,12 +100,13 @@ export default function ContentHeader(props: any) {
           <div
             className={`mx-auto flex justify-between ${styles.headerContent} md:mx-10 `}
           >
-            <div className="flex items-center space-x-4">
-              <span className="font-bold text-xl">
+            <div className="flex items-center space-x-4" onClick={goToProfile}>
+              <span className="font-bold text-xl" >
                 <img
                   src={ShopygramLogo.src}
                   alt=""
                   className={`mx-2 ${styles.logo} !mb-2`}
+                  
                 />
               </span>
             </div>
@@ -149,3 +153,7 @@ export default function ContentHeader(props: any) {
     </>
   );
 }
+function goToProfile() {
+  throw new Error("Function not implemented.");
+}
+

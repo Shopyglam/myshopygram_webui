@@ -1,122 +1,79 @@
 import React from "react";
 import MasonryImageList from "../../../components/Shared/post-cards/page";
 import SubHeader from "../../../components/Shared/subheader/page";
-import { likesPage } from '../../../core/constant'
+import { likesPage } from "../../../core/constant";
 import { Metadata } from "next";
 import { siteMetadata } from "@/data/siteMetadata";
 import { genPageMetadata } from "@/app/seo";
+import Swipers from "@/components/Shared/swipers/page";
 
-const pageTitle = 'Like page';
+const pageTitle = "Like page";
 
 export const metadata: Metadata = genPageMetadata({
   title: pageTitle,
-  description: 'page description',
-})
+  description: "page description",
+});
 
-export default function LikesPage(){
-    const itemData = [
+export default function LikesPage() {
+  const itemData = [
+    {
+      postmedias: [
         {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/73_16971936965519_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 10,
+          media:
+            "https://images.unsplash.com/photo-1566438480900-0609be27a4be?q=80&w=1894&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          mediaType: 2,
+          postId: 9,
+          userId: 7,
         },
+      ],
+      caption: "Storage",
+      id: 10,
+    },
+    {
+      postmedias: [
         {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 11,
+          media:
+            "https://images.unsplash.com/photo-1566438480900-0609be27a4be?q=80&w=1894&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          mediaType: 2,
+          postId: 9,
+          userId: 7,
         },
+      ],
+      caption: "Storage",
+      id: 10,
+    },
+    {
+      postmedias: [
         {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 12,
+          media:
+            "https://images.unsplash.com/photo-1566438480900-0609be27a4be?q=80&w=1894&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          mediaType: 2,
+          postId: 9,
+          userId: 7,
         },
+      ],
+      caption: "Storage",
+      id: 10,
+    },
+    {
+      postmedias: [
         {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 13,
+          media:
+            "https://images.unsplash.com/photo-1566438480900-0609be27a4be?q=80&w=1894&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          mediaType: 2,
+          postId: 9,
+          userId: 7,
         },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 14,
-        },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 15,
-        },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 16,
-        },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 17,
-        },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 18,
-        },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Storage",
-          id: 19,
-        },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Candle",
-          id: 20,
-        },
-        {
-          img: [
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-            "https://dev-shopy-assets.s3.ap-south-1.amazonaws.com/products/26_16989231553585_shopygram_image.webp",
-          ],
-          title: "Coffee table",
-          id: 21,
-        },
-      ];
-    return(
-        <>
-        <SubHeader title={likesPage}/>
-        <MasonryImageList imagesList={itemData}/>
-        </>
-    )
+      ],
+      caption: "Storage",
+      id: 10,
+    },
+  ];
+  return (
+    <>
+      <SubHeader title={likesPage} />
+      <Swipers imagesList={itemData} />
+      {/* <MasonryImageList imagesList={itemData}/> */}
+    </>
+  );
 }
