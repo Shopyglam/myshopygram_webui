@@ -40,8 +40,9 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
-    tags: {} as ChipData,
-    new: ""
+    tags: [] as string[],
+    new: "",
+    // colors: [] as string[]
   });
 
   const [errors, setErrors] = useState({
@@ -52,7 +53,8 @@ const AddProduct: React.FC = () => {
     description: "",
     productWeight: "",
     hsnCode: "",
-    new: ""
+    new: "",
+    // colors: ""
   });
 
   const validateDescription = (value: string) => {
@@ -70,6 +72,9 @@ const AddProduct: React.FC = () => {
   const [tagInputValue, setTagInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [reasonTouched, setReasonTouched] = useState(false);
+  const [isFormValid, setIsFormValid] = useState(false);
+  const [variantImages, setVariantImages] = useState<string[]>([]);
+
 
   useEffect(() => {
     if (data && data.weights) {
@@ -90,6 +95,26 @@ const AddProduct: React.FC = () => {
     localStorage.setItem("formData", JSON.stringify(formData));
   }, [formData]);
 
+  useEffect(() => {
+    const checkFormValidity = () => {
+      const formValid = (
+        !validateRequiredField(formData.brandName) &&
+        !validateOnlyNumbers(formData.styleNo) &&
+        !validateRequiredField(formData.category) &&
+        !validateRequiredField(formData.categoryPath) &&
+        !validateDescription(formData.description) &&
+        !validateRequiredField(formData.productWeight) &&
+        !validateOnlyNumbers(formData.hsnCode) &&
+        Object.keys(formData.tags).length > 0
+        // &&
+        // formData.colors.length > 0
+      );
+      setIsFormValid(formValid);
+    };
+
+    checkFormValidity();
+  }, [formData]);
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -98,18 +123,11 @@ const AddProduct: React.FC = () => {
       ...prevFormData,
       [name]: value,
     }));
-    if (name === "styleNo" || name === "hsnCode") {
-      setErrors((prevErrors) => ({
-        ...prevErrors,
-        [name]: validateOnlyNumbers(value),
-      }));
-    } else {
-      setErrors((prevErrors) => ({
-        ...prevErrors,
-        [name]: name === "description" ? validateDescription(value) : validateRequiredField(value),
-        [name]: validateRequiredField(value),
-      }));
-    }
+    const validationFn = name === "styleNo" || name === "hsnCode" ? validateOnlyNumbers : validateRequiredField;
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      [name]: name === "description" ? validateDescription(value) : validationFn(value),
+    }));
   };
 
   const handleSelectChange = (event: SelectChangeEvent<string>) => {
@@ -130,14 +148,16 @@ const AddProduct: React.FC = () => {
       brandName: validateRequiredField(formData.brandName),
       styleNo: validateOnlyNumbers(formData.styleNo),
       category: validateRequiredField(formData.category),
-      categoryPath: validateRequiredField(formData.category),
+      categoryPath: validateRequiredField(formData.categoryPath),
       description: validateDescription(formData.description),
       productWeight: validateRequiredField(formData.productWeight),
       hsnCode: validateOnlyNumbers(formData.hsnCode),
-      new: validateRequiredField(formData.new)
+      new: validateRequiredField(formData.new),
+      // colors: validateRequiredField(formData.colors.length ? "valid" : "")
     };
     setErrors(newErrors);
     if (Object.values(newErrors).every(error => !error)) {
+      // Form submission logic here
     }
   };
 
@@ -175,7 +195,7 @@ const AddProduct: React.FC = () => {
     setNewModal(false);
   };
 
-  const handleSelectedOptions = (options: string,subSubCategory:any ) => {
+  const handleSelectedOptions = (options: string, subSubCategory: any) => {
     setSelectedOptions(options);
     setSelectedOption(subSubCategory);
     setFormData((prevFormData) => ({
@@ -183,7 +203,8 @@ const AddProduct: React.FC = () => {
       categoryPath: options,
       category: subSubCategory
     }));
-    console.log('ADD PAGE===>',subSubCategory);
+    console.log('options===>', options);
+    console.log('ADD PAGE===>', subSubCategory);
 
   };
   const handleButtonClick = () => {
@@ -234,6 +255,14 @@ const AddProduct: React.FC = () => {
     }
     setErrors((prevErrors) => ({ ...prevErrors, [key]: errorMessage }));
   };
+
+
+  useEffect(() => {
+    const storedVariantImages = localStorage.getItem('variantImages');
+    if (storedVariantImages) {
+      setVariantImages(JSON.parse(storedVariantImages));
+    }
+  }, []);
 
   return (
     <div className="flex mt-5">
@@ -313,12 +342,12 @@ const AddProduct: React.FC = () => {
                   onClick={handleOpenModal}
                 />
                 {newModal && (
-                  <Category open={newModal} 
-                  onClose={handleCloseModal} 
-                  onSelectedOptions={handleSelectedOptions} 
-                  onSelect={function (option: { category: string}, subSubCategory: { subcategory: string; }): void {
-                    throw new Error('Function not implemented.');
-                  }} />
+                  <Category open={newModal}
+                    onClose={handleCloseModal}
+                    onSelectedOptions={handleSelectedOptions}
+                    onSelect={function (option: { category: string }, subSubCategory: { subcategory: string; }): void {
+                      throw new Error('Function not implemented.');
+                    }} />
                 )}
               </div>
 
@@ -398,12 +427,32 @@ const AddProduct: React.FC = () => {
               </div>
             </div>
 
-            <Color formData={formData} setFormData={setFormData} />
+            <div className='flex'>
+              <div>
+                {variantImages.length > 0 && (
+                  <img
+                    src={variantImages[0]}
+                    alt="Variant 1"
+                    style={{ maxWidth: '100px', maxHeight: '100px' }}
+                    className="border-gray-500 ml-2 rounded-2xl"
+                  />
+                )}
+              </div>
+
+              <div>
+                <Color
+                  formData={formData}
+                  setFormData={setFormData}
+                  disabled={!formData.productWeight || !formData.categoryPath || !formData.category}
+                />
+              </div>
+            </div>
 
             <MSButton
               className="bgPurple w-1/2 my-10 rounded-full text-white"
               text="Next"
               type="submit"
+              disabled={!formData.productWeight || !formData.categoryPath || !formData.category || variantImages.length === 0}
               onClick={handleButtonClick}
             />
 

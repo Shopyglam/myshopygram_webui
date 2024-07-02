@@ -1,29 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { Cropper } from 'react-cropper';
+import React, { useState, useEffect, useCallback } from 'react';
+import Cropper from 'react-cropper';
 import 'cropperjs/dist/cropper.css';
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Snackbar, IconButton } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 
-const ImageUpload: React.FC = () => {
+interface ImageUploadProps {
+    onImagesChange: (images: string[]) => void;
+}
+
+const ImageUpload: React.FC<ImageUploadProps> = ({ onImagesChange }) => {
     const [images, setImages] = useState<File[]>([]);
     const [croppedImages, setCroppedImages] = useState<string[]>([]);
     const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
     const [openDialog, setOpenDialog] = useState<boolean>(false);
     const [cropper, setCropper] = useState<Cropper | null>(null);
     const [showUploadButton, setShowUploadButton] = useState<boolean>(true);
+    const [alertMessage, setAlertMessage] = useState<string | null>(null);
+
+    const handleUpload = useCallback(() => {
+        const uploadedImages = croppedImages.filter(image => !!image);
+        onImagesChange(uploadedImages);
+    }, [croppedImages, onImagesChange]);
 
     useEffect(() => {
-        if (croppedImages.length < images.length) {
+        setShowUploadButton(images.length < 5);
+    }, [images]);
+
+    useEffect(() => {
+        if (images.length > 0 && croppedImages.length < images.length) {
             setOpenDialog(true);
         }
     }, [images, croppedImages]);
 
     useEffect(() => {
-        if (images.length >= 5) {
-            setShowUploadButton(false);
-        }
-    }, [images]);
+        onImagesChange(croppedImages);
+    }, [croppedImages, onImagesChange]);
 
-    const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleImageUpload = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
         const files = event.target.files;
         if (files) {
             const newImages = Array.from(files);
@@ -31,27 +44,25 @@ const ImageUpload: React.FC = () => {
             const remainingSlots = 5 - images.length;
             const limitedImages = uniqueNewImages.slice(0, remainingSlots);
 
-            const duplicates = newImages.filter(newImage => images.some(image => image.name === newImage.name));
-            if (duplicates.length > 0) {
-                window.alert(`You have already uploaded this image`);
+            if (uniqueNewImages.length !== newImages.length) {
+                setAlertMessage('You have already uploaded this image');
             }
 
             setImages(prevImages => [...prevImages, ...limitedImages]);
             setCurrentImageIndex(croppedImages.length);
         }
-    };
+    }, [images, croppedImages]);
 
-    const handleNextImage = () => {
+    const handleNextImage = useCallback(() => {
         if (currentImageIndex < images.length - 1) {
             setCurrentImageIndex(prevIndex => prevIndex + 1);
             setOpenDialog(true);
         } else {
             setOpenDialog(false);
-            handleUpload();
         }
-    };
+    }, [currentImageIndex, images.length]);
 
-    const handleCrop = () => {
+    const handleCrop = useCallback(() => {
         if (cropper && images[currentImageIndex]) {
             const croppedCanvas = cropper.getCroppedCanvas();
             if (croppedCanvas) {
@@ -64,30 +75,38 @@ const ImageUpload: React.FC = () => {
                 handleNextImage();
             }
         }
-    };
+    }, [cropper, images, currentImageIndex, handleNextImage]);
 
-    const handleDialogClose = () => {
+    const handleDialogClose = useCallback(() => {
         setOpenDialog(false);
-        if (croppedImages.length < images.length) {
-            setCurrentImageIndex(croppedImages.length);
-        }
-    };
+        setCurrentImageIndex(croppedImages.length);
+    }, [croppedImages]);
 
-    const handleCropperInit = (cropper: Cropper) => {
+    const handleCropperInit = useCallback((cropper: Cropper) => {
         setCropper(cropper);
-    };
+    }, []);
 
-    const handleUpload = () => {
-        console.log("Uploaded images:");
-        images.forEach(image => {
-            console.log(image.name);
-        });
-    };
+    const handleCloseSnackbar = useCallback(() => {
+        setAlertMessage(null);
+    }, []);
+
+    const handleRemoveImage = useCallback((index: number) => {
+        setImages(prevImages => prevImages.filter((_, i) => i !== index));
+        setCroppedImages(prevCroppedImages => prevCroppedImages.filter((_, i) => i !== index));
+        setCurrentImageIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : 0));
+    }, []);
+
+    useEffect(() => {
+        if (typeof onImagesChange === 'function') {
+            onImagesChange(croppedImages);
+        } else {
+        }
+    }, [croppedImages, onImagesChange]);
 
     return (
         <div className='flex flex-row-reverse justify-end'>
             {showUploadButton && (
-                <Button component="label" className='w-16 h-16 border-dashed border-2 border-gray-300 flex items-center mt-9'>
+                <Button component="label" style={{ marginTop: '22px' }} className='w-24 h-24 border-dashed border-2 border-gray-300 flex items-center ml-2'>
                     Upload
                     <input
                         type="file"
@@ -119,16 +138,29 @@ const ImageUpload: React.FC = () => {
             </Dialog>
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
                 {croppedImages.map((image, index) => (
-                    <div key={index} style={{ marginTop: '20px', marginRight: '10px' }}>
+                    <div key={index} style={{ position: 'relative', marginTop: '20px', marginRight: '10px' }}>
                         <img
                             src={image}
                             alt={`Cropped Image ${index + 1}`}
-                            style={{ maxWidth: '100px', maxHeight: '100px', }}
-                            className='border-dashed border-2 border-gray-500'
+                            style={{ maxWidth: '100px', maxHeight: '100px' }}
+                            className='border-dashed border-2 border-gray-500 ml-2'
                         />
+                        <p className='flex justify-center msGrayColor mt-1 font-semibold'>{index + 1}</p>
+                        <IconButton
+                            style={{ position: 'absolute', top: '-8px', right: '-8px', backgroundColor: 'red', color: 'white', height: '20px', width: '20px' }}
+                            onClick={() => handleRemoveImage(index)}
+                        >
+                            <CloseIcon className='w-4 h-4' />
+                        </IconButton>
                     </div>
                 ))}
             </div>
+            <Snackbar
+                open={alertMessage !== null}
+                autoHideDuration={3000}
+                onClose={handleCloseSnackbar}
+                message={alertMessage}
+            />
         </div>
     );
 };
